@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Οξεία φλεγμονή - Exam Mastery Q1-Q80</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b12;
+      --panel: rgba(20, 25, 38, .76);
+      --panel-strong: rgba(27, 33, 49, .94);
+      --line: rgba(255, 255, 255, .11);
+      --text: #f6f7fb;
+      --muted: #aab2c4;
+      --blue: #69a7ff;
+      --cyan: #70e1df;
+      --green: #57d79a;
+      --red: #ff7184;
+      --amber: #ffc766;
+      --violet: #b59cff;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .38);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(69, 116, 255, .20), transparent 34rem),
+        radial-gradient(circle at 90% 12%, rgba(62, 209, 186, .12), transparent 30rem),
+        radial-gradient(circle at 55% 100%, rgba(132, 91, 255, .12), transparent 34rem),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.55;
+    }
+    button, select, input { font: inherit; }
+    button, select { color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, select:focus-visible, input:focus-visible, .option:focus-visible {
+      outline: 3px solid rgba(105, 167, 255, .58);
+      outline-offset: 2px;
+    }
+    .app-shell { width: min(1500px, calc(100% - 28px)); margin: 28px auto 48px; }
+    .window {
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      overflow: hidden;
+      background: rgba(12, 16, 26, .74);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(24px) saturate(135%);
+      -webkit-backdrop-filter: blur(24px) saturate(135%);
+    }
+    .titlebar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: 56px;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .025);
+    }
+    .traffic { display: flex; gap: 8px; }
+    .traffic span { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+    .traffic span:nth-child(1) { background: #ff5f57; }
+    .traffic span:nth-child(2) { background: #febc2e; }
+    .traffic span:nth-child(3) { background: #28c840; }
+    .window-title { color: var(--muted); font-size: .9rem; font-weight: 650; letter-spacing: .01em; }
+    .offline { justify-self: end; color: #a8edce; font-size: .78rem; }
+    .offline::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--green); }
+    header.hero { padding: 30px 32px 24px; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 900px; margin: 8px 0 6px; font-size: clamp(1.8rem, 4vw, 3.3rem); line-height: 1.05; letter-spacing: -.045em; }
+    .subtitle { max-width: 900px; margin: 0; color: var(--muted); font-size: 1rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; align-items: center; }
+    .segmented { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 13px; background: rgba(0,0,0,.22); }
+    .segmented button, .ghost, .primary, .danger, .select-like {
+      min-height: 42px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      background: transparent;
+      font-weight: 700;
+    }
+    .segmented button.active { background: rgba(105, 167, 255, .18); border-color: rgba(105, 167, 255, .34); color: #dbe9ff; }
+    .ghost { border-color: var(--line); background: rgba(255,255,255,.035); }
+    .ghost:hover { background: rgba(255,255,255,.075); }
+    .primary { color: #07101f; background: linear-gradient(135deg, #88bcff, #67e4da); box-shadow: 0 10px 30px rgba(74, 165, 225, .18); }
+    .danger { color: #ffd8dd; border-color: rgba(255, 113, 132, .26); background: rgba(255, 113, 132, .10); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; min-height: 720px; }
+    main { padding: 26px 30px 34px; min-width: 0; }
+    aside { padding: 24px 20px; border-left: 1px solid var(--line); background: rgba(255,255,255,.018); }
+    .status-row { display: flex; justify-content: space-between; gap: 18px; align-items: center; margin-bottom: 12px; color: var(--muted); font-size: .9rem; }
+    .status-row strong { color: var(--text); }
+    .progress-track { height: 8px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.07); }
+    .progress-bar { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--cyan)); transition: width .3s ease; }
+    .question-card { margin-top: 25px; padding: clamp(20px, 4vw, 34px); border: 1px solid var(--line); border-radius: 22px; background: var(--panel); }
+    .question-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .pill { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .76rem; font-weight: 750; }
+    .pill.hard { color: #ffdca0; border-color: rgba(255, 199, 102, .25); background: rgba(255,199,102,.07); }
+    .pill.very-hard { color: #e3d8ff; border-color: rgba(181,156,255,.30); background: rgba(181,156,255,.08); }
+    .question-text { margin: 0 0 24px; font-size: clamp(1.2rem, 2.2vw, 1.62rem); line-height: 1.35; letter-spacing: -.015em; }
+    .negative { color: var(--amber); font-weight: 850; }
+    .options { display: grid; gap: 12px; }
+    .option {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      width: 100%;
+      padding: 15px 16px;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      color: var(--text);
+      background: rgba(255,255,255,.026);
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+    .option:hover:not(:disabled) { transform: translateY(-1px); border-color: rgba(105,167,255,.44); background: rgba(105,167,255,.07); }
+    .option.selected { border-color: rgba(105,167,255,.70); background: rgba(105,167,255,.13); }
+    .option.correct { border-color: rgba(87,215,154,.7); background: rgba(87,215,154,.12); }
+    .option.wrong { border-color: rgba(255,113,132,.72); background: rgba(255,113,132,.11); }
+    .option:disabled { cursor: default; }
+    .option-key { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.07); color: #d9dfeb; font-weight: 800; }
+    .option-mark { padding-top: 6px; font-weight: 850; color: var(--muted); }
+    .option.correct .option-mark { color: var(--green); }
+    .option.wrong .option-mark { color: var(--red); }
+    .confidence { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0 0; }
+    .confidence > span { margin-right: 3px; color: var(--muted); font-size: .86rem; }
+    .confidence button { padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: var(--muted); }
+    .confidence button.active { color: var(--text); border-color: rgba(105,167,255,.52); background: rgba(105,167,255,.12); }
+    .feedback { display: none; margin-top: 20px; border-top: 1px solid var(--line); padding-top: 20px; }
+    .feedback.visible { display: block; }
+    .feedback-block { margin: 11px 0; padding: 16px 17px; border: 1px solid var(--line); border-radius: 14px; background: rgba(0,0,0,.16); }
+    .feedback-block h3 { margin: 0 0 7px; font-size: .92rem; }
+    .feedback-block p { margin: 0; color: #dce1ec; }
+    .feedback-block.success h3 { color: var(--green); }
+    .feedback-block.traps h3 { color: var(--amber); }
+    .feedback-block.takeaway h3 { color: var(--cyan); }
+    .trap-item + .trap-item { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .trap-label { display: block; margin-bottom: 4px; color: #f3f5f9; font-weight: 750; }
+    .source-note { color: var(--muted); font-size: .86rem; }
+    .actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
+    .actions .right { display: flex; gap: 10px; }
+    .side-title { margin: 0 0 10px; font-size: .88rem; color: #dfe6f4; }
+    .navigator { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .nav-dot { position: relative; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.025); color: var(--muted); font-weight: 750; }
+    .nav-dot.current { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(105,167,255,.14); color: white; }
+    .nav-dot.answered { background: rgba(105,167,255,.10); color: #d9e9ff; }
+    .nav-dot.correct { background: rgba(87,215,154,.12); border-color: rgba(87,215,154,.38); color: #c9f7df; }
+    .nav-dot.wrong { background: rgba(255,113,132,.11); border-color: rgba(255,113,132,.35); color: #ffd6dc; }
+    .nav-dot.bookmarked::after { content: ""; position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+    .legend { display: grid; gap: 7px; margin: 18px 0 22px; color: var(--muted); font-size: .78rem; }
+    .legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 3px; background: rgba(255,255,255,.1); }
+    .legend .l-current::before { background: var(--blue); }
+    .legend .l-book::before { background: var(--amber); }
+    .legend .l-done::before { background: var(--green); }
+    .side-actions { display: grid; gap: 9px; }
+    .side-actions button, .side-actions label { width: 100%; }
+    .file-label { display: grid; place-items: center; cursor: pointer; }
+    .file-label input { display: none; }
+    .keyboard { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
+    kbd { padding: 2px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: rgba(255,255,255,.055); color: #e7ebf3; }
+    .results { display: none; }
+    .results.visible { display: block; }
+    .quiz-view.hidden { display: none; }
+    .score-hero { padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(135deg, rgba(105,167,255,.12), rgba(112,225,223,.06)); }
+    .score-number { margin: 4px 0; font-size: clamp(3rem, 9vw, 6rem); line-height: 1; letter-spacing: -.07em; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+    .stat { padding: 17px; border: 1px solid var(--line); border-radius: 15px; background: var(--panel); }
+    .stat strong { display: block; font-size: 1.55rem; }
+    .stat span { color: var(--muted); font-size: .82rem; }
+    .review-actions { display: flex; flex-wrap: wrap; gap: 9px; margin: 20px 0; }
+    .review-list { display: grid; gap: 14px; }
+    .review-item { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .review-item h3 { margin: 0 0 10px; }
+    .review-answer { margin: 6px 0; color: var(--muted); }
+    .review-answer strong { color: var(--text); }
+    .toast { position: fixed; z-index: 30; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 11px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-strong); box-shadow: var(--shadow); transition: .22s ease; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .modal { position: fixed; inset: 0; z-index: 40; display: none; place-items: center; padding: 20px; background: rgba(3,5,9,.72); backdrop-filter: blur(8px); }
+    .modal.open { display: grid; }
+    .modal-card { width: min(520px, 100%); padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: #151a28; box-shadow: var(--shadow); }
+    .modal-card h2 { margin-top: 0; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { border-left: 0; border-top: 1px solid var(--line); }
+      .navigator { grid-template-columns: repeat(10, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .app-shell { width: min(100% - 14px, 1500px); margin-top: 8px; }
+      .window { border-radius: 18px; }
+      .titlebar { grid-template-columns: 1fr auto; }
+      .window-title { display: none; }
+      header.hero, main { padding: 22px 16px; }
+      .layout { min-height: 0; }
+      .navigator { grid-template-columns: repeat(5, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .actions { align-items: stretch; }
+      .actions, .actions .right { flex-direction: column; }
+      .actions button { width: 100%; }
+      .option { grid-template-columns: 34px 1fr; }
+      .option-mark { grid-column: 2; padding-top: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+    }
+    @supports not (backdrop-filter: blur(10px)) {
+      .window, .question-card { background: #111625; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="window">
+      <div class="titlebar">
+        <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="window-title">Pathology Exam Mastery</div>
+        <div class="offline">Offline ready</div>
+      </div>
+      <header class="hero">
+        <div class="eyebrow">Γενική Παθολογική Ανατομική · Ενοποιημένο αρχείο Q1-Q80</div>
+        <h1>Οξεία φλεγμονή: φάσεις, κύτταρα και μόρια</h1>
+        <p class="subtitle">Ερωτήσεις εξεταστικού τύπου για μηχανισμούς, διακρίσεις και κλινικοπαθολογική εφαρμογή. Οι αναφορές στις διαφάνειες εμφανίζονται μόνο μετά την απάντηση.</p>
+        <div class="toolbar">
+          <div class="segmented" aria-label="Λειτουργία μελέτης">
+            <button id="studyModeBtn" class="active" type="button">Study Mode</button>
+            <button id="examModeBtn" type="button">Exam Mode</button>
+          </div>
+          <button id="resumeBtn" class="ghost" type="button" hidden>Συνέχιση αποθηκευμένης προσπάθειας</button>
+          <button id="newAttemptBtn" class="ghost" type="button">Νέα προσπάθεια</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <main>
+          <section id="quizView" class="quiz-view" aria-live="polite">
+            <div class="status-row">
+              <div><strong id="progressLabel">Ερώτηση 1 / 20</strong> · <span id="modeLabel">Study Mode</span></div>
+              <div id="timerLabel">00:00</div>
+            </div>
+            <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+
+            <article class="question-card">
+              <div class="question-meta">
+                <span id="typePill" class="pill"></span>
+                <span id="difficultyPill" class="pill"></span>
+                <span id="sectionPill" class="pill"></span>
+              </div>
+              <h2 id="questionText" class="question-text"></h2>
+              <div id="options" class="options"></div>
+              <div id="confidence" class="confidence">
+                <span>Βεβαιότητα (προαιρετικά):</span>
+                <button type="button" data-confidence="low">Χαμηλή</button>
+                <button type="button" data-confidence="medium">Μέτρια</button>
+                <button type="button" data-confidence="high">Υψηλή</button>
+              </div>
+              <div id="feedback" class="feedback"></div>
+              <div class="actions">
+                <button id="bookmarkBtn" class="ghost" type="button">☆ Επισήμανση</button>
+                <div class="right">
+                  <button id="prevBtn" class="ghost" type="button">Προηγούμενη</button>
+                  <button id="submitBtn" class="primary" type="button">Υποβολή</button>
+                  <button id="nextBtn" class="ghost" type="button">Επόμενη</button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section id="resultsView" class="results">
+            <div class="score-hero">
+              <div class="eyebrow">Αποτελέσματα προσπάθειας</div>
+              <div id="scoreNumber" class="score-number">0%</div>
+              <p id="scoreMessage" class="subtitle"></p>
+            </div>
+            <div id="statsGrid" class="stats-grid"></div>
+            <div class="review-actions">
+              <button class="primary" type="button" data-review="all">Όλες σε αρχική σειρά</button>
+              <button class="ghost" type="button" data-review="random">Όλες τυχαία</button>
+              <button class="ghost" type="button" data-review="wrong">Μόνο λανθασμένες</button>
+              <button class="ghost" type="button" data-review="unanswered">Μόνο αναπάντητες</button>
+              <button class="ghost" type="button" data-review="bookmarked">Μόνο επισημασμένες</button>
+              <button class="ghost" type="button" data-review="weak">Αδύναμα σημεία</button>
+            </div>
+            <div id="reviewList" class="review-list"></div>
+          </section>
+        </main>
+
+        <aside>
+          <h2 class="side-title">Πλοήγηση ερωτήσεων</h2>
+          <div id="navigator" class="navigator"></div>
+          <div class="legend">
+            <span class="l-current">Τρέχουσα</span>
+            <span class="l-done">Απαντημένη / αξιολογημένη</span>
+            <span class="l-book">Επισημασμένη</span>
+          </div>
+          <div class="side-actions">
+            <button id="finishBtn" class="primary" type="button">Ολοκλήρωση προσπάθειας</button>
+            <button id="exportBtn" class="ghost" type="button">Εξαγωγή προόδου JSON</button>
+            <label class="ghost file-label">Εισαγωγή προόδου JSON<input id="importInput" type="file" accept="application/json"></label>
+            <button id="clearBtn" class="danger" type="button">Διαγραφή αποθηκευμένων δεδομένων</button>
+          </div>
+          <div class="keyboard">
+            <strong>Συντομεύσεις</strong><br>
+            <kbd>1</kbd>-<kbd>4</kbd> επιλογή · <kbd>Enter</kbd> υποβολή/επόμενη<br>
+            <kbd>←</kbd>/<kbd>→</kbd> πλοήγηση · <kbd>F</kbd> επισήμανση
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h2 id="modalTitle">Επιβεβαίωση</h2>
+      <p id="modalText"></p>
+      <div class="modal-actions">
+        <button id="modalCancel" class="ghost" type="button">Ακύρωση</button>
+        <button id="modalConfirm" class="primary" type="button">Επιβεβαίωση</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    const quizConfig = {
+      quizId: "acute-inflammation-cells-mediators-2026-b01-v1",
+      title: "Οξεία φλεγμονή: φάσεις, κύτταρα και μόρια",
+      source: "Διαφάνειες Β. Κωτούλα, 2026-27",
+      batch: 4,
+      dataVersion: 4
+    };
+
+    const mcqData = [
+      {
+        id: 1,
+        question: "Σε μια επιτυχή οξεία φλεγμονώδη αντίδραση, ποια αλληλουχία αποδίδει ορθότερα τη λειτουργική εξέλιξη από το αρχικό ερέθισμα έως τη λήξη της αντίδρασης;",
+        type: "sequence", difficulty: "intermediate", section: "Λειτουργικές φάσεις",
+        options: [
+          { id: "q1a", text: "Αναγνώριση → επιστράτευση → απομάκρυνση → έλεγχος → αποδρομή" },
+          { id: "q1b", text: "Αναγνώριση → απομάκρυνση → επιστράτευση → αποδρομή → έλεγχος" },
+          { id: "q1c", text: "Επιστράτευση → αναγνώριση → έλεγχος → απομάκρυνση → αποδρομή" },
+          { id: "q1d", text: "Επιστράτευση → απομάκρυνση → αναγνώριση → έλεγχος → αποδρομή" }
+        ],
+        correctId: "q1a",
+        rationale: {
+          correct: "Η αναγνώριση του βλαπτικού παράγοντα ενεργοποιεί την επιστράτευση λευκοκυττάρων. Ακολουθούν η απομάκρυνση του αιτίου, ο έλεγχος της αντίδρασης και, εφόσον οι προϋποθέσεις εκπληρωθούν, η αποδρομή.",
+          wrong: {
+            q1b: "Η απομάκρυνση προϋποθέτει ότι τα κατάλληλα λευκοκύτταρα έχουν ήδη επιστρατευθεί. Επίσης ο έλεγχος δεν έπεται της αποδρομής.",
+            q1c: "Η επιστράτευση δεν προηγείται της αναγνώρισης, διότι το αναγνωρισμένο ερέθισμα οργανώνει την κυτταρική κινητοποίηση.",
+            q1d: "Η αλληλουχία αρχίζει με αναγνώριση και όχι με επιστράτευση· η απομάκρυνση δεν μπορεί να προηγηθεί της αναγνώρισης."
+          },
+          takeaway: "Recognition → Recruitment → Removal → Regulation → Resolution.",
+          source: "Διαφάνειες PDF 2-3: Λειτουργικές φάσεις οξείας φλεγμονής."
+        },
+        coverage: ["S002-K001", "S002-K002", "S002-K003", "S002-K004", "S002-K005"]
+      },
+      {
+        id: 2,
+        question: "Μετά την αναγνώριση μιας οξείας ιστικής βλάβης προκαλούνται αγγειοδιαστολή και αυξημένη τριχοειδική διαπερατότητα. Ποια μεταβολή αναμένεται να ακολουθήσει ως συνδυασμένο αιμοδυναμικό αποτέλεσμα;",
+        type: "mechanism", difficulty: "hard", section: "Μικροκυκλοφορία",
+        options: [
+          { id: "q2a", text: "Επιτάχυνση της ροής λόγω εισόδου πρωτεϊνών στον αγγειακό αυλό" },
+          { id: "q2b", text: "Στάση της ροής λόγω εξαγγείωσης και αγγειοδιαστολής" },
+          { id: "q2c", text: "Αγγειόσπασμος λόγω διατήρησης υγρού μέσα στα τριχοειδή" },
+          { id: "q2d", text: "Αραίωση των ερυθρών λόγω αύξησης του ενδαγγειακού όγκου" }
+        ],
+        correctId: "q2b",
+        rationale: {
+          correct: "Η αγγειοδιαστολή αυξάνει αρχικά τη ροή, ενώ η αυξημένη διαπερατότητα προκαλεί εξαγγείωση υγρού, πρωτεϊνών και λευκοκυττάρων. Ο συνδυασμός καταλήγει σε επιβράδυνση και στάση της ροής.",
+          wrong: {
+            q2a: "Οι πρωτεΐνες εξαγγειώνονται προς τον ιστό· δεν εισέρχονται στον αυλό ώστε να επιταχύνουν τη ροή.",
+            q2c: "Η διαφάνεια περιγράφει αγγειοδιαστολή και απώλεια ενδαγγειακού υγρού, όχι αγγειόσπασμο και κατακράτηση υγρού.",
+            q2d: "Η απώλεια υγρού προς τον ιστό οδηγεί σε αιμοσυμπύκνωση και όχι σε αραίωση των ερυθρών."
+          },
+          takeaway: "Αγγειοδιαστολή + εξαγγείωση → επιβράδυνση ροής → στάση.",
+          source: "Διαφάνειες PDF 4, 12 και 15: μεταβολές μικροκυκλοφορίας."
+        },
+        coverage: ["S004-K001", "S004-K002", "S004-K003"]
+      },
+      {
+        id: 3,
+        question: "Ένα ενδοκυττάριο παθολογικό προϊόν εκτίθεται μετά από κυτταρική καταστροφή και αναγνωρίζεται από κυτταροπλασματικό PRR. Ποια περιγραφή ταιριάζει καλύτερα στον μηχανισμό;",
+        type: "molecular", difficulty: "hard", section: "Αναγνώριση DAMP/PAMP",
+        options: [
+          { id: "q3a", text: "PAMP που ενεργοποιεί κυρίως αντι-ιικές κυτοκίνες μέσω μεμβρανικού TLR" },
+          { id: "q3b", text: "DAMP που μέσω NF-κB μπορεί να ενεργοποιήσει το φλεγμονόσωμα" },
+          { id: "q3c", text: "Σερική λεκτίνη που συνδέεται με μαννόζη στην επιφάνεια μικροβίων" },
+          { id: "q3d", text: "Χημειοκίνη που συνδέεται με υποδοχέα G-πρωτεΐνης σε λευκοκύτταρο" }
+        ],
+        correctId: "q3b",
+        rationale: {
+          correct: "Τα DAMPs είναι παθολογικά κυτταρικά προϊόντα που εκτίθενται λόγω καταστροφής ή παθολογικού μεταβολισμού. Τα αντίστοιχα PRRs βρίσκονται οπωσδήποτε ενδοκυττάρια, συνήθως στο κυτταρόπλασμα, και το σύμπλοκο μπορεί μέσω NF-κB να ενεργοποιήσει το φλεγμονόσωμα.",
+          wrong: {
+            q3a: "Το περιγραφόμενο μόριο είναι ενδογενές DAMP και όχι μικροβιακό PAMP. Οι TLRs για PAMPs εντοπίζονται συνήθως στη μεμβράνη ή σε ενδοσωμάτια.",
+            q3c: "Η λεκτίνη μαννόζης είναι πρωτεΐνη ορού που αναγνωρίζει μικροβιακά σάκχαρα, όχι κυτταροπλασματικό προϊόν βλάβης.",
+            q3d: "Οι χημειοκίνες κατευθύνουν τη χημειοταξία μετά την εξαγγείωση και δεν αποτελούν το περιγραφόμενο προϊόν κυτταρικής βλάβης."
+          },
+          takeaway: "DAMP = ενδογενές σήμα βλάβης· κυτταροπλασματικό PRR → NF-κB/φλεγμονόσωμα.",
+          source: "Διαφάνεια PDF 5: υποδοχείς PRRs για DAMPs."
+        },
+        coverage: ["S005-K001", "S005-K002", "S005-K003"]
+      },
+      {
+        id: 4,
+        question: "Ποιο εύρημα υποστηρίζει περισσότερο αναγνώριση μικροβιακού PAMP και όχι ενδογενούς DAMP;",
+        type: "comparison", difficulty: "hard", section: "Αναγνώριση DAMP/PAMP",
+        options: [
+          { id: "q4a", text: "Αναγνώριση μορίου μικροβιακής επιφάνειας από PRR σε μεμβράνη ή ενδοσωμάτιο" },
+          { id: "q4b", text: "Αναγνώριση παθολογικού κυτταρικού προϊόντος από PRR στο κυτταρόπλασμα" },
+          { id: "q4c", text: "Αναγνώριση κρυστάλλων ουρικού οξέος από κυτταροπλασματικό PRR" },
+          { id: "q4d", text: "Αναγνώριση ενδοκυτταρικών λιπιδίων που συσσωρεύονται σε παχύσαρκο άτομο" }
+        ],
+        correctId: "q4a",
+        rationale: {
+          correct: "Τα PAMPs είναι μόρια στην επιφάνεια μικροοργανισμών ή μόρια που απελευθερώνονται από αυτούς. Οι PRRs τους, με γνωστότερα παραδείγματα τους TLRs, βρίσκονται συνήθως στην κυτταρική μεμβράνη ή σε ενδοσωμάτια.",
+          wrong: {
+            q4b: "Παθολογικό κυτταρικό προϊόν και κυτταροπλασματικός PRR περιγράφουν αναγνώριση DAMP.",
+            q4c: "Οι κρύσταλλοι ουρικού οξέος αναφέρονται ως DAMP στην ουρική αρθρίτιδα.",
+            q4d: "Η συσσώρευση ενδοκυτταρικών λιπιδίων αναφέρεται ως DAMP στο μεταβολικό σύνδρομο και στον διαβήτη παχύσαρκων ατόμων."
+          },
+          takeaway: "PAMPs: μικροβιακή προέλευση, PRRs συνήθως σε μεμβράνη/ενδοσωμάτια.",
+          source: "Διαφάνειες PDF 5-6: διάκριση PAMPs και DAMPs."
+        },
+        coverage: ["S005-K004", "S005-K005", "S005-K006"]
+      },
+      {
+        id: 5,
+        question: "Ποια ομάδα αποτελείται αποκλειστικά από πρωτεΐνες του ορού που συμμετέχουν στην αναγνώριση μικροβίων, σύμφωνα με το υλικό;",
+        type: "comparison", difficulty: "intermediate", section: "Αναγνώριση μικροβίων",
+        options: [
+          { id: "q5a", text: "Συμπλήρωμα, λεκτίνη μαννόζης, κολλεκτίνες" },
+          { id: "q5b", text: "Συμπλήρωμα, σελεκτίνες, ιντεγρίνες" },
+          { id: "q5c", text: "Λεκτίνη μαννόζης, PECAM-1, ICAM" },
+          { id: "q5d", text: "Κολλεκτίνες, βραδυκινίνη, ισταμίνη" }
+        ],
+        correctId: "q5a",
+        rationale: {
+          correct: "Το συμπλήρωμα, η λεκτίνη για μαννόζη και οι κολλεκτίνες/συλλεκτίνες αναφέρονται ως πρωτεΐνες του ορού που αναγνωρίζουν μικρόβια.",
+          wrong: {
+            q5b: "Οι σελεκτίνες και οι ιντεγρίνες είναι μόρια προσκόλλησης στη διαδικασία επιστράτευσης λευκοκυττάρων.",
+            q5c: "Το PECAM-1 και τα ICAMs συμμετέχουν στη διακυτταρική μετανάστευση και στην προσκόλληση, αντίστοιχα.",
+            q5d: "Η βραδυκινίνη και η ισταμίνη είναι αγγειοδραστικοί μεσολαβητές και όχι η αναφερόμενη ομάδα πρωτεϊνών αναγνώρισης."
+          },
+          takeaway: "Σερική αναγνώριση μικροβίων: συμπλήρωμα, λεκτίνη μαννόζης, κολλεκτίνες.",
+          source: "Διαφάνεια PDF 5: πρωτεΐνες ορού για αναγνώριση μικροβίων."
+        },
+        coverage: ["S005-K007"]
+      },
+      {
+        id: 6,
+        question: "Παιδί με κληρονομική μετάλλαξη σε γονίδιο κυτταροπλασματικού υποδοχέα DAMP εμφανίζει υποτροπιάζοντα επεισόδια αυτόματης φλεγμονής χωρίς προφανές αίτιο. Ποια προσέγγιση είναι η πλέον συμβατή με τον μηχανισμό των διαφανειών;",
+        type: "clinical", difficulty: "hard", section: "Φλεγμονόσωμα",
+        options: [
+          { id: "q6a", text: "Χαρακτηρισμός ως αυτοάνοσο νόσημα και διέγερση της IL-1" },
+          { id: "q6b", text: "Χαρακτηρισμός ως αυτοφλεγμονώδες σύνδρομο και αναστολή της IL-1" },
+          { id: "q6c", text: "Χαρακτηρισμός ως αλλεργική αντίδραση και αναστολή της ισταμίνης" },
+          { id: "q6d", text: "Χαρακτηρισμός ως ανοσοανεπάρκεια και ενεργοποίηση του συμπληρώματος" }
+        ],
+        correctId: "q6b",
+        rationale: {
+          correct: "Οι κληρονομικές μεταλλάξεις σε κυτταροπλασματικούς υποδοχείς DAMP μπορεί να δημιουργήσουν υπερλειτουργικό φλεγμονόσωμα και αυτοφλεγμονώδες σύνδρομο. Το υλικό αναφέρει αναστολείς IL-1 ως θεραπευτική προσέγγιση.",
+          wrong: {
+            q6a: "Τα αυτοφλεγμονώδη σύνδρομα διακρίνονται ρητά από τα αυτοάνοσα, στα οποία εμπλέκεται η επίκτητη ανοσία. Επιπλέον η IL-1 αναστέλλεται, δεν διεγείρεται.",
+            q6c: "Ο μηχανισμός αποδίδεται σε δυσρύθμιση του φλεγμονοσώματος και όχι σε ισταμινεργική αλλεργική αντίδραση.",
+            q6d: "Η περιγραφή αφορά υπερλειτουργία της φλεγμονώδους οδού και όχι αποτυχία άμυνας λόγω ανοσοανεπάρκειας."
+          },
+          takeaway: "Υπερλειτουργικό φλεγμονόσωμα → αυτοφλεγμονή, όχι αυτοανοσία· πιθανή στόχευση IL-1.",
+          source: "Διαφάνεια PDF 6: αυτοφλεγμονώδη σύνδρομα και φλεγμονόσωμα."
+        },
+        coverage: ["S006-K001", "S006-K002", "S006-K003", "S006-K004"]
+      },
+      {
+        id: 7,
+        question: "Ποια αντιστοίχιση νόσου και DAMP είναι ΛΑΝΘΑΣΜΕΝΗ;",
+        type: "negative", difficulty: "hard", section: "Φλεγμονόσωμα",
+        negative: true,
+        options: [
+          { id: "q7a", text: "Ουρική αρθρίτιδα — κρύσταλλοι ουρικού οξέος" },
+          { id: "q7b", text: "Αθηροσκλήρωση — κρύσταλλοι χοληστερόλης" },
+          { id: "q7c", text: "Νόσος Alzheimer — αμυλοειδές Αβ" },
+          { id: "q7d", text: "Μεταβολικό σύνδρομο — μικροβιακά σάκχαρα" }
+        ],
+        correctId: "q7d",
+        rationale: {
+          correct: "Η επιλογή είναι η λανθασμένη αντιστοίχιση: στο μεταβολικό σύνδρομο και στον διαβήτη παχύσαρκων ατόμων αναφέρεται συσσώρευση ενδοκυτταρικών λιπιδίων ως DAMP, όχι μικροβιακά σάκχαρα.",
+          wrong: {
+            q7a: "Η πρόταση είναι επιστημονικά σωστή στο πλαίσιο του υλικού: οι κρύσταλλοι ουρικού οξέος λειτουργούν ως DAMP στην ουρική αρθρίτιδα.",
+            q7b: "Η πρόταση είναι σωστή: οι ενδοκυτταρικοί κρύσταλλοι χοληστερόλης συνδέονται με τη φλεγμονώδη αντίδραση στην αθηροσκλήρωση.",
+            q7c: "Η πρόταση είναι σωστή: η συσσώρευση αμυλοειδούς Αβ στα κύτταρα του εγκεφάλου αναφέρεται ως ερέθισμα φλεγμονώδους αντίδρασης."
+          },
+          takeaway: "Ουρικό οξύ, χοληστερόλη, λιπίδια και αμυλοειδές μπορούν να λειτουργούν ως DAMPs στα αντίστοιχα νοσήματα.",
+          source: "Διαφάνεια PDF 6: παραδείγματα δυσλειτουργικού φλεγμονοσώματος."
+        },
+        coverage: ["S006-K005", "S006-K006", "S006-K007", "S006-K008"]
+      },
+      {
+        id: 8,
+        question: "Στην άμεση έναρξη οξείας φλεγμονής απελευθερώνεται βραχύβιος μεσολαβητής από κοκκία σιτευτικών και βασεόφιλων. Ποιος είναι και ποια είναι η κύρια αγγειακή του δράση;",
+        type: "mechanism", difficulty: "intermediate", section: "Μεσολαβητές",
+        options: [
+          { id: "q8a", text: "Ισταμίνη — αγγειοδιαστολή και αυξημένη αγγειακή διαπερατότητα" },
+          { id: "q8b", text: "Βραδυκινίνη — αποκλειστικά συστολή λείων μυϊκών ινών" },
+          { id: "q8c", text: "Χημειοκίνη — άμεσος σχηματισμός συμπλέγματος προσβολής μεμβράνης" },
+          { id: "q8d", text: "Ιντερφερόνη — άμεση εξαγγείωση μέσω καταστροφής βασικής μεμβράνης" }
+        ],
+        correctId: "q8a",
+        rationale: {
+          correct: "Η ισταμίνη αποθηκεύεται σε κοκκία σιτευτικών και βασεόφιλων, έχει χρόνο ημιζωής έως περίπου 1 λεπτό και συμβάλλει στην έναρξη της οξείας φλεγμονής με αγγειοδιαστολή και αύξηση της διαπερατότητας.",
+          wrong: {
+            q8b: "Η βραδυκινίνη προέρχεται από κινινογόνο πλάσματος και προκαλεί επίσης αγγειοδιαστολή, αυξημένη διαπερατότητα και πόνο· η δράση της δεν είναι αποκλειστικά μυοσύσπαση.",
+            q8c: "Οι χημειοκίνες προάγουν χημειοταξία και ενεργοποίηση λευκοκυττάρων. Το MAC αποτελεί δράση του συμπληρώματος.",
+            q8d: "Οι ιντερφερόνες αναφέρονται ως αντι-ιικές κυτοκίνες και όχι ως ο άμεσος αγγειοδραστικός μεσολαβητής της περιγραφής."
+          },
+          takeaway: "Ισταμίνη: σιτευτικά/βασεόφιλα, πολύ βραχύβια, αγγειοδιαστολή + διαπερατότητα.",
+          source: "Διαφάνειες PDF 7, 9 και 10: ισταμίνη."
+        },
+        coverage: ["S007-K001", "S009-K001", "S010-K001", "S010-K002"]
+      },
+      {
+        id: 9,
+        question: "Ασθενής που λαμβάνει αναστολέα ACE εμφανίζει ξηρό βήχα και αγγειοοίδημα χωρίς κνησμό κατά τη διάρκεια φλεγμονώδους έξαρσης. Ποιος μεσολαβητής ταιριάζει καλύτερα;",
+        type: "clinical", difficulty: "hard", section: "Μεσολαβητές",
+        options: [
+          { id: "q9a", text: "Ισταμίνη, από κοκκία σιτευτικών και βασεόφιλων" },
+          { id: "q9b", text: "Βραδυκινίνη, από κινινογόνο μεγάλου μοριακού βάρους" },
+          { id: "q9c", text: "Λευκοτριένιο, από ενεργοποιημένο σύστημα συμπληρώματος" },
+          { id: "q9d", text: "Χημειοκίνη, από αιμοπετάλια και ηπατοκύτταρα" }
+        ],
+        correctId: "q9b",
+        rationale: {
+          correct: "Η βραδυκινίνη παράγεται από κινινογόνο μεγάλου μοριακού βάρους μέσω του συστήματος κινίνης-καλλικρεΐνης. Συνδέεται με αγγειοδιαστολή, αυξημένη διαπερατότητα και πόνο, ενώ μπορεί να προκαλέσει ξηρό βήχα και αγγειοοίδημα χωρίς κνησμό.",
+          wrong: {
+            q9a: "Η ισταμίνη έχει παρόμοιες αγγειακές δράσεις, αλλά η συγκεκριμένη τριάδα ξηρού βήχα, αγγειοοιδήματος χωρίς κνησμό και λήψης αναστολέα ACE κατευθύνει στη βραδυκινίνη.",
+            q9c: "Τα λευκοτριένια είναι παράγωγα αραχιδονικού οξέος από κύτταρα και όχι προϊόντα ενεργοποιημένου συμπληρώματος.",
+            q9d: "Οι χημειοκίνες προέρχονται κυρίως από λευκοκύτταρα/ενεργοποιημένα μακροφάγα και κατευθύνουν χημειοταξία."
+          },
+          takeaway: "Βραδυκινίνη: διαπερατότητα, αγγειοδιαστολή, πόνος· ξηρός βήχας/αγγειοοίδημα χωρίς κνησμό.",
+          source: "Διαφάνειες PDF 7, 9 και 11: βραδυκινίνη και σύστημα κινίνης-καλλικρεΐνης."
+        },
+        coverage: ["S007-K002", "S009-K008", "S011-K001", "S011-K002"]
+      },
+      {
+        id: 10,
+        question: "Ποιο ζεύγος μεσολαβητή και κύριας δράσης είναι ορθό;",
+        type: "comparison", difficulty: "hard", section: "Μεσολαβητές",
+        options: [
+          { id: "q10a", text: "Χημειοκίνες — χημειοταξία και ενεργοποίηση λευκοκυττάρων" },
+          { id: "q10b", text: "Κυτοκίνες TNF/IL-1 — άμεση θανάτωση στόχου μέσω MAC" },
+          { id: "q10c", text: "Συμπλήρωμα — αποκλειστικά συστηματική υπόταση και πυρετός" },
+          { id: "q10d", text: "Κινίνες — έκφραση ICAM και VCAM στο ενδοθήλιο" }
+        ],
+        correctId: "q10a",
+        rationale: {
+          correct: "Οι χημειοκίνες κατευθύνουν τη χημειοταξία και ενεργοποιούν λευκοκύτταρα. Παράγονται από λευκοκύτταρα και ενεργοποιημένα μακροφάγα.",
+          wrong: {
+            q10b: "Η άμεση θανάτωση μέσω του συμπλέγματος προσβολής μεμβράνης (MAC) αποδίδεται στο συμπλήρωμα, όχι στις TNF/IL-1.",
+            q10c: "Το συμπλήρωμα έχει πολλαπλές δράσεις: χημειοταξία, ενεργοποίηση λευκοκυττάρων, MAC και αγγειοδιαστολή μέσω ενεργοποίησης σιτευτικών.",
+            q10d: "Η ενεργοποίηση ενδοθηλίου και η έκφραση μορίων προσκόλλησης αναφέρονται ως τοπικές δράσεις προ-φλεγμονωδών κυτοκινών. Οι κινίνες συνδέονται με διαπερατότητα, μυοσύσπαση, αγγειοδιαστολή και πόνο."
+          },
+          takeaway: "Χημειοκίνες = κατεύθυνση και ενεργοποίηση λευκοκυττάρων.",
+          source: "Διαφάνεια PDF 9: πίνακας κύριων μεσολαβητών."
+        },
+        coverage: ["S009-K002", "S009-K003", "S009-K004", "S009-K005"]
+      },
+      {
+        id: 11,
+        question: "Ποια περιγραφή διακρίνει ορθότερα τοπικές από συστηματικές δράσεις των κύριων προ-φλεγμονωδών κυτοκινών;",
+        type: "comparison", difficulty: "very-hard", section: "Μεσολαβητές",
+        options: [
+          { id: "q11a", text: "Τοπικά ενεργοποιούν ενδοθήλιο· συστηματικά προκαλούν πυρετό, μεταβολικές διαταραχές και υπόταση" },
+          { id: "q11b", text: "Τοπικά σχηματίζουν MAC· συστηματικά προκαλούν μόνο αγγειοδιαστολή μέσω σιτευτικών" },
+          { id: "q11c", text: "Τοπικά αναστέλλουν μόρια προσκόλλησης· συστηματικά προκαλούν αποκλειστικά χημειοταξία" },
+          { id: "q11d", text: "Τοπικά διασπούν βασική μεμβράνη· συστηματικά ενεργοποιούν μόνο αιμοπετάλια" }
+        ],
+        correctId: "q11a",
+        rationale: {
+          correct: "Οι κύριες προ-φλεγμονώδεις κυτοκίνες, όπως TNF, IL-1 και IL-6, ενεργοποιούν τοπικά το ενδοθήλιο ώστε να εκφράσει μόρια προσκόλλησης. Συστηματικά συνδέονται με πυρετό, μεταβολικές διαταραχές και υπόταση/shock.",
+          wrong: {
+            q11b: "Το MAC και η αγγειοδιαστολή μέσω ενεργοποίησης σιτευτικών είναι δράσεις του συμπληρώματος.",
+            q11c: "Οι κυτοκίνες ενεργοποιούν, δεν αναστέλλουν, την έκφραση μορίων προσκόλλησης· η χημειοταξία είναι κύρια λειτουργία χημειοκινών.",
+            q11d: "Η διάσπαση βασικής μεμβράνης γίνεται από πρωτεάσες/κολλαγενάσες κατά τη μετανάστευση και δεν είναι η αναφερόμενη τοπική δράση των κυτοκινών."
+          },
+          takeaway: "TNF/IL-1/IL-6: τοπικά ενδοθήλιο, συστηματικά πυρετός-μεταβολικές διαταραχές-υπόταση.",
+          source: "Διαφάνεια PDF 9: κυτοκίνες, τοπικές και συστηματικές δράσεις."
+        },
+        coverage: ["S009-K006", "S009-K007"]
+      },
+      {
+        id: 12,
+        question: "Σε βιοψία οξείας φλεγμονής παρατηρείται οίδημα με εξαγγείωση πρωτεϊνών και λευκοκυττάρων. Ποιος μηχανισμός του τριχοειδικού τοιχώματος περιγράφεται ως συνηθέστερος;",
+        type: "histology", difficulty: "hard", section: "Μικροκυκλοφορία",
+        options: [
+          { id: "q12a", text: "Συστολή ενδοθηλιακών κυττάρων με αύξηση της διαπερατότητας" },
+          { id: "q12b", text: "Υπερπλασία ενδοθηλιακών κυττάρων με μείωση της διαπερατότητας" },
+          { id: "q12c", text: "Πάχυνση βασικής μεμβράνης με παγίδευση λευκοκυττάρων" },
+          { id: "q12d", text: "Σύσπαση περιαγγειακών ινοβλαστών με ενδαγγειακή κατακράτηση" }
+        ],
+        correctId: "q12a",
+        rationale: {
+          correct: "Η συστολή των ενδοθηλιακών κυττάρων αναφέρεται ως ο συνηθέστερος μηχανισμός αύξησης της τριχοειδικής διαπερατότητας. Εναλλακτικά μπορεί να υπάρχει καταστροφή ενδοθηλίου, με ή χωρίς καταστροφή βασικής μεμβράνης.",
+          wrong: {
+            q12b: "Η περιγραφή της οξείας μεταβολής δεν αφορά υπερπλασία ή μείωση διαπερατότητας.",
+            q12c: "Η αυξημένη διαπερατότητα δεν αποδίδεται σε πάχυνση βασικής μεμβράνης, αλλά σε ενδοθηλιακή συστολή ή βλάβη.",
+            q12d: "Δεν αναφέρεται σύσπαση ινοβλαστών· το υγρό, οι πρωτεΐνες και τα λευκοκύτταρα εξαγγειώνονται αντί να κατακρατούνται."
+          },
+          takeaway: "Συνηθέστερα, ενδοθηλιακή συστολή → αυξημένη διαπερατότητα → εξίδρωμα/οίδημα.",
+          source: "Διαφάνειες PDF 4 και 12: αύξηση τριχοειδικής διαπερατότητας."
+        },
+        coverage: ["S012-K001", "S012-K002"]
+      },
+      {
+        id: 13,
+        question: "Κατά την οξεία φλεγμονή αυξάνεται η ροή στα λεμφαγγεία. Ποια σύνθετη λειτουργία αποδίδει καλύτερα τον ρόλο τους;",
+        type: "integrative", difficulty: "hard", section: "Λεμφαγγεία",
+        options: [
+          { id: "q13a", text: "Παροχέτευση οιδήματος και μεταφορά λευκοκυττάρων/μικροβίων προς λεμφαδένες" },
+          { id: "q13b", text: "Παραγωγή ερυθρών και άμεση αποδόμηση μικροβίων μέσα στον αγγειακό αυλό" },
+          { id: "q13c", text: "Αναστολή αντιγονοπαρουσίασης και περιορισμός της επίκτητης ανοσίας" },
+          { id: "q13d", text: "Μείωση κυτταροβρίθειας λεμφαδένων και αποτροπή αντιδραστικής λεμφαδενίτιδας" }
+        ],
+        correctId: "q13a",
+        rationale: {
+          correct: "Τα λεμφαγγεία διατείνονται και αυξάνουν τη ροή για να παροχετεύσουν το οίδημα. Μεταφέρουν επίσης λευκοκύτταρα και πιθανά μικρόβια προς τους λεμφαδένες, όπου ενισχύονται η αντιγονοπαρουσίαση, η καταστροφή παθογόνου και η κινητοποίηση της επίκτητης ανοσίας.",
+          wrong: {
+            q13b: "Η παραγωγή ερυθρών δεν είναι λειτουργία των λεμφαγγείων και η περιγραφή δεν αφορά άμεση ενδαγγειακή μικροβιοκτονία.",
+            q13c: "Η μεταφορά προς τους λεμφαδένες ευνοεί επιπλέον αντιγονοπαρουσίαση και κινητοποίηση της επίκτητης ανοσίας.",
+            q13d: "Η αντιδραστική λεμφαδενίτιδα χαρακτηρίζεται από διόγκωση και αυξημένη κυτταροβρίθεια των λεμφαδένων."
+          },
+          takeaway: "Λεμφική παροχέτευση + μεταφορά κυττάρων/μικροβίων → λεμφαδενική ανοσολογική απάντηση.",
+          source: "Διαφάνεια PDF 14: ρόλος λεμφαγγείων και αντιδραστική λεμφαδενίτιδα."
+        },
+        coverage: ["S014-K001", "S014-K002", "S014-K003", "S014-K004"]
+      },
+      {
+        id: 14,
+        question: "Ποιο σύνολο μεταβολών αποτελεί άμεση συνέπεια της στάσης του αίματος στην οξεία φλεγμονή;",
+        type: "mechanism", difficulty: "very-hard", section: "Μικροκυκλοφορία",
+        options: [
+          { id: "q14a", text: "Rouleaux ερυθρών, ενεργοποίηση πήξης και επιβράδυνση λευκοκυττάρων" },
+          { id: "q14b", text: "Αραίωση ερυθρών, αναστολή πήξης και επιτάχυνση λευκοκυττάρων" },
+          { id: "q14c", text: "Αιμόλυση ερυθρών, λύση θρόμβου και αναστολή επιστράτευσης" },
+          { id: "q14d", text: "Ελάττωση ΤΚΕ, αγγειόσπασμος και απομάκρυνση λευκοκυττάρων" }
+        ],
+        correctId: "q14a",
+        rationale: {
+          correct: "Η στάση προκαλεί κεντρική συμπύκνωση ερυθρών και σχηματισμό rouleaux, ενεργοποίηση της πήξης/θρομβογένεσης και επιβράδυνση της κίνησης των λευκοκυττάρων, η οποία διευκολύνει την επιστράτευση.",
+          wrong: {
+            q14b: "Κάθε στοιχείο αντιστρέφει το περιγραφόμενο αποτέλεσμα της στάσης: συμβαίνουν αιμοσυμπύκνωση, ενεργοποίηση πήξης και επιβράδυνση.",
+            q14c: "Η στάση δεν ορίζεται από αιμόλυση ή θρομβόλυση και δεν αναστέλλει την επιστράτευση.",
+            q14d: "Τα rouleaux συνδέονται με αυξημένη, όχι μειωμένη, ταχύτητα καθίζησης ερυθρών· η αγγειακή μεταβολή είναι στάση μετά από αγγειοδιαστολή."
+          },
+          takeaway: "Στάση → rouleaux/↑ΤΚΕ + πήξη + περιθωριοποίηση λευκοκυττάρων.",
+          source: "Διαφάνεια PDF 15: συνέπειες της στάσης."
+        },
+        coverage: ["S015-K001", "S015-K002", "S015-K003", "S015-K004"]
+      },
+      {
+        id: 15,
+        question: "Ποια αλληλουχία περιγράφει ορθότερα την επιστράτευση λευκοκυττάρων από τον αγγειακό αυλό προς την εστία βλάβης;",
+        type: "sequence", difficulty: "intermediate", section: "Επιστράτευση",
+        options: [
+          { id: "q15a", text: "Περιθωριοποίηση/κύλιση → σταθερή προσκόλληση → μετανάστευση → χημειοταξία" },
+          { id: "q15b", text: "Χημειοταξία → σταθερή προσκόλληση → κύλιση → μετανάστευση" },
+          { id: "q15c", text: "Μετανάστευση → περιθωριοποίηση → χημειοταξία → προσκόλληση" },
+          { id: "q15d", text: "Σταθερή προσκόλληση → χημειοταξία → περιθωριοποίηση → κύλιση" }
+        ],
+        correctId: "q15a",
+        rationale: {
+          correct: "Οι αιμοδυναμικές μεταβολές φέρνουν τα λευκοκύτταρα στο περιθώριο, όπου κυλίονται και στη συνέχεια προσκολλώνται σταθερά. Έπειτα μεταναστεύουν μέσα από το αγγειακό τοίχωμα και κατευθύνονται χημειοτακτικά προς τη βλάβη.",
+          wrong: {
+            q15b: "Η χημειοταξία προς τη βλάβη ακολουθεί την έξοδο από τον αυλό και δεν προηγείται της κύλισης.",
+            q15c: "Η μετανάστευση απαιτεί προηγούμενη περιθωριοποίηση και προσκόλληση.",
+            q15d: "Η σταθερή προσκόλληση έπεται της κύλισης, ενώ η χημειοταξία ακολουθεί τη μετανάστευση."
+          },
+          takeaway: "Κύλιση → προσκόλληση → διαπίδυση/μετανάστευση → χημειοταξία.",
+          source: "Διαφάνειες PDF 17-18: στάδια επιστράτευσης λευκοκυττάρων."
+        },
+        coverage: ["S017-K001", "S017-K002", "S018-K001"]
+      },
+      {
+        id: 16,
+        question: "Ποιος συνδυασμός μορίων αντιστοιχεί σωστά στο στάδιο της αλληλεπίδρασης λευκοκυττάρου-ενδοθηλίου;",
+        type: "molecular", difficulty: "hard", section: "Μόρια προσκόλλησης",
+        options: [
+          { id: "q16a", text: "Κύλιση: σελεκτίνες/S-L-X · σταθερή προσκόλληση: ιντεγρίνες/ICAM-VCAM" },
+          { id: "q16b", text: "Κύλιση: ιντεγρίνες/ICAM · σταθερή προσκόλληση: σελεκτίνες/S-L-X" },
+          { id: "q16c", text: "Κύλιση: PECAM-1/κολλαγενάση · σταθερή προσκόλληση: TLR/DAMP" },
+          { id: "q16d", text: "Κύλιση: χημειοκίνες/GCR · σταθερή προσκόλληση: συμπλήρωμα/MAC" }
+        ],
+        correctId: "q16a",
+        rationale: {
+          correct: "Οι σελεκτίνες και οι S-L-X γλυκοπρωτεΐνες των συνδετών τους μεσολαβούν στην περιθωριοποίηση/κύλιση. Η σταθερή προσκόλληση εξαρτάται από ιντεγρίνες και συνδέτες της οικογένειας CAM, όπως ICAMs και VCAMs.",
+          wrong: {
+            q16b: "Η επιλογή αντιστρέφει τους ρόλους: σελεκτίνες στην κύλιση, ιντεγρίνες στην προσκόλληση.",
+            q16c: "Το PECAM-1 συμμετέχει στη δίοδο ανάμεσα στα ενδοθηλιακά και οι κολλαγενάσες στη διάσπαση βασικής μεμβράνης, όχι στην κύλιση.",
+            q16d: "Οι χημειοκίνες καθοδηγούν τη χημειοταξία μέσω υποδοχέων G-πρωτεΐνης, ενώ το MAC είναι μικροβιοκτόνος δράση του συμπληρώματος."
+          },
+          takeaway: "Σελεκτίνες = rolling· ιντεγρίνες/CAMs = σταθερή adhesion.",
+          source: "Διαφάνεια PDF 18: μόρια προσκόλλησης."
+        },
+        coverage: ["S018-K002", "S018-K003"]
+      },
+      {
+        id: 17,
+        question: "Κατά την εξαγγείωση, ένα λευκοκύτταρο πρέπει να περάσει ανάμεσα στα ενδοθηλιακά κύτταρα. Ποιο μόριο διευκολύνει αυτό το βήμα και χρησιμοποιείται επίσης ως ανοσοϊστοχημικός δείκτης αγγείων;",
+        type: "histology", difficulty: "hard", section: "Μόρια προσκόλλησης",
+        options: [
+          { id: "q17a", text: "PECAM-1 (CD31)" },
+          { id: "q17b", text: "VCAM-1" },
+          { id: "q17c", text: "S-L-X" },
+          { id: "q17d", text: "TLR" }
+        ],
+        correctId: "q17a",
+        rationale: {
+          correct: "Το PECAM-1/CD31 επιτρέπει στα λευκοκύτταρα να περάσουν ανάμεσα στα ενδοθηλιακά κύτταρα. Επειδή εκφράζεται στο ενδοθήλιο, χρησιμοποιείται στην ανοσοϊστοχημεία για την ανάδειξη αγγείων.",
+          wrong: {
+            q17b: "Το VCAM ανήκει στους συνδέτες ιντεγρινών για τη σταθερή προσκόλληση, όχι στο συγκεκριμένο βήμα διαπίδυσης.",
+            q17c: "Οι S-L-X γλυκοπρωτεΐνες είναι συνδέτες σελεκτινών κατά την κύλιση.",
+            q17d: "Οι TLRs είναι PRRs για αναγνώριση PAMPs και δεν αποτελούν τον ενδοθηλιακό δείκτη της περιγραφής."
+          },
+          takeaway: "CD31/PECAM-1: διαενδοθηλιακή δίοδος και ανοσοϊστοχημική ανάδειξη αγγείων.",
+          source: "Διαφάνειες PDF 18 και 22: PECAM-1 (CD31)."
+        },
+        coverage: ["S018-K004"]
+      },
+      {
+        id: 18,
+        question: "Παιδί εμφανίζει υποτροπιάζουσες βακτηριακές λοιμώξεις επειδή τα λευκοκύτταρά του δεν μπορούν να προσκολληθούν αποτελεσματικά στο ενδοθήλιο. Ποια πρωτογενής διαταραχή είναι πιο συμβατή με το υλικό;",
+        type: "clinical", difficulty: "very-hard", section: "Μόρια προσκόλλησης",
+        options: [
+          { id: "q18a", text: "Κληρονομική αδυναμία έκφρασης ή λειτουργίας σελεκτινών" },
+          { id: "q18b", text: "Κληρονομική υπερέκφραση υποδοχέων DAMP στο κυτταρόπλασμα" },
+          { id: "q18c", text: "Επίκτητη υπερπαραγωγή ισταμίνης από τα αιμοπετάλια" },
+          { id: "q18d", text: "Αναστολή λεκτίνης μαννόζης μόνο στα λεμφαγγεία" }
+        ],
+        correctId: "q18a",
+        rationale: {
+          correct: "Η αδυναμία έκφρασης ή η παθολογική λειτουργία σελεκτινών σε κληρονομικά σύνδρομα εμποδίζει την αποτελεσματική προσκόλληση/επιστράτευση λευκοκυττάρων και οδηγεί σε υποτροπιάζουσες βακτηριακές λοιμώξεις.",
+          wrong: {
+            q18b: "Η υπερλειτουργία υποδοχέων DAMP συνδέεται με αυτοφλεγμονώδη σύνδρομα, όχι με αδυναμία προσκόλλησης λευκοκυττάρων.",
+            q18c: "Η ισταμίνη είναι αγγειοδραστικός μεσολαβητής και η επιλογή δεν εξηγεί την κληρονομική αποτυχία προσκόλλησης.",
+            q18d: "Η λεκτίνη μαννόζης είναι πρωτεΐνη ορού για αναγνώριση μικροβίων· δεν περιγράφεται εντοπισμένη αναστολή στα λεμφαγγεία."
+          },
+          takeaway: "Ανεπαρκείς σελεκτίνες → αποτυχία επιστράτευσης → υποτροπιάζουσες βακτηριακές λοιμώξεις.",
+          source: "Διαφάνεια PDF 19: παθολογική λειτουργία σελεκτινών."
+        },
+        coverage: ["S019-K001", "S019-K002"]
+      },
+      {
+        id: 19,
+        question: "Πώς προσαρμόζεται η επιστράτευση στον τύπο λευκοκυττάρου που απαιτεί μια συγκεκριμένη βλάβη;",
+        type: "mechanism", difficulty: "very-hard", section: "Ειδικότητα επιστράτευσης",
+        options: [
+          { id: "q19a", text: "Το ενδοθήλιο εκφράζει κατάλληλη σελεκτίνη μετά από σήματα προ-φλεγμονωδών μεσολαβητών" },
+          { id: "q19b", text: "Όλα τα λευκοκύτταρα εκφράζουν τον ίδιο συνδέτη και επιστρατεύονται χωρίς ειδικότητα" },
+          { id: "q19c", text: "Η ειδικότητα καθορίζεται μόνο μετά τη φαγοκυττάρωση μέσα στον φλεγμαίνοντα ιστό" },
+          { id: "q19d", text: "Η ειδικότητα προκύπτει από τυχαία καταστροφή ενδοθηλίου και βασικής μεμβράνης" }
+        ],
+        correctId: "q19a",
+        rationale: {
+          correct: "Η αναγνώριση του αιτίου ενεργοποιεί προ-φλεγμονώδεις μεσολαβητές και το ενδοθήλιο. Στη συνέχεια παράγεται η κατάλληλη σελεκτίνη, η οποία μαζί με τον αντίστοιχο υποδοχέα/συνδέτη προσδίδει ειδικότητα για τον απαιτούμενο τύπο λευκοκυττάρου.",
+          wrong: {
+            q19b: "Το υλικό τονίζει ειδικότητα των σελεκτινών και των υποδοχέων τους για διαφορετικούς τύπους λευκοκυττάρων.",
+            q19c: "Η επιλογή του κυτταρικού τύπου γίνεται κατά την ενδοθηλιακή ενεργοποίηση και επιστράτευση, πριν από τη φαγοκυττάρωση στον ιστό.",
+            q19d: "Η τυχαία βλάβη του αγγειακού τοιχώματος δεν εξηγεί την ελεγχόμενη και ειδική κυτταρική επιστράτευση."
+          },
+          takeaway: "Αιτία → μεσολαβητές → ενεργοποίηση ενδοθηλίου → κατάλληλη σελεκτίνη → επιλεκτική επιστράτευση.",
+          source: "Διαφάνεια PDF 19: καθορισμός του τύπου επιστρατευόμενων κυττάρων."
+        },
+        coverage: ["S019-K003", "S019-K004", "S019-K005"]
+      },
+      {
+        id: 20,
+        question: "Σε ιστολογική τομή οξείας φλεγμονής, ποιο εύρημα αποτελεί ιδιαίτερα σημαντικό κριτήριο ενεργού επιστράτευσης λευκοκυττάρων;",
+        type: "histology", difficulty: "hard", section: "Επιστράτευση",
+        options: [
+          { id: "q20a", text: "Διάταση μικρών αγγείων με περιθωριοποίηση και προσκόλληση λευκοκυττάρων" },
+          { id: "q20b", text: "Σύμπτωση μικρών αγγείων με κεντρική συγκέντρωση λευκοκυττάρων" },
+          { id: "q20c", text: "Πάχυνση βασικής μεμβράνης χωρίς επαφή λευκοκυττάρων με ενδοθήλιο" },
+          { id: "q20d", text: "Απουσία κυττάρων στον αυλό με πλήρη αποκατάσταση τριχοειδικού δικτύου" }
+        ],
+        correctId: "q20a",
+        rationale: {
+          correct: "Η διάταση μικρών αγγείων με περιθωριοποίηση και προσκόλληση των επιστρατευόμενων κυττάρων αποτελεί σημαντικό μορφολογικό κριτήριο για την αξιολόγηση οξείας φλεγμονώδους αντίδρασης.",
+          wrong: {
+            q20b: "Οι αιμοδυναμικές μεταβολές μετακινούν τα λευκοκύτταρα προς το αγγειακό τοίχωμα, όχι προς το κέντρο του αυλού.",
+            q20c: "Η ενεργός επιστράτευση απαιτεί αλληλεπίδραση λευκοκυττάρων με το ενδοθήλιο· η περιγραφή την αποκλείει.",
+            q20d: "Η πλήρης αποκατάσταση του τριχοειδικού δικτύου αφορά μεταγενέστερη αποδρομή/αποκατάσταση και όχι ενεργό επιστράτευση."
+          },
+          takeaway: "Διατεταμένα μικρά αγγεία + περιθωριοποίηση/προσκόλληση = μορφολογικό σημάδι ενεργού οξείας φλεγμονής.",
+          source: "Διαφάνεια PDF 20: διαγνωστική σημασία περιθωριοποίησης και προσκόλλησης."
+        },
+        coverage: ["S020-K001", "S020-K002"]
+      },
+      {
+        id: 21,
+        question: "Μετά τη σύνδεση ενός μικροβιακού PAMP με τον κατάλληλο PRR, ποιο σύνολο αποκρίσεων είναι το πληρέστερο σύμφωνα με το υλικό;",
+        type: "mechanism", difficulty: "hard", section: "Αναγνώριση PAMP",
+        options: [
+          { id: "q21a", text: "Μόνο ενεργοποίηση φλεγμονοσώματος και παραγωγή IL-1" },
+          { id: "q21b", text: "Μόνο παραγωγή αντι-ιικών ιντερφερονών χωρίς φλεγμονή" },
+          { id: "q21c", text: "Παραγωγή προ-φλεγμονωδών, αντι-ιικών και λεμφοκυτταροενεργοποιητικών κυτοκινών" },
+          { id: "q21d", text: "Άμεση εξαγγείωση λευκοκυττάρων χωρίς ενδοθηλιακή ενεργοποίηση" }
+        ],
+        correctId: "q21c",
+        rationale: {
+          correct: "Η αναγνώριση PAMP από PRR επάγει προ-φλεγμονώδεις κυτοκίνες, αντι-ιικές κυτοκίνες/ιντερφερόνες και κυτοκίνες που ενεργοποιούν λεμφοκύτταρα, συμβάλλοντας έτσι και στην κινητοποίηση της επίκτητης ανοσίας.",
+          wrong: {
+            q21a: "Η απόκριση PAMP-PRR δεν περιορίζεται στην IL-1 ούτε περιγράφεται αποκλειστικά ως ενεργοποίηση φλεγμονοσώματος.",
+            q21b: "Οι αντι-ιικές ιντερφερόνες αποτελούν μόνο ένα σκέλος της απόκρισης· παράγονται επίσης προ-φλεγμονώδεις και λεμφοκυτταροενεργοποιητικές κυτοκίνες.",
+            q21d: "Η επιστράτευση είναι ρυθμιζόμενη διαδικασία που απαιτεί μεσολαβητές και ενεργοποίηση ενδοθηλίου."
+          },
+          takeaway: "PAMP-PRR → φλεγμονή + αντι-ιική απόκριση + σύνδεση με επίκτητη ανοσία.",
+          source: "Διαφάνεια PDF 5: συνέπειες του συμπλόκου PRR-PAMP."
+        },
+        coverage: ["S005-K008"]
+      },
+      {
+        id: 22,
+        question: "Ποια πρόταση περιγράφει ορθότερα το κλινικό φάσμα των κληρονομικών αυτοφλεγμονωδών συνδρόμων που σχετίζονται με το φλεγμονόσωμα;",
+        type: "clinical", difficulty: "very-hard", section: "Φλεγμονόσωμα",
+        options: [
+          { id: "q22a", text: "Η ηλικία και η βαρύτητα εξαρτώνται από το γονίδιο, ενώ μπορεί να εμφανισθούν βαριές συστηματικές επιπλοκές" },
+          { id: "q22b", text: "Εκδηλώνονται πάντοτε στην ενηλικίωση και περιορίζονται αποκλειστικά στις αρθρώσεις" },
+          { id: "q22c", text: "Αποτελούν αυτοάνοσα νοσήματα που απαιτούν ειδικά αυτοαντισώματα για τη διάγνωση" },
+          { id: "q22d", text: "Προκαλούνται μόνο από επίκτητες μεταλλάξεις και δεν σχετίζονται με οικογενή νοσήματα" }
+        ],
+        correctId: "q22a",
+        rationale: {
+          correct: "Στις κληρονομικές καταστάσεις η ηλικία εκδήλωσης και η βαρύτητα εξαρτώνται από το προσβεβλημένο γονίδιο. Στο φάσμα περιλαμβάνεται ο οικογενής μεσογειακός πυρετός, ενώ πιθανές επιπλοκές είναι καταιγίδα κυτοκινών, πολυοργανική ανεπάρκεια και θάνατος.",
+          wrong: {
+            q22b: "Η εκδήλωση δεν περιορίζεται υποχρεωτικά στην ενήλικη ζωή ή μόνο στις αρθρώσεις· αναφέρονται επίσης δερματικές και συστηματικές εκδηλώσεις.",
+            q22c: "Το υλικό διακρίνει ρητά τα αυτοφλεγμονώδη σύνδρομα από τα αυτοάνοσα νοσήματα της επίκτητης ανοσίας.",
+            q22d: "Οι μεταλλάξεις χαρακτηρίζονται συνήθως ως κληρονομικές και αναφέρεται συγκεκριμένα ο οικογενής μεσογειακός πυρετός."
+          },
+          takeaway: "Γονίδιο → ηλικία/βαρύτητα· η αυτοφλεγμονή μπορεί να εξελιχθεί σε βαριά συστηματική νόσο.",
+          source: "Διαφάνεια PDF 6: κληρονομικά αυτοφλεγμονώδη σύνδρομα."
+        },
+        coverage: ["S006-K009", "S006-K010"]
+      },
+      {
+        id: 23,
+        question: "Ποια ομάδα περιλαμβάνει αποκλειστικά επιλεγμένες κατηγορίες ενδογενών μεσολαβητών της οξείας φλεγμονής;",
+        type: "comparison", difficulty: "intermediate", section: "Μεσολαβητές",
+        options: [
+          { id: "q23a", text: "DAMPs, PAMPs, PRRs και ενδοσωμάτια" },
+          { id: "q23b", text: "Σελεκτίνες, ιντεγρίνες, PECAM-1 και κολλαγενάσες" },
+          { id: "q23c", text: "Ουδετερόφιλα, μακροφάγα, λεμφοκύτταρα και αιμοπετάλια" },
+          { id: "q23d", text: "Αγγειοδραστικές αμίνες, εικοσανοειδή, κυτοκίνες/χημειοκίνες και συμπλήρωμα" }
+        ],
+        correctId: "q23d",
+        rationale: {
+          correct: "Οι επιλεγμένες κατηγορίες μεσολαβητών που παρουσιάζονται είναι οι αγγειοδραστικές αμίνες, τα εικοσανοειδή από αραχιδονικό οξύ, οι κυτοκίνες μαζί με τις χημειοκίνες και το συμπλήρωμα.",
+          wrong: {
+            q23a: "Τα DAMPs και PAMPs είναι πρότυπα βλάβης ή παθογόνων που αναγνωρίζονται από PRRs, όχι η ζητούμενη ταξινόμηση μεσολαβητών.",
+            q23b: "Η ομάδα περιέχει κυρίως μόρια προσκόλλησης και μετανάστευσης λευκοκυττάρων.",
+            q23c: "Η ομάδα αποτελείται από κύτταρα και όχι από μοριακές κατηγορίες μεσολαβητών."
+          },
+          takeaway: "Κύριες κατηγορίες: αμίνες, εικοσανοειδή, κυτοκίνες/χημειοκίνες, συμπλήρωμα.",
+          source: "Διαφάνεια PDF 8: επιλεγμένες κατηγορίες μεσολαβητών."
+        },
+        coverage: ["S008-K001", "S008-K002", "S008-K003", "S008-K004"]
+      },
+      {
+        id: 24,
+        question: "Ποια λειτουργία της ισταμίνης είναι ΛΑΝΘΑΣΜΕΝΗ σύμφωνα με τη διαφάνεια που την περιγράφει ως πολυδύναμο μόριο;",
+        type: "negative", difficulty: "hard", section: "Ισταμίνη", negative: true,
+        options: [
+          { id: "q24a", text: "Συμμετοχή στην έναρξη της οξείας φλεγμονώδους αντίδρασης" },
+          { id: "q24b", text: "Άμεση διάσπαση της βασικής μεμβράνης μέσω κολλαγενάσης" },
+          { id: "q24c", text: "Συμμετοχή στη νευροδιαβίβαση και στη ρύθμιση του ανοσοποιητικού" },
+          { id: "q24d", text: "Συμμετοχή στην έκκριση γαστρικού οξέος" }
+        ],
+        correctId: "q24b",
+        rationale: {
+          correct: "Η πρόταση είναι λανθασμένη: η διάσπαση της βασικής μεμβράνης αποδίδεται σε πρωτεάσες/κολλαγενάσες κατά τη μετανάστευση λευκοκυττάρων, όχι στην ισταμίνη.",
+          wrong: {
+            q24a: "Η πρόταση είναι σωστή: η ισταμίνη συμβάλλει στην έναρξη της οξείας φλεγμονώδους αντίδρασης.",
+            q24c: "Η πρόταση είναι σωστή: αναφέρονται τόσο η νευροδιαβίβαση όσο και η ρύθμιση του ανοσοποιητικού.",
+            q24d: "Η πρόταση είναι σωστή: η έκκριση γαστρικού οξέος αποτελεί μία από τις λειτουργίες της ισταμίνης."
+          },
+          takeaway: "Η ισταμίνη είναι πολυδύναμη: φλεγμονή, ανοσορρύθμιση, νευροδιαβίβαση και γαστρικό οξύ.",
+          source: "Διαφάνεια PDF 10: λειτουργίες της ισταμίνης."
+        },
+        coverage: ["S010-K003", "S010-K004", "S010-K005"]
+      },
+      {
+        id: 25,
+        question: "Ποια αντιστοίχιση προέλευσης και δράσης των προσταγλανδινών είναι ορθότερη;",
+        type: "mechanism", difficulty: "hard", section: "Εικοσανοειδή",
+        options: [
+          { id: "q25a", text: "Παράγονται μόνο στο ήπαρ και προκαλούν αποκλειστικά χημειοταξία" },
+          { id: "q25b", text: "Παράγονται μόνο από αιμοπετάλια και προκαλούν αποκλειστικά πήξη" },
+          { id: "q25c", text: "Παράγονται από πολλά κύτταρα και σχετίζονται με αγγειοδιαστολή, πόνο και πυρετό" },
+          { id: "q25d", text: "Παράγονται μόνο από ουδετερόφιλα και σχηματίζουν άμεσα MAC" }
+        ],
+        correctId: "q25c",
+        rationale: {
+          correct: "Οι προσταγλανδίνες είναι παράγωγα αραχιδονικού οξέος και παράγονται από σιτευτικά, λευκοκύτταρα και πρακτικά όλα τα κύτταρα. Συνδέονται με αγγειοδιαστολή, πόνο και πυρετό, αλλά μπορεί να έχουν και ευεργετικές αντιφλεγμονώδεις δράσεις.",
+          wrong: {
+            q25a: "Η παραγωγή τους δεν περιορίζεται στο ήπαρ και η χημειοταξία δεν αποτελεί τη μοναδική ή κύρια περιγραφόμενη δράση.",
+            q25b: "Δεν παράγονται μόνο από αιμοπετάλια και το υλικό δεν τις περιορίζει σε δράση πήξης.",
+            q25d: "Το MAC αποτελεί λειτουργία του συμπληρώματος, όχι των προσταγλανδινών."
+          },
+          takeaway: "Προσταγλανδίνες: ευρεία κυτταρική παραγωγή, αγγειοδιαστολή-πόνος-πυρετός, αλλά και ευεργετικές δράσεις.",
+          source: "Διαφάνεια PDF 9: προσταγλανδίνες."
+        },
+        coverage: ["S009-K009", "S009-K010"]
+      },
+      {
+        id: 26,
+        question: "Ποιο προφίλ δράσεων ταιριάζει καλύτερα στα λευκοτριένια;",
+        type: "comparison", difficulty: "hard", section: "Εικοσανοειδή",
+        options: [
+          { id: "q26a", text: "Αύξηση διαπερατότητας, χημειοταξία, προσκόλληση και ενεργοποίηση λευκοκυττάρων" },
+          { id: "q26b", text: "Αποκλειστικά αγγειοδιαστολή, αναλγησία και αναστολή πυρετού" },
+          { id: "q26c", text: "Άμεση λύση μικροβίων μέσω συμπλέγματος προσβολής μεμβράνης" },
+          { id: "q26d", text: "Μόνο συστηματική υπόταση χωρίς τοπική φλεγμονώδη δράση" }
+        ],
+        correctId: "q26a",
+        rationale: {
+          correct: "Τα λευκοτριένια αυξάνουν την αγγειακή διαπερατότητα και συμμετέχουν στη χημειοταξία, την προσκόλληση και την ενεργοποίηση λευκοκυττάρων. Όπως και οι προσταγλανδίνες, μπορούν επίσης να έχουν ευεργετικές αντιφλεγμονώδεις επιδράσεις.",
+          wrong: {
+            q26b: "Η επιλογή αντιστρέφει και περιορίζει αυθαίρετα το προφίλ τους· η διαπερατότητα και η κυτταρική επιστράτευση είναι κεντρικές δράσεις.",
+            q26c: "Η άμεση λύση μέσω MAC είναι δράση του συμπληρώματος.",
+            q26d: "Τα λευκοτριένια έχουν σαφείς τοπικές δράσεις στη μικροκυκλοφορία και στα λευκοκύτταρα."
+          },
+          takeaway: "Λευκοτριένια: διαπερατότητα + χημειοταξία + προσκόλληση/ενεργοποίηση.",
+          source: "Διαφάνεια PDF 9: λευκοτριένια."
+        },
+        coverage: ["S009-K011", "S009-K012"]
+      },
+      {
+        id: 27,
+        question: "Μεσολαβητής από λευκοκύτταρα και σιτευτικά προκαλεί αγγειοδιαστολή, αυξημένη διαπερατότητα, προσκόλληση, χημειοταξία, αποκοκκίωση και οξειδωτικό στρες. Ποιος είναι;",
+        type: "definition", difficulty: "hard", section: "Μεσολαβητές",
+        options: [
+          { id: "q27a", text: "Λεκτίνη μαννόζης" },
+          { id: "q27b", text: "Ιντερλευκίνη-1Ra" },
+          { id: "q27c", text: "Κινινογόνο μεγάλου μοριακού βάρους" },
+          { id: "q27d", text: "Παράγων ενεργοποίησης αιμοπεταλίων" }
+        ],
+        correctId: "q27d",
+        rationale: {
+          correct: "Ο παράγων ενεργοποίησης αιμοπεταλίων προέρχεται από λευκοκύτταρα και σιτευτικά και συνδυάζει αγγειακές δράσεις με προσκόλληση, χημειοταξία, αποκοκκίωση και οξειδωτικό στρες.",
+          wrong: {
+            q27a: "Η λεκτίνη μαννόζης είναι πρωτεΐνη ορού που αναγνωρίζει μικροβιακά σάκχαρα.",
+            q27b: "Η IL-1Ra αναφέρεται ως αντιφλεγμονώδης ανταγωνιστής του υποδοχέα IL-1, όχι ως ο πολυλειτουργικός μεσολαβητής της περιγραφής.",
+            q27c: "Το κινινογόνο είναι πρόδρομος της βραδυκινίνης και δεν έχει το συγκεκριμένο φάσμα δράσεων."
+          },
+          takeaway: "PAF: αγγειακές μεταβολές και πολυδιάστατη ενεργοποίηση λευκοκυττάρων.",
+          source: "Διαφάνεια PDF 9: παράγων ενεργοποίησης αιμοπεταλίων."
+        },
+        coverage: ["S009-K013"]
+      },
+      {
+        id: 28,
+        question: "Ποια τριάδα λειτουργιών αποδίδεται στο συμπλήρωμα;",
+        type: "mechanism", difficulty: "hard", section: "Συμπλήρωμα",
+        options: [
+          { id: "q28a", text: "Πόνος, έκκριση γαστρικού οξέος και νευροδιαβίβαση" },
+          { id: "q28b", text: "Χημειοταξία/ενεργοποίηση, άμεση θανάτωση μέσω MAC και ενεργοποίηση σιτευτικών" },
+          { id: "q28c", text: "Κύλιση μέσω σελεκτινών, προσκόλληση μέσω ιντεγρινών και διαπίδυση μέσω PECAM" },
+          { id: "q28d", text: "Αποκλειστικά πυρετός, μεταβολικές διαταραχές και υπόταση" }
+        ],
+        correctId: "q28b",
+        rationale: {
+          correct: "Το συμπλήρωμα προάγει χημειοταξία και ενεργοποίηση λευκοκυττάρων, μπορεί να θανατώσει άμεσα στόχους μέσω MAC και προκαλεί αγγειοδιαστολή με ενεργοποίηση σιτευτικών.",
+          wrong: {
+            q28a: "Η τριάδα παραπέμπει κυρίως στις ευρύτερες λειτουργίες της ισταμίνης και όχι στο συμπλήρωμα.",
+            q28c: "Αυτή είναι η μοριακή αλληλουχία επιστράτευσης λευκοκυττάρων και όχι οι λειτουργίες του συμπληρώματος.",
+            q28d: "Οι δράσεις αυτές αναφέρονται ως συστηματικές συνέπειες προ-φλεγμονωδών κυτοκινών και δεν εξαντλούν τη δράση του συμπληρώματος."
+          },
+          takeaway: "Συμπλήρωμα: στρατολόγηση/ενεργοποίηση + MAC + ενεργοποίηση σιτευτικών.",
+          source: "Διαφάνεια PDF 9: συμπλήρωμα."
+        },
+        coverage: ["S009-K014", "S009-K015"]
+      },
+      {
+        id: 29,
+        question: "Γιατί η δημιουργία νέου τριχοειδικού δικτύου αποτελεί αναμενόμενη εξέλιξη μετά από τοπική οξεία φλεγμονή;",
+        type: "mechanism", difficulty: "hard", section: "Μικροκυκλοφορία",
+        options: [
+          { id: "q29a", text: "Επειδή η φλεγμονή διατηρεί πάντοτε άθικτα τα υπάρχοντα τριχοειδή" },
+          { id: "q29b", text: "Επειδή τα λεμφαγγεία μετατρέπονται άμεσα σε αρτηρίδια της περιοχής" },
+          { id: "q29c", text: "Επειδή η φλεγμονώδης αντίδραση βλάπτει τριχοειδή και απαιτεί αναγέννηση/σύνδεση με το προϋπάρχον δίκτυο" },
+          { id: "q29d", text: "Επειδή η στάση καταργεί οριστικά την ανάγκη αιμάτωσης του ιστού" }
+        ],
+        correctId: "q29c",
+        rationale: {
+          correct: "Στη φλεγμονώδη αντίδραση τα τριχοειδή βλάπτονται με τον ένα ή τον άλλο τρόπο. Γι' αυτό δημιουργούνται νέα τριχοειδή και νέο δίκτυο, το οποίο συνδέεται με το προϋπάρχον δίκτυο της περιοχής.",
+          wrong: {
+            q29a: "Η βασική προϋπόθεση της αναγέννησης είναι ακριβώς ότι τα τριχοειδή υφίστανται βλάβη.",
+            q29b: "Το υλικό δεν περιγράφει μετατροπή λεμφαγγείων σε αρτηρίδια αλλά δημιουργία νέων τριχοειδών.",
+            q29d: "Η στάση είναι παροδική αιμοδυναμική μεταβολή και δεν καταργεί την ανάγκη αποκατάστασης της μικροκυκλοφορίας."
+          },
+          takeaway: "Τριχοειδική βλάβη → νεοαγγείωση → σύνδεση με υπάρχον αγγειακό δίκτυο.",
+          source: "Διαφάνεια PDF 13: βλάβη και δημιουργία τριχοειδικού δικτύου."
+        },
+        coverage: ["S013-K001"]
+      },
+      {
+        id: 30,
+        question: "Ποια αλληλουχία περιγράφει ορθότερα τη διαενδοθηλιακή μετανάστευση ενός προσκολλημένου λευκοκυττάρου;",
+        type: "sequence", difficulty: "hard", section: "Μετανάστευση",
+        options: [
+          { id: "q30a", text: "Ψευδοπόδια → δίοδος μεταξύ ενδοθηλιακών → πρωτεόλυση βασικής μεμβράνης → έξοδος στον ιστό" },
+          { id: "q30b", text: "Πρωτεόλυση ενδοθηλίου → είσοδος στο φαγόσωμα → κύλιση → έξοδος στον ιστό" },
+          { id: "q30c", text: "Χημειοταξία στον αυλό → σχηματισμός MAC → διάσπαση ερυθρών → έξοδος στον ιστό" },
+          { id: "q30d", text: "Αποκοκκίωση → πήξη του αυλού → σύντηξη με αιμοπετάλια → έξοδος στον ιστό" }
+        ],
+        correctId: "q30a",
+        rationale: {
+          correct: "Μετά την προσκόλληση, το λευκοκύτταρο σχηματίζει ψευδοπόδια, περνά ανάμεσα στα ενδοθηλιακά κύτταρα, βρίσκεται προσωρινά μεταξύ ενδοθηλίου και βασικής μεμβράνης, απελευθερώνει πρωτεάσες και τελικά εξαγγειώνεται.",
+          wrong: {
+            q30b: "Δεν περιγράφεται είσοδος του λευκοκυττάρου σε φαγόσωμα ούτε κύλιση μετά τη διάσπαση της βασικής μεμβράνης.",
+            q30c: "Το MAC αφορά το συμπλήρωμα και η διάσπαση ερυθρών δεν αποτελεί βήμα της μετανάστευσης.",
+            q30d: "Η αποκοκκίωση και η πήξη δεν αποτελούν τη μορφολογική αλληλουχία διαπίδυσης."
+          },
+          takeaway: "Ψευδοπόδια → ενδοθηλιακά χάσματα → πρωτεάσες → διάβαση βασικής μεμβράνης.",
+          source: "Διαφάνεια PDF 21: βήματα μετανάστευσης λευκοκυττάρων."
+        },
+        coverage: ["S021-K001", "S021-K002", "S021-K003", "S021-K004"]
+      },
+      {
+        id: 31,
+        question: "Ποιος συνδυασμός μορίου και λειτουργίας είναι ορθός κατά τη μετανάστευση λευκοκυττάρων;",
+        type: "molecular", difficulty: "hard", section: "Μετανάστευση",
+        options: [
+          { id: "q31a", text: "PECAM-1 — διάσπαση κολλαγόνου της βασικής μεμβράνης" },
+          { id: "q31b", text: "Κολλαγενάσες — κύλιση του λευκοκυττάρου επάνω στο ενδοθήλιο" },
+          { id: "q31c", text: "Σελεκτίνες — πέψη της βασικής μεμβράνης μετά τη διαπίδυση" },
+          { id: "q31d", text: "PECAM-1 — δίοδος μεταξύ ενδοθηλιακών· κολλαγενάσες — διάσπαση βασικής μεμβράνης" }
+        ],
+        correctId: "q31d",
+        rationale: {
+          correct: "Το PECAM-1/CD31 διευκολύνει τη δίοδο ανάμεσα στα ενδοθηλιακά κύτταρα, ενώ οι κολλαγενάσες διασπούν τη βασική μεμβράνη ώστε να ολοκληρωθεί η εξαγγείωση.",
+          wrong: {
+            q31a: "Το PECAM-1 μεσολαβεί στη διαενδοθηλιακή δίοδο και δεν είναι το ένζυμο που διασπά κολλαγόνο.",
+            q31b: "Οι κολλαγενάσες διασπούν τη βασική μεμβράνη· η κύλιση εξαρτάται από σελεκτίνες.",
+            q31c: "Οι σελεκτίνες μεσολαβούν στην κύλιση και δεν πέπτουν τη βασική μεμβράνη."
+          },
+          takeaway: "PECAM-1 ανοίγει τη διαενδοθηλιακή δίοδο· κολλαγενάσες περνούν τη βασική μεμβράνη.",
+          source: "Διαφάνεια PDF 22: μόρια μετανάστευσης."
+        },
+        coverage: ["S022-K001", "S022-K002"]
+      },
+      {
+        id: 32,
+        question: "Μετά την εξαγγείωση, τι ορίζει ακριβέστερα τη χημειοταξία;",
+        type: "definition", difficulty: "intermediate", section: "Χημειοταξία",
+        options: [
+          { id: "q32a", text: "Τυχαία κίνηση λευκοκυττάρων μακριά από κάθε φλεγμονώδες σήμα" },
+          { id: "q32b", text: "Κατευθυνόμενη κίνηση κυττάρων προς συγκεκριμένο χημικό σήμα" },
+          { id: "q32c", text: "Σταθερή προσκόλληση κυττάρων στον αγγειακό αυλό χωρίς μετανάστευση" },
+          { id: "q32d", text: "Ενδοκυττάρια θανάτωση μικροβίων μετά τη σύντηξη φαγοσώματος-λυσοσώματος" }
+        ],
+        correctId: "q32b",
+        rationale: {
+          correct: "Η χημειοταξία είναι η κατευθυνόμενη κίνηση κυττάρων προς ένα συγκεκριμένο χημικό σήμα, ώστε τα εξαγγειωμένα λευκοκύτταρα να εντοπίσουν την εστία του προβλήματος.",
+          wrong: {
+            q32a: "Η κίνηση δεν είναι τυχαία ούτε απομακρύνεται από το σήμα· κατευθύνεται προς αυτό.",
+            q32c: "Η σταθερή προσκόλληση προηγείται της εξαγγείωσης και δεν ορίζει τη χημειοταξία στον ιστό.",
+            q32d: "Η περιγραφή αφορά φαγοκυτταρική θανάτωση και όχι κυτταρική κατεύθυνση."
+          },
+          takeaway: "Χημειοταξία = κίνηση προς καθορισμένο χημικό σήμα.",
+          source: "Διαφάνεια PDF 23: ορισμός χημειοταξίας."
+        },
+        coverage: ["S023-K001", "S023-K002"]
+      },
+      {
+        id: 33,
+        question: "Πώς μετατρέπεται ένα χημειοτακτικό σήμα σε κινητοποίηση λευκοκυττάρου;",
+        type: "molecular", difficulty: "hard", section: "Χημειοταξία",
+        options: [
+          { id: "q33a", text: "Με σύνδεση του σήματος σε πυρηνικό υποδοχέα χωρίς μεμβρανική συμμετοχή" },
+          { id: "q33b", text: "Με άμεση σύντηξη της χημειοκίνης με τη βασική μεμβράνη του αγγείου" },
+          { id: "q33c", text: "Με σύνδεση χημειοκίνης σε επιφανειακό υποδοχέα συνδεδεμένο με G-πρωτεΐνη" },
+          { id: "q33d", text: "Με ενεργοποίηση του MAC επάνω στη μεμβράνη του ίδιου του λευκοκυττάρου" }
+        ],
+        correctId: "q33c",
+        rationale: {
+          correct: "Οι χημειοκίνες κινητοποιούν τα λευκοκύτταρα συνδεόμενες με υποδοχείς στην επιφάνειά τους, οι οποίοι είναι συνδεδεμένοι με G-πρωτεΐνες.",
+          wrong: {
+            q33a: "Το υλικό τοποθετεί τον σχετικό υποδοχέα στην κυτταρική επιφάνεια και τον συνδέει με G-πρωτεΐνη.",
+            q33b: "Η χημειοκίνη δρα μέσω κυτταρικού υποδοχέα και όχι με σύντηξη στη βασική μεμβράνη.",
+            q33d: "Το MAC θανατώνει στόχους και δεν αποτελεί φυσιολογικό μηχανισμό κινητοποίησης του λευκοκυττάρου."
+          },
+          takeaway: "Χημειοκίνη + GPCR λευκοκυττάρου → κατευθυνόμενη κίνηση.",
+          source: "Διαφάνεια PDF 24: χημειοκίνες και G-coupled receptors."
+        },
+        coverage: ["S024-K001", "S024-K002", "S024-K003"]
+      },
+      {
+        id: 34,
+        question: "Ποια γενική χρονική αλληλουχία κυτταρικών πληθυσμών χαρακτηρίζει τη συνήθη οξεία φλεγμονώδη αντίδραση;",
+        type: "sequence", difficulty: "hard", section: "Κυτταρικός χρονισμός",
+        options: [
+          { id: "q34a", text: "Πρώτα ουδετερόφιλα, έπειτα μονοκύτταρα/μακροφάγα, αργότερα λεμφοκύτταρα/πλασματοκύτταρα" },
+          { id: "q34b", text: "Πρώτα πλασματοκύτταρα, έπειτα ουδετερόφιλα, αργότερα μόνο αιμοπετάλια" },
+          { id: "q34c", text: "Πρώτα μακροφάγα αίματος, έπειτα ερυθρά, αργότερα ενδοθηλιακά κύτταρα" },
+          { id: "q34d", text: "Όλοι οι πληθυσμοί εμφανίζονται ταυτόχρονα και σε σταθερή αναλογία" }
+        ],
+        correctId: "q34a",
+        rationale: {
+          correct: "Στο συνήθες πρότυπο προηγούνται τα ουδετερόφιλα, ακολουθούν τα μονοκύτταρα που διαφοροποιούνται σε μακροφάγα και αργότερα αυξάνονται λεμφοκύτταρα/πλασματοκύτταρα. Ο χρονισμός αποτελεί σημαντικό στοιχείο ερμηνείας.",
+          wrong: {
+            q34b: "Τα πλασματοκύτταρα δεν αποτελούν τον τυπικό πρώτο πληθυσμό της οξείας φλεγμονής.",
+            q34c: "Τα ερυθρά και τα ενδοθηλιακά κύτταρα δεν αποτελούν τη συγκεκριμένη αλληλουχία επιστρατευόμενων λευκοκυττάρων.",
+            q34d: "Οι πληθυσμοί μεταβάλλονται χρονικά και δεν εμφανίζονται σε σταθερή αναλογία."
+          },
+          takeaway: "Συνήθης χρονισμός: ουδετερόφιλα → μονοκύτταρα/μακροφάγα → λεμφοκύτταρα/πλασματοκύτταρα.",
+          source: "Διαφάνεια PDF 25: χρονική κατανομή λευκοκυττάρων."
+        },
+        coverage: ["S025-K001", "S025-K002", "S025-K003"]
+      },
+      {
+        id: 35,
+        question: "Ποια σύγκριση ουδετεροφίλων και μακροφάγων είναι ορθότερη;",
+        type: "comparison", difficulty: "very-hard", section: "Ουδετερόφιλα και μακροφάγα",
+        options: [
+          { id: "q35a", text: "Τα ουδετερόφιλα ζουν έτη, ενώ τα μακροφάγα μόνο 1-2 ημέρες" },
+          { id: "q35b", text: "Τα μακροφάγα αποκοκκιώνονται εντονότερα και δεν παράγουν κυτοκίνες" },
+          { id: "q35c", text: "Τα ουδετερόφιλα ενεργοποιούν κυρίως την επίκτητη ανοσία, ενώ τα μακροφάγα ποτέ" },
+          { id: "q35d", text: "Τα ουδετερόφιλα αποκρίνονται ταχέως και σχηματίζουν έντονα NET, ενώ τα μακροφάγα έχουν παρατεταμένη γονιδιακή απόκριση" }
+        ],
+        correctId: "q35d",
+        rationale: {
+          correct: "Τα ουδετερόφιλα έχουν βραχεία ζωή, ταχεία και έντονη απόκριση, αποκοκκίωση και σχηματισμό NET. Τα μακροφάγα έχουν πολύ μεγαλύτερη διάρκεια, βραδύτερη αλλά παρατεταμένη μεταγραφή γονιδίων, κύρια παραγωγή κυτοκινών και δυνατότητα ενεργοποίησης της επίκτητης ανοσίας.",
+          wrong: {
+            q35a: "Η διάρκεια αντιστρέφεται: τα ουδετερόφιλα ζουν περίπου 1-2 ημέρες, ενώ τα μακροφάγα ιστών μπορούν να επιβιώνουν έτη.",
+            q35b: "Η έντονη αποκοκκίωση χαρακτηρίζει περισσότερο τα ουδετερόφιλα, ενώ η παραγωγή κυτοκινών είναι κύρια λειτουργία των μακροφάγων.",
+            q35c: "Τα μακροφάγα συχνά ενεργοποιούν την επίκτητη ανοσία, σε αντίθεση με τα ουδετερόφιλα."
+          },
+          takeaway: "Ουδετερόφιλο = γρήγορο/βραχύβιο/NET· μακροφάγο = παρατεταμένο/κυτοκίνες/γέφυρα προς επίκτητη ανοσία.",
+          source: "Διαφάνεια PDF 26: συγκριτικός πίνακας ουδετεροφίλων-μακροφάγων."
+        },
+        coverage: ["S026-K001", "S026-K002", "S026-K003", "S026-K004"]
+      },
+      {
+        id: 36,
+        question: "Σε τυπική οξεία φλεγμονή, ποια χρονική μεταβολή αναμένεται στην εστία;",
+        type: "numerical", difficulty: "hard", section: "Κυτταρικός χρονισμός",
+        options: [
+          { id: "q36a", text: "Μακροφάγα κυριαρχούν στις 0-6 ώρες και εξαφανίζονται στις 24 ώρες" },
+          { id: "q36b", text: "Ουδετερόφιλα κυριαρχούν στις 6-24 ώρες και αντικαθίστανται προοδευτικά στις 24-48 ώρες" },
+          { id: "q36c", text: "Λεμφοκύτταρα κυριαρχούν πάντοτε στις 6-24 ώρες ανεξάρτητα από το αίτιο" },
+          { id: "q36d", text: "Ουδετερόφιλα εμφανίζονται μόνο μετά τη δεύτερη ημέρα και παραμένουν μόνιμα" }
+        ],
+        correctId: "q36b",
+        rationale: {
+          correct: "Τα ουδετερόφιλα αποτελούν τον κυρίαρχο πληθυσμό 6-24 ώρες μετά την έναρξη και στη συνέχεια, στις 24-48 ώρες, αντικαθίστανται προοδευτικά από μακροφάγα. Συνήθως πεθαίνουν με απόπτωση μετά τη δεύτερη ημέρα στους ιστούς.",
+          wrong: {
+            q36a: "Το τυπικό πρώιμο κύμα αφορά ουδετερόφιλα και όχι κυριαρχία μακροφάγων στις πρώτες 6 ώρες.",
+            q36c: "Τα λεμφοκύτταρα μπορεί να προηγηθούν σε ειδικές περιπτώσεις, όπως ιογενείς λοιμώξεις, όχι πάντοτε.",
+            q36d: "Τα ουδετερόφιλα εμφανίζονται πρώιμα και συνήθως είναι βραχύβια."
+          },
+          takeaway: "6-24 h ουδετερόφιλα· 24-48 h προοδευτική επικράτηση μακροφάγων.",
+          source: "Διαφάνεια PDF 27: χρονισμός ουδετεροφίλων και μακροφάγων."
+        },
+        coverage: ["S027-K001", "S027-K002", "S027-K003"]
+      },
+      {
+        id: 37,
+        question: "Ποια αντιστοίχιση ειδικού αιτίου και πρώιμου/παρατεταμένου κυτταρικού πληθυσμού είναι ΛΑΝΘΑΣΜΕΝΗ;",
+        type: "negative", difficulty: "very-hard", section: "Εξαιρέσεις χρονισμού", negative: true,
+        options: [
+          { id: "q37a", text: "Λοίμωξη από ψευδομονάδα — παραμονή ουδετεροφίλων για ημέρες" },
+          { id: "q37b", text: "Ιογενής λοίμωξη — λεμφοκύτταρα μπορεί να καταφθάσουν πρώτα" },
+          { id: "q37c", text: "Αλλεργική αντίδραση — μακροφάγα αποτελούν υποχρεωτικά τον πρώτο πληθυσμό" },
+          { id: "q37d", text: "Αντίδραση υπερευαισθησίας — μπορεί να προηγηθούν λεμφοκύτταρα, μακροφάγα ή πλασματοκύτταρα" }
+        ],
+        correctId: "q37c",
+        rationale: {
+          correct: "Η πρόταση είναι λανθασμένη: στις αλλεργικές αντιδράσεις τα ηωσινόφιλα μπορεί να είναι τα πρώτα κύτταρα, όχι υποχρεωτικά τα μακροφάγα.",
+          wrong: {
+            q37a: "Η πρόταση είναι σωστή: σε λοιμώξεις από ψευδομονάδα τα ουδετερόφιλα μπορεί να παραμένουν για ημέρες.",
+            q37b: "Η πρόταση είναι σωστή: σε ιογενείς λοιμώξεις τα λεμφοκύτταρα μπορεί να προηγούνται.",
+            q37d: "Η πρόταση είναι σωστή: στις αντιδράσεις υπερευαισθησίας μπορεί να προηγηθούν διαφορετικοί κυτταρικοί πληθυσμοί."
+          },
+          takeaway: "Το στερεότυπο ουδετερόφιλο-μακροφάγο έχει αιτιολογικές εξαιρέσεις.",
+          source: "Διαφάνεια PDF 27: εξαιρέσεις στη σειρά άφιξης λευκοκυττάρων."
+        },
+        coverage: ["S027-K004", "S027-K005", "S027-K006", "S027-K007"]
+      },
+      {
+        id: 38,
+        question: "Σε μία μόνο ιστολογική τομή φλεγμαίνοντος ιστού παρατηρούνται ταυτόχρονα περιθωριοποίηση, εξαγγείωση και κύτταρα που κινούνται στο διάμεσο. Ποια ερμηνεία είναι ορθότερη;",
+        type: "histology", difficulty: "hard", section: "Δυναμική φλεγμονής",
+        options: [
+          { id: "q38a", text: "Η θεωρητική σειρά είναι σωστή, αλλά οι φάσεις συνυπάρχουν χωρικά και χρονικά στον ιστό" },
+          { id: "q38b", text: "Η συνύπαρξη αποδεικνύει ότι η σειρά των γεγονότων είναι επιστημονικά λανθασμένη" },
+          { id: "q38c", text: "Κάθε αγγείο μπορεί να παρουσιάζει μόνο ένα στάδιο σε όλη τη διάρκεια της αντίδρασης" },
+          { id: "q38d", text: "Η χημειοταξία πρέπει να έχει ολοκληρωθεί πριν αρχίσει οποιαδήποτε περιθωριοποίηση" }
+        ],
+        correctId: "q38a",
+        rationale: {
+          correct: "Η περιγραφόμενη αλληλουχία ισχύει ως μηχανιστική σειρά, όμως σε πραγματικό φλεγμαίνοντα ιστό διαφορετικά κύτταρα και αγγεία βρίσκονται ταυτόχρονα σε διαφορετικές φάσεις.",
+          wrong: {
+            q38b: "Η συνύπαρξη δεν αναιρεί τη μηχανιστική αλληλουχία· αντανακλά τη δυναμική και συνεχή εξέλιξη της αντίδρασης.",
+            q38c: "Ο ιστός δεν είναι στατικός και διαφορετικές περιοχές μπορούν να εμφανίζουν παράλληλα διαφορετικά στάδια.",
+            q38d: "Η περιθωριοποίηση προηγείται για κάθε συγκεκριμένο κύτταρο, αλλά μπορεί να συνυπάρχει με χημειοταξία άλλων κυττάρων."
+          },
+          takeaway: "Σειριακός μηχανισμός, παράλληλη ιστολογική εικόνα.",
+          source: "Διαφάνεια PDF 29: συνύπαρξη φάσεων στον φλεγμαίνοντα ιστό."
+        },
+        coverage: ["S029-K001"]
+      },
+      {
+        id: 39,
+        question: "Ποια διάκριση μεταξύ φαγοκυττάρωσης και αποκοκκίωσης είναι ορθότερη κατά την απομάκρυνση του βλαπτικού παράγοντα;",
+        type: "comparison", difficulty: "hard", section: "Απομάκρυνση",
+        options: [
+          { id: "q39a", text: "Και οι δύο μηχανισμοί δρουν αποκλειστικά μέσα στο φαγοκύτταρο" },
+          { id: "q39b", text: "Η αποκοκκίωση δρα μέσα στο φαγόσωμα, ενώ η φαγοκυττάρωση μόνο στον ορό" },
+          { id: "q39c", text: "Η φαγοκυττάρωση και η αποκοκκίωση είναι ταυτόσημοι όροι χωρίς χωρική διαφορά" },
+          { id: "q39d", text: "Η φαγοκυττάρωση καταστρέφει μέσα στο κύτταρο, ενώ η αποκοκκίωση απελευθερώνει όπλα έξω από αυτό" }
+        ],
+        correctId: "q39d",
+        rationale: {
+          correct: "Ο βασικός ρόλος των επιστρατευμένων λευκοκυττάρων είναι η καταστροφή και απομάκρυνση του βλαπτικού παράγοντα. Η φαγοκυττάρωση δρα ενδοκυττάρια, ενώ η αποκοκκίωση απελευθερώνει δραστικό περιεχόμενο στον εξωκυττάριο χώρο.",
+          wrong: {
+            q39a: "Η αποκοκκίωση, από τον ορισμό της διαφάνειας, δρα έξω από το φαγοκύτταρο.",
+            q39b: "Η επιλογή αντιστρέφει τη χωρική σχέση και εισάγει αυθαίρετα τον ορό ως τόπο φαγοκυττάρωσης.",
+            q39c: "Οι μηχανισμοί διακρίνονται ακριβώς ως ενδοκυττάριος και εξωκυττάριος τρόπος δράσης."
+          },
+          takeaway: "Φαγοκυττάρωση = μέσα· αποκοκκίωση = έξω από το φαγοκύτταρο.",
+          source: "Διαφάνεια PDF 31: απομάκρυνση του επιβλαβούς παράγοντα."
+        },
+        coverage: ["S031-K001", "S031-K002", "S031-K003"]
+      },
+      {
+        id: 40,
+        question: "Ποια αλληλουχία και ποια κυτταρική κατανομή μηχανισμών θανάτωσης είναι ορθές;",
+        type: "integrative", difficulty: "very-hard", section: "Φαγοκυττάρωση",
+        options: [
+          { id: "q40a", text: "Φαγόσωμα → πρόσδεση → λυσόσωμα· MPO κυρίως μακροφάγα, NO μόνο ουδετερόφιλα" },
+          { id: "q40b", text: "Πρόσδεση → φαγόσωμα → φαγολυσόσωμα → θανάτωση· MPO κυρίως ουδετερόφιλα, NO/ROS κυρίως μακροφάγα αλλά και ουδετερόφιλα" },
+          { id: "q40c", text: "Φαγολυσόσωμα → ψευδοπόδια → πρόσδεση· MPO μόνο λεμφοκύτταρα, NO μόνο αιμοπετάλια" },
+          { id: "q40d", text: "Αποκοκκίωση → κύλιση → φαγόσωμα· MPO μόνο ενδοθήλιο, ROS μόνο ερυθρά" }
+        ],
+        correctId: "q40b",
+        rationale: {
+          correct: "Το παθογόνο προσδένεται σε φαγοκυτταρικούς υποδοχείς, εγκολπώνεται σε φαγόσωμα, το φαγόσωμα συντήκεται με λυσόσωμα και στο φαγολυσόσωμα γίνεται θανάτωση/αποδόμηση. Η MPO εντοπίζεται κυρίως σε κοκκία ουδετεροφίλων, ενώ NO και ROS χρησιμοποιούνται κυρίως από μακροφάγα αλλά και ουδετερόφιλα.",
+          wrong: {
+            q40a: "Η πρόσδεση προηγείται του φαγοσώματος και η κυτταρική κατανομή MPO/NO αντιστρέφεται.",
+            q40c: "Η αλληλουχία είναι ανάστροφη και οι αναφερόμενοι κυτταρικοί τύποι δεν αντιστοιχούν στους μηχανισμούς της διαφάνειας.",
+            q40d: "Η αποκοκκίωση και η κύλιση δεν αποτελούν τα ενδοκυττάρια βήματα φαγοκυττάρωσης, ενώ η κατανομή MPO/ROS είναι λανθασμένη."
+          },
+          takeaway: "Πρόσδεση → φαγόσωμα → φαγολυσόσωμα → θανάτωση· MPO ουδετερόφιλα, NO/ROS κυρίως μακροφάγα.",
+          source: "Διαφάνεια PDF 32: βήματα φαγοκυττάρωσης και μηχανισμοί θανάτωσης."
+        },
+        coverage: ["S032-K001", "S032-K002", "S032-K003", "S032-K004"]
+      },
+      {
+        id: 41,
+        question: "Ποια σύγκριση των δύο πρώιμων αγγειοδραστικών μεσολαβητών είναι ορθότερη;",
+        type: "comparison", difficulty: "hard", section: "Βραχύβιοι μεσολαβητές",
+        options: [
+          { id: "q41a", text: "Η ισταμίνη έχει χρόνο ημιζωής έως 1 λεπτό, ενώ η βραδυκινίνη μικρότερο από 35 δευτερόλεπτα" },
+          { id: "q41b", text: "Η βραδυκινίνη επιβιώνει για ώρες, ενώ η ισταμίνη μόνο για ημέρες" },
+          { id: "q41c", text: "Και οι δύο έχουν χρόνο ημιζωής αρκετών ημερών και δρουν καθυστερημένα" },
+          { id: "q41d", text: "Η ισταμίνη είναι μακρόβια πρωτεΐνη ορού, ενώ η βραδυκινίνη αποθηκεύεται σε κοκκία" }
+        ],
+        correctId: "q41a",
+        rationale: {
+          correct: "Και οι δύο μεσολαβητές είναι εξαιρετικά βραχύβιοι. Η ισταμίνη έχει χρόνο ημιζωής έως περίπου 1 λεπτό, ενώ η βραδυκινίνη μικρότερο από 35 δευτερόλεπτα, γεγονός συμβατό με την ταχεία έναρξη και ρύθμιση της αγγειακής αντίδρασης.",
+          wrong: {
+            q41b: "Οι χρόνοι δράσης δεν μετρώνται σε ώρες ή ημέρες αλλά σε δευτερόλεπτα έως περίπου ένα λεπτό.",
+            q41c: "Η επιλογή αντιστρέφει πλήρως το κρίσιμο χαρακτηριστικό της εξαιρετικά μικρής διάρκειας ζωής τους.",
+            q41d: "Η ισταμίνη αποθηκεύεται σε κοκκία σιτευτικών/βασεόφιλων, ενώ η βραδυκινίνη παράγεται από κινινογόνο πλάσματος."
+          },
+          takeaway: "Ισταμίνη ≤1 min· βραδυκινίνη <35 s: ταχύτατη και παροδική δράση.",
+          source: "Διαφάνειες PDF 10-11: χρόνοι ημιζωής ισταμίνης και βραδυκινίνης."
+        },
+        coverage: ["S011-K003"]
+      },
+      {
+        id: 42,
+        question: "Σε ποιο τμήμα της μικροκυκλοφορίας πραγματοποιείται κυρίως η διαενδοθηλιακή μετανάστευση λευκοκυττάρων;",
+        type: "morphology", difficulty: "intermediate", section: "Μετανάστευση",
+        options: [
+          { id: "q42a", text: "Στις μεγάλες ελαστικές αρτηρίες" },
+          { id: "q42b", text: "Στα προτριχοειδικά αρτηρίδια" },
+          { id: "q42c", text: "Στα μετατριχοειδικά φλεβίδια" },
+          { id: "q42d", text: "Στις μεγάλες κοίλες φλέβες" }
+        ],
+        correctId: "q42c",
+        rationale: {
+          correct: "Η μετανάστευση των λευκοκυττάρων από τον αγγειακό αυλό στον ιστό συμβαίνει κυρίως στα μετατριχοειδικά φλεβίδια, όπου ολοκληρώνονται η προσκόλληση και η διαπίδυση.",
+          wrong: {
+            q42a: "Οι μεγάλες ελαστικές αρτηρίες δεν αποτελούν την κύρια θέση της φλεγμονώδους διαπίδυσης.",
+            q42b: "Το υλικό εντοπίζει τη διαδικασία στα μετατριχοειδικά φλεβίδια και όχι στα προτριχοειδικά αρτηρίδια.",
+            q42d: "Οι μεγάλες κοίλες φλέβες δεν διαθέτουν το μικροαγγειακό περιβάλλον όπου περιγράφεται η κύρια μετανάστευση."
+          },
+          takeaway: "Κύρια θέση εξαγγείωσης: μετατριχοειδικά φλεβίδια.",
+          source: "Διαφάνεια PDF 21: κύρια θέση μετανάστευσης."
+        },
+        coverage: ["S021-K005"]
+      },
+      {
+        id: 43,
+        question: "Ποια αλληλουχία συνδέει ορθότερα την αρχική αναγνώριση βλάβης με την κατευθυνόμενη κίνηση λευκοκυττάρων στον ιστό;",
+        type: "sequence", difficulty: "very-hard", section: "Οργάνωση χημειοταξίας",
+        options: [
+          { id: "q43a", text: "Χημειοταξία → PRR/PAMP → αναστολή NF-κB → παύση σημάτων" },
+          { id: "q43b", text: "PRR με PAMP/DAMP → NF-κB → οργάνωση φλεγμονής → χημειοτακτικά σήματα" },
+          { id: "q43c", text: "MAC → αιμόλυση → PECAM-1 → τυχαία κίνηση λευκοκυττάρων" },
+          { id: "q43d", text: "Αποκοκκίωση → αναστολή κυτοκινών → κλείσιμο ενδοθηλίου → χημειοταξία" }
+        ],
+        correctId: "q43b",
+        rationale: {
+          correct: "Η αναγνώριση βλάβης μέσω PRRs και PAMPs/DAMPs ενεργοποιεί NF-κB και οργανώνει τη φλεγμονώδη αντίδραση, συμπεριλαμβανομένης της παραγωγής χημειοτακτικών παραγόντων που κατευθύνουν τα εξαγγειωμένα κύτταρα.",
+          wrong: {
+            q43a: "Η χημειοταξία αποτελεί κατάληξη της οργάνωσης της αντίδρασης και δεν προηγείται της αναγνώρισης.",
+            q43c: "Το MAC και η αιμόλυση δεν αποτελούν την αλληλουχία παραγωγής χημειοτακτικών σημάτων.",
+            q43d: "Η αναστολή κυτοκινών και το κλείσιμο του ενδοθηλίου δεν εξηγούν την έναρξη χημειοταξίας."
+          },
+          takeaway: "Αναγνώριση PRR → NF-κB → φλεγμονώδη/χημειοτακτικά σήματα.",
+          source: "Διαφάνεια PDF 23: σύνδεση αναγνώρισης βλάβης και χημειοταξίας."
+        },
+        coverage: ["S023-K003"]
+      },
+      {
+        id: 44,
+        question: "Ποια κυτταρική κατανομή των δύο κύριων τρόπων απομάκρυνσης του βλαπτικού παράγοντα είναι ορθότερη;",
+        type: "comparison", difficulty: "hard", section: "Φαγοκυττάρωση και αποκοκκίωση",
+        options: [
+          { id: "q44a", text: "Φαγοκυττάρωση κυρίως ουδετερόφιλα· αποκοκκίωση μόνο μακροφάγα" },
+          { id: "q44b", text: "Φαγοκυττάρωση μόνο NK· αποκοκκίωση κυρίως ερυθρά" },
+          { id: "q44c", text: "Φαγοκυττάρωση κυρίως αιμοπετάλια· αποκοκκίωση μόνο ενδοθήλιο" },
+          { id: "q44d", text: "Φαγοκυττάρωση κυρίως μακροφάγα· αποκοκκίωση κυρίως ουδετερόφιλα και NK" }
+        ],
+        correctId: "q44d",
+        rationale: {
+          correct: "Η φαγοκυττάρωση αποδίδεται κυρίως στα μακροφάγα και λιγότερο στα ουδετερόφιλα. Η αποκοκκίωση χαρακτηρίζει κυρίως τα ουδετερόφιλα και τα κύτταρα φυσικούς φονείς, ενώ συμμετέχουν λιγότερο τα μακροφάγα.",
+          wrong: {
+            q44a: "Η επιλογή αντιστρέφει την κύρια κατανομή: τα μακροφάγα υπερέχουν στη φαγοκυττάρωση και τα ουδετερόφιλα στην αποκοκκίωση.",
+            q44b: "Τα NK σκοτώνουν με αποκοκκίωση και δεν αποτελούν τον κύριο φαγοκυτταρικό πληθυσμό· τα ερυθρά δεν αποκοκκιώνονται.",
+            q44c: "Αιμοπετάλια και ενδοθήλιο δεν είναι οι κύριοι κυτταρικοί φορείς των δύο μηχανισμών όπως παρουσιάζονται."
+          },
+          takeaway: "Μακροφάγα: περισσότερο phagocytosis· ουδετερόφιλα/NK: περισσότερο degranulation.",
+          source: "Διαφάνεια PDF 33: φαγοκυττάρωση και αποκοκκίωση."
+        },
+        coverage: ["S033-K001", "S033-K002"]
+      },
+      {
+        id: 45,
+        question: "Ποια πρόταση περιγράφει πληρέστερα την ενεργοποίηση και τα φυσικά όπλα των φαγοκυττάρων;",
+        type: "integrative", difficulty: "hard", section: "Όπλα φαγοκυττάρων",
+        options: [
+          { id: "q45a", text: "Απαιτείται κατάλληλη ενεργοποίηση για φαγοκυττάρωση, λυσοσωμικά ένζυμα, ROS και δίκτυα-παγίδες" },
+          { id: "q45b", text: "Η ενεργοποίηση είναι περιττή και μοναδικό όπλο είναι η αγγειοδιαστολή" },
+          { id: "q45c", text: "Τα φαγοκύτταρα χρησιμοποιούν μόνο αντισώματα που παράγουν τα ίδια" },
+          { id: "q45d", text: "Η θανάτωση εξαρτάται αποκλειστικά από εξωκυττάριο MAC" }
+        ],
+        correctId: "q45a",
+        rationale: {
+          correct: "Η λειτουργική δράση προϋποθέτει ενεργοποίηση των λευκοκυττάρων. Τα όπλα περιλαμβάνουν φαγοκυττάρωση και λυσοσωμικά ένζυμα, αποκοκκίωση, παραγωγή ROS και δημιουργία εξωκυττάριων δικτύων-παγίδων όπως τα NETs.",
+          wrong: {
+            q45b: "Η ενεργοποίηση είναι απαραίτητη για να χρησιμοποιηθούν τα κυτταρικά όπλα και η αγγειοδιαστολή δεν αποτελεί το μοναδικό τους μέσο.",
+            q45c: "Τα φαγοκύτταρα δεν περιγράφονται ως παραγωγοί των αντισωμάτων που χρησιμοποιούν για θανάτωση.",
+            q45d: "Το MAC είναι σύστημα συμπληρώματος· τα φαγοκύτταρα διαθέτουν πολλούς ενδοκυττάριους και εξωκυττάριους μηχανισμούς."
+          },
+          takeaway: "Ενεργοποίηση λευκοκυττάρου → πρόσβαση στο πλήρες οπλοστάσιο θανάτωσης.",
+          source: "Διαφάνεια PDF 33: ενεργοποίηση και φυσικά όπλα φαγοκυττάρων."
+        },
+        coverage: ["S033-K003", "S033-K004", "S033-K005", "S033-K006"]
+      },
+      {
+        id: 46,
+        question: "Ποια σύγκριση του περιεχομένου κοκκίων/λυσοσωματίων ουδετεροφίλων και μακροφάγων είναι ορθότερη;",
+        type: "comparison", difficulty: "very-hard", section: "Λυσοσωμάτια",
+        options: [
+          { id: "q46a", text: "Τα ουδετερόφιλα δεν διαθέτουν κοκκία, ενώ τα μακροφάγα έχουν μόνο ισταμίνη" },
+          { id: "q46b", text: "Και τα δύο κύτταρα διαθέτουν μόνο έναν τύπο κοκκίου με ταυτόσημο περιεχόμενο" },
+          { id: "q46c", text: "Τα ουδετερόφιλα έχουν ειδικά και αζουρόφιλα κοκκία, ενώ τα μακροφάγα ισχυρά υδρολυτικά/πρωτεολυτικά ένζυμα" },
+          { id: "q46d", text: "Τα μακροφάγα έχουν μόνο S-L-X, ενώ τα ουδετερόφιλα μόνο PECAM-1" }
+        ],
+        correctId: "q46c",
+        rationale: {
+          correct: "Τα ουδετερόφιλα διαθέτουν διαφορετικούς τύπους κοκκίων, μεταξύ τους μικρότερα ειδικά και μεγαλύτερα αζουρόφιλα/πρωτογενή. Τα μακροφάγα έχουν λυσοσωμάτια με ισχυρά υδρολυτικά-πρωτεολυτικά ένζυμα, φωσφολιπάση A2 και ενεργοποιητή πλασμινογόνου.",
+          wrong: {
+            q46a: "Τα ουδετερόφιλα είναι κατεξοχήν κοκκιοκύτταρα και διαθέτουν πολλούς τύπους κοκκίων.",
+            q46b: "Το υλικό διακρίνει διαφορετικούς τύπους ουδετεροφιλικών κοκκίων και διαφορετικό λυσοσωματικό οπλοστάσιο μακροφάγων.",
+            q46d: "S-L-X και PECAM-1 είναι μόρια προσκόλλησης/μετανάστευσης, όχι το κύριο περιεχόμενο λυσοσωματίων."
+          },
+          takeaway: "Ουδετερόφιλα: ειδικά + αζουρόφιλα κοκκία· μακροφάγα: ισχυρά υδρολυτικά/πρωτεολυτικά λυσοσώματα.",
+          source: "Διαφάνεια PDF 34: περιεχόμενο λυσοσωματίων."
+        },
+        coverage: ["S034-K001", "S034-K002", "S034-K003"]
+      },
+      {
+        id: 47,
+        question: "Πώς μπορεί η αποκοκκίωση ουδετεροφίλων να μετατρέψει μια αμυντική αντίδραση σε πηγή παρατεταμένης ιστικής βλάβης;",
+        type: "mechanism", difficulty: "hard", section: "Αποκοκκίωση",
+        options: [
+          { id: "q47a", text: "Τα κοκκία αναστέλλουν όλα τα ένζυμα και διατηρούν άθικτη τη θεμέλια ουσία" },
+          { id: "q47b", text: "Τα λυτικά ένζυμα σκοτώνουν μικρόβια αλλά καταστρέφουν θεμέλια ουσία, συντηρώντας φλεγμονή και ιστική καταστροφή" },
+          { id: "q47c", text: "Η αποκοκκίωση περιορίζεται στο φαγόσωμα και δεν επηρεάζει ποτέ τον ιστό" },
+          { id: "q47d", text: "Τα ουδετερόφιλα μετατρέπονται σε ερυθρά και αυξάνουν την οξυγόνωση" }
+        ],
+        correctId: "q47b",
+        rationale: {
+          correct: "Τα ισχυρά λυτικά ένζυμα είναι αποτελεσματικά κατά μικροβίων, αλλά όταν απελευθερωθούν στον ιστό καταστρέφουν τη θεμέλια ουσία. Έτσι ενισχύουν την ενεργοποίηση της φλεγμονής και δημιουργούν πρόσθετη ιστική βλάβη.",
+          wrong: {
+            q47a: "Τα κοκκία περιέχουν λυτικά ένζυμα που μπορούν να βλάψουν τη θεμέλια ουσία αντί να την προστατεύσουν.",
+            q47c: "Η αποκοκκίωση ορίζεται ως απελευθέρωση περιεχομένου έξω από το κύτταρο και μπορεί να βλάψει τον ιστό.",
+            q47d: "Τα ουδετερόφιλα δεν μετατρέπονται σε ερυθρά και ο μηχανισμός δεν αφορά αύξηση οξυγόνωσης."
+          },
+          takeaway: "Το ίδιο λυτικό οπλοστάσιο που σκοτώνει μικρόβια μπορεί να καταστρέψει τον ξενιστή.",
+          source: "Διαφάνεια PDF 35: αποκοκκίωση και θεμέλια ουσία."
+        },
+        coverage: ["S035-K001", "S035-K002", "S035-K003"]
+      },
+      {
+        id: 48,
+        question: "Ποια περιγραφή αποδίδει ορθότερα τα neutrophil extracellular traps (NETs);",
+        type: "molecular", difficulty: "hard", section: "NETs",
+        options: [
+          { id: "q48a", text: "Δίκτυα κολλαγόνου από μακροφάγα που σχηματίζονται μόνο χωρίς κυτταρικό θάνατο" },
+          { id: "q48b", text: "Συμπλέγματα αντισωμάτων από πλασματοκύτταρα που διαλύουν βασικές μεμβράνες" },
+          { id: "q48c", text: "Δίκτυα ινικής από αιμοπετάλια που ενεργοποιούνται αποκλειστικά από θρομβίνη" },
+          { id: "q48d", text: "Δίκτυα πυρηνικής χρωματίνης ουδετεροφίλων που παγιδεύουν μικρόβια, συχνά με λυτική NETωση" }
+        ],
+        correctId: "q48d",
+        rationale: {
+          correct: "Τα NETs είναι δίκτυα χρωματίνης προερχόμενα από τον πυρήνα των ουδετεροφίλων. Σχηματίζονται μετά από παθογόνα ή φλεγμονώδεις μεσολαβητές και μπορούν να αποτελέσουν αυτοθυσιαστικό μηχανισμό παγίδευσης μικροβίων μέσω λυτικής NETωσης.",
+          wrong: {
+            q48a: "Τα NETs προέρχονται από χρωματίνη ουδετεροφίλων και όχι από κολλαγόνο μακροφάγων.",
+            q48b: "Δεν είναι ανοσοσυμπλέγματα πλασματοκυττάρων ούτε έχουν ως ορισμό τη διάλυση βασικών μεμβρανών.",
+            q48c: "Δεν αποτελούνται από ινική αιμοπεταλίων και διεγείρονται από ποικίλα παθογόνα και μεσολαβητές."
+          },
+          takeaway: "NET = εξωκυττάριο δίκτυο ουδετεροφιλικής χρωματίνης που παγιδεύει μικρόβια.",
+          source: "Διαφάνεια PDF 36: δίκτυα-παγίδες ουδετεροφίλων."
+        },
+        coverage: ["S036-K001", "S036-K002", "S036-K003"]
+      },
+      {
+        id: 49,
+        question: "Ποια ανεπιθύμητη ανοσολογική συνέπεια μπορεί να προκύψει από υπερβολικό ή παθολογικό σχηματισμό NETs;",
+        type: "clinical", difficulty: "hard", section: "NETs και αυτοανοσία",
+        options: [
+          { id: "q49a", text: "Έκθεση πυρηνικών αυτοαντιγόνων που μπορεί να συμβάλει σε αυτοάνοσο νόσημα όπως ο ερυθηματώδης λύκος" },
+          { id: "q49b", text: "Μόνιμη εξαφάνιση όλων των πυρηνικών αντιγόνων από τον οργανισμό" },
+          { id: "q49c", text: "Αποκλειστική ενεργοποίηση ερυθρών χωρίς επίδραση στην ανοσολογική ανοχή" },
+          { id: "q49d", text: "Υποχρεωτική αναστολή κάθε επίκτητης ανοσολογικής απάντησης" }
+        ],
+        correctId: "q49a",
+        rationale: {
+          correct: "Επειδή τα NETs εκθέτουν πυρηνική χρωματίνη, μπορούν να αποτελέσουν πηγή πυρηνικών αυτοαντιγόνων και να συμβάλουν στην εκδήλωση αυτοάνοσων νοσημάτων, με παράδειγμα τον ερυθηματώδη λύκο.",
+          wrong: {
+            q49b: "Ο σχηματισμός NETs εκθέτει αντί να εξαφανίζει πυρηνικό υλικό.",
+            q49c: "Η κρίσιμη συνέπεια αφορά πυρηνικά αυτοαντιγόνα και ανοσολογική ανοχή, όχι αποκλειστική ενεργοποίηση ερυθρών.",
+            q49d: "Το υλικό δεν περιγράφει γενική αναστολή της επίκτητης ανοσίας αλλά πιθανή αυτοανοσοποίηση."
+          },
+          takeaway: "NETs: αντιμικροβιακή παγίδα με πιθανό τίμημα την έκθεση αυτοαντιγόνων.",
+          source: "Διαφάνεια PDF 36: NETs και πυρηνικά αυτοαντιγόνα."
+        },
+        coverage: ["S036-K004"]
+      },
+      {
+        id: 50,
+        question: "Ποιος συνδυασμός ενεργοποίησης και μηχανισμού θανάτωσης χαρακτηρίζει τα κύτταρα φυσικούς φονείς (NK);",
+        type: "molecular", difficulty: "hard", section: "NK κύτταρα",
+        options: [
+          { id: "q50a", text: "Ενεργοποίηση μόνο από βακτηριακή μαννόζη και θανάτωση με λυσοζύμη" },
+          { id: "q50b", text: "Ενεργοποίηση μόνο από DAMP ουρικού οξέος και θανάτωση με λακτοφερίνη" },
+          { id: "q50c", text: "Ενεργοποίηση σε ιογενείς λοιμώξεις/κακοήθεις όγκους και θανάτωση με περφορίνη-γρανζύμη" },
+          { id: "q50d", text: "Ενεργοποίηση από στάση αίματος και θανάτωση αποκλειστικά με φαγοκυττάρωση" }
+        ],
+        correctId: "q50c",
+        rationale: {
+          correct: "Τα NK κύτταρα ενεργοποιούνται σε ιογενείς λοιμώξεις, μέσω IFNγ όπως αναφέρεται, και σε κακοήθεις όγκους. Η αποκοκκίωσή τους θανατώνει στόχους με περφορίνη και γρανζύμη.",
+          wrong: {
+            q50a: "Η μικροβιακή μαννόζη αναγνωρίζεται από λεκτίνη ορού και η λυσοζύμη είναι οξυγονοανεξάρτητο αντιμικροβιακό ένζυμο, όχι ο κύριος μηχανισμός NK.",
+            q50b: "Οι κρύσταλλοι ουρικού οξέος ενεργοποιούν φλεγμονόσωμα και η λακτοφερίνη δεσμεύει σίδηρο· δεν περιγράφουν NK θανάτωση.",
+            q50d: "Τα NK δεν βασίζονται κυρίως στη φαγοκυττάρωση αλλά στην κυτταροτοξική αποκοκκίωση."
+          },
+          takeaway: "NK: ιοί/όγκοι → αποκοκκίωση → perforin + granzyme.",
+          source: "Διαφάνεια PDF 37: αποκοκκίωση NK κυττάρων."
+        },
+        coverage: ["S037-K001", "S037-K002", "S037-K003"]
+      },
+      {
+        id: 51,
+        question: "Ποια βασική διάκριση των μηχανισμών θανάτωσης μικροβίων είναι ορθή;",
+        type: "comparison", difficulty: "hard", section: "Μικροβιοκτόνοι μηχανισμοί",
+        options: [
+          { id: "q51a", text: "Οι οξυγονοεξαρτώμενοι χρησιμοποιούν μόνο αντισώματα, οι ανεξάρτητοι μόνο MAC" },
+          { id: "q51b", text: "Οι οξυγονοεξαρτώμενοι παράγουν ROS μέσω αναπνευστικής έκρηξης, οι ανεξάρτητοι χρησιμοποιούν ένζυμα και πρωτεΐνες" },
+          { id: "q51c", text: "Οι οξυγονοεξαρτώμενοι δρουν μόνο έξω από κύτταρα, οι ανεξάρτητοι μόνο στο αίμα" },
+          { id: "q51d", text: "Οι δύο κατηγορίες είναι ταυτόσημες και δεν διαφέρουν ως προς τα δραστικά μόρια" }
+        ],
+        correctId: "q51b",
+        rationale: {
+          correct: "Οι οξυγονοεξαρτώμενοι μηχανισμοί βασίζονται σε προϊόντα της αναπνευστικής αλύσου και παραγωγή ROS/oxidative burst, ιδιαίτερα στα ουδετερόφιλα. Οι οξυγονοανεξάρτητοι χρησιμοποιούν ένζυμα και αντιμικροβιακές πρωτεΐνες ενδοκυττάρια ή εξωκυττάρια.",
+          wrong: {
+            q51a: "Αντισώματα και MAC δεν ορίζουν τη συγκεκριμένη διάκριση φαγοκυτταρικών μηχανισμών.",
+            q51c: "Και οι δύο κατηγορίες μπορούν να συνδέονται με ενδοκυττάρια ή εξωκυττάρια δράση· η διάκριση αφορά την εξάρτηση από οξυγόνο.",
+            q51d: "Οι κατηγορίες διαφέρουν ουσιωδώς ως προς ROS έναντι ενζύμων/πρωτεϊνών."
+          },
+          takeaway: "O₂-dependent = respiratory burst/ROS· O₂-independent = ένζυμα/πρωτεΐνες.",
+          source: "Διαφάνεια PDF 38: κατηγορίες μηχανισμών θανάτωσης."
+        },
+        coverage: ["S038-K001", "S038-K002", "S038-K003"]
+      },
+      {
+        id: 52,
+        question: "Ποια πρόταση για το οξειδωτικό burst είναι ορθότερη;",
+        type: "mechanism", difficulty: "very-hard", section: "ROS",
+        options: [
+          { id: "q52a", text: "Παράγει μόνο αδρανή μόρια που δεν βλάπτουν ούτε μικρόβια ούτε κύτταρα" },
+          { id: "q52b", text: "Συμβαίνει αποκλειστικά στα λεμφοκύτταρα και δημιουργεί μόνο μονοξείδιο του αζώτου" },
+          { id: "q52c", text: "Αναστέλλει την αναπνευστική αλυσίδα και εμποδίζει κάθε παραγωγή ριζών" },
+          { id: "q52d", text: "Παράγει δραστικές ρίζες που σκοτώνουν μικρόβια αλλά μπορούν να θανατώσουν ουδετερόφιλα και μακροφάγα" }
+        ],
+        correctId: "q52d",
+        rationale: {
+          correct: "Η υπερλειτουργία της αναπνευστικής αλύσου κατά τη φαγοκυττάρωση παράγει δραστικές ρίζες όπως υπεροξείδιο και ρίζα υδροξυλίου. Αυτές θανατώνουν πολλά μικρόβια, αλλά μπορούν επίσης να καταστρέψουν τα ίδια τα φαγοκύτταρα και να επιβαρύνουν τον ιστό.",
+          wrong: {
+            q52a: "Οι ελεύθερες ρίζες είναι ιδιαίτερα δραστικές και μπορούν να βλάψουν μικρόβια και κύτταρα του ξενιστή.",
+            q52b: "Το oxidative burst χαρακτηρίζει κυρίως ουδετερόφιλα και μακροφάγα και περιλαμβάνει ROS, όχι μόνο NO.",
+            q52c: "Ο μηχανισμός προκύπτει από αυξημένη δραστηριότητα της αναπνευστικής αλύσου και όχι από πλήρη αναστολή της."
+          },
+          takeaway: "ROS: αποτελεσματική μικροβιοκτονία με κίνδυνο αυτοκαταστροφής φαγοκυττάρων.",
+          source: "Διαφάνειες PDF 38-39: oxidative burst και ελεύθερες ρίζες."
+        },
+        coverage: ["S039-K001", "S039-K002", "S039-K003"]
+      },
+      {
+        id: 53,
+        question: "Ποια αντιστοίχιση οξυγονοανεξάρτητου παράγοντα και δράσης είναι ορθή;",
+        type: "comparison", difficulty: "very-hard", section: "Οξυγονοανεξάρτητη θανάτωση",
+        options: [
+          { id: "q53a", text: "Λακτοφερίνη — δέσμευση σιδήρου και αναστολή μικροβιακής ανάπτυξης" },
+          { id: "q53b", text: "Λυσοζύμη — σχηματισμός MAC στην επιφάνεια όλων των κυττάρων" },
+          { id: "q53c", text: "MBP — ειδική θανάτωση ιών από ουδετερόφιλα" },
+          { id: "q53d", text: "Χαμηλό pH — εξουδετέρωση κάθε μικροβιοκτόνου δράσης στο φαγολυσόσωμα" }
+        ],
+        correctId: "q53a",
+        rationale: {
+          correct: "Η λακτοφερίνη δεσμεύει τον σίδηρο και έτσι αναστέλλει την ανάπτυξη μικροβίων. Αποτελεί χαρακτηριστικό οξυγονοανεξάρτητο αντιμικροβιακό μηχανισμό.",
+          wrong: {
+            q53b: "Η λυσοζύμη επιτίθεται στο τοίχωμα ορισμένων μικροβίων· το MAC είναι προϊόν του συμπληρώματος.",
+            q53c: "Η MBP είναι κατιονική πρωτεΐνη ηωσινοφίλων δραστική κυρίως έναντι παρασίτων.",
+            q53d: "Το χαμηλό pH είναι μικροβιοκτόνο και ενισχύει αντιμικροβιακές μετατροπές, δεν τις εξουδετερώνει."
+          },
+          takeaway: "Λακτοφερίνη στερεί σίδηρο· λυσοζύμη προσβάλλει τοίχωμα· MBP στοχεύει παράσιτα.",
+          source: "Διαφάνεια PDF 40: οξυγονοανεξάρτητοι μηχανισμοί."
+        },
+        coverage: ["S040-K001", "S040-K002", "S040-K003", "S040-K004"]
+      },
+      {
+        id: 54,
+        question: "Όταν λυσοσωματικά ένζυμα διαφύγουν στον εξωκυττάριο χώρο, ποιο σύνολο δομών μπορεί να καταστραφεί;",
+        type: "morphology", difficulty: "hard", section: "Εξωκυττάρια ενζυμική βλάβη",
+        options: [
+          { id: "q54a", text: "Μόνο πυρηνικό DNA των μικροβίων χωρίς βλάβη ιστών" },
+          { id: "q54b", text: "Μόνο αιμοσφαιρίνη και μεμβράνες ερυθρών" },
+          { id: "q54c", text: "Κολλαγόνο, ινική, ελαστίνη, χόνδρος και βασικές μεμβράνες" },
+          { id: "q54d", text: "Μόνο κυτοκίνες και χημειοκίνες του πλάσματος" }
+        ],
+        correctId: "q54c",
+        rationale: {
+          correct: "Έξω από το φαγοκύτταρο, τα λυσοσωματικά ένζυμα χάνουν την επιλεκτικότητα του φαγολυσοσώματος και μπορούν να καταστρέψουν θεμέλια ουσία και ιστικές δομές, όπως κολλαγόνο, ινική, ελαστίνη, χόνδρο και βασικές μεμβράνες.",
+          wrong: {
+            q54a: "Η βλάβη δεν περιορίζεται σε μικροβιακό DNA αλλά αφορά σημαντικά συστατικά του ιστού.",
+            q54b: "Η λίστα της πηγής αφορά κυρίως συστατικά εξωκυττάριας θεμέλιας ουσίας και βασικές μεμβράνες.",
+            q54d: "Τα ένζυμα μπορούν να διασπούν δομικά συστατικά και όχι μόνο διαλυτούς μεσολαβητές."
+          },
+          takeaway: "Εξωκυττάρια λυσοσωματικά ένζυμα → καταστροφή ECM και βασικών μεμβρανών.",
+          source: "Διαφάνεια PDF 41: διαφυγή λυσοσωματικών ενζύμων."
+        },
+        coverage: ["S041-K001", "S041-K002"]
+      },
+      {
+        id: 55,
+        question: "Ποια αλληλουχία περιγράφει τον φαύλο κύκλο επιβλαβούς φλεγμονής;",
+        type: "sequence", difficulty: "very-hard", section: "Φαύλος κύκλος ιστικής βλάβης",
+        options: [
+          { id: "q55a", text: "Αντιπρωτεάσες → αναγέννηση → μείωση DAMPs → πλήρης αποδρομή" },
+          { id: "q55b", text: "ROS → θάνατος φαγοκυττάρων → έξοδος ενζύμων → ιστική βλάβη → επιπλέον PAMPs/DAMPs" },
+          { id: "q55c", text: "Χημειοταξία → αναστολή λευκοκυττάρων → άμεση ίαση χωρίς ιστική βλάβη" },
+          { id: "q55d", text: "Ισταμίνη → παραγωγή ερυθρών → αγγειακή αποκατάσταση → παύση φλεγμονής" }
+        ],
+        correctId: "q55b",
+        rationale: {
+          correct: "Οι ελεύθερες ρίζες καταστρέφουν ουδετερόφιλα και μακροφάγα, απελευθερώνονται λυσοσωματικά ένζυμα, καταστρέφονται θεμέλια ουσία και κύτταρα και δημιουργούνται επιπλέον PAMPs/DAMPs που τροφοδοτούν νέα ενεργοποίηση. Αν δεν ελεγχθεί, η αντίδραση έχει αποτύχει.",
+          wrong: {
+            q55a: "Η αλληλουχία περιγράφει μηχανισμούς ελέγχου/αποδρομής και όχι τον φαύλο κύκλο επιβλαβούς φλεγμονής.",
+            q55c: "Η χημειοταξία δεν οδηγεί αυτόματα σε αναστολή λευκοκυττάρων ή άμεση ίαση.",
+            q55d: "Η ισταμίνη δεν προκαλεί παραγωγή ερυθρών ούτε αποτελεί την περιγραφόμενη αλληλουχία αυτοενίσχυσης της βλάβης."
+          },
+          takeaway: "Αυτοβλάβη φαγοκυττάρων → ένζυμα/ECM βλάβη → νέα σήματα κινδύνου → περισσότερη φλεγμονή.",
+          source: "Διαφάνεια PDF 42: φαύλος κύκλος επιβλαβούς φλεγμονής."
+        },
+        coverage: ["S042-K001", "S042-K002", "S042-K003", "S042-K004"]
+      },
+      {
+        id: 56,
+        question: "Τι περιγράφει ο όρος «παράπλευρη απώλεια» σε λοίμωξη;",
+        type: "definition", difficulty: "hard", section: "Επιβλαβής φλεγμονή",
+        options: [
+          { id: "q56a", text: "Αποτυχία αναγνώρισης μικροβίων λόγω πλήρους απουσίας PRRs" },
+          { id: "q56b", text: "Μετατροπή της λοίμωξης σε αυτοάνοσο νόσημα σε κάθε ασθενή" },
+          { id: "q56c", text: "Αποκλειστική νέκρωση μικροβίων χωρίς καμία επίπτωση στον ξενιστή" },
+          { id: "q56d", text: "Καταστροφή γειτονικών ιστών στο πλαίσιο φυσιολογικής αμυντικής αντίδρασης εναντίον μικροβίων" }
+        ],
+        correctId: "q56d",
+        rationale: {
+          correct: "Η παράπλευρη απώλεια είναι η βλάβη ιστών που γειτνιάζουν με την εστία λοίμωξης, παρότι η ανοσολογική αντίδραση στρέφεται φυσιολογικά εναντίον των μικροβίων. Αποτελεί τη συχνότερη βλαβερή τοπική επίπτωση σε λοιμώξεις/επιμολύνσεις.",
+          wrong: {
+            q56a: "Ο όρος δεν αφορά έλλειψη αναγνώρισης αλλά ανεπιθύμητη ιστική βλάβη κατά την αποτελεσματική άμυνα.",
+            q56b: "Η παράπλευρη απώλεια δεν ταυτίζεται με υποχρεωτική αυτοανοσία.",
+            q56c: "Ο ορισμός προϋποθέτει ακριβώς ότι βλάπτεται και ιστός του ξενιστή."
+          },
+          takeaway: "Collateral damage = φυσιολογική άμυνα, ανεπιθύμητη βλάβη γειτονικού ιστού.",
+          source: "Διαφάνεια PDF 43: παράπλευρη απώλεια."
+        },
+        coverage: ["S043-K001"]
+      },
+      {
+        id: 57,
+        question: "Λευκοκύτταρα προσπαθούν να φαγοκυτταρώσουν ανοσοσυμπλέγματα καθηλωμένα στη βασική μεμβράνη νεφρικού σπειράματος και απελευθερώνουν ένζυμα στον ιστό. Ποιος μηχανισμός περιγράφεται;",
+        type: "clinical", difficulty: "hard", section: "Απελπισμένη φαγοκυττάρωση",
+        options: [
+          { id: "q57a", text: "Απελπισμένη φαγοκυττάρωση με εξωκυττάρια αποκοκκίωση" },
+          { id: "q57b", text: "Φυσιολογική ερυθροποίηση μέσα στον νεφρικό ιστό" },
+          { id: "q57c", text: "Αποδρομή μέσω αντιπρωτεασών χωρίς κυτταρική ενεργοποίηση" },
+          { id: "q57d", text: "Αναγνώριση PAMP από TLR χωρίς συμμετοχή φαγοκυττάρων" }
+        ],
+        correctId: "q57a",
+        rationale: {
+          correct: "Όταν το υλικό δεν μπορεί να εγκολπωθεί, όπως ανοσοσυμπλέγματα καθηλωμένα στη βασική μεμβράνη, τα λευκοκύτταρα ενεργοποιούνται έντονα και απελευθερώνουν μεγάλη ποσότητα κοκκίων στον ιστό. Το παράδειγμα συνδέεται με σπειραματονεφρίτιδες.",
+          wrong: {
+            q57b: "Η ερυθροποίηση δεν εξηγεί την ενζυμική ιστική βλάβη στη βασική μεμβράνη.",
+            q57c: "Η περιγραφή αφορά έντονη ενεργοποίηση και απελευθέρωση ενζύμων, όχι ελεγχόμενη αποδρομή.",
+            q57d: "Το κρίσιμο στοιχείο είναι η αποτυχημένη εγκολπωτική προσπάθεια φαγοκυττάρων και όχι απλή αναγνώριση PAMP."
+          },
+          takeaway: "Μη φαγοκυτταρώσιμος καθηλωμένος στόχος → εξωκυττάρια έκχυση ενζύμων → ιστική βλάβη.",
+          source: "Διαφάνεια PDF 43: απελπισμένη φαγοκυττάρωση."
+        },
+        coverage: ["S043-K002", "S043-K003"]
+      },
+      {
+        id: 58,
+        question: "Πώς προκαλούν οι αιχμηροί κρύσταλλοι ουρικού άλατος πρόσθετη τοπική βλάβη κατά την ουρική αρθρίτιδα;",
+        type: "mechanism", difficulty: "hard", section: "Κρυσταλλική βλάβη",
+        options: [
+          { id: "q58a", text: "Σταθεροποιούν τις λυσοσωματικές μεμβράνες και αναστέλλουν πλήρως τα ένζυμα" },
+          { id: "q58b", text: "Μετατρέπονται σε αντιπρωτεάσες και προστατεύουν τη θεμέλια ουσία" },
+          { id: "q58c", text: "Τραυματίζουν λυσοσωματικές μεμβράνες και απελευθερώνουν το ενζυμικό περιεχόμενο" },
+          { id: "q58d", text: "Δεσμεύουν σίδηρο και αναστέλλουν αποκλειστικά μικροβιακή ανάπτυξη" }
+        ],
+        correctId: "q58c",
+        rationale: {
+          correct: "Η φαγοκυττάρωση αιχμηρών ουσιών, όπως κρυστάλλων ουρικού άλατος ή πυριτίου, προκαλεί τρώση των λυσοσωματικών μεμβρανών και διαφυγή του περιεχομένου τους, επιτείνοντας την ιστική βλάβη.",
+          wrong: {
+            q58a: "Οι κρύσταλλοι βλάπτουν αντί να σταθεροποιούν τις λυσοσωματικές μεμβράνες.",
+            q58b: "Δεν μετατρέπονται σε αντιπρωτεάσες και δεν προστατεύουν τη θεμέλια ουσία.",
+            q58d: "Η δέσμευση σιδήρου είναι δράση της λακτοφερίνης και όχι των κρυστάλλων ουρικού άλατος."
+          },
+          takeaway: "Αιχμηρός κρύσταλλος μέσα στο φαγοκύτταρο → ρήξη λυσοσώματος → ενζυμική βλάβη.",
+          source: "Διαφάνεια PDF 43: φαγοκυττάρωση αιχμηρών κρυστάλλων."
+        },
+        coverage: ["S043-K004", "S043-K005"]
+      },
+      {
+        id: 59,
+        question: "Ποια γενική αρχή συνοψίζει την πιθανή τοπική επίπτωση μιας ανεξέλεγκτης φλεγμονώδους αντίδρασης;",
+        type: "integrative", difficulty: "hard", section: "Επιβλαβής φλεγμονή",
+        options: [
+          { id: "q59a", text: "Η ιστική βλάβη από τη φλεγμονή είναι πάντοτε μικρότερη από τη βλάβη του αρχικού αιτίου" },
+          { id: "q59b", text: "Η ιστική βλάβη από την αντίδραση μπορεί να υπερβεί σημαντικά τη βλάβη του αρχικού αιτίου" },
+          { id: "q59c", text: "Η φλεγμονή δεν μπορεί ποτέ να αποτελέσει η ίδια μηχανισμό νόσου" },
+          { id: "q59d", text: "Η τοπική βλάβη περιορίζεται υποχρεωτικά στο παθογόνο και δεν αγγίζει τον ξενιστή" }
+        ],
+        correctId: "q59b",
+        rationale: {
+          correct: "Η τοπική βλάβη που προκαλείται από αποκοκκίωση, θάνατο φαγοκυττάρων και διαφυγή ενζύμων μπορεί να είναι μεγαλύτερη ή πολύ μεγαλύτερη από την αρχική βλάβη του αναγνωρισμένου αιτίου. Τότε η ίδια η φλεγμονή μετατρέπεται σε μηχανισμό νόσου.",
+          wrong: {
+            q59a: "Το υλικό τονίζει ότι η δευτερογενής βλάβη μπορεί να υπερβεί την πρωτογενή.",
+            q59c: "Η επιβλαβής φλεγμονή παρουσιάζεται ρητά ως φαύλος κύκλος που μπορεί να προκαλέσει νόσο.",
+            q59d: "Η παράπλευρη και ενζυμική βλάβη αφορά κύτταρα και θεμέλια ουσία του ξενιστή."
+          },
+          takeaway: "Η αμυντική απάντηση μπορεί να γίνει πιο καταστροφική από το αρχικό ερέθισμα.",
+          source: "Διαφάνεια PDF 43: συνολική επιζήμια τοπική επίπτωση."
+        },
+        coverage: ["S043-K006"]
+      },
+      {
+        id: 60,
+        question: "Ποια περιγραφή αποδίδει ορθότερα τον έλεγχο της φλεγμονώδους αντίδρασης;",
+        type: "integrative", difficulty: "very-hard", section: "Ρύθμιση φλεγμονής",
+        options: [
+          { id: "q60a", text: "Αρχίζει μόνο μετά την πλήρη αποδρομή και βασίζεται αποκλειστικά σε TNF-α και IL-1β" },
+          { id: "q60b", text: "Αφορά μόνο την επίκτητη ανοσία και δεν συμμετέχουν πήξη, εικοσανοειδή ή αντιπρωτεάσες" },
+          { id: "q60c", text: "Επιτυγχάνεται αποκλειστικά με πλήρη αναστολή κάθε κυτταρικής και αγγειακής απόκρισης" },
+          { id: "q60d", text: "Αρχίζει παράλληλα από τη φάση 1 και εξισορροπεί προφλεγμονώδεις οδούς με αντιφλεγμονώδεις μεσολαβητές και σημεία ελέγχου" }
+        ],
+        correctId: "q60d",
+        rationale: {
+          correct: "Ο έλεγχος προστατεύει από τις επιζήμιες επιπτώσεις και αρχίζει παράλληλα με την αντίδραση, ήδη από τη στάση/ενεργοποίηση πήξης. Περιλαμβάνει ισορροπία εικοσανοειδών και κυτοκινών, συστήματα πρωτεασών-αντιπρωτεασών και ανοσολογικά checkpoints όπως STING-cGAS και PD1/PDL1.",
+          wrong: {
+            q60a: "Η ρύθμιση αρχίζει από τη φάση 1, όχι μετά την αποδρομή, και δεν περιορίζεται σε προφλεγμονώδεις κυτοκίνες.",
+            q60b: "Συμμετέχουν μηχανισμοί της φυσικής φλεγμονώδους απόκρισης, πήξη, εικοσανοειδή και πρωτεάσες/αντιπρωτεάσες.",
+            q60c: "Ο στόχος είναι ελεγχόμενη εξισορρόπηση και όχι κατάργηση κάθε αμυντικής λειτουργίας."
+          },
+          takeaway: "Regulation ξεκινά νωρίς: προφλεγμονώδη και αντιφλεγμονώδη συστήματα δρουν παράλληλα.",
+          source: "Διαφάνεια PDF 45: έλεγχος της αντίδρασης."
+        },
+        coverage: ["S045-K001", "S045-K002", "S045-K003", "S045-K004"]
+      },
+      {
+        id: 61,
+        question: "Ποια αντιπαράθεση εικοσανοειδών αποδίδει καλύτερα την παράλληλη προ- και αντιφλεγμονώδη ρύθμιση της αντίδρασης;",
+        type: "comparison", difficulty: "hard", section: "Έλεγχος φλεγμονής",
+        options: [
+          { id: "q61a", text: "PGE2, PGD2 και PGI2 ως αντίβαρο έναντι της TXA2" },
+          { id: "q61b", text: "TXA2, TNF και IL-1 ως αντίβαρο έναντι κάθε προσταγλανδίνης" },
+          { id: "q61c", text: "Λυσοζύμη, λακτοφερίνη και MBP ως αντίβαρο έναντι της PGI2" },
+          { id: "q61d", text: "PECAM-1, ICAM και VCAM ως αντίβαρο έναντι της PGE2" }
+        ],
+        correctId: "q61a",
+        rationale: {
+          correct: "Στον κύκλο του αραχιδονικού οξέος παρουσιάζεται η ισορροπία PGE2, PGD2 και PGI2 έναντι της θρομβοξάνης TXA2 ως παράδειγμα παράλληλων και αντισταθμιστικών δράσεων.",
+          wrong: {
+            q61b: "Η επιλογή αναμιγνύει κυτοκίνες με εικοσανοειδή και δεν αποδίδει τη συγκεκριμένη αντιπαράθεση της διαφάνειας.",
+            q61c: "Λυσοζύμη, λακτοφερίνη και MBP είναι οξυγονοανεξάρτητοι μικροβιοκτόνοι παράγοντες.",
+            q61d: "PECAM, ICAM και VCAM είναι μόρια προσκόλλησης/μετανάστευσης και όχι εικοσανοειδή ελέγχου."
+          },
+          takeaway: "Η ρύθμιση είναι ισορροπία αντίρροπων εικοσανοειδών, όχι απλή καθολική αναστολή.",
+          source: "Διαφάνεια PDF 45: αντιφλεγμονώδεις έναντι προφλεγμονωδών μεσολαβητών."
+        },
+        coverage: ["S045-K005"]
+      },
+      {
+        id: 62,
+        question: "Ποια ομάδα περιλαμβάνει αποκλειστικά αντιφλεγμονώδεις κυτοκίνες/ρυθμιστές που αναφέρονται στο υλικό;",
+        type: "comparison", difficulty: "very-hard", section: "Κυτοκίνες ελέγχου",
+        options: [
+          { id: "q62a", text: "TNF-α, IL-1β, IL-6 και IL-17" },
+          { id: "q62b", text: "IL-12, IFN-γ, TNF-α και IL-1β" },
+          { id: "q62c", text: "IL-10, IL-4, IL-13, TGF-β και IL-1Ra" },
+          { id: "q62d", text: "IL-6, IL-12, IL-17 και IFN-γ" }
+        ],
+        correctId: "q62c",
+        rationale: {
+          correct: "Οι IL-10, IL-4, IL-13, TGF-β και IL-1Ra παρουσιάζονται ως αντιφλεγμονώδεις μεσολαβητές. Η IL-1Ra είναι ανταγωνιστής του υποδοχέα της IL-1.",
+          wrong: {
+            q62a: "Οι TNF-α, IL-1β, IL-6 και IL-17 περιλαμβάνονται στην προφλεγμονώδη ομάδα.",
+            q62b: "Η ομάδα αποτελείται από προφλεγμονώδεις κυτοκίνες του υλικού και όχι από τους αντιρρυθμιστές.",
+            q62d: "Οι IL-6, IL-12, IL-17 και IFN-γ καταγράφονται στην προφλεγμονώδη πλευρά της ισορροπίας."
+          },
+          takeaway: "Αντιφλεγμονώδης ομάδα: IL-10, IL-4, IL-13, TGF-β, IL-1Ra.",
+          source: "Διαφάνεια PDF 45: προ- και αντιφλεγμονώδεις κυτοκίνες."
+        },
+        coverage: ["S045-K006"]
+      },
+      {
+        id: 63,
+        question: "Ποια αντιστοίχιση σημείου ελέγχου και λειτουργικού πλαισίου είναι ορθή;",
+        type: "molecular", difficulty: "very-hard", section: "Ανοσολογικά checkpoints",
+        options: [
+          { id: "q63a", text: "STING-cGAS — αναστολή ελαστάσης· PD1/PDL1 — διάσπαση βασικής μεμβράνης" },
+          { id: "q63b", text: "STING-cGAS — DNA ιοί· PD1/PDL1 — περιορισμός υπερβολικής ενεργοποίησης κυτταροτοξικών Τ" },
+          { id: "q63c", text: "STING-cGAS — κύλιση ουδετεροφίλων· PD1/PDL1 — παραγωγή βραδυκινίνης" },
+          { id: "q63d", text: "STING-cGAS — σχηματισμός MAC· PD1/PDL1 — αποκοκκίωση NK" }
+        ],
+        correctId: "q63b",
+        rationale: {
+          correct: "Το STING-cGAS αναφέρεται σε σχέση με DNA ιούς. Το PD1/PDL1 προστατεύει από υπερβολική ενεργοποίηση κυτταροτοξικών Τ κυττάρων και συμβάλλει στην προστασία από αυτοάνοσα, κυρίως στο πλαίσιο της επίκτητης ανοσίας.",
+          wrong: {
+            q63a: "Η ελαστάση ρυθμίζεται από αντιπρωτεάσες και η βασική μεμβράνη διασπάται από κολλαγενάσες.",
+            q63c: "Η κύλιση εξαρτάται από σελεκτίνες και η βραδυκινίνη από το σύστημα κινίνης-καλλικρεΐνης.",
+            q63d: "Το MAC ανήκει στο συμπλήρωμα και η αποκοκκίωση NK χρησιμοποιεί περφορίνη/γρανζύμη."
+          },
+          takeaway: "STING-cGAS: ανίχνευση σχετική με DNA ιούς· PD1/PDL1: φρένο κυτταροτοξικών Τ.",
+          source: "Διαφάνεια PDF 45: σημεία ελέγχου του ανοσοποιητικού."
+        },
+        coverage: ["S045-K007"]
+      },
+      {
+        id: 64,
+        question: "Ποια αλληλουχία περιγράφει ορθότερα την έναρξη και τη διακλάδωση του μεταβολισμού του αραχιδονικού οξέος;",
+        type: "sequence", difficulty: "hard", section: "Αραχιδονικό οξύ",
+        options: [
+          { id: "q64a", text: "Αραχιδονικό οξύ → κυτταρική μεμβράνη → φωσφολιπάση Α2 → μόνο θρομβοξάνη" },
+          { id: "q64b", text: "Συμπλήρωμα → κολλαγενάση → αραχιδονικό οξύ → μόνο προστακυκλίνη" },
+          { id: "q64c", text: "Κυτταρικά φωσφολιπίδια → COX2 → φωσφολιπάση Α2 → μόνο λευκοτριένια" },
+          { id: "q64d", text: "Κυτταρικά φωσφολιπίδια → φωσφολιπάση Α2 → αραχιδονικό οξύ → οδοί COX και λιποξυγενάσης" }
+        ],
+        correctId: "q64d",
+        rationale: {
+          correct: "Ερεθίσματα όπως αυξημένο ενδοκυττάριο ασβέστιο, μηχανικά/φυσικά ερεθίσματα και C5a ενεργοποιούν τη φωσφολιπάση Α2. Από φωσφολιπίδια της μεμβράνης απελευθερώνεται αραχιδονικό οξύ, που μεταβολίζεται μέσω κυκλοξυγενάσης και λιποξυγενάσης.",
+          wrong: {
+            q64a: "Η σειρά φωσφολιπιδίων και φωσφολιπάσης αντιστρέφεται και το αραχιδονικό δεν οδηγεί μόνο σε θρομβοξάνη.",
+            q64b: "Η κολλαγενάση δεν αποτελεί το ένζυμο απελευθέρωσης αραχιδονικού οξέος από μεμβράνες.",
+            q64c: "Η φωσφολιπάση Α2 δρα πριν από τις οδούς COX/LOX και παράγονται πολλαπλά εικοσανοειδή."
+          },
+          takeaway: "Μεμβρανικά φωσφολιπίδια --PLA2→ αραχιδονικό οξύ --COX/LOX→ εικοσανοειδή.",
+          source: "Διαφάνεια PDF 46: παραγωγή παραγώγων αραχιδονικού οξέος."
+        },
+        coverage: ["S046-K001", "S046-K002", "S046-K003"]
+      },
+      {
+        id: 65,
+        question: "Ποια αντιπαράθεση προστακυκλίνης και θρομβοξάνης είναι ορθή;",
+        type: "comparison", difficulty: "hard", section: "Οδός COX",
+        options: [
+          { id: "q65a", text: "PGI2 από ενδοθήλιο: αγγειοδιαστολή/αναστολή συσσώρευσης· TXA2 από αιμοπετάλια: αγγειοσύσπαση/συσσώρευση" },
+          { id: "q65b", text: "PGI2 από αιμοπετάλια: αγγειοσύσπαση· TXA2 από ενδοθήλιο: αναστολή συσσώρευσης" },
+          { id: "q65c", text: "PGI2 και TXA2 παράγονται μόνο από ουδετερόφιλα και έχουν ταυτόσημες δράσεις" },
+          { id: "q65d", text: "PGI2 σχηματίζει MAC, ενώ TXA2 διασπά τη βασική μεμβράνη" }
+        ],
+        correctId: "q65a",
+        rationale: {
+          correct: "Η προστακυκλίνη PGI2 παράγεται στο ενδοθήλιο, προκαλεί αγγειοδιαστολή και αναστέλλει τη συσσώρευση αιμοπεταλίων. Η TXA2 παράγεται στα αιμοπετάλια, ευνοεί τη συσσώρευση και προκαλεί αγγειοσύσπαση.",
+          wrong: {
+            q65b: "Η επιλογή αντιστρέφει τόσο την κυτταρική προέλευση όσο και τις λειτουργίες των δύο εικοσανοειδών.",
+            q65c: "Οι πηγές και οι δράσεις τους διαφέρουν ουσιωδώς και δεν περιορίζονται στα ουδετερόφιλα.",
+            q65d: "Το MAC είναι δράση του συμπληρώματος και η βασική μεμβράνη διασπάται από πρωτεάσες."
+          },
+          takeaway: "PGI2: endothelium, vasodilation, anti-platelet· TXA2: platelet, vasoconstriction, aggregation.",
+          source: "Διαφάνεια PDF 46: κλάδος κυκλοξυγενάσης."
+        },
+        coverage: ["S046-K004", "S046-K005"]
+      },
+      {
+        id: 66,
+        question: "Ποιο προφίλ αποδίδεται στις PGD2/PGE2 του κλάδου κυκλοξυγενάσης;",
+        type: "mechanism", difficulty: "hard", section: "Οδός COX",
+        options: [
+          { id: "q66a", text: "Αποκλειστικά αγγειοσύσπαση και ενεργοποίηση αιμοπεταλίων" },
+          { id: "q66b", text: "Σχηματισμός MAC και λύση μικροβιακών μεμβρανών" },
+          { id: "q66c", text: "Αγγειοδιαστολή, αυξημένη διαπερατότητα και χημειοτακτική δράση στα ουδετερόφιλα" },
+          { id: "q66d", text: "Δέσμευση σιδήρου και αναστολή μικροβιακής ανάπτυξης" }
+        ],
+        correctId: "q66c",
+        rationale: {
+          correct: "Οι PGD2/PGE2 που παρουσιάζονται στον κλάδο COX συνδέονται με αγγειοδιαστολή, αυξημένη αγγειακή διαπερατότητα και χημειοτακτική επίδραση στα ουδετερόφιλα.",
+          wrong: {
+            q66a: "Η αγγειοσύσπαση και η αιμοπεταλιακή συσσώρευση χαρακτηρίζουν κυρίως την TXA2.",
+            q66b: "Το MAC είναι τελικό σύμπλεγμα του συμπληρώματος και όχι προσταγλανδίνη.",
+            q66d: "Η δέσμευση σιδήρου είναι δράση της λακτοφερίνης."
+          },
+          takeaway: "PGD2/PGE2: αγγειοδιαστολή + διαπερατότητα + προσέλκυση ουδετεροφίλων.",
+          source: "Διαφάνεια PDF 46: PGD2 και PGE2."
+        },
+        coverage: ["S046-K006"]
+      },
+      {
+        id: 67,
+        question: "Ποια διάκριση μεταξύ LTB4 και LTC4/LTD4/LTE4 είναι ορθότερη;",
+        type: "comparison", difficulty: "very-hard", section: "Οδός λιποξυγενάσης",
+        options: [
+          { id: "q67a", text: "LTB4 προκαλεί κυρίως βρογχόσπασμο, ενώ LTC4-D4-E4 μόνο αναστολή ουδετεροφίλων" },
+          { id: "q67b", text: "LTB4 προάγει προσκόλληση/χημειοταξία ουδετεροφίλων, ενώ LTC4-D4-E4 βρογχόσπασμο και διαπερατότητα" },
+          { id: "q67c", text: "LTB4 και LTC4-D4-E4 είναι προϊόντα COX με αποκλειστικά αντιαιμοπεταλιακή δράση" },
+          { id: "q67d", text: "LTB4 σχηματίζει MAC, ενώ LTC4-D4-E4 διασπούν κολλαγόνο" }
+        ],
+        correctId: "q67b",
+        rationale: {
+          correct: "Το LTB4 συνδέεται με ουδετεροφιλική προσκόλληση και χημειοταξία. Τα κυστεϊνυλικά λευκοτριένια LTC4, LTD4 και LTE4 προκαλούν βρογχόσπασμο και αυξάνουν την αγγειακή διαπερατότητα.",
+          wrong: {
+            q67a: "Η επιλογή αντιστρέφει τους βασικούς ρόλους των δύο κλάδων λευκοτριενίων.",
+            q67c: "Τα λευκοτριένια είναι προϊόντα της λιποξυγενάσης και όχι του κλάδου COX.",
+            q67d: "Το MAC και οι κολλαγενάσες ανήκουν σε διαφορετικούς μηχανισμούς και όχι στις δράσεις αυτών των λευκοτριενίων."
+          },
+          takeaway: "LTB4: neutrophil recruitment· LTC4/D4/E4: bronchospasm + permeability.",
+          source: "Διαφάνεια PDF 46: λευκοτριένια."
+        },
+        coverage: ["S046-K007", "S046-K008"]
+      },
+      {
+        id: 68,
+        question: "Ποιο προϊόν του κλάδου λιποξυγενάσης συνδέεται περισσότερο με ενεργό περιορισμό/λύση της φλεγμονής;",
+        type: "molecular", difficulty: "hard", section: "Λιποξίνες",
+        options: [
+          { id: "q68a", text: "Θρομβοξάνη A2" },
+          { id: "q68b", text: "Προστακυκλίνη I2" },
+          { id: "q68c", text: "Λευκοτριένιο B4" },
+          { id: "q68d", text: "Λιποξίνες A4 και B4" }
+        ],
+        correctId: "q68d",
+        rationale: {
+          correct: "Οι λιποξίνες A4 και B4 παρουσιάζονται ως ενεργές λιποξίνες στον κλάδο λιποξυγενάσης και συνδέονται με την ενεργό επίλυση της φλεγμονώδους αντίδρασης.",
+          wrong: {
+            q68a: "Η TXA2 ανήκει στον κλάδο COX και ευνοεί αγγειοσύσπαση και συσσώρευση αιμοπεταλίων.",
+            q68b: "Η PGI2 είναι προϊόν COX με αγγειοδιασταλτική και αντιαιμοπεταλιακή δράση, όχι λιποξίνη.",
+            q68c: "Το LTB4 προάγει ουδετεροφιλική προσκόλληση και χημειοταξία."
+          },
+          takeaway: "Οι λιποξίνες είναι προϊόντα του αραχιδονικού με προ-επιλυτική δράση.",
+          source: "Διαφάνεια PDF 46: λιποξίνες στον κλάδο λιποξυγενάσης."
+        },
+        coverage: ["S046-K009"]
+      },
+      {
+        id: 69,
+        question: "Ποιος συνδυασμός μηχανισμών εξηγεί την ευρεία αντιφλεγμονώδη δράση της κορτιζόνης;",
+        type: "mechanism", difficulty: "very-hard", section: "Φαρμακευτική αναστολή",
+        options: [
+          { id: "q69a", text: "Σταθεροποίηση μεμβρανών, αναστολή COX2/PLA2/IL-1/TNF/iNOS και αναστολή NF-κB" },
+          { id: "q69b", text: "Ενεργοποίηση COX2, αύξηση PLA2 και ενίσχυση NF-κB" },
+          { id: "q69c", text: "Αποκλειστική αναστολή υποδοχέων λευκοτριενίων χωρίς επίδραση στη μεταγραφή" },
+          { id: "q69d", text: "Αποκλειστική ενεργοποίηση ελαστάσης και καταστροφή ελαστικού ιστού" }
+        ],
+        correctId: "q69a",
+        rationale: {
+          correct: "Η κορτιζόνη σταθεροποιεί κυτταρικές μεμβράνες, αναστέλλει τη μεταγραφή COX2, φωσφολιπάσης A2, IL-1, TNF και iNOS και καταστέλλει τη λειτουργία του NF-κB. Γι' αυτό επηρεάζει τόσο βλαβερές όσο και ωφέλιμες δράσεις εικοσανοειδών.",
+          wrong: {
+            q69b: "Η επιλογή αντιστρέφει τη δράση της κορτιζόνης, η οποία αναστέλλει τις συγκεκριμένες οδούς.",
+            q69c: "Οι ανταγωνιστές υποδοχέων λευκοτριενίων είναι διαφορετική φαρμακευτική κατηγορία και η κορτιζόνη έχει ευρείες μεταγραφικές δράσεις.",
+            q69d: "Η κορτιζόνη δεν δρα με ενεργοποίηση ελαστάσης· η ανεξέλεγκτη ελαστάση σχετίζεται με έλλειψη A1AT."
+          },
+          takeaway: "Κορτιζόνη = upstream και μεταγραφική αναστολή πολλών φλεγμονωδών οδών.",
+          source: "Διαφάνεια PDF 47: κορτιζόνη και αραχιδονικό οξύ."
+        },
+        coverage: ["S047-K001", "S047-K002", "S047-K003"]
+      },
+      {
+        id: 70,
+        question: "Ποια χρήση κορτιζόνης είναι συμβατή με τον ειδικό περιορισμό που αναφέρεται για την οξεία φλεγμονή;",
+        type: "clinical", difficulty: "hard", section: "Κορτικοστεροειδή",
+        options: [
+          { id: "q70a", text: "Χορήγηση σε κάθε οξεία βακτηριακή φλεγμονή ως υποχρεωτική πρώτη επιλογή" },
+          { id: "q70b", text: "Χορήγηση σε κάθε μικρό τραύμα για πλήρη αναστολή της επούλωσης" },
+          { id: "q70c", text: "Αποφυγή στην κοινή οξεία φλεγμονή, με εξαίρεση καταστάσεις υπερευαισθησίας" },
+          { id: "q70d", text: "Χρήση αποκλειστικά για ενεργοποίηση της έμφυτης ανοσίας" }
+        ],
+        correctId: "q70c",
+        rationale: {
+          correct: "Το υλικό αναφέρει ότι η κορτιζόνη δεν χρησιμοποιείται γενικά στην οξεία φλεγμονή, με εξαίρεση καταστάσεις υπερευαισθησίας. Η ευρεία της δράση μπορεί να καταστείλει και ωφέλιμες συνιστώσες της αντίδρασης.",
+          wrong: {
+            q70a: "Δεν παρουσιάζεται ως υποχρεωτική πρώτη επιλογή σε κάθε οξεία βακτηριακή φλεγμονή.",
+            q70b: "Η σκόπιμη πλήρης αναστολή επούλωσης δεν αποτελεί ένδειξη που αναφέρεται.",
+            q70d: "Η κορτιζόνη καταστέλλει φλεγμονώδεις οδούς και δεν χορηγείται για ενεργοποίηση της έμφυτης ανοσίας."
+          },
+          takeaway: "Στην οξεία φλεγμονή, κορτιζόνη κυρίως όταν το πρόβλημα είναι υπερευαισθησία.",
+          source: "Διαφάνεια PDF 47: περιορισμός χρήσης κορτιζόνης."
+        },
+        coverage: ["S047-K004"]
+      },
+      {
+        id: 71,
+        question: "Ποια αντιστοίχιση μη εκλεκτικών αναστολέων COX1/2 και κύριας ανεπιθύμητης ενέργειας είναι ορθή;",
+        type: "clinical", difficulty: "hard", section: "Αναστολείς COX",
+        options: [
+          { id: "q71a", text: "Montelukast και zafirlukast — κίρρωση από συσσώρευση A1AT" },
+          { id: "q71b", text: "Ασπιρίνη, παρακεταμόλη, ινδομεθακίνη ή πιροξικάμη — γαστρική διάβρωση/πεπτικό έλκος" },
+          { id: "q71c", text: "Celecoxib και etoricoxib — αποκλειστικά ξηρός βήχας χωρίς κνησμό" },
+          { id: "q71d", text: "Zileuton — υποχρεωτική αιμορραγία λόγω αναστολής A1AT" }
+        ],
+        correctId: "q71b",
+        rationale: {
+          correct: "Η ασπιρίνη, παρακεταμόλη, ινδομεθακίνη και πιροξικάμη αναφέρονται ως αναστολείς COX1/2. Κύριος κίνδυνος είναι η γαστρική διάβρωση και το πεπτικό έλκος.",
+          wrong: {
+            q71a: "Montelukast και zafirlukast είναι ανταγωνιστές υποδοχέων λευκοτριενίων και δεν συνδέονται με συσσώρευση A1AT.",
+            q71c: "Celecoxib και etoricoxib είναι εκλεκτικοί COX2 αναστολείς που συνδέονται με καρδιαγγειακά επεισόδια.",
+            q71d: "Το zileuton αναστέλλει 5-λιποξυγενάση και συνδέεται με ηπατοτοξικότητα."
+          },
+          takeaway: "Μη εκλεκτική COX αναστολή: αποτελεσματική, αλλά με γαστρεντερικό κόστος.",
+          source: "Διαφάνεια PDF 47: αναστολείς COX1/2."
+        },
+        coverage: ["S047-K005", "S047-K006"]
+      },
+      {
+        id: 72,
+        question: "Ασθενής λαμβάνει εκλεκτικό αναστολέα COX2, όπως celecoxib ή etoricoxib. Ποιος κίνδυνος συνδέεται ιδιαίτερα με αυτή την κατηγορία;",
+        type: "clinical", difficulty: "hard", section: "Εκλεκτικοί COX2",
+        options: [
+          { id: "q72a", text: "Αποκλειστικά παρασιτικές λοιμώξεις λόγω αναστολής MBP" },
+          { id: "q72b", text: "Υποχρεωτική ουρική αρθρίτιδα λόγω ρήξης λυσοσωμάτων" },
+          { id: "q72c", text: "Μόνιμη λεμφαδενίτιδα λόγω αύξησης λεμφικής ροής" },
+          { id: "q72d", text: "Καρδιαγγειακά επεισόδια όπως αγγειακό εγκεφαλικό και έμφραγμα μυοκαρδίου" }
+        ],
+        correctId: "q72d",
+        rationale: {
+          correct: "Οι εκλεκτικοί αναστολείς COX2, όπως celecoxib, valdecoxib, nimesulide, rofecoxib και etoricoxib, συνδέονται στο υλικό με καρδιαγγειακά επεισόδια, συμπεριλαμβανομένων ΑΕΕ και εμφράγματος μυοκαρδίου.",
+          wrong: {
+            q72a: "Η MBP είναι ηωσινοφιλική πρωτεΐνη κατά παρασίτων και δεν αποτελεί τον συγκεκριμένο στόχο COX2 αναστολέων.",
+            q72b: "Η ουρική αρθρίτιδα συνδέεται με κρυστάλλους ουρικού άλατος και φλεγμονόσωμα, όχι ως υποχρεωτική συνέπεια COX2 αναστολής.",
+            q72c: "Η αντιδραστική λεμφαδενίτιδα δεν αναφέρεται ως ο κύριος κίνδυνος αυτών των φαρμάκων."
+          },
+          takeaway: "Selective COX2 inhibition: προσοχή στον καρδιαγγειακό κίνδυνο.",
+          source: "Διαφάνεια PDF 47: εκλεκτικοί αναστολείς COX2."
+        },
+        coverage: ["S047-K007", "S047-K008"]
+      },
+      {
+        id: 73,
+        question: "Ποια είναι η πιθανή συνέπεια παρατεταμένης χρήσης αναστολέων COX για την πορεία μιας οξείας φλεγμονής;",
+        type: "mechanism", difficulty: "hard", section: "Λύση και αποκατάσταση",
+        options: [
+          { id: "q73a", text: "Αναστολή της λύσης της φλεγμονής και της αποκατάστασης των ιστών" },
+          { id: "q73b", text: "Υποχρεωτική επιτάχυνση κάθε μηχανισμού αναγέννησης" },
+          { id: "q73c", text: "Μόνιμη ενεργοποίηση A1AT και πλήρης προστασία ελαστικού ιστού" },
+          { id: "q73d", text: "Μετατροπή όλων των M1 μακροφάγων σε ερυθρά αιμοσφαίρια" }
+        ],
+        correctId: "q73a",
+        rationale: {
+          correct: "Η παρατεταμένη αναστολή COX μπορεί να παρεμποδίσει όχι μόνο προφλεγμονώδεις αλλά και ωφέλιμες/προ-επιλυτικές δράσεις εικοσανοειδών, αναστέλλοντας τη λύση της οξείας φλεγμονής και την αποκατάσταση των ιστών.",
+          wrong: {
+            q73b: "Το υλικό περιγράφει αναστολή και όχι υποχρεωτική επιτάχυνση της αποκατάστασης.",
+            q73c: "Η A1AT είναι αντιπρωτεάση και δεν ενεργοποιείται μόνιμα από αναστολείς COX.",
+            q73d: "Τα μακροφάγα δεν μετατρέπονται σε ερυθρά και ο μηχανισμός δεν αφορά τέτοια κυτταρική αλλαγή."
+          },
+          takeaway: "Η μακρά COX αναστολή μπορεί να καθυστερεί resolution και tissue repair.",
+          source: "Διαφάνεια PDF 47: παρατεταμένη χρήση αναστολέων COX."
+        },
+        coverage: ["S047-K009"]
+      },
+      {
+        id: 74,
+        question: "Ποια αντιστοίχιση φαρμάκου/κατηγορίας και χαρακτηριστικού είναι ορθή για την αναστολή λευκοτριενίων;",
+        type: "comparison", difficulty: "very-hard", section: "Αναστολή λευκοτριενίων",
+        options: [
+          { id: "q74a", text: "Zileuton — ανταγωνιστής υποδοχέα λευκοτριενίων χωρίς ηπατική τοξικότητα" },
+          { id: "q74b", text: "Montelukast — αναστολέας 5-λιποξυγενάσης με κύρια δράση στο ήπαρ" },
+          { id: "q74c", text: "Zileuton — αναστολέας 5-λιποξυγενάσης με ηπατοτοξικότητα· montelukast — ανταγωνιστής υποδοχέα" },
+          { id: "q74d", text: "Zafirlukast — εκλεκτικός αναστολέας COX2 με κύριο καρδιαγγειακό κίνδυνο" }
+        ],
+        correctId: "q74c",
+        rationale: {
+          correct: "Το zileuton αναστέλλει την 5-λιποξυγενάση και συνδέεται με ηπατοτοξικότητα. Zafirlukast και montelukast είναι ανταγωνιστές υποδοχέων λευκοτριενίων, λιγότερο αποτελεσματικοί από εισπνεόμενα κορτικοστεροειδή αλλά μπορούν να ενισχύσουν τη δράση τους.",
+          wrong: {
+            q74a: "Το zileuton δρα στο ένζυμο 5-λιποξυγενάση και η ηπατοτοξικότητα αναφέρεται ρητά.",
+            q74b: "Το montelukast είναι ανταγωνιστής υποδοχέα λευκοτριενίων και όχι αναστολέας 5-λιποξυγενάσης.",
+            q74d: "Το zafirlukast δεν είναι COX2 αναστολέας αλλά ανταγωνιστής υποδοχέα λευκοτριενίων."
+          },
+          takeaway: "Zileuton: 5-LOX/ήπαρ· montelukast-zafirlukast: υποδοχείς λευκοτριενίων.",
+          source: "Διαφάνεια PDF 47: φαρμακευτική αναστολή λευκοτριενίων."
+        },
+        coverage: ["S047-K010", "S047-K011", "S047-K012"]
+      },
+      {
+        id: 75,
+        question: "Ποιος είναι ο βασικός ρόλος των αντιπρωτεασών στην οξεία φλεγμονή;",
+        type: "mechanism", difficulty: "hard", section: "Αντιπρωτεάσες",
+        options: [
+          { id: "q75a", text: "Ενεργοποιούν λυσοσωματικά ένζυμα για μέγιστη ιστική καταστροφή" },
+          { id: "q75b", text: "Εξουδετερώνουν λυσοσωματικά ένζυμα και περιορίζουν την έκταση της ιστικής βλάβης" },
+          { id: "q75c", text: "Παράγονται μόνο από ουδετερόφιλα και σχηματίζουν NETs" },
+          { id: "q75d", text: "Μετατρέπουν τα μακροφάγα M2 σε αιμοπετάλια" }
+        ],
+        correctId: "q75b",
+        rationale: {
+          correct: "Οι αντιπρωτεάσες παράγονται κυρίως στο ήπαρ, κυκλοφορούν στον ορό και στα υγρά των ιστών και εξουδετερώνουν λυσοσωματικά ένζυμα. Έτσι ρυθμίζουν την έκταση της ιστικής καταστροφής.",
+          wrong: {
+            q75a: "Η λειτουργία τους είναι ανασταλτική και προστατευτική, όχι ενεργοποίηση της πρωτεολυτικής βλάβης.",
+            q75c: "Παράγονται κυρίως στο ήπαρ και δεν αποτελούν δομικά συστατικά των NETs.",
+            q75d: "Δεν προκαλούν μετατροπή μακροφάγων σε αιμοπετάλια."
+          },
+          takeaway: "Αντιπρωτεάσες = φρένο στα λυσοσωματικά ένζυμα και στην ιστική καταστροφή.",
+          source: "Διαφάνεια PDF 48: αντιπρωτεάσες."
+        },
+        coverage: ["S048-K001", "S048-K002", "S048-K003"]
+      },
+      {
+        id: 76,
+        question: "Ποια γονοτυπική-φαινοτυπική σχέση στην έλλειψη α1-αντιθρυψίνης είναι ορθότερη;",
+        type: "molecular", difficulty: "very-hard", section: "Έλλειψη A1AT",
+        options: [
+          { id: "q76a", text: "Μία μετάλλαξη προκαλεί πάντοτε >75% μείωση και βαριά νόσο σε όλους" },
+          { id: "q76b", text: "Ομοζυγωτία δεν επηρεάζει τα επίπεδα A1AT ούτε τον πνεύμονα" },
+          { id: "q76c", text: "Το νόσημα είναι αποκλειστικά επίκτητο και δεν σχετίζεται με SERPINA1" },
+          { id: "q76d", text: "Ετερόζυγη μετάλλαξη προκαλεί ηπιότερη μείωση/κίνδυνο, ενώ ομοζυγωτία ή σύνθετη ετεροζυγωτία μπορεί να μειώσει >75% την A1AT" }
+        ],
+        correctId: "q76d",
+        rationale: {
+          correct: "Η έλλειψη A1AT είναι κληρονομικό νόσημα του SERPINA1. Μετάλλαξη στο ένα αλλήλιο προκαλεί ηπιότερη μείωση με αυξημένο κίνδυνο, ενώ ομοζυγώτες ή σύνθετοι ετεροζυγώτες μπορεί να έχουν πάνω από 75% μείωση και πνευμονική/ηπατική νόσο.",
+          wrong: {
+            q76a: "Η ετερόζυγη κατάσταση περιγράφεται ως ηπιότερη και δεν συνεπάγεται υποχρεωτικά τη βαριά μείωση.",
+            q76b: "Οι σοβαρές γονοτυπικές καταστάσεις συνδέονται με μεγάλη μείωση A1AT και εμφύσημα/κίρρωση.",
+            q76c: "Το νόσημα είναι κληρονομικό και συνδέεται ρητά με το γονίδιο SERPINA1."
+          },
+          takeaway: "Gene dosage matters: ένα παθολογικό αλλήλιο = ηπιότερος κίνδυνος, δύο = σοβαρή έλλειψη.",
+          source: "Διαφάνεια PDF 48: γονότυπος και επίπεδα A1AT."
+        },
+        coverage: ["S048-K004", "S048-K005", "S048-K006"]
+      },
+      {
+        id: 77,
+        question: "Ποιος συνδυασμός μηχανισμού και οργάνων-στόχων χαρακτηρίζει τη σοβαρή έλλειψη α1-αντιθρυψίνης;",
+        type: "clinical", difficulty: "very-hard", section: "Έλλειψη A1AT",
+        options: [
+          { id: "q77a", text: "Μη αντισταθμιζόμενη ελαστάση → καταστροφή ελαστικού ιστού/εμφύσημα· συσσώρευση A1AT στα ηπατοκύτταρα → ηπατική νόσος" },
+          { id: "q77b", text: "Αναστολή ελαστάσης → πνευμονική ίνωση· απομάκρυνση A1AT από ήπαρ → απουσία ηπατικής νόσου" },
+          { id: "q77c", text: "Υπερπαραγωγή λακτοφερίνης → βρογχόσπασμος· συσσώρευση MBP → νεφρική νόσος" },
+          { id: "q77d", text: "Αναστολή COX2 → ουρική αρθρίτιδα· ενεργοποίηση PECAM → κίρρωση" }
+        ],
+        correctId: "q77a",
+        rationale: {
+          correct: "Η ανεπαρκής A1AT αφήνει την ελαστάση χωρίς αντιστάθμιση, προκαλώντας καταστροφή ελαστικού ιστού και πνευμονικό εμφύσημα. Η παθολογική A1AT μπορεί να αθροίζεται στα ηπατοκύτταρα και να συνδέεται με κίρρωση. Κάπνισμα και αλκοόλ επιβαρύνουν εκδηλώσεις και πρόγνωση.",
+          wrong: {
+            q77b: "Ο μηχανισμός είναι ανεπαρκής, όχι υπερβολική, αναστολή ελαστάσης και η ηπατική νόσος αποτελεί πραγματική εκδήλωση.",
+            q77c: "Λακτοφερίνη και MBP δεν αποτελούν τον παθογενετικό άξονα της A1AT ανεπάρκειας.",
+            q77d: "COX2 και PECAM δεν εξηγούν το πνευμονικό-ηπατικό φαινότυπο της νόσου."
+          },
+          takeaway: "A1AT deficiency: unopposed elastase στον πνεύμονα + ενδοηπατική συσσώρευση πρωτεΐνης.",
+          source: "Διαφάνειες PDF 48-49: παθογένεια και μορφολογία έλλειψης A1AT."
+        },
+        coverage: ["S048-K007", "S049-K001", "S049-K002", "S049-K003"]
+      },
+      {
+        id: 78,
+        question: "Ποιο σύνολο προϋποθέσεων είναι αναγκαίο για επιτυχή αποδρομή της οξείας φλεγμονής;",
+        type: "integrative", difficulty: "very-hard", section: "Resolution",
+        options: [
+          { id: "q78a", text: "Παραμονή του αιτίου, συνέχιση προφλεγμονωδών μεσολαβητών και αναστολή αποκατάστασης" },
+          { id: "q78b", text: "Αποκλειστικά εξαφάνιση οιδήματος χωρίς απομάκρυνση νεκρών κυττάρων ή έλεγχο πρωτεασών" },
+          { id: "q78c", text: "Αντιμετώπιση αιτίου, έλεγχος καταστροφέων, καθαρισμός πεδίου, παύση προφλεγμονωδών σημάτων και έναρξη αποκατάστασης" },
+          { id: "q78d", text: "Μόνιμη παραμονή όλων των φλεγμονωδών κυττάρων και διακοπή επικοινωνίας με ειδική ανοσία" }
+        ],
+        correctId: "q78c",
+        rationale: {
+          correct: "Η αποδρομή απαιτεί καταστροφή ή έλεγχο του αιτίου, αντιστάθμιση πρωτεασών, απομάκρυνση νεκρών κυττάρων/ράκων, διακοπή προφλεγμονωδών μεσολαβητών, παραγωγή αντιφλεγμονωδών σημάτων, επικοινωνία με ειδική ανοσία και έναρξη αναγέννησης/αγγειακής αποκατάστασης.",
+          wrong: {
+            q78a: "Κάθε στοιχείο της επιλογής εμποδίζει αντί να επιτρέπει την αποδρομή.",
+            q78b: "Η λύση είναι πολυπαραγοντική και δεν εξαντλείται στην υποχώρηση του οιδήματος.",
+            q78d: "Η απομάκρυνση φλεγμονωδών κυττάρων και η επικοινωνία με την ειδική ανοσία αποτελούν μέρος της επιτυχούς έκβασης."
+          },
+          takeaway: "Resolution = αίτιο υπό έλεγχο + καθαρισμός + αντιφλεγμονώδη σήματα + tissue repair.",
+          source: "Διαφάνεια PDF 51: προϋποθέσεις αποδρομής."
+        },
+        coverage: ["S051-K001", "S051-K002", "S051-K003", "S051-K004", "S051-K005"]
+      },
+      {
+        id: 79,
+        question: "Ποια διάκριση μεταξύ μακροφάγων M1 και M2 είναι ορθότερη;",
+        type: "comparison", difficulty: "hard", section: "Πλαστικότητα μακροφάγων",
+        options: [
+          { id: "q79a", text: "M1: καθαρισμός/αντιφλεγμονώδεις κυτοκίνες· M2: αποκλειστικά ιστική καταστροφή" },
+          { id: "q79b", text: "M1: φαγοκυττάρωση/καταστροφή/προφλεγμονώδεις κυτοκίνες· M2: καθαρισμός/αντιφλεγμονώδεις κυτοκίνες/αντιγονοπαρουσίαση" },
+          { id: "q79c", text: "M1 και M2 είναι απολύτως σταθεροί τύποι χωρίς ενδιάμεσο φάσμα" },
+          { id: "q79d", text: "M1 και M2 είναι υποτύποι αιμοπεταλίων και όχι μακροφάγων" }
+        ],
+        correctId: "q79b",
+        rationale: {
+          correct: "Τα M1 είναι προφλεγμονώδη, με φαγοκυττάρωση, ιστική καταστροφή και προφλεγμονώδεις κυτοκίνες. Τα M2 προάγουν καθαρισμό πεδίου, αντιφλεγμονώδεις κυτοκίνες και αντιγονοπαρουσίαση. Η διαφοροποίηση αποτελεί φάσμα με ενδιάμεσους τύπους.",
+          wrong: {
+            q79a: "Η επιλογή αντιστρέφει τα λειτουργικά προφίλ M1 και M2.",
+            q79c: "Η διαφάνεια τονίζει την πλαστικότητα και το φάσμα πολλών ενδιάμεσων τύπων.",
+            q79d: "Οι όροι M1 και M2 αφορούν λειτουργικές καταστάσεις μακροφάγων."
+          },
+          takeaway: "M1 ενισχύει φλεγμονή· M2 καθαρίζει και προάγει επίλυση/επικοινωνία.",
+          source: "Διαφάνεια PDF 52: πλαστικότητα και τύποι μακροφάγων."
+        },
+        coverage: ["S052-K001", "S052-K002", "S052-K003"]
+      },
+      {
+        id: 80,
+        question: "Ποια περιγραφή αποδίδει πληρέστερα την αντιγονοπαρουσίαση στο πλαίσιο της έκβασης της φλεγμονής;",
+        type: "integrative", difficulty: "very-hard", section: "Αντιγονοπαρουσίαση",
+        options: [
+          { id: "q80a", text: "Είναι αποκλειστικά μηχανισμός πήξης χωρίς σχέση με λεμφοκύτταρα ή μακροφάγα" },
+          { id: "q80b", text: "Πραγματοποιείται μόνο από ουδετερόφιλα και καταργεί κάθε επίκτητη ανοσία" },
+          { id: "q80c", text: "Είναι άσχετη με την αποκατάσταση και η απουσία της προστατεύει από νεοπλάσματα" },
+          { id: "q80d", text: "Δενδριτικά και M2 μακροφάγα παρουσιάζουν αντιγόνο σε T4/MHC II, γεφυρώνοντας έμφυτη και επίκτητη ανοσία" }
+        ],
+        correctId: "q80d",
+        rationale: {
+          correct: "Η αντιγονοπαρουσίαση από δενδριτικά ιστών και M2 μακροφάγα προς T4 λεμφοκύτταρα μέσω MHC II αποτελεί γέφυρα έμφυτης και επίκτητης ανοσίας. Η σωστή επικοινωνία ευνοεί άμυνα και αποκατάσταση, η λανθασμένη μπορεί να συνδέεται με αυτοανοσία και η απουσία με κακοήθη νεοπλάσματα.",
+          wrong: {
+            q80a: "Η αντιγονοπαρουσίαση είναι ανοσολογική επικοινωνία και όχι μηχανισμός πήξης.",
+            q80b: "Τα κύρια κύτταρα που αναφέρονται είναι δενδριτικά και M2 μακροφάγα, με ενεργοποίηση επίκτητης ανοσίας.",
+            q80c: "Η σωστή επικοινωνία αυξάνει την πιθανότητα αποκατάστασης, ενώ η απουσία της συνδέεται με νεοπλάσματα."
+          },
+          takeaway: "APC + MHC II + T4 = γέφυρα innate-adaptive που καθορίζει άμυνα και αποκατάσταση.",
+          source: "Διαφάνειες PDF 53-54: αντιγονοπαρουσίαση και αντιγονοαναγνώριση."
+        },
+        coverage: ["S053-K001", "S053-K002", "S053-K003", "S054-K001"]
+      }
+    ];
+
+    const storageKey = `${quizConfig.quizId}:state`;
+    const historyKey = `${quizConfig.quizId}:history`;
+    const bookmarksKey = `${quizConfig.quizId}:bookmarks`;
+    const els = Object.fromEntries([
+      "studyModeBtn","examModeBtn","resumeBtn","newAttemptBtn","quizView","resultsView","progressLabel","modeLabel","timerLabel","progressBar","typePill","difficultyPill","sectionPill","questionText","options","confidence","feedback","bookmarkBtn","prevBtn","submitBtn","nextBtn","navigator","finishBtn","exportBtn","importInput","clearBtn","scoreNumber","scoreMessage","statsGrid","reviewList","toast","modal","modalTitle","modalText","modalCancel","modalConfirm"
+    ].map(id => [id, document.getElementById(id)]));
+
+    let state = null;
+    let timerHandle = null;
+    let modalResolver = null;
+
+    function validateData(data) {
+      const errors = [];
+      const ids = new Set();
+      data.forEach(q => {
+        if (ids.has(q.id)) errors.push(`Διπλό question ID: ${q.id}`);
+        ids.add(q.id);
+        if (!Array.isArray(q.options) || q.options.length !== 4) errors.push(`Q${q.id}: απαιτούνται 4 επιλογές`);
+        const optionIds = new Set(q.options.map(o => o.id));
+        if (optionIds.size !== 4) errors.push(`Q${q.id}: διπλό option ID`);
+        if (!optionIds.has(q.correctId)) errors.push(`Q${q.id}: μη έγκυρο correctId`);
+        const wrongIds = Object.keys(q.rationale?.wrong || {});
+        if (wrongIds.length !== 3 || wrongIds.some(id => !optionIds.has(id) || id === q.correctId)) errors.push(`Q${q.id}: μη έγκυρα wrong rationales`);
+        ["question","type","difficulty","section"].forEach(k => { if (!q[k]) errors.push(`Q${q.id}: λείπει ${k}`); });
+      });
+      if (errors.length) throw new Error(errors.join("\n"));
+    }
+
+    function shuffle(array) {
+      const a = [...array];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function safeLoad(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+      catch { return fallback; }
+    }
+
+    function safeSave(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+      catch { showToast("Η μόνιμη αποθήκευση δεν είναι διαθέσιμη."); return false; }
+    }
+
+    function createAttempt(mode = "study", subset = null, randomQuestions = false) {
+      const baseIds = subset?.length ? [...new Set(subset)] : mcqData.map(q => q.id);
+      const questionOrder = randomQuestions ? shuffle(baseIds) : baseIds;
+      const optionOrder = {};
+      questionOrder.forEach(id => {
+        const q = getQuestion(id);
+        optionOrder[id] = shuffle(q.options.map(o => o.id));
+      });
+      return {
+        version: quizConfig.dataVersion,
+        mode,
+        questionOrder,
+        optionOrder,
+        currentIndex: 0,
+        selections: {},
+        locked: {},
+        confidence: {},
+        bookmarks: safeLoad(bookmarksKey, []),
+        startedAt: Date.now(),
+        elapsedBeforeSave: 0,
+        completed: false,
+        sentCompletion: false
+      };
+    }
+
+    function getQuestion(id) { return mcqData.find(q => q.id === Number(id)); }
+    function currentId() { return state.questionOrder[state.currentIndex]; }
+    function currentQuestion() { return getQuestion(currentId()); }
+    function optionById(q, id) { return q.options.find(o => o.id === id); }
+
+    function loadExisting() {
+      const saved = safeLoad(storageKey, null);
+      if (!saved || saved.completed || !Array.isArray(saved.questionOrder)) return null;
+      const validIds = new Set(mcqData.map(q => q.id));
+      saved.questionOrder = saved.questionOrder.filter(id => validIds.has(Number(id)));
+      if (!saved.questionOrder.length) return null;
+      const existingIds = new Set(saved.questionOrder.map(Number));
+      const newIds = mcqData.map(q => q.id).filter(id => !existingIds.has(id));
+      saved.questionOrder.push(...newIds);
+      saved.version = quizConfig.dataVersion;
+      saved.questionOrder.forEach(id => {
+        if (!Array.isArray(saved.optionOrder?.[id]) || saved.optionOrder[id].length !== 4) {
+          saved.optionOrder[id] = shuffle(getQuestion(id).options.map(o => o.id));
+        }
+      });
+      return saved;
+    }
+
+    function saveState() {
+      if (!state) return;
+      safeSave(bookmarksKey, state.bookmarks);
+      safeSave(storageKey, state);
+    }
+
+    function setModeButtons() {
+      const study = state?.mode !== "exam";
+      els.studyModeBtn.classList.toggle("active", study);
+      els.examModeBtn.classList.toggle("active", !study);
+      els.modeLabel.textContent = study ? "Study Mode" : "Exam Mode";
+    }
+
+    function formatType(value) {
+      const map = { sequence:"Αλληλουχία", mechanism:"Μηχανισμός", molecular:"Μοριακή", comparison:"Σύγκριση", clinical:"Κλινικοπαθολογική", negative:"Αρνητική επιλογή", histology:"Ιστολογία", integrative:"Συνδυαστική" };
+      return map[value] || value;
+    }
+
+    function formatDifficulty(value) {
+      const map = { basic:"Βασική", intermediate:"Μέτρια", hard:"Δύσκολη", "very-hard":"Πολύ δύσκολη" };
+      return map[value] || value;
+    }
+
+    function render() {
+      if (!state) return;
+      els.quizView.classList.remove("hidden");
+      els.resultsView.classList.remove("visible");
+      const q = currentQuestion();
+      const qid = q.id;
+      const selected = state.selections[qid];
+      const isLocked = Boolean(state.locked[qid]);
+      const reveal = state.mode === "study" && isLocked;
+      els.progressLabel.textContent = `Ερώτηση ${state.currentIndex + 1} / ${state.questionOrder.length}`;
+      els.progressBar.style.width = `${((state.currentIndex + 1) / state.questionOrder.length) * 100}%`;
+      els.typePill.textContent = formatType(q.type);
+      els.difficultyPill.textContent = formatDifficulty(q.difficulty);
+      els.difficultyPill.className = `pill ${q.difficulty}`;
+      els.sectionPill.textContent = q.section;
+      els.questionText.replaceChildren();
+      if (q.negative) {
+        const parts = q.question.split("ΛΑΝΘΑΣΜΕΝΗ");
+        els.questionText.append(document.createTextNode(parts[0]));
+        const strong = document.createElement("span");
+        strong.className = "negative";
+        strong.textContent = "ΛΑΝΘΑΣΜΕΝΗ";
+        els.questionText.append(strong, document.createTextNode(parts[1] || ""));
+      } else {
+        els.questionText.textContent = q.question;
+      }
+      els.options.replaceChildren();
+      state.optionOrder[qid].forEach((optionId, idx) => {
+        const opt = optionById(q, optionId);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        button.dataset.optionId = optionId;
+        button.disabled = reveal;
+        if (selected === optionId) button.classList.add("selected");
+        if (reveal && optionId === q.correctId) button.classList.add("correct");
+        if (reveal && selected === optionId && optionId !== q.correctId) button.classList.add("wrong");
+        const key = document.createElement("span"); key.className = "option-key"; key.textContent = idx + 1;
+        const txt = document.createElement("span"); txt.textContent = opt.text;
+        const mark = document.createElement("span"); mark.className = "option-mark";
+        if (reveal && optionId === q.correctId) mark.textContent = "✓ Σωστή";
+        else if (reveal && selected === optionId) mark.textContent = "✕ Δική σου";
+        button.append(key, txt, mark);
+        button.addEventListener("click", () => selectOption(optionId));
+        els.options.append(button);
+      });
+      [...els.confidence.querySelectorAll("button")].forEach(btn => btn.classList.toggle("active", state.confidence[qid] === btn.dataset.confidence));
+      els.confidence.style.display = isLocked ? "none" : "flex";
+      els.bookmarkBtn.textContent = state.bookmarks.includes(qid) ? "★ Επισημασμένη" : "☆ Επισήμανση";
+      els.prevBtn.disabled = state.currentIndex === 0;
+      els.nextBtn.disabled = state.currentIndex === state.questionOrder.length - 1;
+      els.submitBtn.textContent = state.mode === "study" && isLocked ? "Απαντήθηκε" : "Υποβολή";
+      els.submitBtn.disabled = state.mode === "study" && isLocked;
+      renderFeedback(q, reveal);
+      renderNavigator();
+      setModeButtons();
+      saveState();
+    }
+
+    function selectOption(optionId) {
+      const qid = currentId();
+      if (state.mode === "study" && state.locked[qid]) return;
+      state.selections[qid] = optionId;
+      if (state.mode === "study") submitCurrent();
+      else render();
+    }
+
+    function submitCurrent() {
+      const qid = currentId();
+      if (!state.selections[qid]) { showToast("Επίλεξε πρώτα μία απάντηση."); return; }
+      if (state.mode === "study") state.locked[qid] = true;
+      render();
+    }
+
+    function renderFeedback(q, visible) {
+      els.feedback.replaceChildren();
+      els.feedback.classList.toggle("visible", visible);
+      if (!visible) return;
+      const correctOpt = optionById(q, q.correctId);
+      const success = block("Σωστή απάντηση", `${correctOpt.text}\n\n${q.rationale.correct}`, "success");
+      const traps = document.createElement("div"); traps.className = "feedback-block traps";
+      const trapTitle = document.createElement("h3"); trapTitle.textContent = "Ανάλυση παγίδων"; traps.append(trapTitle);
+      Object.entries(q.rationale.wrong).forEach(([id, explanation]) => {
+        const item = document.createElement("div"); item.className = "trap-item";
+        const label = document.createElement("span"); label.className = "trap-label"; label.textContent = optionById(q, id).text;
+        const p = document.createElement("p"); p.textContent = explanation;
+        item.append(label, p); traps.append(item);
+      });
+      const takeaway = block("High-Yield Takeaway", q.rationale.takeaway, "takeaway");
+      const source = block("Πηγή", q.rationale.source, "source");
+      source.querySelector("p").className = "source-note";
+      els.feedback.append(success, traps, takeaway, source);
+    }
+
+    function block(title, text, className) {
+      const div = document.createElement("div"); div.className = `feedback-block ${className}`;
+      const h = document.createElement("h3"); h.textContent = title;
+      const p = document.createElement("p"); p.textContent = text;
+      div.append(h, p); return div;
+    }
+
+    function renderNavigator() {
+      els.navigator.replaceChildren();
+      state.questionOrder.forEach((id, idx) => {
+        const q = getQuestion(id);
+        const btn = document.createElement("button"); btn.type = "button"; btn.className = "nav-dot"; btn.textContent = idx + 1;
+        if (idx === state.currentIndex) btn.classList.add("current");
+        if (state.selections[id]) btn.classList.add("answered");
+        if (state.bookmarks.includes(id)) btn.classList.add("bookmarked");
+        if (state.mode === "study" && state.locked[id]) btn.classList.add(state.selections[id] === q.correctId ? "correct" : "wrong");
+        btn.addEventListener("click", () => { state.currentIndex = idx; render(); window.scrollTo({top:0, behavior:"smooth"}); });
+        els.navigator.append(btn);
+      });
+    }
+
+    function move(delta) {
+      const next = Math.min(state.questionOrder.length - 1, Math.max(0, state.currentIndex + delta));
+      if (next !== state.currentIndex) { state.currentIndex = next; render(); window.scrollTo({top:0, behavior:"smooth"}); }
+    }
+
+    function toggleBookmark() {
+      const id = currentId();
+      state.bookmarks = state.bookmarks.includes(id) ? state.bookmarks.filter(x => x !== id) : [...state.bookmarks, id];
+      render();
+    }
+
+    function scoreAttempt() {
+      let correct = 0, wrong = 0, unanswered = 0;
+      state.questionOrder.forEach(id => {
+        const answer = state.selections[id];
+        if (!answer) unanswered++;
+        else if (answer === getQuestion(id).correctId) correct++;
+        else wrong++;
+      });
+      return { total: state.questionOrder.length, correct, wrong, unanswered, percentage: Math.round((correct / state.questionOrder.length) * 100) };
+    }
+
+    async function finishAttempt() {
+      const unanswered = state.questionOrder.filter(id => !state.selections[id]).length;
+      const ok = await confirmDialog("Ολοκλήρωση προσπάθειας", unanswered ? `Υπάρχουν ${unanswered} αναπάντητες ερωτήσεις. Θέλεις να υποβάλεις οριστικά;` : "Θέλεις να υποβάλεις οριστικά την προσπάθεια;");
+      if (!ok) return;
+      state.completed = true;
+      state.completedAt = Date.now();
+      const result = scoreAttempt();
+      const history = safeLoad(historyKey, []);
+      history.push({ date: new Date().toISOString(), mode: state.mode, ...result, durationMs: state.completedAt - state.startedAt });
+      safeSave(historyKey, history.slice(-30));
+      saveState();
+      if (!state.sentCompletion) {
+        window.parent.postMessage({ type:"QUIZ_COMPLETE", score:result.correct, total:result.total, percentage:result.percentage, quizId:quizConfig.quizId }, "*");
+        state.sentCompletion = true;
+        saveState();
+      }
+      showResults();
+    }
+
+    function showResults() {
+      const result = scoreAttempt();
+      els.quizView.classList.add("hidden");
+      els.resultsView.classList.add("visible");
+      els.scoreNumber.textContent = `${result.percentage}%`;
+      els.scoreMessage.textContent = result.percentage >= 80 ? "Ισχυρή επίδοση. Έλεγξε ιδιαίτερα τα λάθη υψηλής βεβαιότητας." : "Χρησιμοποίησε τα φίλτρα επανάληψης για στοχευμένη ενίσχυση.";
+      const flagged = state.questionOrder.filter(id => state.bookmarks.includes(id)).length;
+      els.statsGrid.replaceChildren(
+        stat(result.correct, "Σωστές"), stat(result.wrong, "Λανθασμένες"), stat(result.unanswered, "Αναπάντητες"), stat(flagged, "Επισημασμένες")
+      );
+      renderReview("all");
+      document.querySelectorAll("[data-review]").forEach(btn => {
+        const ids = reviewIds(btn.dataset.review);
+        btn.disabled = ids.length === 0;
+      });
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    function stat(value, label) {
+      const div = document.createElement("div"); div.className = "stat";
+      const strong = document.createElement("strong"); strong.textContent = value;
+      const span = document.createElement("span"); span.textContent = label;
+      div.append(strong, span); return div;
+    }
+
+    function reviewIds(kind) {
+      const all = [...state.questionOrder];
+      if (kind === "random") return shuffle(all);
+      if (kind === "wrong") return all.filter(id => state.selections[id] && state.selections[id] !== getQuestion(id).correctId);
+      if (kind === "unanswered") return all.filter(id => !state.selections[id]);
+      if (kind === "bookmarked") return all.filter(id => state.bookmarks.includes(id));
+      if (kind === "weak") return all.filter(id => !state.selections[id] || state.selections[id] !== getQuestion(id).correctId || (state.selections[id] === getQuestion(id).correctId && state.confidence[id] === "low") || (state.selections[id] !== getQuestion(id).correctId && state.confidence[id] === "high"));
+      return all;
+    }
+
+    function renderReview(kind) {
+      const ids = reviewIds(kind);
+      els.reviewList.replaceChildren();
+      ids.forEach(id => {
+        const q = getQuestion(id);
+        const selected = state.selections[id];
+        const item = document.createElement("article"); item.className = "review-item";
+        const h = document.createElement("h3"); h.textContent = `Q${q.id}. ${q.question}`;
+        const yours = document.createElement("p"); yours.className = "review-answer"; yours.textContent = `Η απάντησή σου: ${selected ? optionById(q, selected).text : "Αναπάντητη"}`;
+        const correct = document.createElement("p"); correct.className = "review-answer"; correct.textContent = `Σωστή απάντηση: ${optionById(q, q.correctId).text}`;
+        const rationale = document.createElement("p"); rationale.textContent = q.rationale.correct;
+        const take = document.createElement("p"); take.className = "source-note"; take.textContent = `High-yield: ${q.rationale.takeaway} · ${q.rationale.source}`;
+        item.append(h, yours, correct, rationale, take); els.reviewList.append(item);
+      });
+    }
+
+    async function changeMode(mode) {
+      if (!state || state.mode === mode) return;
+      const hasProgress = Object.keys(state.selections).length > 0;
+      if (hasProgress) {
+        const ok = await confirmDialog("Αλλαγή λειτουργίας", "Η αλλαγή λειτουργίας ξεκινά νέα προσπάθεια και δεν αποκαλύπτει απαντήσεις της τρέχουσας εξέτασης. Συνέχεια;");
+        if (!ok) return;
+      }
+      state = createAttempt(mode);
+      render();
+    }
+
+    async function newAttempt() {
+      const ok = !state || Object.keys(state.selections).length === 0 || await confirmDialog("Νέα προσπάθεια", "Η τρέχουσα μη ολοκληρωμένη προσπάθεια θα αντικατασταθεί. Συνέχεια;");
+      if (!ok) return;
+      state = createAttempt(state?.mode || "study");
+      render();
+    }
+
+    function exportProgress() {
+      const payload = { quizId:quizConfig.quizId, exportedAt:new Date().toISOString(), state, history:safeLoad(historyKey, []), bookmarks:state.bookmarks };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = `${quizConfig.quizId}-progress.json`; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function importProgress(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const payload = JSON.parse(reader.result);
+          if (payload.quizId !== quizConfig.quizId || !payload.state) throw new Error("Μη συμβατό αρχείο");
+          state = payload.state;
+          safeSave(historyKey, payload.history || []);
+          state.bookmarks = payload.bookmarks || state.bookmarks || [];
+          saveState();
+          state.completed ? showResults() : render();
+          showToast("Η πρόοδος εισήχθη επιτυχώς.");
+        } catch (e) { showToast(`Αποτυχία εισαγωγής: ${e.message}`); }
+      };
+      reader.readAsText(file);
+    }
+
+    async function clearData() {
+      const ok = await confirmDialog("Διαγραφή δεδομένων", "Θα διαγραφούν η τρέχουσα πρόοδος, το ιστορικό και οι επισημάνσεις αυτού του quiz. Η ενέργεια δεν αναιρείται.");
+      if (!ok) return;
+      try { [storageKey, historyKey, bookmarksKey].forEach(k => localStorage.removeItem(k)); } catch {}
+      state = createAttempt("study"); render(); showToast("Τα αποθηκευμένα δεδομένα διαγράφηκαν.");
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message; els.toast.classList.add("show");
+      clearTimeout(showToast.t); showToast.t = setTimeout(() => els.toast.classList.remove("show"), 2600);
+    }
+
+    function confirmDialog(title, text) {
+      els.modalTitle.textContent = title; els.modalText.textContent = text; els.modal.classList.add("open");
+      return new Promise(resolve => { modalResolver = resolve; });
+    }
+
+    function closeModal(value) {
+      els.modal.classList.remove("open");
+      if (modalResolver) modalResolver(value);
+      modalResolver = null;
+    }
+
+    function updateTimer() {
+      if (!state || state.completed) return;
+      const seconds = Math.max(0, Math.floor((Date.now() - state.startedAt) / 1000));
+      const min = String(Math.floor(seconds / 60)).padStart(2,"0");
+      const sec = String(seconds % 60).padStart(2,"0");
+      els.timerLabel.textContent = `${min}:${sec}`;
+    }
+
+    function bindEvents() {
+      els.studyModeBtn.addEventListener("click", () => changeMode("study"));
+      els.examModeBtn.addEventListener("click", () => changeMode("exam"));
+      els.newAttemptBtn.addEventListener("click", newAttempt);
+      els.resumeBtn.addEventListener("click", () => { const saved = loadExisting(); if (saved) { state = saved; els.resumeBtn.hidden = true; render(); } });
+      els.prevBtn.addEventListener("click", () => move(-1));
+      els.nextBtn.addEventListener("click", () => move(1));
+      els.submitBtn.addEventListener("click", submitCurrent);
+      els.bookmarkBtn.addEventListener("click", toggleBookmark);
+      els.finishBtn.addEventListener("click", finishAttempt);
+      els.exportBtn.addEventListener("click", exportProgress);
+      els.importInput.addEventListener("change", e => { if (e.target.files[0]) importProgress(e.target.files[0]); e.target.value = ""; });
+      els.clearBtn.addEventListener("click", clearData);
+      els.modalCancel.addEventListener("click", () => closeModal(false));
+      els.modalConfirm.addEventListener("click", () => closeModal(true));
+      els.confidence.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-confidence]"); if (!btn) return;
+        state.confidence[currentId()] = btn.dataset.confidence; render();
+      });
+      document.querySelectorAll("[data-review]").forEach(btn => btn.addEventListener("click", () => renderReview(btn.dataset.review)));
+      document.addEventListener("keydown", e => {
+        if (els.modal.classList.contains("open") || ["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) return;
+        if (/^[1-4]$/.test(e.key)) {
+          const id = state.optionOrder[currentId()][Number(e.key)-1]; selectOption(id);
+        } else if (e.key === "Enter") {
+          if (state.mode === "study" && state.locked[currentId()]) move(1); else submitCurrent();
+        } else if (e.key === "ArrowLeft") move(-1);
+        else if (e.key === "ArrowRight") move(1);
+        else if (e.key.toLowerCase() === "f") toggleBookmark();
+      });
+    }
+
+    function init() {
+      try { validateData(mcqData); }
+      catch (error) {
+        document.body.replaceChildren();
+        const pre = document.createElement("pre"); pre.style.padding = "30px"; pre.textContent = `Σφάλμα δεδομένων quiz:\n${error.message}`; document.body.append(pre); return;
+      }
+      bindEvents();
+      const saved = loadExisting();
+      if (saved) {
+        state = saved;
+        els.resumeBtn.hidden = true;
+        showToast("Η αποθηκευμένη προσπάθεια συνεχίστηκε.");
+      } else {
+        state = createAttempt("study");
+      }
+      render();
+      updateTimer();
+      timerHandle = setInterval(updateTimer, 1000);
+    }
+
+    init();
+  </script>
+</body>
+</html>
