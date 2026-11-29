@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Αυτοαξιολόγηση — Ενδείξεις & Αντενδείξεις Έμμεσων Αποκαταστάσεων</title>
+  <style>
+    :root {
+      --bg-base: #06070b;
+      --glass-bg: rgba(28, 30, 40, 0.56);
+      --glass-bg-strong: rgba(34, 37, 50, 0.72);
+      --glass-bg-hover: rgba(48, 52, 70, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-border-strong: rgba(255, 255, 255, 0.24);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --text-primary: #f5f5f7;
+      --text-secondary: rgba(235, 235, 245, 0.68);
+      --text-tertiary: rgba(235, 235, 245, 0.44);
+      --ios-blue: #0a84ff;
+      --ios-blue-soft: rgba(10, 132, 255, 0.22);
+      --ios-cyan: #64d2ff;
+      --ios-green: #30d158;
+      --ios-green-soft: rgba(48, 209, 88, 0.2);
+      --ios-red: #ff453a;
+      --ios-red-soft: rgba(255, 69, 58, 0.2);
+      --ios-amber: #ffd60a;
+      --ios-purple: #bf5af2;
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.25);
+      --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-stack);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Liquid Glass Backdrop */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 18% 15%, rgba(10, 132, 255, 0.22), transparent 42%),
+                  radial-gradient(circle at 84% 22%, rgba(191, 90, 242, 0.18), transparent 44%),
+                  radial-gradient(circle at 52% 88%, rgba(100, 210, 255, 0.14), transparent 46%),
+                  #06070b;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.45;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: rgba(10, 132, 255, 0.35);
+      top: -120px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 360px;
+      height: 360px;
+      background: rgba(191, 90, 242, 0.28);
+      bottom: -100px;
+      right: -60px;
+      animation-delay: -6s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 28px) scale(1.08); }
+    }
+
+    /* Glass Surface Utility */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass), var(--glass-highlight);
+    }
+
+    /* App Layout */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 100vh;
+    }
+
+    /* Top Header Bar */
+    .top-bar {
+      border-radius: var(--radius-xl);
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .top-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .stats-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+    }
+
+    .pill.score-pill {
+      background: rgba(48, 209, 88, 0.14);
+      border-color: rgba(48, 209, 88, 0.32);
+      color: #6ce88d;
+    }
+
+    .pill.mode-pill {
+      background: rgba(255, 214, 10, 0.14);
+      border-color: rgba(255, 214, 10, 0.35);
+      color: #ffe359;
+    }
+
+    .mobile-grid-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(10, 132, 255, 0.24);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .mobile-grid-btn:active {
+      transform: scale(0.96);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--ios-blue), var(--ios-cyan));
+      box-shadow: 0 0 12px rgba(10, 132, 255, 0.55);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Main Content + Sidebar Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 18px;
+      align-items: start;
+      flex: 1;
+    }
+
+    /* Question Card */
+    .question-card {
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-table {
+      background: rgba(100, 210, 255, 0.14);
+      border: 1px solid rgba(100, 210, 255, 0.32);
+      color: #8ee0ff;
+    }
+
+    .badge-type {
+      background: rgba(191, 90, 242, 0.16);
+      border: 1px solid rgba(191, 90, 242, 0.34);
+      color: #dfa2ff;
+    }
+
+    .q-counter {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .question-stem {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.48;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      background: var(--ios-green-soft);
+      border-color: rgba(48, 209, 88, 0.65);
+      box-shadow: 0 0 0 1px rgba(48, 209, 88, 0.25);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--ios-green);
+      border-color: var(--ios-green);
+      color: #041c0a;
+    }
+
+    .option-btn.wrong {
+      background: var(--ios-red-soft);
+      border-color: rgba(255, 69, 58, 0.65);
+      box-shadow: 0 0 0 1px rgba(255, 69, 58, 0.25);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--ios-red);
+      border-color: var(--ios-red);
+      color: #fff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.52;
+    }
+
+    /* Rationale Box */
+    .rationale-box {
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      background: rgba(15, 18, 28, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rationale-box.visible {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .rationale-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .verdict {
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .verdict.ok { color: #5de87f; }
+    .verdict.err { color: #ff6961; }
+
+    .ref-tag {
+      font-size: 0.8rem;
+      color: #8ee0ff;
+      background: rgba(100, 210, 255, 0.12);
+      border: 1px solid rgba(100, 210, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .rat-section {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.52;
+    }
+
+    .rat-section strong {
+      color: var(--text-primary);
+    }
+
+    .exclusion-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .exclusion-list li {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .exclusion-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--text-tertiary);
+    }
+
+    /* Footer Navigation Controls */
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease, transform 0.15s ease, opacity 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.36;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(10, 132, 255, 0.9), rgba(64, 156, 255, 0.82));
+      border-color: rgba(130, 195, 255, 0.45);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(10, 132, 255, 0.32);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(25, 145, 255, 0.98), rgba(80, 168, 255, 0.9));
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, rgba(48, 209, 88, 0.88), rgba(36, 175, 72, 0.85));
+      border-color: rgba(120, 240, 150, 0.45);
+      color: #031d0a;
+    }
+
+    .btn-danger-soft {
+      background: rgba(255, 69, 58, 0.18);
+      border-color: rgba(255, 69, 58, 0.42);
+      color: #ff8a84;
+    }
+
+    /* Sidebar Question Grid (Desktop) */
+    .sidebar {
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      position: sticky;
+      top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .close-drawer-btn {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .q-cell {
+      aspect-ratio: 1;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .q-cell:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--text-primary);
+    }
+
+    .q-cell.correct {
+      background: rgba(48, 209, 88, 0.24);
+      border-color: rgba(48, 209, 88, 0.6);
+      color: #74f093;
+    }
+
+    .q-cell.wrong {
+      background: rgba(255, 69, 58, 0.24);
+      border-color: rgba(255, 69, 58, 0.6);
+      color: #ff847d;
+    }
+
+    .q-cell.current {
+      border-color: var(--ios-blue);
+      box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.45);
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .q-cell.current:not(.correct):not(.wrong) {
+      background: rgba(10, 132, 255, 0.28);
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot.unanswered { background: rgba(255, 255, 255, 0.22); }
+    .dot.current { background: var(--ios-blue); }
+    .dot.correct { background: var(--ios-green); }
+    .dot.wrong { background: var(--ios-red); }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-actions .btn {
+      width: 100%;
+      font-size: 0.84rem;
+      padding: 9px 12px;
+    }
+
+    /* Results Screen */
+    .results-screen {
+      display: none;
+      border-radius: var(--radius-xl);
+      padding: 34px 28px;
+      max-width: 780px;
+      margin: 12px auto;
+      width: 100%;
+      flex-direction: column;
+      gap: 24px;
+      text-align: center;
+    }
+
+    .results-screen.active {
+      display: flex;
+    }
+
+    .score-ring {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(10, 132, 255, 0.22), rgba(255, 255, 255, 0.04));
+      border: 2px solid rgba(100, 210, 255, 0.45);
+      box-shadow: 0 0 36px rgba(10, 132, 255, 0.25);
+    }
+
+    .score-pct {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .score-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      text-align: left;
+    }
+
+    .stat-card {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .stat-card-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .stat-card-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .results-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile Drawer Backdrop */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 40;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    /* Responsive Breakpoint */
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-grid-btn {
+        display: inline-flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        top: auto;
+        max-height: 82vh;
+        overflow-y: auto;
+        z-index: 50;
+        background: rgba(22, 24, 34, 0.88);
+        transform: translateY(120%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      }
+
+      .sidebar.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .close-drawer-btn {
+        display: flex;
+      }
+
+      .q-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app-shell {
+        padding: 12px 12px 28px;
+      }
+
+      .question-card {
+        padding: 18px 16px;
+      }
+
+      .question-stem {
+        font-size: 1.03rem;
+      }
+
+      .option-btn {
+        font-size: 0.91rem;
+        padding: 12px 13px;
+      }
+
+      .q-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar glass">
+      <div class="top-bar-row">
+        <div class="brand">
+          <div class="brand-title">Έμμεσες Αποκαταστάσεις — Ενδείξεις &amp; Αντενδείξεις</div>
+          <div class="brand-sub">Πανεπιστημιακή Αυτοαξιολόγηση · Κάλυψη Πινάκων 3.1 – 3.10</div>
+        </div>
+        <div class="stats-cluster">
+          <span id="modePill" class="pill mode-pill" style="display:none;">Λειτουργία Επανάληψης Λαθών</span>
+          <span id="scorePill" class="pill score-pill">Σκορ: 0 / 0</span>
+          <span id="answeredPill" class="pill">Απαντημένες: 0 / 32</span>
+          <button type="button" id="openDrawerBtn" class="mobile-grid-btn" aria-label="Άνοιγμα πίνακα ερωτήσεων">
+            ☰ Ερωτήσεις
+          </button>
+        </div>
+      </div>
+      <div class="progress-track" aria-label="Πρόοδος αυτοαξιολόγησης">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <!-- Main Quiz Workspace -->
+    <main id="quizWorkspace" class="workspace">
+      <section class="question-card glass" aria-live="polite">
+        <div class="meta-row">
+          <div class="badges">
+            <span id="tableBadge" class="badge badge-table">Πίνακας 3.1</span>
+            <span id="typeBadge" class="badge badge-type">Τύπος Α · Εφαρμογή Ενδείξεων</span>
+          </div>
+          <span id="qCounter" class="q-counter">Ερώτηση 1 από 32</span>
+        </div>
+
+        <h1 id="questionStem" class="question-stem"></h1>
+
+        <div id="optionsList" class="options-list" role="radiogroup" aria-label="Επιλογές απάντησης"></div>
+
+        <div id="rationaleBox" class="rationale-box">
+          <div class="rationale-header">
+            <span id="verdictLabel" class="verdict"></span>
+            <span id="refTag" class="ref-tag"></span>
+          </div>
+          <div class="rat-section">
+            <strong>Σωστή επιλογή:</strong> <span id="correctReason"></span>
+          </div>
+          <div class="rat-section">
+            <strong>Αποκλεισμός των υπόλοιπων επιλογών:</strong>
+            <ul id="exclusionList" class="exclusion-list"></ul>
+          </div>
+        </div>
+
+        <div class="nav-controls">
+          <button type="button" id="prevBtn" class="btn">← Προηγούμενη</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="finishBtn" class="btn btn-success" style="display:none;">Αποτελέσματα ✓</button>
+            <button type="button" id="nextBtn" class="btn btn-primary">Επόμενη →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sidebar / Mobile Drawer Question Grid -->
+      <aside id="sidebarDrawer" class="sidebar glass" aria-label="Πίνακας μετάβασης ερωτήσεων">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Πίνακας Ερωτήσεων</span>
+          <button type="button" id="closeDrawerBtn" class="close-drawer-btn" aria-label="Κλείσιμο">✕</button>
+        </div>
+
+        <div id="questionGrid" class="q-grid"></div>
+
+        <div class="legend">
+          <div class="legend-item"><span class="dot unanswered"></span> Αναπάντητη</div>
+          <div class="legend-item"><span class="dot current"></span> Τρέχουσα</div>
+          <div class="legend-item"><span class="dot correct"></span> Σωστή</div>
+          <div class="legend-item"><span class="dot wrong"></span> Λάθος</div>
+        </div>
+
+        <div class="sidebar-actions">
+          <button type="button" id="viewResultsSideBtn" class="btn">Προβολή Αποτελεσμάτων</button>
+          <button type="button" id="resetSideBtn" class="btn btn-danger-soft">Πλήρης Επανεκκίνηση</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Results Screen -->
+    <section id="resultsScreen" class="results-screen glass">
+      <div>
+        <h2 style="font-size:1.55rem; letter-spacing:-0.02em; margin-bottom:6px;">Σύνοψη Αυτοαξιολόγησης</h2>
+        <p id="resultsSubtitle" style="color:var(--text-secondary); font-size:0.95rem;"></p>
+      </div>
+
+      <div class="score-ring">
+        <div id="finalPct" class="score-pct">0%</div>
+        <div id="finalRatio" class="score-sub">0 / 50 σωστές</div>
+      </div>
+
+      <div id="breakdownGrid" class="results-grid"></div>
+
+      <div class="results-actions">
+        <button type="button" id="reviewWrongBtn" class="btn btn-primary">Επανάληψη μόνο των λαθών</button>
+        <button type="button" id="restartAllBtn" class="btn">Πλήρης επανεκκίνηση</button>
+        <button type="button" id="backToQuizBtn" class="btn">Επιστροφή στις ερωτήσεις</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <script>
+    const LETTERS = ["Α", "Β", "Γ", "Δ"];
+
+    const QUESTIONS = [
+      // ==================== ΠΙΝΑΚΑΣ 3.1 ====================
+      {
+        id: 1,
+        table: "Πίνακας 3.1",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Σε ένα ενδοδοντικά θεραπευμένο οπίσθιο δόντι με μέτρια έως εκτεταμένη απώλεια οδοντικής ουσίας και επαρκή διαθέσιμη αδαμαντίνη, επιδιώκεται υψηλή μακροχρόνια επιβίωση με χρήση διπυριτικού λιθίου. Ποια αποκατάσταση αντιστοιχεί άμεσα σε αυτή την ένδειξη;",
+        options: [
+          "Η επιλογή ενδοστεφάνης με συγκολλητικό πρωτόκολλο",
+          "Η τοποθέτηση ενδορριζικού άξονα χωρίς κάλυψη φυμάτων",
+          "Η κατασκευή συντηρητικού ενθέτου με διατήρηση δύο τοιχωμάτων",
+          "Η εφαρμογή ρητινώδους ενθέτου για διαχείριση οδοντικής αποτριβής"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.1 — Ενδοστεφάνες",
+        correctWhy: "Οι ενδοστεφάνες προτείνονται ειδικά για ενδοδοντικά θεραπευμένα δόντια με μέτρια έως εκτεταμένη απώλεια ιστών και καταγράφουν υψηλά ποσοστά επιβίωσης, ιδίως όταν κατασκευάζονται από διπυριτικό λίθιο.",
+        exclusions: [
+          "Επιλογή Β (Άξονας): Ο άξονας υποστηρίζει τη συγκράτηση σε στεφάνες με ελάχιστη υπολειπόμενη δομή, όχι ως αυτόνομη επιλογή.",
+          "Επιλογή Γ (Ένθετα): Τα ένθετα ενδείκνυνται για μικρή έως μέτρια απώλεια όταν διατηρούνται τουλάχιστον δύο περιφερειακά τοιχώματα.",
+          "Επιλογή Δ (Επιλογή υλικού): Τα ρητινώδη ένθετα προορίζονται για περιστατικά αποτριβής ή συντηρητικής προσέγγισης."
+        ]
+      },
+      {
+        id: 2,
+        table: "Πίνακας 3.1",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Σε ένα οπίσθιο δόντι που πρόκειται να δεχθεί συγκολλούμενη αποκατάσταση με κάλυψη φυμάτων, εξετάζεται η προσθήκη ενδορριζικού άξονα. Σύμφωνα με τους περιορισμούς του Πίνακα 3.1, ποια εκτίμηση είναι ορθή;",
+        options: [
+          "Η χρήση άξονα δεν παρέχει όφελος και ενδέχεται να αυξήσει τον κίνδυνο αστοχίας",
+          "Η απουσία άξονα προκαλεί καταστροφική θραύση συγκρίσιμη με εκείνη των ενθέτων",
+          "Η προσθήκη άξονα καθίσταται απαραίτητη όταν τα όρια της παρασκευής είναι υπερουλικά",
+          "Η παρουσία άξονα αντισταθμίζει πλήρως την απουσία αδαμαντίνης στα αυχενικά όρια"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.1 — Άξονας",
+        correctWhy: "Σε οπίσθιες συγκολλούμενες αποκαταστάσεις που περιλαμβάνουν κάλυψη φυμάτων, η τοποθέτηση άξονα δεν προσθέτει κλινικό όφελος και μπορεί να αυξήσει τον κίνδυνο επιπλοκών.",
+        exclusions: [
+          "Επιλογή Β (Ένθετα): Τα καταστροφικά αποτελέσματα αποτυχίας αφορούν τα ένθετα συγκριτικά με επένθετα ή ενδοστεφάνες.",
+          "Επιλογή Γ (Επένθετα): Τα υποουλικά —όχι τα υπερουλικά— όρια είναι εκείνα που δυσχεραίνουν το αποτέλεσμα στα επένθετα.",
+          "Επιλογή Δ (Ενδοστεφάνες): Σε ελάχιστη αδαμαντίνη προκρίνονται συχνά οι παραδοσιακές στεφάνες, όχι η προσθήκη άξονα σε συγκολλώμενη κάλυψη."
+        ]
+      },
+      {
+        id: 3,
+        table: "Πίνακας 3.1",
+        type: "Τύπος Γ · Σύγκριση Παραμέτρων",
+        typeKey: "C",
+        stem: "Ποια από τις παρακάτω αντιστοιχίσεις μεταξύ παραμέτρου του Πίνακα 3.1 και του κλινικού της περιορισμού είναι ακριβής;",
+        options: [
+          "Επένθετα — η έλλειψη επαρκούς αδαμαντίνης και τα υποουλικά όρια δυσχεραίνουν την πρόγνωση",
+          "Ενδοστεφάνες — εμφανίζουν χαμηλότερη αντοχή και πιο καταστροφικές αποτυχίες από τα ένθετα",
+          "Άμεση κάλυψη οδοντίνης — η απόδοσή της παραμένει σταθερή ανεξάρτητα από την ακρίβεια εφαρμογής",
+          "Ferrule Effect — η απουσία του αποκλείει απολύτως κάθε επιτυχή λειτουργία συγκολλούμενης αποκατάστασης"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.1 — Επένθετα, Ενδοστεφάνες, Άμεση κάλυψη οδοντίνης, Ferrule Effect",
+        correctWhy: "Τα επένθετα απαιτούν επαρκή αδαμαντίνη για αξιόπιστη συγκόλληση, ενώ η παρουσία υποουλικών ορίων δυσχεραίνει τα κλινικά τους αποτελέσματα.",
+        exclusions: [
+          "Επιλογή Β (Ένθετα): Η χαμηλότερη αντοχή και οι καταστροφικές αποτυχίες χαρακτηρίζουν τα ένθετα σε σχέση με ενδοστεφάνες ή επένθετα.",
+          "Επιλογή Γ (Άμεση κάλυψη οδοντίνης): Η τεχνική απαιτεί υψηλή ακρίβεια, καθώς η εσφαλμένη εφαρμογή ακυρώνει τα οφέλη της.",
+          "Επιλογή Δ (Ferrule Effect): Νεότερες μελέτες αναφέρουν ότι συγκολλούμενες αποκαταστάσεις χωρίς ferrule μπορούν να λειτουργήσουν καλά υπό προϋποθέσεις."
+        ]
+      },
+      {
+        id: 4,
+        table: "Πίνακας 3.1",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Σε ασθενή με έντονο βρουξισμό σχεδιάζεται κεραμική έμμεση αποκατάσταση σε βαθιά κοιλότητα με περιορισμένο μασητικό χώρο. Ποιος κλινικός παράγοντας αυξάνει άμεσα τον κίνδυνο αστοχίας σε αυτό το σενάριο;",
+        options: [
+          "Το ανεπαρκές μασητικό πάχος του κεραμικού σε συνδυασμό με το υψηλό φορτίο",
+          "Η υιοθέτηση συντηρητικού σχήματος κοιλότητας με υπερουλικά όρια σε αδαμαντίνη",
+          "Η εφαρμογή άμεσης κάλυψης οδοντίνης με αυστηρή τήρηση του πρωτοκόλλου",
+          "Η ύπαρξη περιφερειακού ferrule ύψους 1,5 έως 2,0 χιλιοστών γύρω από το δόντι"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.1 — Πάχος υλικού μασητικά",
+        correctWhy: "Σε περιοχές υψηλού φορτίου απαιτείται επαρκές πάχος κεραμικού· λεπτά κεραμικά ή βαθιές κοιλότητες σε βρουξιστές απαιτούν ιδιαίτερη προσοχή σε υλικό και σχεδιασμό.",
+        exclusions: [
+          "Επιλογή Β (Κοιλότητα): Τα συντηρητικά σχήματα σχετίζονται με μακρόχρονη επιβίωση, ενώ τα επίπεδα όρια στο ουλικό επίπεδο βλάπτουν τη συγκόλληση.",
+          "Επιλογή Γ (Άμεση κάλυψη οδοντίνης): Όταν εφαρμόζεται σωστά, βελτιώνει τη συγκολλητική απόδοση αντί να την υπονομεύει.",
+          "Επιλογή Δ (Ferrule Effect): Το ύψος ferrule 1,5–2,0 mm θεωρείται ευνοϊκός παράγοντας για τη μακροχρόνια επιβίωση."
+        ]
+      },
+      {
+        id: 5,
+        table: "Πίνακας 3.1",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Κατά την αξιολόγηση μιας κοιλότητας σε οπίσθιο δόντι, διαπιστώνεται ότι τα υπολειπόμενα φύματα έχουν λεπτό πάχος και κρίνεται αναγκαία η προστασία τους με ενδιάμεση αντοχή μεταξύ ενθέτου και ενδοστεφάνης. Ποια αποκατάσταση ενδείκνυται;",
+        options: [
+          "Η κατασκευή επενθέτου με κάλυψη των εξασθενημένων φυμάτων",
+          "Η τοποθέτηση ενθέτου με διατήρηση των λεπτών φυμάτων ακάλυπτων",
+          "Η τοποθέτηση παραδοσιακού άξονα για ενίσχυση των λεπτών τοιχωμάτων",
+          "Η κατασκευή ρητινώδους ενθέτου με επίπεδα όρια στο ουλικό επίπεδο"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.1 — Επένθετα & Κοιλότητα",
+        correctWhy: "Τα επένθετα ενδείκνυνται όταν απαιτείται κάλυψη λεπτών φυμάτων και προσφέρουν ενδιάμεση μηχανική αντοχή ανάμεσα στα ένθετα και τις ενδοστεφάνες.",
+        exclusions: [
+          "Επιλογή Β (Ένθετα): Τα ένθετα περιορίζονται σε μικρή-μέτρια απώλεια με τουλάχιστον δύο ανθεκτικά περιφερειακά τοιχώματα.",
+          "Επιλογή Γ (Άξονας): Ο άξονας χρησιμοποιείται για συγκράτηση σε στεφάνες με ελάχιστη δομή, όχι για προστασία λεπτών φυμάτων.",
+          "Επιλογή Δ (Κοιλότητα): Τα επίπεδα όρια σε ουλικό επίπεδο επηρεάζουν αρνητικά τόσο τη συγκόλληση όσο και τη συγκράτηση."
+        ]
+      },
+      {
+        id: 6,
+        table: "Πίνακας 3.1",
+        type: "Τύπος Δ · Αρνητική Διατύπωση («ΕΚΤΟΣ από»)",
+        typeKey: "D",
+        stem: "Αναφορικά με την επιλογή υλικού και τον σχεδιασμό κοιλότητας στον Πίνακα 3.1, ισχύουν ΟΛΑ τα παρακάτω ΕΚΤΟΣ από ένα. Ποιο είναι το λανθασμένο;",
+        options: [
+          "Οι ρητίνες εμφανίζουν διαχρονικά μικρότερη φθορά και ανώτερη αντοχή από τα κεραμικά",
+          "Το διπυριτικό λίθιο και τα κεραμικά-πολυμερή συνδυάζουν αντοχή και αισθητική",
+          "Τα ρητινώδη ένθετα ενδείκνυνται για περιστατικά αποτριβής ή συντηρητικής προσέγγισης",
+          "Τα επίπεδα όρια στο ουλικό επίπεδο μειώνουν τη συγκόλληση και τη συγκράτηση"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.1 — Επιλογή υλικού & Κοιλότητα",
+        correctWhy: "Ο πίνακας αναφέρει το ακριβώς αντίθετο: ορισμένες ρητίνες παρουσιάζουν μεγαλύτερη φθορά και χαμηλότερη αντοχή από τα κεραμικά σε βάθος χρόνου.",
+        exclusions: [
+          "Επιλογή Β (Επιλογή υλικού — σωστή δήλωση): Το διπυριτικό λίθιο και τα κεραμικά-πολυμερή αναφέρονται ρητά για τον συνδυασμό αντοχής και αισθητικής.",
+          "Επιλογή Γ (Επιλογή υλικού — σωστή δήλωση): Τα ρητινώδη ένθετα προτείνονται για περιπτώσεις αποτριβής και συντηρητικής παρέμβασης.",
+          "Επιλογή Δ (Κοιλότητα — σωστή δήλωση): Τα επίπεδα όρια στο ουλικό επίπεδο καταγράφονται ως αντένδειξη για συγκόλληση και συγκράτηση."
+        ]
+      },
+
+      // ==================== ΠΙΝΑΚΑΣ 3.2 ====================
+      {
+        id: 7,
+        table: "Πίνακας 3.2",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Κατά τη συγκόλληση έμμεσης κεραμικής αποκατάστασης με ιδιαίτερα βαθιά όρια όπου η διέλευση του φωτός από τη λυχνία περιορίζεται σημαντικά, ποια στρατηγική επιλογής συγκολλητικού υλικού υποστηρίζεται από τον Πίνακα 3.2;",
+        options: [
+          "Η χρήση διπλού πολυμερισμού συγκολλητικού για αξιόπιστη σκλήρυνση σε βάθος",
+          "Η αποκλειστική χρήση φωτοπολυμεριζόμενης ρητίνης ανεξαρτήτως πάχους κεραμικού",
+          "Η εφαρμογή βάσης στον πολφικό θάλαμο για εξάλειψη της ανάγκης πολυμερισμού",
+          "Η υιοθέτηση απλοποιημένης παρασκευής ώστε να μην απαιτείται διαπερατότητα φωτός"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.2 — Επιλογή συγκολλητικού υλικού",
+        correctWhy: "Η διαπερατότητα στο φως είναι καθοριστική: ενώ η φωτοπολυμεριζόμενη ρητίνη προσφέρει έλεγχο και αντοχή, τα διπλού πολυμερισμού υλικά είναι ευρέως αποδεκτά για αξιόπιστο πολυμερισμό σε βαθιά όρια.",
+        exclusions: [
+          "Επιλογή Β (Επιλογή συγκολλητικού): Η φωτοπολυμεριζόμενη ρητίνη προϋποθέτει επαρκή διαπερατότητα στο φως και δεν αρκεί τυφλά σε βαθιά όρια.",
+          "Επιλογή Γ (Χρήση βάσης): Η βάση (core buildup) αφορά τη συγκράτηση και τη διαχείριση τάσεων, όχι την κατάργηση του πολυμερισμού.",
+          "Επιλογή Δ (Σχεδιασμός παρασκευής): Ο απλοποιημένος μη συγκρατητικός σχεδιασμός αφορά τη γεωμετρία της παρασκευής, όχι τη φωτοδιαπερατότητα."
+        ]
+      },
+      {
+        id: 8,
+        table: "Πίνακας 3.2",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Σε ένα κλινικό σενάριο με υποουλικό αυχενικό όριο επιλέγεται η τεχνική Deep Margin Elevation (DME) αντί της χειρουργικής επιμήκυνσης μύλης. Ποιος περιορισμός επισημαίνεται στον Πίνακα 3.2 για αυτή την προσέγγιση;",
+        options: [
+          "Η υψηλή τεχνική ευαισθησία και πιθανή αιμορραγία κατά την ανίχνευση των ιστών",
+          "Η συστηματική μηχανική ασυμβατότητα του υλικού με την υποκείμενη αδαμαντίνη",
+          "Η αδυναμία επίτευξης ικανοποιητικής αντοχής χωρίς πλήρη ταπείνωση όλων των φυμάτων",
+          "Η πλήρης απουσία συμφωνίας ως προς τη χρησιμότητα της εργαστηριακής συνεργασίας"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.2 — Deep Margin Elevation (DME)",
+        correctWhy: "Παρότι η DME αποτελεί μη επεμβατική εναλλακτική στη χειρουργική επιμήκυνση, αναφέρονται πιθανά αρνητικά όπως αιμορραγία κατά την ανίχνευση, ενώ η επιτυχία εξαρτάται από την τεχνική ευαισθησία και τη διαχείριση των περιοδοντικών ιστών.",
+        exclusions: [
+          "Επιλογή Β (Χρήση βάσης): Η μηχανική ασυμβατότητα με τους οδοντικούς ιστούς αναφέρεται ως αιτία αποτυχίας στις βάσεις (core buildup).",
+          "Επιλογή Γ (Έκταση κάλυψης φυμάτων): Η πλήρης ταπείνωση 1,5–2,0 mm αφορά την έκταση κάλυψης φυμάτων για μείωση παραμόρφωσης.",
+          "Επιλογή Δ (Σχεδιασμός παρασκευής): Η εναρμόνιση κλινικών και εργαστηριακών αρχών υπογραμμίζεται στον σχεδιασμό παρασκευής."
+        ]
+      },
+      {
+        id: 9,
+        table: "Πίνακας 3.2",
+        type: "Τύπος Γ · Σύγκριση Παραμέτρων",
+        typeKey: "C",
+        stem: "Συγκρίνοντας τις θεματικές του Πίνακα 3.2, ποια πρόταση αποδίδει ορθά τόσο το εύρημα όσο και την κλινική ερμηνεία της αντίστοιχης παραμέτρου;",
+        options: [
+          "Έκταση κάλυψης φυμάτων: ταπείνωση 1,5–2,0 mm μειώνει την παραμόρφωση, αλλά φύματα 2,0–2,5 mm μπορεί να διατηρηθούν",
+          "Χρήση βάσης: ενδείκνυται καθολικά σε κάθε κεραμική αποκατάσταση ανεξάρτητα από τη διαχείριση των τάσεων",
+          "Σχεδιασμός παρασκευής: υπάρχει απόλυτη βιβλιογραφική ομοφωνία υπέρ των αυστηρά συγκρατητικών γεωμετριών",
+          "Επιλογή συγκολλητικού: η διαπερατότητα στο φως δεν επηρεάζει την επιλογή μεταξύ φωτοπολυμεριζόμενης και διπλού πολυμερισμού ρητίνης"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.2 — Έκταση κάλυψης φυμάτων",
+        correctWhy: "Η πλήρης ταπείνωση (1,5–2,0 mm) αυξάνει τη μακροβιότητα περιορίζοντας την παραμόρφωση, ενώ ορισμένες μελέτες επιτρέπουν διατήρηση φυμάτων πάχους 2,0–2,5 mm για ελάχιστα επεμβατική προσέγγιση.",
+        exclusions: [
+          "Επιλογή Β (Χρήση βάσης): Η χρήση βάσης πρέπει να εξατομικεύεται ανάλογα με το περιστατικό (π.χ. ενδοδοντικά θεραπευμένοι προγόμφιοι).",
+          "Επιλογή Γ (Σχεδιασμός παρασκευής): Δεν υπάρχει σαφής συμφωνία για το ιδανικό σχήμα και προτείνεται απλοποιημένος μη συγκρατητικός σχεδιασμός.",
+          "Επιλογή Δ (Επιλογή συγκολλητικού): Η διαπερατότητα στο φως αποτελεί κρίσιμο κριτήριο για την επιλογή συγκολλητικού."
+        ]
+      },
+      {
+        id: 10,
+        table: "Πίνακας 3.2",
+        type: "Τύπος Δ · Αρνητική Διατύπωση («ΕΚΤΟΣ από»)",
+        typeKey: "D",
+        stem: "Σύμφωνα με τα δεδομένα του Πίνακα 3.2 για τις έμμεσες κεραμικές αποκαταστάσεις, ισχύουν ΟΛΕΣ οι ακόλουθες διαπιστώσεις ΕΚΤΟΣ από μία. Ποια είναι αυτή;",
+        options: [
+          "Οι βάσεις στον πολφικό θάλαμο δεν προσφέρουν ποτέ όφελος συγκράτησης σε προγομφίους",
+          "Ο απλοποιημένος μη συγκρατητικός σχεδιασμός συνδέεται με υψηλή μακροχρόνια επιβίωση",
+          "Η εναρμόνιση κλινικών και εργαστηριακών αρχών παρασκευής έχει κεντρική σημασία",
+          "Η ισορροπία μεταξύ μηχανικής αντοχής και διατήρησης ιστών εξαρτάται από το περιστατικό"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.2 — Χρήση βάσης (core buildup)",
+        correctWhy: "Παρότι οι βάσεις μπορεί να αποτύχουν λόγω μηχανικής ασυμβατότητας, ο Πίνακας 3.2 αναφέρει ρητά ότι συγκεκριμένες περιπτώσεις, όπως ενδοδοντικά θεραπευμένοι προγόμφιοι, επωφελούνται από βάσεις για συγκράτηση.",
+        exclusions: [
+          "Επιλογή Β (Σχεδιασμός παρασκευής — σωστή δήλωση): Ο απλοποιημένος μη συγκρατητικός σχεδιασμός προτείνεται με υψηλή μακροχρόνια επιβίωση.",
+          "Επιλογή Γ (Σχεδιασμός παρασκευής — σωστή δήλωση): Η κλινική ερμηνεία τονίζει τη σύγκλιση κλινικών και εργαστηριακών αρχών.",
+          "Επιλογή Δ (Έκταση κάλυψης φυμάτων — σωστή δήλωση): Η ισορροπία αντοχής και διατήρησης ιστών χαρακτηρίζεται εξαρτώμενη από το περιστατικό."
+        ]
+      },
+
+      // ==================== ΠΙΝΑΚΑΣ 3.3 ====================
+      {
+        id: 11,
+        table: "Πίνακας 3.3",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Σε κλινική σύγκριση δύο ομάδων που εφαρμόζουν το ίδιο συγκολλητικό πρωτόκολλο και το ίδιο αποκαταστατικό υλικό, παρατηρείται μεγάλη απόκλιση επιβίωσης (97,4% έναντι 75,4%). Ποια θεματική ενότητα του Πίνακα 3.3 εξηγεί αυτό το εύρημα;",
+        options: [
+          "Οι παράγοντες επεμβαίνοντος και το επίπεδο κλινικής δεξιότητας του χειριστή",
+          "Η διαφοροποίηση μεταξύ αυτοαδροποιητικών και μη αυτοαδροποιητικών συστημάτων",
+          "Η επιλογή μεταξύ ενδοστεφάνης και επενθέτου μετά από εργαστηριακή γήρανση",
+          "Η εφαρμογή επιλεκτικής έναντι πλήρους αδροποίησης για μείωση ευαισθησίας"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.3 — Παράγοντες επεμβαίνοντος",
+        correctWhy: "Ο χειριστής επηρεάζει σημαντικά τα ποσοστά επιβίωσης (97,4% έναντι 75,4%)· το επίπεδο δεξιότητας μπορεί να υπερισχύει της επιλογής υλικού, με τους έμπειρους χειριστές να επιτυγχάνουν ανώτερα αποτελέσματα με ίδια πρωτόκολλα.",
+        exclusions: [
+          "Επιλογή Β (Επίδραση συγκολλητικού συστήματος): Εξετάζει αν διαφέρουν τα αυτοαδροποιητικά από τα μη αυτοαδροποιητικά συστήματα, όχι το ίδιο πρωτόκολλο σε διαφορετικούς χειριστές.",
+          "Επιλογή Γ (Ενδοστεφάνες ή Επένθετα): Αφορά τη σύγκριση αντοχής σε κάμψη και κατανομής τάσεων μεταξύ των δύο τύπων αποκατάστασης.",
+          "Επιλογή Δ (Αδροποίηση): Εστιάζει στη διχογνωμία ανάμεσα στην αρχική ευαισθησία και τη βελτιωμένη συγκόλληση στην αδαμαντίνη."
+        ]
+      },
+      {
+        id: 12,
+        table: "Πίνακας 3.3",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Κατά την παρασκευή έμμεσης αποκατάστασης, το αυχενικό όριο εκτείνεται υποουλικά σε περιοχή όπου απουσιάζει εντελώς η αδαμαντίνη. Τι επισημαίνει ο Πίνακας 3.3 για τον κίνδυνο και την πιθανή διαχείριση αυτής της κατάστασης;",
+        options: [
+          "Η έλλειψη αυχενικής αδαμαντίνης μειώνει την επιτυχία, αλλά η ανύψωση τοιχώματος μπορεί να την αντισταθμίσει",
+          "Η απουσία αδαμαντίνης βελτιώνει τη συγκόλληση εφόσον εφαρμοστεί πλήρης αδροποίηση της οδοντίνης",
+          "Τα υποουλικά όρια δεν επηρεάζουν τη μακροβιότητα όταν χρησιμοποιούνται αυτοαδροποιητικά συστήματα",
+          "Η ανύψωση του αυχενικού τοιχώματος προκαλεί συστηματικά υψηλότερη αρχική ευαισθησία από την αδροποίηση"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.3 — Υποουλικά όρια",
+        correctWhy: "Παρότι η απουσία αδαμαντίνης αυχενικά μειώνει την επιτυχία, η τεχνική ανύψωσης του αυχενικού τοιχώματος αντισταθμίζει επιτυχώς σε ορισμένες περιπτώσεις την έλλειψη αυτή, διατηρώντας αντικρουόμενες απόψεις για το αν αποτελεί αντένδειξη.",
+        exclusions: [
+          "Επιλογή Β (Αδροποίηση): Η πλήρης αδροποίηση βελτιώνει τη συγκόλληση στην αδαμαντίνη, αλλά συνδέεται με μεγαλύτερη αρχική ευαισθησία.",
+          "Επιλογή Γ (Επίδραση συγκολλητικού συστήματος): Τα ευρήματα αφορούν τη σύγκριση συγκολλητικών συστημάτων γενικά, χωρίς να αναιρούν τον περιορισμό των υποουλικών ορίων.",
+          "Επιλογή Δ (Αδροποίηση): Η αυξημένη αρχική ευαισθησία αποδίδεται στην πλήρη αδροποίηση, όχι στην ανύψωση του αυχενικού τοιχώματος."
+        ]
+      },
+      {
+        id: 13,
+        table: "Πίνακας 3.3",
+        type: "Τύπος Γ · Σύγκριση Παραμέτρων",
+        typeKey: "C",
+        stem: "Ποια από τις παρακάτω συνδυαστικές διατυπώσεις αντικατοπτρίζει πιστά τις αντιθέσεις που καταγράφονται στον Πίνακα 3.3;",
+        options: [
+          "Οι ενδοστεφάνες υπερέχουν σε αντοχή σε κάμψη μετά από γήρανση, ενώ τα επένθετα ενδέχεται να κατανέμουν καλύτερα τις τάσεις",
+          "Η πλήρης αδροποίηση μειώνει την αρχική ευαισθησία, αλλά υποβαθμίζει τη συγκόλληση στην αδαμαντίνη",
+          "Η θεωρητική συγκολλητική απόδοση αποδεικνύεται πάντα πιο καθοριστική από την κλινική διαχείριση του περιστατικού",
+          "Η επιλογή του αποκαταστατικού υλικού υπερισχύει σταθερά της εμπειρίας και της δεξιότητας του επεμβαίνοντος"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.3 — Ενδοστεφάνες ή Επένθετα, Αδροποίηση, Συγκολλητικό σύστημα, Παράγοντες επεμβαίνοντος",
+        correctWhy: "Στον Πίνακα 3.3 οι ενδοστεφάνες επιδεικνύουν υψηλή αντοχή σε κάμψη και ανθεκτικότητα μετά από εργαστηριακή γήρανση, ενώ τα επένθετα μπορεί να παρέχουν ανώτερη κατανομή τάσεων, χωρίς ομοφωνία για την καθολική υπεροχή κάποιου.",
+        exclusions: [
+          "Επιλογή Β (Αδροποίηση): Αντιστρέφει τα ευρήματα· η πλήρης αδροποίηση αυξάνει την αρχική ευαισθησία αλλά ενισχύει τη συγκόλληση στην αδαμαντίνη.",
+          "Επιλογή Γ (Επίδραση συγκολλητικού συστήματος): Ο πίνακας υποδεικνύει το αντίστροφο, ότι η κλινική διαχείριση ίσως είναι πιο καθοριστική.",
+          "Επιλογή Δ (Παράγοντες επεμβαίνοντος): Το επίπεδο δεξιότητας του χειριστή μπορεί να υπερισχύει της επιλογής υλικού."
+        ]
+      },
+
+      // ==================== ΠΙΝΑΚΑΣ 3.4 ====================
+      {
+        id: 14,
+        table: "Πίνακας 3.4",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Σύμφωνα με τα πειραματικά και κλινικά δεδομένα του Πίνακα 3.4, ποια είναι η φθίνουσα ιεράρχηση αντοχής σε περιπτώσεις καταγμάτων και ποιοι παράγοντες πρέπει να συνεκτιμώνται κατά την επιλογή σχεδιασμού;",
+        options: [
+          "Ενδοστεφάνες > Επένθετα > Ένθετα, με αξιολόγηση όγκου κοιλότητας και πάχους τοιχωμάτων",
+          "Ένθετα > Επένθετα > Ενδοστεφάνες, με αξιολόγηση μόνο της παρουσίας αδαμαντίνης",
+          "Επένθετα > Ένθετα > Ενδοστεφάνες, με αξιολόγηση της χρήσης ινωδών ενισχύσεων",
+          "Ενδοστεφάνες > Ένθετα > Επένθετα, με αξιολόγηση της διασποράς τάσεων στον πολφικό θάλαμο"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.4 — Σχεδιασμός αποκατάστασης: Ένθετα, Επένθετα, Ενδοστεφάνες",
+        correctWhy: "Ο πίνακας καταγράφει τη σειρά Ενδοστεφάνες > Επένθετα > Ένθετα ως προς τη συμπεριφορά σε κατάγματα, επισημαίνοντας ότι πρέπει να λαμβάνονται υπόψη ο όγκος της κοιλότητας και το πάχος των εναπομεινάντων τοιχωμάτων.",
+        exclusions: [
+          "Επιλογή Β (Αποκαταστασιμότητα): Τα συντηρητικά ένθετα ευνοούνται όταν τα όρια είναι σε αδαμαντίνη, αλλά δεν υπερέχουν σε αντοχή θραύσης.",
+          "Επιλογή Γ (Αποτελεσματικότητα ινωδών ενισχύσεων): Οι ινώδεις ενισχύσεις αφορούν χωριστή παράμετρο εξαρτώμενη από το βάθος της κοιλότητας.",
+          "Επιλογή Δ (Υλικό στον πολφικό θάλαμο): Η διασπορά εσωτερικών τάσεων στον πολφικό θάλαμο εξετάζεται στο πλαίσιο του EverX Posterior."
+        ]
+      },
+      {
+        id: 15,
+        table: "Πίνακας 3.4",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Σε ένα εξασθενημένο ενδοδοντικά θεραπευμένο δόντι, η επιλογή απλού ενθέτου εξετάζεται ως εναλλακτική λύση. Ποιος κίνδυνος αναδεικνύεται στον Πίνακα 3.4 για αυτή την επιλογή;",
+        options: [
+          "Τα ένθετα οδηγούν συχνά σε μη αποκαταστάσιμα κατάγματα και ενδέχεται να αντενδείκνυνται",
+          "Τα ένθετα εμποδίζουν τη διασπορά των εσωτερικών τάσεων όταν συνδυάζονται με ίνες in vitro",
+          "Τα ένθετα απαιτούν υποχρεωτικά πλήρη κάλυψη φυμάτων ώστε να επιτευχθεί αποτελεσματική συγκόλληση",
+          "Τα ένθετα παρουσιάζουν ανώτερη συμπεριφορά μόνο όταν χρησιμοποιείται EverX αντί G-aenial"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.4 — Αποκαταστασιμότητα και τύπος κατάγματος",
+        correctWhy: "Παρότι τα συντηρητικά ένθετα είναι ευνοϊκά όταν τα όρια βρίσκονται σε αδαμαντίνη, συχνά οδηγούν σε μη αποκαταστάσιμα κατάγματα και ενδέχεται να αντενδείκνυνται σε εξασθενημένα ενδοδοντικά δόντια.",
+        exclusions: [
+          "Επιλογή Β (Ινώδεις ενισχύσεις): Οι ίνες ενισχύουν την αντοχή σε κάμψη in vitro, αλλά η απόδοσή τους εξαρτάται από το βάθος κοιλότητας και τον υπολειπόμενο ιστό.",
+          "Επιλογή Γ (Σχεδιασμός παρασκευής κοιλότητας): Οι συντηρητικές παρασκευές διατηρούν αντοχή μέσω συγκόλλησης, ενώ οι πλήρους κάλυψης βελτιστοποιούν την αντοχή σε θραύση.",
+          "Επιλογή Δ (Υλικό στον πολφικό θάλαμο): Στα επένθετα, το G-aenial Universal Flo έδειξε ανώτερη συμπεριφορά σε σχέση με το EverX."
+        ]
+      },
+      {
+        id: 16,
+        table: "Πίνακας 3.4",
+        type: "Τύπος Γ · Σύγκριση Παραμέτρων",
+        typeKey: "C",
+        stem: "Ποια από τις παρακάτω προτάσεις συνοψίζει ορθά τα αντικρουόμενα ευρήματα του Πίνακα 3.4 σχετικά με τα ενισχυτικά υλικά και τον σχεδιασμό της κοιλότητας;",
+        options: [
+          "Το EverX βελτιώνει τη διασπορά τάσεων, αλλά σε επένθετα το G-aenial Universal Flo έδειξε ανώτερη συμπεριφορά",
+          "Η χρήση ινών δεν ενισχύει την αντοχή σε κάμψη ούτε in vitro, ανεξάρτητα από το βάθος της κοιλότητας",
+          "Η βιβλιογραφία έχει επιλύσει πλήρως τη διχογνωμία ανάμεσα στην πλήρη κάλυψη και τη διατήρηση ιστών",
+          "Τα επένθετα προσφέρουν δυσμενή κατανομή τάσεων σε σύγκριση με τα συντηρητικά ένθετα"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.4 — Υλικό στον πολφικό θάλαμο & Ινώδεις ενισχύσεις",
+        correctWhy: "Ενώ το EverX Posterior βελτιώνει τη διασπορά εσωτερικών τάσεων, σε άλλη μελέτη επενθέτων το G-aenial Universal Flo εμφάνισε ανώτερη συμπεριφορά, υποδεικνύοντας ότι η απόδοση του EverX επηρεάζεται από πάχος και γεωμετρία.",
+        exclusions: [
+          "Επιλογή Β (Αποτελεσματικότητα ινωδών ενισχύσεων): Οι ίνες όντως ενισχύουν την αντοχή σε κάμψη in vitro, παρότι δεν παρατηρήθηκε βελτίωση σε όλες τις συγκρίσεις.",
+          "Επιλογή Γ (Σχεδιασμός παρασκευής κοιλότητας): Η διχογνωμία ανάμεσα στην πλήρη κάλυψη και τη διατήρηση οδοντικής ουσίας παραμένει ανοιχτή.",
+          "Επιλογή Δ (Σχεδιασμός αποκατάστασης): Τα επένθετα καταγράφονται ρητά ότι παρέχουν ευνοϊκή κατανομή τάσεων."
+        ]
+      },
+
+      // ==================== ΠΙΝΑΚΑΣ 3.5 ====================
+      {
+        id: 17,
+        table: "Πίνακας 3.5",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Σε ένα οπίσθιο δόντι με περιορισμένη υπερουλική συγκράτηση αλλά επαρκή διαθέσιμη αδαμαντίνη για συγκόλληση, ποια θεραπευτική επιλογή περιγράφεται ως αποτελεσματική στον Πίνακα 3.5;",
+        options: [
+          "Η τοποθέτηση ενδοστεφάνης με προσεκτική αξιολόγηση της διαθέσιμης αδαμαντίνης",
+          "Η κατασκευή άμεσης αποκατάστασης λόγω αποδεδειγμένης υπεροχής υπό υψηλό φορτίο",
+          "Η επιλογή συντηρητικού σχεδιασμού χωρίς καμία κάλυψη για μέγιστη αντοχή σε θραύση",
+          "Η παράλειψη απομόνωσης εφόσον έχει προηγηθεί σχολαστική παρασκευή της κοιλότητας"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.5 — Χρήση ενδοστεφάνης",
+        correctWhy: "Οι ενδοστεφάνες αποδεικνύονται αποτελεσματικές σε οπίσθια δόντια με περιορισμένη υπερουλική συγκράτηση, με την επισήμανση ότι απαιτείται προσοχή όταν η συγκόλληση στην αδαμαντίνη είναι περιορισμένη.",
+        exclusions: [
+          "Επιλογή Β (Διαχείριση μασητικών φορτίων): Οι έμμεσες αποκαταστάσεις κατανέμουν καλύτερα τις τάσεις σε περιοχές υψηλού φορτίου, αν και δεν αποδείχθηκε καθολική υπεροχή έναντι άμεσων υπό λειτουργία.",
+          "Επιλογή Γ (Σχεδιασμός παρασκευής): Η ευρύτερη κάλυψη (π.χ. επένθετα) είναι εκείνη που αυξάνει την αντοχή σε θραύση.",
+          "Επιλογή Δ (Λειτουργική μακροβιότητα): Η απομόνωση και η σωστή συγκολλητική διαδικασία τονίζονται ως κρίσιμες για την αποφυγή πρόωρων αποτυχιών."
+        ]
+      },
+      {
+        id: 18,
+        table: "Πίνακας 3.5",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Ένα περιστατικό έμμεσης συγκολλούμενης αποκατάστασης παρουσιάζει πρόωρη αποτυχία λίγους μήνες μετά την τοποθέτηση. Με βάση τον Πίνακα 3.5, ποιοι παράγοντες συνδέονται άμεσα με τέτοιες πρόωρες αποτυχίες;",
+        options: [
+          "Η ελλιπής παρασκευή της κοιλότητας και τα σφάλματα στη συγκολλητική διαδικασία ή την απομόνωση",
+          "Η διατήρηση επαρκούς αδαμαντίνης στα όρια της παρασκευής για κατανομή των τάσεων",
+          "Η εφαρμογή ευρύτερης κάλυψης φυμάτων σε περιοχές αυξημένου μασητικού φορτίου",
+          "Η ύπαρξη σαφών και αυστηρών κριτηρίων επιλογής ενδοστεφάνης έναντι εναλλακτικών λύσεων"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.5 — Λειτουργική μακροβιότητα",
+        correctWhy: "Στον Πίνακα 3.5 οι πρόωρες αποτυχίες αποδίδονται άμεσα σε κακή παρασκευή ή πλημμελή συγκόλληση, ενώ υπογραμμίζεται η ανάγκη ελέγχου της διαδικασίας, απομόνωσης και προσαρμογής στον ασθενή.",
+        exclusions: [
+          "Επιλογή Β (Σχεδιασμός παρασκευής): Η διατήρηση αδαμαντίνης και η ορθή κατανομή τάσεων αποτελούν θετικούς παράγοντες επιτυχίας.",
+          "Επιλογή Γ (Σχεδιασμός παρασκευής): Η ευρύτερη κάλυψη, όπως στα επένθετα, αυξάνει την αντοχή σε θραύση αντί να προκαλεί πρόωρη αστοχία.",
+          "Επιλογή Δ (Χρήση ενδοστεφάνης): Ο πίνακας σημειώνει αντιθέτως ότι δεν υπάρχουν ακόμη σαφή κριτήρια επιλογής ενδοστεφάνης έναντι εναλλακτικών."
+        ]
+      },
+      {
+        id: 19,
+        table: "Πίνακας 3.5",
+        type: "Τύπος Γ · Σύγκριση Παραμέτρων",
+        typeKey: "C",
+        stem: "Ποια από τις παρακάτω αντιστοιχίσεις μεταξύ θεματικής ενότητας του Πίνακα 3.5 και της κλινικής της σημασίας είναι ορθή;",
+        options: [
+          "Διαχείριση μασητικών φορτίων — η απόδοση υπό φορτίο εξαρτάται πιθανώς από το υλικό ή τον σχεδιασμό",
+          "Χρήση ενδοστεφάνης — υπάρχουν πλέον καθολικά και σαφή κριτήρια επιλογής έναντι άλλων αποκαταστάσεων",
+          "Σχεδιασμός παρασκευής — η διατήρηση ιστών υπερισχύει πάντοτε της μηχανικής αντοχής χωρίς συμβιβασμούς",
+          "Λειτουργική μακροβιότητα — η επιτυχία εξαρτάται αποκλειστικά από το υλικό, χωρίς ανάγκη προσαρμογής στον ασθενή"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.5 — Διαχείριση μασητικών φορτίων, Χρήση ενδοστεφάνης, Σχεδιασμός παρασκευής, Λειτουργική μακροβιότητα",
+        correctWhy: "Ενώ οι έμμεσες αποκαταστάσεις κατανέμουν καλύτερα τις τάσεις σε υψηλά φορτία, δεν αποδείχθηκε γενική υπεροχή έναντι άμεσων υπό λειτουργία, δείχνοντας ότι η απόδοση εξαρτάται πιθανώς από υλικό ή σχεδιασμό.",
+        exclusions: [
+          "Επιλογή Β (Χρήση ενδοστεφάνης): Ο πίνακας αναφέρει ρητά την απουσία σαφών κριτηρίων επιλογής.",
+          "Επιλογή Γ (Σχεδιασμός παρασκευής): Απαιτείται ισορροπία μεταξύ διατήρησης οδοντικών ιστών και μηχανικής αντοχής.",
+          "Επιλογή Δ (Λειτουργική μακροβιότητα): Τονίζεται ο έλεγχος της διαδικασίας και η προσαρμογή στον ασθενή."
+        ]
+      },
+
+      // ==================== ΠΙΝΑΚΑΣ 3.6 ====================
+      {
+        id: 20,
+        table: "Πίνακας 3.6",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Κατά τη σύγκριση έμμεσων ενθέτων από κεραμικό και σύνθετη ρητίνη στον Πίνακα 3.6, τι δείχνουν τα ποσοστά επιτυχίας σε βραχυπρόθεσμο (3 έτη) και μακροπρόθεσμο (10 έτη) ορίζοντα;",
+        options: [
+          "Στα 3 έτη δεν υπάρχει στατιστικά σημαντική διαφορά, ενώ στα 10 έτη καταγράφεται πιθανή κόπωση των κεραμικών",
+          "Στα 3 έτη τα κεραμικά υπερέχουν στατιστικά σημαντικά, ενώ στα 10 έτη διατηρούν καθολικά υψηλότερη επιτυχία",
+          "Στα 3 έτη η σύνθετη ρητίνη υπερέχει με 97,1%, ενώ στα 10 έτη υποχωρεί στο 75,9% λόγω φθοράς",
+          "Τόσο στα 3 όσο και στα 10 έτη τα ποσοστά επιτυχίας των δύο υλικών ταυτίζονται απολύτως"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.6 — Βραχυπρόθεσμη απόδοση & Μακροχρόνια ανθεκτικότητα",
+        correctWhy: "Στα 3 έτη τα κεραμικά (97,1%) και η σύνθετη ρητίνη (94,2%) δεν είχαν στατιστικά σημαντική διαφορά, ενώ στα 10 έτη η σύνθετη ρητίνη έφτασε 82,8% έναντι 75,9% των κεραμικών, υποδηλώνοντας πιθανή κόπωση των κεραμικών με τον χρόνο.",
+        exclusions: [
+          "Επιλογή Β (Βραχυπρόθεσμη/Μακροχρόνια): Οι διαφορές στα 3 έτη δεν ήταν στατιστικά σημαντικές και στα 10 έτη οι μελέτες δείχνουν αντικρουόμενες τάσεις.",
+          "Επιλογή Γ (Αντιστροφή ποσοστών): Αντιστρέφει τα νούμερα των δύο υλικών τόσο στα 3 όσο και στα 10 έτη.",
+          "Επιλογή Δ (Δεδομένα Πίνακα 3.6): Καταγράφονται αριθμητικές διαφορές και αντίθετες τάσεις μεταξύ μελετών, όχι ταύτιση."
+        ]
+      },
+      {
+        id: 21,
+        table: "Πίνακας 3.6",
+        type: "Τύπος Δ · Αρνητική Διατύπωση («ΕΚΤΟΣ από»)",
+        typeKey: "D",
+        stem: "Σύμφωνα με τον Πίνακα 3.6, τα έμμεσα ένθετα από σύνθετη ρητίνη απέτυχαν από όλους τους παρακάτω μηχανισμούς ΕΚΤΟΣ από έναν που δεν αναφέρεται ως αιτία αποτυχίας τους στον πίνακα:",
+        options: [
+          "Αποκόλληση λόγω αδυναμίας χρήσης τεχνικής CAD/CAM",
+          "Εμφάνιση μετεπεμβατικής υπερευαισθησίας",
+          "Ανάπτυξη δευτερογενούς τερηδόνας",
+          "Μηχανική αστοχία υπό μορφή καταγμάτων"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.6 — Τύποι αποτυχίας & Αισθητική (ταύτιση χρώματος)",
+        correctWhy: "Στον Πίνακα 3.6 οι αποτυχίες των ενθέτων σύνθετης ρητίνης οφείλονται σε υπερευαισθησία, τερηδόνα και κατάγματα· η τεχνική CAD/CAM έναντι εργαστηριακής διαστρωμάτωσης αφορά τη χρωματική ταύτιση, όχι την αποκόλληση.",
+        exclusions: [
+          "Επιλογή Β (Τύποι αποτυχίας — ισχύει): Η υπερευαισθησία αναφέρεται ρητά στους τύπους αποτυχίας της σύνθετης ρητίνης.",
+          "Επιλογή Γ (Τύποι αποτυχίας — ισχύει): Η τερηδόνα αποτελεί μία από τις τρεις καταγεγραμμένες αιτίες αποτυχίας των ρητινωδών ενθέτων.",
+          "Επιλογή Δ (Τύποι αποτυχίας — ισχύει): Τα κατάγματα καταγράφονται τόσο στα κεραμικά (κύρια αιτία) όσο και στα ένθετα σύνθετης ρητίνης."
+        ]
+      },
+      {
+        id: 22,
+        table: "Πίνακας 3.6",
+        type: "Τύπος Γ · Σύγκριση Παραμέτρων",
+        typeKey: "C",
+        stem: "Συγκρίνοντας την αισθητική, την οριακή προσαρμογή και τους τύπους αποτυχίας στον Πίνακα 3.6, ποια πρόταση είναι απολύτως σύμφωνη με την κλινική σημασία του πίνακα;",
+        options: [
+          "Η ρητινώδης κόλλα ίσως ευνοεί τη σύνθετη ρητίνη στη μείωση μικροδιείσδυσης, ενώ η χρωματική αντίφαση σχετίζεται με τη μέθοδο κατασκευής",
+          "Τα κεραμικά ένθετα αποτυγχάνουν κυρίως από υπερευαισθησία, ενώ η σύνθετη ρητίνη αποκλειστικά από κατάγματα",
+          "Όλες οι μελέτες συμφωνούν ότι τα κεραμικά υπερέχουν τόσο στη χρωματική ταύτιση όσο και στην οριακή προσαρμογή",
+          "Η τεχνική εργαστηριακής διαστρωμάτωσης έναντι CAD/CAM εξηγεί τις διαφορές στη βραχυπρόθεσμη επιβίωση των 3 ετών"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.6 — Οριακή προσαρμογή & Αισθητική (ταύτιση χρώματος)",
+        correctWhy: "Η συμπεριφορά της ρητινώδους κόλλας ενδέχεται να ευνοεί τις αποκαταστάσεις σύνθετης ρητίνης στη μείωση μικροδιείσδυσης, ενώ η αντίφαση στη χρωματική ταύτιση αποδίδεται πιθανώς στη διαφορά διαστρωμάτωσης έναντι CAD/CAM.",
+        exclusions: [
+          "Επιλογή Β (Τύποι αποτυχίας): Τα κεραμικά αποτυγχάνουν κυρίως λόγω καταγμάτων, όχι υπερευαισθησίας.",
+          "Επιλογή Γ (Αισθητική & Οριακή προσαρμογή): Υπάρχουν αντικρουόμενα ευρήματα, με μελέτες να ευνοούν τη σύνθετη ρητίνη σε χρώμα και οριακή προσαρμογή.",
+          "Επιλογή Δ (Αισθητική): Η σύγκριση διαστρωμάτωσης έναντι CAD/CAM αναφέρεται ειδικά στην αισθητική (ταύτιση χρώματος)."
+        ]
+      },
+
+      // ==================== ΠΙΝΑΚΑΣ 3.7 ====================
+      {
+        id: 23,
+        table: "Πίνακας 3.7",
+        type: "Τύπος Δ · Αρνητική Διατύπωση («ΕΚΤΟΣ από»)",
+        typeKey: "D",
+        stem: "Σχετικά με την αδροποίηση αδαμαντίνης και την αξιολόγηση των ορίων στον Πίνακα 3.7, ισχύουν ΟΛΑ τα παρακάτω ΕΚΤΟΣ από ένα:",
+        options: [
+          "Ο οριακός αποχρωματισμός αποτελεί αξιόπιστη ένδειξη ενεργού τερηδόνας που επιβάλλει αντικατάσταση",
+          "Η αδροποίηση με φωσφορικό οξύ περιορίζει σημαντικά τον αποχρωματισμό των ορίων και τη μικροδιείσδυση",
+          "Η μακροχρόνια επιβίωση πέραν των 5 ετών δεν επηρεάστηκε σημαντικά από την τεχνική αδροποίησης",
+          "Υπάρχει χάσμα μεταξύ καθημερινής κλινικής πρακτικής και τεκμηριωμένης αξιολόγησης των ορίων"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.7 — Οριακός αποχρωματισμός έναντι τερηδόνας & Αδροποίηση αδαμαντίνης",
+        correctWhy: "Οι κλινικές μελέτες δείχνουν ότι ο οριακός αποχρωματισμός δεν υποδηλώνει τερηδόνα και έχει μικρή κλινική σημασία, παρότι συχνά οδηγεί σε περιττές αντικαταστάσεις.",
+        exclusions: [
+          "Επιλογή Β (Αδροποίηση αδαμαντίνης — σωστή δήλωση): Η αδροποίηση με φωσφορικό οξύ μειώνει αποδεδειγμένα αποχρωματισμό και μικροδιείσδυση.",
+          "Επιλογή Γ (Αδροποίηση αδαμαντίνης — σωστή δήλωση): Η 5ετής και πλέον επιβίωση δεν επηρεάστηκε ουσιαστικά από την τεχνική αδροποίησης.",
+          "Επιλογή Δ (Οριακός αποχρωματισμός — σωστή δήλωση): Αναδεικνύεται σαφές χάσμα μεταξύ κλινικής πρακτικής και τεκμηρίωσης."
+        ]
+      },
+      {
+        id: 24,
+        table: "Πίνακας 3.7",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Μια ερευνητική ομάδα επιλέγει ένα υλικό σύνθετης ρητίνης αποκλειστικά επειδή κατέγραψε εργαστηριακή μηχανική αντοχή άνω των 100 MPa. Ποια επιφύλαξη διατυπώνει ο Πίνακας 3.7 για αυτή την προσέγγιση;",
+        options: [
+          "Αμφισβητείται η αξία της in vitro μηχανικής αντοχής ως αξιόπιστου δείκτη κλινικής ανθεκτικότητας",
+          "Τα υλικά με αντοχή άνω των 100 MPa εμφανίζουν πάντοτε μηδενική φθορά και οριακή αποδόμηση",
+          "Η αυξημένη φθορά των σύνθετων ρητινών οδηγεί αναπόφευκτα σε άμεση κλινική αποτυχία",
+          "Η εργαστηριακή αντοχή άνω των 100 MPa ακυρώνει την ανάγκη χρήσης ελαστικού απομονωτήρα"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.7 — Τύπος υλικού",
+        correctWhy: "Αν και ορισμένες σύνθετες ρητίνες είχαν αντοχή >100 MPa και η φθορά δεν συνδεόταν πάντα με αποτυχία, εμφάνισαν μεγαλύτερη φθορά και οριακή αποδόμηση, αμφισβητώντας την αξία της in vitro αντοχής ως δείκτη κλινικής ανθεκτικότητας.",
+        exclusions: [
+          "Επιλογή Β (Τύπος υλικού): Αντίθετα, τα υλικά σύνθετης ρητίνης παρουσίασαν μεγαλύτερη φθορά και οριακή αποδόμηση.",
+          "Επιλογή Γ (Τύπος υλικού): Ο πίνακας σημειώνει ρητά ότι η φθορά δεν συνδεόταν πάντοτε με κλινική αποτυχία.",
+          "Επιλογή Δ (Χρήση απομονωτήρα): Η απομόνωση με ελαστικό απομονωτήρα σχετίζεται με βελτίωση μακροβιότητας και μείωση καταγμάτων."
+        ]
+      },
+      {
+        id: 25,
+        table: "Πίνακας 3.7",
+        type: "Τύπος Γ · Σύγκριση Παραμέτρων",
+        typeKey: "C",
+        stem: "Ποια από τις παρακάτω δηλώσεις αποτυπώνει ορθά τα αντικρουόμενα ευρήματα του Πίνακα 3.7 για τον επεμβαίνοντα και τη χρήση ελαστικού απομονωτήρα;",
+        options: [
+          "Ο απομονωτήρας βελτίωσε τη μακροβιότητα και μείωσε τα κατάγματα, ενώ για τον επεμβαίνοντα τα δεδομένα παραμένουν αμφιλεγόμενα",
+          "Οι καθηγητές εμφάνισαν υψηλότερα ποσοστά αποτυχίας από τους γενικούς οδοντιάτρους ανεξαρτήτως συγκολλητικού",
+          "Παλαιότερες και νεότερες ανασκοπήσεις συμφωνούν απολύτως ότι ο απομονωτήρας δεν προσφέρει κανένα όφελος",
+          "Είναι πλήρως αποσαφηνισμένο ότι η τεχνική ευαισθησία δεν επηρεάζει το τελικό κλινικό αποτέλεσμα"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.7 — Χρήση απομονωτήρα & Επεμβαίνων ή συγκολλητικό σύστημα",
+        correctWhy: "Η χρήση ελαστικού απομονωτήρα βελτίωσε σημαντικά τη μακροβιότητα και μείωσε τα κατάγματα (σε αντίθεση με παλαιότερες ανασκοπήσεις), ενώ για τον επεμβαίνοντα παραμένει ασαφές αν υπερισχύει η δεξιότητα ή η τεχνική ευαισθησία.",
+        exclusions: [
+          "Επιλογή Β (Επεμβαίνων): Οι γενικοί οδοντίατροι —όχι οι καθηγητές— εμφάνισαν υψηλότερα ποσοστά αποτυχίας σε μία μελέτη.",
+          "Επιλογή Γ (Χρήση απομονωτήρα): Νεότερα δεδομένα ανέδειξαν σημαντικό όφελος, οδηγώντας σε πρόταση επαναξιολόγησης των ερευνών.",
+          "Επιλογή Δ (Επεμβαίνων): Ο πίνακας αναφέρει ρητά ότι δεν είναι σαφές ποιος παράγοντας έχει τον μεγαλύτερο ρόλο."
+        ]
+      },
+
+      // ==================== ΠΙΝΑΚΑΣ 3.8 / 3.10 ====================
+      {
+        id: 26,
+        table: "Πίνακας 3.8 / 3.10",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Κατά τη συγκόλληση έμμεσης αποκατάστασης με όρια που περιβάλλονται από αδαμαντίνη, στόχος είναι η ελαχιστοποίηση της οριακής μικροδιείσδυσης. Ποια τεχνική αδροποίησης χαρακτηρίζεται πιο αξιόπιστη στον Πίνακα 3.8 / 3.10;",
+        options: [
+          "Η τεχνική etch-and-rinse, καθώς περιορίζει αποτελεσματικότερα τη μικροδιείσδυση στην αδαμαντίνη",
+          "Τα αυτοσυγκολλούμενα συστήματα (self-adhesive), λόγω μηδενικής μικροδιείσδυσης στα όρια αδαμαντίνης",
+          "Η απλοποιημένη τεχνική self-etch, επειδή μειώνει πάντοτε τη μικροδιείσδυση σε σχέση με το φωσφορικό οξύ",
+          "Η αύξηση του πάχους της ρητινώδους κόλλας (luting gap) για σφράγιση των ορίων της αδαμαντίνης"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.8 / 3.10 — Αδροποίηση: Self-etch έναντι Etch-and-rinse",
+        correctWhy: "Οι τεχνικές etch-and-rinse μείωσαν τη μικροδιείσδυση στα όρια με παρουσία αδαμαντίνης και παραμένουν πιο αξιόπιστες, καθώς η απλοποίηση της διαδικασίας φαίνεται να αυξάνει τη μικροδιείσδυση.",
+        exclusions: [
+          "Επιλογή Β (Αυτοσυγκολλούμενα συστήματα): Συστήματα όπως τα RelyX Unicem και Maxcem εμφάνισαν αυξημένη μικροδιείσδυση στα όρια με αδαμαντίνη.",
+          "Επιλογή Γ (Self-etch): Προτείνονται κυρίως για πρακτική ευκολία, αλλά η απλοποίηση τείνει να αυξάνει τη μικροδιείσδυση στην αδαμαντίνη.",
+          "Επιλογή Δ (Πάχος ρητινώδους κόλλας): Το μεγαλύτερο πάχος ρητινώδους κόλλας επιδείνωσε τα αποτελέσματα αντί να τα βελτιώσει."
+        ]
+      },
+      {
+        id: 27,
+        table: "Πίνακας 3.8 / 3.10",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Κατά την τοποθέτηση έμμεσης αποκατάστασης δημιουργείται αυξημένο διάκενο συγκόλλησης (luting gap) με παχύ στρώμα ρητινώδους κόλλας και πιθανή παγίδευση κενών. Τι προκύπτει από τον Πίνακα 3.8 / 3.10 για αυτή την κατάσταση;",
+        options: [
+          "Το αυξημένο πάχος κόλλας και τα κενά επιδεινώνουν την προσαρμογή και ακυρώνουν το όφελος ισχυρού πολυμερισμού",
+          "Το παχύτερο στρώμα κόλλας απορροφά τις τάσεις και αντισταθμίζει την ατελή αδροποίηση της αδαμαντίνης",
+          "Ο ισχυρότερος φωτοπολυμερισμός εξουδετερώνει πλήρως κάθε αρνητική επίδραση από την παρουσία κενών",
+          "Το αυξημένο πάχος κόλλας βελτιώνει την οριακή προσαρμογή εφόσον χρησιμοποιηθεί αυτοσυγκολλούμενο σύστημα"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.8 / 3.10 — Επίδραση του πάχους της ρητινώδους κόλλας (Luting gap)",
+        correctWhy: "Το μεγαλύτερο πάχος ρητινώδους κόλλας επιδείνωσε τα αποτελέσματα· η κατανομή της κόλλας, το πάχος της και η παρουσία κενών μπορούν να ακυρώσουν το όφελος του ισχυρότερου πολυμερισμού.",
+        exclusions: [
+          "Επιλογή Β (Luting gap): Ο πίνακας αναφέρει το αντίθετο, δηλαδή ότι το μεγαλύτερο πάχος δεν βελτιώνει αλλά επιδεινώνει τα αποτελέσματα.",
+          "Επιλογή Γ (Luting gap): Παρότι ο καλύτερος πολυμερισμός βελτιώνει την οριακή προσαρμογή, τα ελαττώματα πάχους και κενών ακυρώνουν αυτό το όφελος.",
+          "Επιλογή Δ (Αυτοσυγκολλούμενα συστήματα): Η απόδοση των self-adhesive είναι περιστασιοεξαρτώμενη και δεν αναιρεί το πρόβλημα του αυξημένου luting gap."
+        ]
+      },
+      {
+        id: 28,
+        table: "Πίνακας 3.8 / 3.10",
+        type: "Τύπος Γ · Σύγκριση Παραμέτρων",
+        typeKey: "C",
+        stem: "Ποια από τις παρακάτω αντιστοιχίσεις του Πίνακα 3.8 / 3.10 αποδίδει ορθά την κλινική σημασία της αντίστοιχης θεματικής ενότητας;",
+        options: [
+          "Πρωτόκολλο φωτοπολυμερισμού — η αποτελεσματικότητα εξαρτάται πιθανώς από το βάθος κοιλότητας και τη διαφάνεια του ενθέτου",
+          "Προβλεψιμότητα in vitro αποτελεσμάτων — η οριακή μικροδιείσδυση in vitro προβλέπει με απόλυτη ακρίβεια τη μακροχρόνια επιβίωση",
+          "Απόδοση αυτοσυγκολλούμενων συστημάτων — παρουσιάζουν απόλυτα ομοιόμορφη απόδοση ανεξαρτήτως κλινικού σεναρίου",
+          "Αδροποίηση — η απλοποίηση του συγκολλητικού πρωτοκόλλου εκμηδενίζει τη μικροδιείσδυση στην αδαμαντίνη"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.8 / 3.10 — Φωτοπολυμερισμός, In vitro προβλεψιμότητα, Αυτοσυγκολλούμενα, Αδροποίηση",
+        correctWhy: "Ενώ το XP Bond έδειξε παρόμοια αποτελέσματα με ή χωρίς ξεχωριστό πολυμερισμό και άλλες μελέτες έδειξαν όφελος, η αποτελεσματικότητα εξαρτάται πιθανόν από το βάθος της κοιλότητας και τη διαφάνεια του ενθέτου.",
+        exclusions: [
+          "Επιλογή Β (Προβλεψιμότητα in vitro): Η in vitro αξιολόγηση είναι σημαντική αλλά δεν αποτελεί απόλυτο δείκτη κλινικής απόδοσης ή επιβίωσης.",
+          "Επιλογή Γ (Αυτοσυγκολλούμενα συστήματα): Η αντικρουόμενη απόδοση δείχνει ότι η χρήση τους είναι περιστασιοεξαρτώμενη.",
+          "Επιλογή Δ (Αδροποίηση): Η απλοποίηση της διαδικασίας φαίνεται να αυξάνει —όχι να εκμηδενίζει— τη μικροδιείσδυση."
+        ]
+      },
+
+      // ==================== ΠΙΝΑΚΑΣ 3.9 ====================
+      {
+        id: 29,
+        table: "Πίνακας 3.9",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Σε ένα ενδοδοντικά θεραπευμένο δόντι που πρόκειται να αποκατασταθεί με στεφάνη, απουσιάζουν 2–3 τοιχώματα της μύλης και διατηρείται περιφερειακό ferrule ύψους 1,5–2,0 mm. Γιατί ενδείκνυται εδώ ο άξονας υαλονημάτων σύμφωνα με τον Πίνακα 3.9;",
+        options: [
+          "Ενισχύει τη συγκράτηση του πυρήνα και κατανέμει ομοιόμορφα τις τάσεις χάρη στο ελαστικό του μέτρο",
+          "Αντισταθμίζει την απουσία ferrule και αποτρέπει κάθε πιθανότητα αποκόλλησης του πυρήνα",
+          "Αυξάνει την αντοχή σε θραύση οπίσθιων συγκολλούμενων επενθέτων και ενδοστεφανών",
+          "Εξαλείφει τον κίνδυνο δευτερογενούς τερηδόνας ανεξάρτητα από την ποιότητα της συγκόλλησης"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.9 — Συγκράτηση, Εφαρμογή Τάσεων, Τύπος αποκατάστασης",
+        correctWhy: "Οι άξονες υαλονημάτων βελτιώνουν τη συγκράτηση όταν λείπουν 2–3 τοιχώματα μύλης σε στεφάνες που απαιτούν πυρήνα, ενώ το ελαστικό τους μέτρο (παρόμοιο με της οδοντίνης) ευνοεί την ομοιόμορφη κατανομή φορτίων.",
+        exclusions: [
+          "Επιλογή Β (Ferrule Effect & Επιβίωση): Ο άξονας μόνος του δεν αντισταθμίζει την απουσία ferrule, ενώ η αποκόλληση πυρήνα είναι κύρια αιτία αποτυχίας.",
+          "Επιλογή Γ (Τύπος αποκατάστασης): Οι άξονες δεν συνιστώνται σε οπίσθια συγκολλούμενα επένθετα ή ενδοστεφάνες.",
+          "Επιλογή Δ (Επιβίωση): Η επιβίωση >90% στα 4–5 έτη προϋποθέτει σωστή συγκόλληση, ενώ η δευτερογενής τερηδόνα αποτελεί κύριο τρόπο αποτυχίας."
+        ]
+      },
+      {
+        id: 30,
+        table: "Πίνακας 3.9",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Ένα ενδοδοντικά θεραπευμένο δόντι διαθέτει λεπτές ρίζες και επαρκή υπερουλική οδοντική δομή. Ποιο είναι το βασικό μειονέκτημα αν αποφασιστεί η τοποθέτηση άξονα υαλονημάτων;",
+        options: [
+          "Δεν προσθέτει συγκράτηση, αποδυναμώνει το δόντι και αυξάνει τον κίνδυνο κάθετου κατάγματος ρίζας",
+          "Προκαλεί συχνή θραύση του ίδιου του άξονα πριν εμφανιστεί οποιαδήποτε αποκόλληση πυρήνα",
+          "Μειώνει το ύψος του ferrule effect σε περιοχές όπου προγραμματίζεται συγκολλητική ενδοστεφάνη",
+          "Εμποδίζει τη χρήση επικουρικών αξόνων σε δόντια με ευρείς και ευθείς ριζικούς σωλήνες"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.9 — Συγκράτηση & Εφαρμογή Τάσεων",
+        correctWhy: "Όταν υπάρχει επαρκής υπερουλική δομή, ο άξονας δεν προσθέτει συγκράτηση και μπορεί να αποδυναμώσει το δόντι, ενώ η τοποθέτηση σε λεπτές ρίζες ή με εσφαλμένη τεχνική ενέχει κίνδυνο κάθετων καταγμάτων ρίζας.",
+        exclusions: [
+          "Επιλογή Β (Επιβίωση): Οι αποτυχίες αφορούν κυρίως αποκόλληση του πυρήνα ή δευτερογενή τερηδόνα και όχι θραύση του άξονα.",
+          "Επιλογή Γ (Τύπος αποκατάστασης): Στις ενδοστεφάνες η συγκόλληση παρέχει επαρκή συγκράτηση και οι άξονες δεν συνιστώνται.",
+          "Επιλογή Δ (Πολύρριζα δόντια): Ο κίνδυνος υπερβολικής παρασκευής αφορά στενούς σωλήνες σε πολύρριζα δόντια, όπου συχνά αρκεί ένας κεντρικός άξονας."
+        ]
+      },
+      {
+        id: 31,
+        table: "Πίνακας 3.9",
+        type: "Τύπος Γ · Σύγκριση Παραμέτρων",
+        typeKey: "C",
+        stem: "Ποια από τις παρακάτω αντιστοιχίσεις παραμέτρου και αντίρρησης/περιορισμού στον Πίνακα 3.9 είναι ακριβής;",
+        options: [
+          "Πολύρριζα δόντια — κίνδυνος υπερβολικής παρασκευής σε στενούς σωλήνες· συχνά αρκεί ένας κεντρικός άξονας με ανασύσταση",
+          "Ferrule Effect — η παρουσία άξονα υαλονημάτων αντισταθμίζει πλήρως την έλλειψη περιφερειακού ferrule",
+          "Τύπος αποκατάστασης — οι άξονες συνιστώνται κυρίως σε οπίσθιες ενδοστεφάνες και συγκολλούμενα επένθετα",
+          "Επιβίωση — η κύρια αιτία αποτυχίας των αξόνων υαλονημάτων στα 4–5 έτη είναι η μηχανική θραύση του άξονα"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.9 — Πολύρριζα δόντια, Ferrule Effect, Τύπος αποκατάστασης, Επιβίωση",
+        correctWhy: "Σε πολύρριζα δόντια (προγομφίους/γομφίους) υπάρχει κίνδυνος υπερβολικής παρασκευής στενών σωλήνων και ένας κεντρικός άξονας σε συνδυασμό με ανασύσταση μύλης μπορεί να επαρκεί.",
+        exclusions: [
+          "Επιλογή Β (Ferrule Effect): Η απουσία ferrule μειώνει την επιτυχία ακόμη και με άξονα· ο άξονας μόνος του δεν αντισταθμίζει την απώλεια.",
+          "Επιλογή Γ (Τύπος αποκατάστασης): Οι άξονες δεν συνιστώνται σε οπίσθια συγκολλούμενα επένθετα ή ενδοστεφάνες, αλλά σε στεφάνες που απαιτούν πυρήνα.",
+          "Επιλογή Δ (Επιβίωση): Οι αποτυχίες οφείλονται κυρίως σε αποκόλληση πυρήνα ή δευτερογενή τερηδόνα και όχι σε θραύση του άξονα."
+        ]
+      },
+      {
+        id: 32,
+        table: "Πίνακας 3.9",
+        type: "Τύπος Δ · Αρνητική Διατύπωση («ΕΚΤΟΣ από»)",
+        typeKey: "D",
+        stem: "Με βάση τη σύνοψη ενδείξεων και αντιφάσεων του Πίνακα 3.9 για τους άξονες υαλονημάτων, ισχύουν ΟΛΕΣ οι ακόλουθες προτάσεις ΕΚΤΟΣ από μία:",
+        options: [
+          "Η τοποθέτηση άξονα ενισχύει τη μακροχρόνια επιβίωση ακόμη και όταν απουσιάζει εντελώς το ferrule effect",
+          "Όταν συγκολλούνται και τοποθετούνται σωστά, καταγράφουν επιβίωση άνω του 90% στα 4–5 έτη",
+          "Το ελαστικό τους μέτρο προσεγγίζει εκείνο της οδοντίνης, ευνοώντας ομοιόμορφη κατανομή φορτίων",
+          "Σε οπίσθια συγκολλούμενα επένθετα η συγκόλληση αρκεί και η χρήση άξονα δεν συνιστάται"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.9 — Ferrule Effect, Επιβίωση, Εφαρμογή Τάσεων, Τύπος αποκατάστασης",
+        correctWhy: "Στον Πίνακα 3.9 τονίζεται ρητά ότι η απουσία Ferrule Effect (1,5–2,0 mm) μειώνει την επιτυχία ακόμη και με την παρουσία άξονα, καθώς ο άξονας μόνος του δεν αντισταθμίζει την απώλεια.",
+        exclusions: [
+          "Επιλογή Β (Επιβίωση — σωστή δήλωση): Αναφέρεται επιβίωση >90% στα 4–5 έτη υπό ορθή τοποθέτηση και συγκόλληση.",
+          "Επιλογή Γ (Εφαρμογή Τάσεων — σωστή δήλωση): Το ελαστικό μέτρο παρόμοιο με της οδοντίνης βελτιώνει την κατανομή φορτίων.",
+          "Επιλογή Δ (Τύπος αποκατάστασης — σωστή δήλωση): Δεν συνιστώνται σε οπίσθια συγκολλούμενα επένθετα ή ενδοστεφάνες."
+        ]
+      },
+      {
+        id: 1,
+        table: "Πίνακας 3.11",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Κατά τον αισθητικό σχεδιασμό προσθίων αποκαταστάσεων παρατηρείται απόκλιση 2 mm μεταξύ οδοντικής και προσωπικής μέσης γραμμής. Ποια προσέγγιση κρίνεται ορθή σύμφωνα με την παράμετρο «Μέση γραμμή και θέση δοντιών»;",
+        options: [
+          "Η απόκλιση ≤3 mm είναι αποδεκτή, καθώς η υπερδιόρθωση μπορεί να αλλοιώσει τη μορφή των δοντιών",
+          "Επιβάλλεται πλήρης μετατόπιση της μέσης γραμμής, επειδή κάθε απόκλιση άνω του 1 mm είναι απαράδεκτη",
+          "Απαιτείται υποχρεωτικά χειρουργική παρέμβαση στα ούλα πριν από οποιαδήποτε εκτίμηση της μέσης γραμμής",
+          "Η υπερδιόρθωση με παχύτερες όψεις ενδείκνυται πάντα, ανεξάρτητα από την ενημέρωση και αποδοχή του ασθενούς"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.11 — Μέση γραμμή και θέση δοντιών",
+        correctWhy: "Μικρές αποκλίσεις έως 3 mm μεταξύ οδοντικής και προσωπικής μέσης γραμμής είναι αποδεκτές· η υπερδιόρθωση για απόλυτη ευθυγράμμιση μπορεί να αλλοιώσει τη μορφή και απαιτεί ενημέρωση και αποδοχή από τον ασθενή.",
+        exclusions: [
+          "Επιλογή Β (Αντιστροφή ένδειξης): Το αποδεκτό όριο που αναφέρεται είναι ≤3 mm, όχι 1 mm.",
+          "Επιλογή Γ (Πίνακας 3.14 — Διαχείριση περιοδοντίου): Η χειρουργική παρέμβαση αφορά υψηλή γραμμή χαμόγελου ή παθητική ανατολή.",
+          "Επιλογή Δ (Αντιστροφή αντένδειξης): Η υπερδιόρθωση αλλοιώνει τη μορφή και η αποδοχή του ασθενούς είναι απαραίτητη."
+        ]
+      },
+      {
+        id: 2,
+        table: "Πίνακας 3.12",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Ένα οπίσθιο δόντι παρουσιάζει εκτεταμένη κοιλότητα εγγύς-άπω-μασητικού τύπου που απαιτεί κάλυψη φυμάτων, έλεγχο όμορων επαφών και πλήρη πολυμερισμό. Ποια θεραπευτική στρατηγική αντιστοιχεί σε αυτή την ένδειξη;",
+        options: [
+          "Η κατασκευή έμμεσης συγκολλούμενης αποκατάστασης για μακροχρόνια απόδοση",
+          "Η επιλογή άμεσης τεχνικής ρητίνης, καθώς προτιμάται σε όλες τις εκτεταμένες κοιλότητες",
+          "Η τοποθέτηση ρητινώδους γέφυρας για ταυτόχρονη αποκατάσταση των όμορων επαφών",
+          "Η εφαρμογή όψεων τύπου κεραμικών κομματιών χωρίς κάλυψη των μασητικών φυμάτων"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.12 — Απώλεια δομής οπισθίου δοντιού",
+        correctWhy: "Οι έμμεσες αποκαταστάσεις προτιμώνται σε μεγάλες εγγύς-άπω-μασητικές κοιλότητες ή όταν απαιτείται κάλυψη φυμάτων, προσφέροντας πλήρη πολυμερισμό, έλεγχο επαφών και μακροχρόνια απόδοση.",
+        exclusions: [
+          "Επιλογή Β (Αντένδειξη ίδιας γραμμής): Η άμεση τεχνική χρησιμοποιείται όταν διατηρούνται ακέραια φύματα και αυχενική αδαμαντίνη.",
+          "Επιλογή Γ (Ρητινώδεις γέφυρες): Αφορούν πρόσθια δόντια σε νεαρούς ασθενείς, τραύμα ή ορθοδοντικούς περιορισμούς — αντενδείκνυνται στα οπίσθια.",
+          "Επιλογή Δ (Όψεις κεραμικών κομματιών): Προορίζονται για κατάγματα, σύγκλειση διαστημάτων ή μερικές λειτουργικές περιοχές."
+        ]
+      },
+      {
+        id: 3,
+        table: "Πίνακας 3.12",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Σε ασθενή με παχιά χείλη σχεδιάζονται πρόσθιες όψεις πορσελάνης με αυξημένο παρειακό όγκο για ενίσχυση του περιγράμματος. Ποιος κίνδυνος επισημαίνεται στον Πίνακα 3.12;",
+        options: [
+          "Ο υπερβολικός όγκος ενδέχεται να επηρεάσει την ομιλία ή να οδηγήσει σε αφύσικη αισθητική",
+          "Η αυξημένη παρειακή στήριξη προκαλεί απώλεια της πρόσθιας καθοδήγησης και διάνοιξη διαστημάτων",
+          "Τα παχιά χείλη εμποδίζουν την απομόνωση και επιβάλλουν αποκλειστικά άμεση ρητίνη",
+          "Η αύξηση του όγκου της όψης μειώνει τη συγκολλητική ικανότητα της υποκείμενης αδαμαντίνης"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.12 — Αισθητική και στήριξη των χειλιών (πρόσθια)",
+        correctWhy: "Ενώ οι όψεις ενισχύουν τη στήριξη των χειλιών ιδίως σε άτομα με λεπτά χείλη, σε παχιά χείλη ο υπερβολικός όγκος όψης μπορεί να διαταράξει την ομιλία ή να δώσει αφύσικο αισθητικό αποτέλεσμα.",
+        exclusions: [
+          "Επιλογή Β (Πρόσθια καθοδήγηση & διαστήματα): Αφορά τη σύγκλειση διαστημάτων και την αντένδειξη όταν το υπόστρωμα είναι οδοντίνη.",
+          "Επιλογή Γ (Απώλεια πολλών δοντιών): Η αδυναμία απομόνωσης αναφέρεται ως αντένδειξη σε κατεστραμμένα οπίσθια στηρίγματα.",
+          "Επιλογή Δ (Βάθος παρασκευής): Η μείωση της συγκολλητικής ικανότητας οφείλεται σε βαθιά υποουλικά όρια και απουσία αδαμαντίνης."
+        ]
+      },
+      {
+        id: 4,
+        table: "Πίνακας 3.12",
+        type: "Τύπος Δ · Αρνητική Διατύπωση («ΕΚΤΟΣ από»)",
+        typeKey: "D",
+        stem: "Σύμφωνα με τον Πίνακα 3.12, οι πρόσθιες ρητινώδεις γέφυρες ΑΝΤΕΝΔΕΙΚΝΥΝΤΑΙ σε όλες τις παρακάτω περιπτώσεις ΕΚΤΟΣ από μία:",
+        options: [
+          "Σε νεαρούς ασθενείς με πρόσθιο τραύμα ή ορθοδοντικούς περιορισμούς",
+          "Σε περιπτώσεις αντικατάστασης κυνοδόντων ή οπίσθιων δοντιών",
+          "Σε ασθενείς που παρουσιάζουν έντονες παραλειτουργικές έξεις",
+          "Σε στηρίγματα όπου η διαθέσιμη αδαμαντίνη είναι ανεπαρκής"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.12 — Ρητινώδεις γέφυρες (πρόσθια)",
+        correctWhy: "Οι νεαροί ασθενείς, οι περιπτώσεις τραύματος και οι ορθοδοντικοί περιορισμοί αποτελούν τις κύριες κλινικές ενδείξεις των πρόσθιων ρητινωδών γεφυρών, όχι αντενδείξεις.",
+        exclusions: [
+          "Επιλογή Β (Αντένδειξη — ισχύει): Δεν ενδείκνυνται για κυνόδοντες και οπίσθια δόντια.",
+          "Επιλογή Γ (Αντένδειξη — ισχύει): Αντενδείκνυνται σε άτομα με παραλειτουργικές έξεις.",
+          "Επιλογή Δ (Αντένδειξη — ισχύει): Αντενδείκνυνται όταν η αδαμαντίνη είναι ανεπαρκής."
+        ]
+      },
+      {
+        id: 5,
+        table: "Πίνακας 3.12",
+        type: "Τύπος Γ · Σύγκριση Παραμέτρων",
+        typeKey: "C",
+        stem: "Ποια από τις παρακάτω αντιστοιχίσεις μεταξύ παραμέτρου του Πίνακα 3.12 και του κλινικού της περιορισμού είναι ακριβής;",
+        options: [
+          "Όψεις τύπου κεραμικών κομματιών — αντενδείκνυνται όταν η παρασκευή φθάνει στην οδοντίνη ή λείπει τεχνική ικανότητα",
+          "Φθορά μασητικής επιφάνειας — η ελλιπής αποκοπή ενισχύει τη μηχανική αντοχή των επενθέτων και υπερεπενθέτων",
+          "Άμεση κάλυψη οδοντίνης & ανύψωση ορίων — η επιμόλυνση κατά την εφαρμογή δεν επηρεάζει την αποτελεσματικότητά τους",
+          "Παραλειτουργικές έξεις — οι πρόσθιες όψεις και τα συμβατικά κεραμικά προστατεύονται πλήρως χωρίς ανάγκη νάρθηκα"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.12 — Όψεις κεραμικών κομματιών, Φθορά, Άμεση κάλυψη, Παραλειτουργικές έξεις",
+        correctWhy: "Οι όψεις τύπου κεραμικών κομματιών αντενδείκνυνται όταν η παρασκευή εκτείνεται στην οδοντίνη ή απουσιάζουν οι απαιτούμενες τεχνικές ικανότητες ή η μηχανική συγκράτηση.",
+        exclusions: [
+          "Επιλογή Β (Φθορά μασητικής επιφάνειας): Η ελλιπής αποκοπή ή ακατάλληλος σχεδιασμός μειώνει την αντοχή και οδηγεί σε πρώιμη αστοχία.",
+          "Επιλογή Γ (Άμεση κάλυψη & ανύψωση ορίων): Απαιτείται ακρίβεια εφαρμογής, καθώς η επιμόλυνση ή κακή τεχνική μειώνει την αποτελεσματικότητα.",
+          "Επιλογή Δ (Παραλειτουργικές έξεις): Προτιμώνται επένθετα υψηλής αντοχής ή κεραμικά-πολυμερή σε συνδυασμό με νάρθηκα· οι πρόσθιες όψεις κινδυνεύουν με αποκόλληση ή κάταγμα."
+        ]
+      },
+      {
+        id: 6,
+        table: "Πίνακας 3.12",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Σε ασθενή με γενικευμένη μασητική φθορά και διάβρωση επιδιώκεται αποκατάσταση του χαμένου όγκου και διατήρηση της κάθετης διάστασης με συντηρητική παρασκευή. Ποια λύση προτείνεται στον Πίνακα 3.12;",
+        options: [
+          "Η εφαρμογή επενθέτων ή υπερεπενθέτων με κατάλληλο σχεδιασμό και επαρκή αποκοπή",
+          "Η κατασκευή πρόσθιων ρητινωδών γεφυρών για σταθεροποίηση της κάθετης διάστασης",
+          "Η τοποθέτηση άμεσων αποκαταστάσεων σε βαθιά υποουλικά όρια χωρίς αδαμαντίνη",
+          "Η επιλογή κεραμικών κομματιών με παρασκευή που εκτείνεται βαθιά στην οδοντίνη"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.12 — Φθορά ή διάβρωση μασητικής επιφάνειας",
+        correctWhy: "Τα επένθετα και υπερεπένθετα αποκαθιστούν τον όγκο και διατηρούν την κάθετη διάσταση με συντηρητική παρασκευή, υπό την προϋπόθεση επαρκούς αποκοπής και σωστού σχεδιασμού.",
+        exclusions: [
+          "Επιλογή Β (Ρητινώδεις γέφυρες): Αφορούν πρόσθια δόντια σε νεαρούς ασθενείς ή τραύμα, όχι διάβρωση μασητικών επιφανειών.",
+          "Επιλογή Γ (Βάθος παρασκευής): Τα βαθιά υποουλικά όρια και η απουσία αδαμαντίνης μειώνουν σημαντικά τη συγκολλητική ικανότητα.",
+          "Επιλογή Δ (Όψεις κεραμικών κομματιών): Αντενδείκνυνται όταν η παρασκευή φθάνει στην οδοντίνη."
+        ]
+      },
+
+      // ==================== ΠΙΝΑΚΑΣ 3.13 ====================
+      {
+        id: 7,
+        table: "Πίνακας 3.13",
+        type: "Τύπος Δ · Αρνητική Διατύπωση («ΕΚΤΟΣ από»)",
+        typeKey: "D",
+        stem: "Σύμφωνα με τον Πίνακα 3.13, η κάλυψη φυμάτων σε οπίσθια δόντια (κατά προτίμηση με κεραμικά επένθετα) ενδείκνυται σε όλες τις ακόλουθες καταστάσεις ΕΚΤΟΣ από μία:",
+        options: [
+          "Σε μικρά αρχόμενα ελλείμματα που απαιτούν ταχεία και οικονομική προσωρινή λύση",
+          "Σε μεγάλες κοιλότητες τάξης II με εκτεταμένη απώλεια οδοντικής ουσίας",
+          "Σε δόντια με παρουσία ρωγμών ή εκτεταμένης μασητικής αποτριβής",
+          "Σε περιστατικά όπου υπάρχει κλινική ανάγκη αύξησης της κάθετης διάστασης"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.13 — Κάλυψη φυμάτων σε οπίσθια δόντια & Έμμεσες έναντι άμεσων",
+        correctWhy: "Τα μικρά ελλείμματα και οι προσωρινές λύσεις αποτελούν ένδειξη για άμεσες ρητίνες (ταχύτερες και οικονομικότερες), όχι για έμμεση κάλυψη φυμάτων με κεραμικά επένθετα.",
+        exclusions: [
+          "Επιλογή Β (Κάλυψη φυμάτων — ισχύει): Οι μεγάλες κοιλότητες τάξης II αποτελούν βασική ένδειξη.",
+          "Επιλογή Γ (Κάλυψη φυμάτων — ισχύει): Οι ρωγμές και τα περιστατικά αποτριβής αναφέρονται ρητά ως ενδείξεις.",
+          "Επιλογή Δ (Κάλυψη φυμάτων — ισχύει): Η ανάγκη αύξησης της κάθετης διάστασης αποτελεί ένδειξη για κεραμικά επένθετα."
+        ]
+      },
+      {
+        id: 8,
+        table: "Πίνακας 3.13",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Κατά την παρασκευή οπίσθιου δοντιού για συγκολλούμενο επένθετο, ο χειριστής διαμορφώνει έντονες οξείες εσωτερικές γωνίες και προχωρά σε υπερβολική αποκοπή ιστών. Ποια συνέπεια προβλέπει ο Πίνακας 3.13;",
+        options: [
+          "Αποδυναμώνεται το σύμπλεγμα δοντιού-αποκατάστασης και μειώνεται η κατανομή των τάσεων",
+          "Βελτιώνεται η συγκράτηση ώστε να μην απαιτείται παρουσία αδαμαντίνης στα όρια",
+          "Εξασφαλίζεται μεγαλύτερος έλεγχος πολυμερισμού σε σχέση με τις ελάχιστα επεμβατικές παρασκευές",
+          "Επιτρέπεται η χρήση λεπτότερου κεραμικού υλικού ακόμη και σε ασθενείς με βρυγμό"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.13 — Σχεδιασμός παρασκευής",
+        correctWhy: "Οι μη συγκρατητικές, ελάχιστα επεμβατικές συγκολλούμενες παρασκευές κατανέμουν καλύτερα τις τάσεις, ενώ η υπερβολική αποκοπή ή οι οξείες εσωτερικές γωνίες αποδυναμώνουν το σύμπλεγμα δοντιού-αποκατάστασης.",
+        exclusions: [
+          "Επιλογή Β (Παρουσία αδαμαντίνης): Η αδαμαντίνη παραμένει καθοριστική για ισχυρή συγκόλληση· όρια σε οδοντίνη μειώνουν την προβλεψιμότητα.",
+          "Επιλογή Γ (Έμμεσες έναντι άμεσων): Ο έλεγχος πολυμερισμού είναι πλεονέκτημα των έμμεσων αποκαταστάσεων γενικά, όχι των οξειών γωνιών.",
+          "Επιλογή Δ (Παράγοντες σύγκλεισης): Σε βρυγμό απαιτούνται ενισχυμένα κεραμικά και μεγαλύτερο πάχος υλικού, όχι λεπτότερο."
+        ]
+      },
+      {
+        id: 9,
+        table: "Πίνακας 3.13",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Σε πρόσθιο δόντι με εκτεταμένη αποκατάσταση και σοβαρή απώλεια οδοντικής δομής, τι υποδεικνύει ο Πίνακας 3.13 αναφορικά με την «Αναγκαιότητα» χρήσης άξονα;",
+        options: [
+          "Απαιτείται άξονας για τη συγκράτηση του αποκαταστατικού υλικού λόγω σοβαρής απώλειας δομής",
+          "Δεν απαιτείται ποτέ άξονας στα πρόσθια δόντια, καθώς η συγκόλληση αρκεί σε κάθε έκταση",
+          "Ο άξονας ενδείκνυται αποκλειστικά στα οπίσθια δόντια με επαρκή συγκολλούμενη επιφάνεια",
+          "Η τοποθέτηση άξονα αντικαθιστά πλήρως την ανάγκη διαγνωστικού κερώματος"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.13 — Αναγκαιότητα",
+        correctWhy: "Ενώ ο άξονας συνήθως δεν απαιτείται όταν υπάρχει επαρκής συγκολλούμενη επιφάνεια (ιδίως στα οπίσθια), σε εκτεταμένες πρόσθιες αποκαταστάσεις ή σοβαρή απώλεια οδοντικής δομής απαιτείται άξονας για συγκράτηση.",
+        exclusions: [
+          "Επιλογή Β (Αντιστροφή αντένδειξης): Η σοβαρή απώλεια δομής στα πρόσθια αποτελεί τη ρητή εξαίρεση όπου απαιτείται άξονας.",
+          "Επιλογή Γ (Αντιστροφή ένδειξης): Στα οπίσθια με επαρκή συγκολλούμενη επιφάνεια ο άξονας συνήθως δεν απαιτείται.",
+          "Επιλογή Δ (Ανύψωση κάθετης διάστασης): Το διαγνωστικό κέρωμα αφορά τη σταθερή και προβλέψιμη αύξηση της κάθετης διάστασης."
+        ]
+      },
+      {
+        id: 10,
+        table: "Πίνακας 3.13",
+        type: "Τύπος Γ · Σύγκριση Παραμέτρων",
+        typeKey: "C",
+        stem: "Ποια από τις παρακάτω αντιστοιχίσεις του Πίνακα 3.13 συνδέει ορθά την παράμετρο με την ένδειξη ή τον περιορισμό της;",
+        options: [
+          "Επιλογή υλικού — τα κεραμικά υπερέχουν σε έντονη φόρτιση, ενώ οι σύνθετες ρητίνες ταιριάζουν σε κοπτικό τριτημόριο και ήπια φορτία",
+          "Αποκατάσταση κάθετης διάστασης — οι έμμεσες τεχνικές επιτυγχάνουν προσαρμογή ακόμη και με υπερβολική αλλαγή χωρίς συμμόρφωση ασθενούς",
+          "Πρόσθια δόντια με αισθητικές απαιτήσεις — οι σκελετικές ανωμαλίες και η σύγκλειση δεν επηρεάζουν την επιτυχία των όψεων",
+          "Παρουσία αδαμαντίνης — τα υποουλικά όρια σε οδοντίνη αυξάνουν την προβλεψιμότητα της συγκόλλησης"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.13 — Επιλογή υλικού, Κάθετη διάσταση, Πρόσθια δόντια, Παρουσία αδαμαντίνης",
+        correctWhy: "Τα κεραμικά προσφέρουν ανώτερη αντοχή σε περιοχές έντονης φόρτισης, ενώ οι σύνθετες ρητίνες είναι πιο κατάλληλες για αποκαταστάσεις στο κοπτικό τριτημόριο και λιγότερο έντονες φορτίσεις.",
+        exclusions: [
+          "Επιλογή Β (Κάθετη διάσταση): Η υπερβολική αλλαγή ή η μη συμμόρφωση του ασθενούς ενδέχεται να επηρεάσουν αρνητικά την προσαρμογή.",
+          "Επιλογή Γ (Πρόσθια δόντια): Η ανεπαρκής στήριξη χειλιών, η σύγκλειση ή σκελετικές ανωμαλίες μειώνουν την επιτυχία.",
+          "Επιλογή Δ (Παρουσία αδαμαντίνης): Τα υποουλικά ή μόνο σε οδοντίνη όρια μειώνουν —δεν αυξάνουν— την προβλεψιμότητα."
+        ]
+      },
+      {
+        id: 11,
+        table: "Πίνακας 3.13",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Σε ασθενή με έντονο βρυγμό και παραλειτουργικές έξεις προγραμματίζεται έμμεση αποκατάσταση. Ποια επιλογή αυξάνει άμεσα τον κίνδυνο κατάγματος σύμφωνα με τους «Παράγοντες σύγκλεισης» του Πίνακα 3.13;",
+        options: [
+          "Η ανεπαρκής επιλογή υλικού ή η διατήρηση μικρού πάχους αποκατάστασης",
+          "Η χρήση ενισχυμένων κεραμικών με μεγαλύτερο πάχος και επίπεδα σχεδιασμού",
+          "Η εφαρμογή διαγνωστικού κερώματος πριν από την αύξηση της κάθετης διάστασης",
+          "Η επιλογή έμμεσης αποκατάστασης για καλύτερη ανατομία και έλεγχο πολυμερισμού"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.13 — Παράγοντες σύγκλεισης",
+        correctWhy: "Ο βρυγμός και οι παραλειτουργικές έξεις απαιτούν ενισχυμένα κεραμικά ή ειδικό σχεδιασμό (επίπεδα, μεγαλύτερο πάχος)· η ανεπαρκής επιλογή υλικού ή το μικρό πάχος αυξάνουν τον κίνδυνο κατάγματος.",
+        exclusions: [
+          "Επιλογή Β (Παράγοντες σύγκλεισης): Αποτελεί την ενδεδειγμένη προστατευτική στρατηγική, όχι παράγοντα κινδύνου.",
+          "Επιλογή Γ (Αποκατάσταση κάθετης διάστασης): Το διαγνωστικό κέρωμα εξασφαλίζει προβλέψιμη αύξηση κάθετης διάστασης.",
+          "Επιλογή Δ (Έμμεσες έναντι άμεσων): Περιγράφει τα βασικά πλεονεκτήματα των έμμεσων αποκαταστάσεων."
+        ]
+      },
+
+      // ==================== ΠΙΝΑΚΑΣ 3.14 ====================
+      {
+        id: 12,
+        table: "Πίνακας 3.14",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Για την αποφυγή αισθητικής αποτυχίας πριν από την παρασκευή πρόσθιων δοντιών για όψεις πορσελάνης, ποιο προεπεμβατικό εργαλείο υπογραμμίζεται στον Πίνακα 3.14 για καθοδηγούμενη παρασκευή και προεπισκόπηση;",
+        options: [
+          "Ο ψηφιακός σχεδιασμός και το διαγνωστικό κέρωμα σε συνδυασμό με τις επιθυμίες του ασθενούς",
+          "Η άμεση επιθετική παρασκευή των δοντιών ώστε να εξασφαλιστεί μεγαλύτερο πάχος πορσελάνης",
+          "Η τοποθέτηση όψεων χωρίς προσομοίωση όταν ο ασθενής ζητά «χαμόγελο διασήμων»",
+          "Η αποκλειστική χρήση λεπτών όψεων σε έντονα αποχρωματισμένα δόντια χωρίς δοκιμή"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.14 — Επιλογή περιστατικού και διάγνωση",
+        correctWhy: "Ο ψηφιακός σχεδιασμός και το διαγνωστικό κέρωμα επιτρέπουν ακριβή προεπισκόπηση και καθοδηγούμενη παρασκευή, ενώ η παράλειψη προσομοίωσης ή η αγνόηση των επιθυμιών του ασθενούς οδηγεί σε αισθητική αποτυχία.",
+        exclusions: [
+          "Επιλογή Β (Ελάχιστη επεμβατικότητα): Η επιθετική παρασκευή επηρεάζει αρνητικά τους ιστούς και τη μακροχρόνια επιτυχία.",
+          "Επιλογή Γ (Αισθητική απαίτηση): Οι μη ρεαλιστικές προσδοκίες για «χαμόγελο διασήμων» διαταράσσουν τη φυσική αρμονία.",
+          "Επιλογή Δ (Αισθητική/Διαφάνεια): Οι λεπτές όψεις σε αποχρωματισμένους ιστούς ενδέχεται να αποχρωματιστούν αν δεν καλυφθούν σωστά."
+        ]
+      },
+      {
+        id: 13,
+        table: "Πίνακας 3.14",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Ασθενής με υψηλή γραμμή χαμόγελου και εικόνα παθητικής ανατολής προσέρχεται για αισθητική αποκατάσταση με πρόσθιες όψεις πορσελάνης. Τι επιβάλλεται σύμφωνα με τον Πίνακα 3.14;",
+        options: [
+          "Χειρουργική παρέμβαση για διόρθωση της ουλικής συμμετρίας πριν από την τοποθέτηση των όψεων",
+          "Επέκταση των ορίων των όψεων βαθιά υποουλικά ώστε να καλυφθεί η υψηλή γραμμή χαμόγελου",
+          "Επιλογή λεπτότερων όψεων χωρίς καμία περιοδοντική παρέμβαση για διατήρηση αδαμαντίνης",
+          "Χρήση όψεων για βαθιά συγκλεισιακή ανύψωση χωρίς προηγούμενο περιοδοντικό σχεδιασμό"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.14 — Διαχείριση περιοδοντίου και γραμμής χαμόγελου",
+        correctWhy: "Παρότι οι όψεις εντάσσονται σε συνολικό σχεδιασμό χαμόγελου, η υψηλή γραμμή χαμόγελου ή η παθητική ανατολή απαιτεί χειρουργική παρέμβαση πριν από την αποκατάσταση.",
+        exclusions: [
+          "Επιλογή Β (Μακροχρόνια επιτυχία): Τα υποουλικά όρια αυξάνουν την αποτυχία των όψεων.",
+          "Επιλογή Γ (Διαχείριση περιοδοντίου): Παρακάμπτει την απαραίτητη προ-αποκαταστατική χειρουργική διόρθωση.",
+          "Επιλογή Δ (Διόρθωση σύγκλεισης): Οι όψεις δεν ενδείκνυνται για ισχυρές μασητικές δυνάμεις ή βαθιά δήξη χωρίς προηγούμενο σχεδιασμό."
+        ]
+      },
+      {
+        id: 14,
+        table: "Πίνακας 3.14",
+        type: "Τύπος Δ · Αρνητική Διατύπωση («ΕΚΤΟΣ από»)",
+        typeKey: "D",
+        stem: "Σύμφωνα με τον Πίνακα 3.14, η μακροχρόνια επιτυχία των όψεων πορσελάνης (έως 15 έτη σε ιδανικές συνθήκες) μειώνεται και η αποτυχία αυξάνεται σε ΟΛΕΣ τις παρακάτω περιπτώσεις ΕΚΤΟΣ από μία:",
+        options: [
+          "Όταν η παρασκευή είναι συντηρητική με διατήρηση αδαμαντίνης και σαφή όρια",
+          "Όταν τα όρια της παρασκευής τοποθετούνται σε υποουλικό επίπεδο",
+          "Όταν αναπτύσσεται συγκέντρωση μηχανικών τάσεων στην αποκατάσταση",
+          "Όταν ο ασθενής παρουσιάζει βρυγμό και έντονες παραλειτουργικές δυνάμεις"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.14 — Μακροχρόνια επιτυχία & Ελάχιστη επεμβατικότητα",
+        correctWhy: "Η συντηρητική παρασκευή με διατήρηση αδαμαντίνης και σαφή όρια αποτελεί ιδανική συνθήκη που υποστηρίζει τη μακροχρόνια επιτυχία έως 15 έτη, όχι παράγοντα αποτυχίας.",
+        exclusions: [
+          "Επιλογή Β (Μακροχρόνια επιτυχία — παράγοντας αποτυχίας): Τα υποουλικά όρια αυξάνουν την αποτυχία.",
+          "Επιλογή Γ (Μακροχρόνια επιτυχία — παράγοντας αποτυχίας): Η συγκέντρωση τάσεων αυξάνει τον κίνδυνο αποτυχίας.",
+          "Επιλογή Δ (Μακροχρόνια επιτυχία — παράγοντας αποτυχίας): Ο βρυγμός καταγράφεται ρητά ως παράγοντας αύξησης αποτυχίας."
+        ]
+      },
+      {
+        id: 15,
+        table: "Πίνακας 3.14",
+        type: "Τύπος Γ · Σύγκριση Παραμέτρων",
+        typeKey: "C",
+        stem: "Ποια από τις παρακάτω αντιστοιχίσεις παραμέτρου και αντένδειξης του Πίνακα 3.14 είναι ορθή;",
+        options: [
+          "Βιοσυμβατότητα — ασαφή όρια ή κακή στοματική υγιεινή προκαλούν φλεγμονή παρά την ποιότητα του κεραμικού",
+          "Χρήση για διόρθωση σύγκλεισης — ενδείκνυνται ιδανικά για βαθιά δήξη και ισχυρές μασητικές δυνάμεις",
+          "Αισθητική απαίτηση — η επιθυμία για «χαμόγελο διασήμων» ενισχύει τη φυσική αρμονία του προσώπου",
+          "Διαφάνεια & απόχρωση — οι λεπτές όψεις καλύπτουν πάντοτε πλήρως τους έντονα αποχρωματισμένους ιστούς"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.14 — Βιοσυμβατότητα, Διόρθωση σύγκλεισης, Αισθητική απαίτηση, Διαφάνεια",
+        correctWhy: "Παρότι τα κεραμικά έχουν άριστη αντίδραση ιστών και χαμηλή κατακράτηση πλάκας, ασαφή όρια ή κακή στοματική υγιεινή μπορούν να προκαλέσουν φλεγμονή.",
+        exclusions: [
+          "Επιλογή Β (Διόρθωση σύγκλεισης): Ενδείκνυνται μόνο για ήπιες συγκλεισιακές ρυθμίσεις και επανασχεδιασμό πρόσθιας καθοδήγησης.",
+          "Επιλογή Γ (Αισθητική απαίτηση): Οι μη ρεαλιστικές προσδοκίες και η υπερδιόρθωση διαταράσσουν τη φυσική αρμονία.",
+          "Επιλογή Δ (Διαφάνεια): Οι αποχρωματισμένοι ιστοί ενδέχεται να αποχρωματίσουν τις λεπτές όψεις αν δεν καλυφθούν σωστά."
+        ]
+      },
+
+      // ==================== ΠΙΝΑΚΑΣ 3.15 ====================
+      {
+        id: 16,
+        table: "Πίνακας 3.15",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Για την κατασκευή μονολιθικής αποκατάστασης (ένθετο, επένθετο, στεφάνη ή όψη) αναζητείται κεραμικό υλικό που συνδυάζει υψηλή διαφάνεια και αντοχή 360 MPa. Ποιο υλικό του Πίνακα 3.15 πληροί ακριβώς αυτά τα χαρακτηριστικά;",
+        options: [
+          "Τα κεραμικά διπυριτικού λιθίου με διατήρηση επαρκούς πάχους σε υψηλά φορτία",
+          "Η ζιρκονία, η οποία ενδείκνυται εξίσου για μονολιθικά ένθετα και όψεις",
+          "Τα σύνθετα κεραμικά («κεραμικά-πολυμερή»), λόγω μέγιστης συγκολλητικής ικανότητας",
+          "Τα κεραμικά αστρίου, τα οποία διαθέτουν αντοχή 360 MPa για οπίσθιες στεφάνες"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.15 — Κεραμικά διπυριτικού λιθίου",
+        correctWhy: "Τα κεραμικά διπυριτικού λιθίου προσφέρουν υψηλή διαφάνεια και αντοχή 360 MPa, κατάλληλα για μονολιθικά ένθετα, επένθετα, στεφάνες και όψεις (με προσοχή σε έντονες φορτίσεις αν το πάχος είναι ελάχιστο).",
+        exclusions: [
+          "Επιλογή Β (Ζιρκονία): Είναι κατάλληλη για στεφάνες πλήρους κάλυψης σε οπίσθια δόντια, αλλά ακατάλληλη για ένθετα/επένθετα.",
+          "Επιλογή Γ (Σύνθετα κεραμικά): Έχουν χαμηλότερη συγκολλητική ικανότητα από τα κεραμικά, αυξημένη φθορά και αποχρωματισμό.",
+          "Επιλογή Δ (Αισθητική & επιλογή υλικού): Τα κεραμικά αστρίου προορίζονται για φυσική αισθητική και διαφάνεια σε πρόσθια δόντια."
+        ]
+      },
+      {
+        id: 17,
+        table: "Πίνακας 3.15",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Σε ένα οπίσθιο δόντι σχεδιάζεται μερική συγκολλούμενη αποκατάσταση (επένθετο) και προτείνεται η κατασκευή του από ζιρκονία. Γιατί αντενδείκνυται αυτή η επιλογή σύμφωνα με τον Πίνακα 3.15;",
+        options: [
+          "Η ζιρκονία δεν αδροποιείται και έχει μειωμένη συγκολλητική ικανότητα, καθιστώντας την ακατάλληλη για ένθετα/επένθετα",
+          "Η ζιρκονία παρουσιάζει χαμηλή μηχανική αντοχή και απορροφά υπερβολικά τις μασητικές φορτίσεις",
+          "Η ζιρκονία εμφανίζει ταχύ αποχρωματισμό και αυξημένη φθορά σε σύγκριση με τα σύνθετα κεραμικά",
+          "Η ζιρκονία απαιτεί αποκλειστικά ρητινώδη συγκόλληση με αδροποίηση και δεν δέχεται συμβατική κονία"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.15 — Ζιρκονία",
+        correctWhy: "Η ζιρκονία είναι ιδανική για οπίσθιες στεφάνες πλήρους κάλυψης με υψηλές απαιτήσεις αντοχής, αλλά δεν αδροποιείται και έχει μειωμένη συγκολλητική ικανότητα, οπότε είναι ακατάλληλη για ένθετα/επένθετα και προτιμάται συμβατική κονία.",
+        exclusions: [
+          "Επιλογή Β (Σύνθετα κεραμικά): Η καλύτερη απορρόφηση φορτίσεων χαρακτηρίζει τα σύνθετα κεραμικά («κεραμικά-πολυμερή»).",
+          "Επιλογή Γ (Σύνθετα κεραμικά): Η αυξημένη φθορά και ο αποχρωματισμός είναι μειονεκτήματα των σύνθετων κεραμικών.",
+          "Επιλογή Δ (Αντιστροφή): Για τη ζιρκονία προτιμάται συμβατική κονία συγκόλλησης ακριβώς επειδή δεν αδροποιείται."
+        ]
+      },
+      {
+        id: 18,
+        table: "Πίνακας 3.15",
+        type: "Τύπος Δ · Αρνητική Διατύπωση («ΕΚΤΟΣ από»)",
+        typeKey: "D",
+        stem: "Σύμφωνα με τον Πίνακα 3.15, τα σύνθετα κεραμικά («κεραμικά-πολυμερή») παρουσιάζουν ΟΛΟΥΣ τους παρακάτω περιορισμούς ΕΚΤΟΣ από έναν:",
+        options: [
+          "Δυσκολία στην εργαστηριακή και κλινική επεξεργασία σε σχέση με τα συμβατικά κεραμικά",
+          "Αυξημένη επιφανειακή φθορά και τάση για αποχρωματισμό",
+          "Χαμηλότερη συγκολλητική ικανότητα σε σύγκριση με τα αμιγή κεραμικά",
+          "Περιορισμένα διαθέσιμα μακροχρόνια κλινικά δεδομένα"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.15 — Σύνθετα κεραμικά («κεραμικά-πολυμερή»)",
+        correctWhy: "Αντίθετα, η ευκολότερη επεξεργασία (μαζί με την καλύτερη απορρόφηση φορτίσεων) αποτελεί βασική κλινική ένδειξη και πλεονέκτημα των σύνθετων κεραμικών.",
+        exclusions: [
+          "Επιλογή Β (Αντένδειξη — ισχύει): Αναφέρεται ρητά αυξημένη φθορά και αποχρωματισμός.",
+          "Επιλογή Γ (Αντένδειξη — ισχύει): Καταγράφεται χαμηλότερη συγκολλητική ικανότητα από τα κεραμικά.",
+          "Επιλογή Δ (Αντένδειξη — ισχύει): Επισημαίνονται τα περιορισμένα μακροχρόνια δεδομένα."
+        ]
+      },
+      {
+        id: 19,
+        table: "Πίνακας 3.15",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Ένα πρόσθιο δόντι με έντονο ενδογενή αποχρωματισμό χρειάζεται αισθητική αποκατάσταση. Τι συνιστά ο Πίνακας 3.15 στην παράμετρο «Αισθητική και επιλογή υλικού»;",
+        options: [
+          "Μεγαλύτερο πάχος υλικού ή επιλογή αδιαφανών κεραμικών ή μεταλλοκεραμικών αποκαταστάσεων",
+          "Αποκλειστική χρήση πολύ λεπτών κεραμικών αστρίου για μέγιστη φυσική διαφάνεια",
+          "Τοποθέτηση σύνθετων κεραμικών-πολυμερών λόγω μηδενικού κινδύνου αποχρωματισμού",
+          "Εφαρμογή ελάχιστου πάχους διπυριτικού λιθίου χωρίς καμία κάλυψη του υποστρώματος"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.15 — Αισθητική και επιλογή υλικού",
+        correctWhy: "Ενώ τα κεραμικά αστρίου προσφέρουν φυσική αισθητική και διαφάνεια για πρόσθια δόντια, σε έντονο αποχρωματισμό απαιτείται μεγαλύτερο πάχος ή χρήση αδιαφανών κεραμικών ή μεταλλοκεραμικών αποκαταστάσεων.",
+        exclusions: [
+          "Επιλογή Β (Κεραμικά αστρίου): Ενδείκνυνται όταν απαιτείται διαφάνεια, όχι για κάλυψη έντονου αποχρωματισμού σε λεπτό πάχος.",
+          "Επιλογή Γ (Σύνθετα κεραμικά): Τα σύνθετα κεραμικά εμφανίζουν τα ίδια τάση αποχρωματισμού.",
+          "Επιλογή Δ (Διπυριτικό λίθιο): Διαθέτει υψηλή διαφάνεια και σε ελάχιστο πάχος δεν καλύπτει έντονο αποχρωματισμό."
+        ]
+      },
+      {
+        id: 20,
+        table: "Πίνακας 3.15",
+        type: "Τύπος Γ · Σύγκριση Παραμέτρων",
+        typeKey: "C",
+        stem: "Ποια από τις παρακάτω αντιστοιχίσεις του Πίνακα 3.15 αποδίδει ορθά τόσο την ένδειξη όσο και τον περιορισμό της;",
+        options: [
+          "Ένθετα & επένθετα — ιδανικά σε μη τερηδονικές βλάβες με αδαμαντίνη, αλλά αντενδείκνυνται σε ανεπαρκή απομόνωση ή βαθιά υποουλικά όρια",
+          "Κεραμικές όψεις — ενδείκνυνται κυρίως σε απουσία παρειακής αδαμαντίνης και βαθιά δήξη με υπερφόρτιση",
+          "Παράγοντας ασθενής — η σοβαρή διάβρωση και η παραλειτουργία χωρίς νάρθηκα δεν επηρεάζουν τη μακροπρόθεσμη πρόγνωση",
+          "Κεραμικά διπυριτικού λιθίου — παραμένουν ιδανικά σε έντονες φορτίσεις ακόμη και όταν διατηρείται ελάχιστο πάχος"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.15 — Ένθετα & επένθετα, Όψεις, Παράγοντας ασθενής, Διπυριτικό λίθιο",
+        correctWhy: "Τα ένθετα και επένθετα ενδείκνυνται για οπίσθιες αποκαταστάσεις μερικής κάλυψης με αδαμαντίνη (μη τερηδονικές βλάβες, βρυγμός, διάβρωση), αλλά αντενδείκνυνται σε ανεπαρκή έλεγχο υγρασίας/απομόνωση και βαθιά υποουλικά όρια.",
+        exclusions: [
+          "Επιλογή Β (Κεραμικές όψεις): Αντιστρέφει τα δεδομένα· απαιτούν ακέραια παρειακή αδαμαντίνη και αντενδείκνυνται σε απουσία της ή βαθιά δήξη.",
+          "Επιλογή Γ (Παράγοντας ασθενής): Σοβαρή διάβρωση, κακή υγιεινή ή παραλειτουργία χωρίς νάρθηκα μειώνουν τη μακροπρόθεσμη επιβίωση.",
+          "Επιλογή Δ (Διπυριτικό λίθιο): Είναι λιγότερο κατάλληλα σε έντονες φορτίσεις όταν διατηρείται ελάχιστο πάχος."
+        ]
+      },
+      {
+        id: 21,
+        table: "Πίνακας 3.15",
+        type: "Τύπος Δ · Αρνητική Διατύπωση («ΕΚΤΟΣ από»)",
+        typeKey: "D",
+        stem: "Σύμφωνα με τον Πίνακα 3.15, οι πρόσθιες κεραμικές όψεις ΑΝΤΕΝΔΕΙΚΝΥΝΤΑΙ σε όλες τις παρακάτω κλινικές συνθήκες ΕΚΤΟΣ από μία:",
+        options: [
+          "Παρουσία ακέραιας παρειακής αδαμαντίνης με αυξημένη αισθητική απαίτηση",
+          "Απουσία επαρκούς αδαμαντίνης στην επιφάνεια συγκόλλησης",
+          "Έντονος αποχρωματισμός της υποκείμενης οδοντικής δομής",
+          "Βαθιά δήξη συνοδευόμενη από λειτουργική υπερφόρτιση"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.15 — Κεραμικές όψεις (πρόσθια)",
+        correctWhy: "Η ακέραια παρειακή αδαμαντίνη σε συνδυασμό με αυξημένη αισθητική απαίτηση αποτελεί την κύρια κλινική ένδειξη των πρόσθιων κεραμικών όψεων.",
+        exclusions: [
+          "Επιλογή Β (Αντένδειξη — ισχύει): Η απουσία αδαμαντίνης αποτελεί σαφή αντένδειξη.",
+          "Επιλογή Γ (Αντένδειξη — ισχύει): Ο έντονος αποχρωματισμός καταγράφεται ως αντένδειξη.",
+          "Επιλογή Δ (Αντένδειξη — ισχύει): Η βαθιά δήξη με λειτουργική υπερφόρτιση αντενδείκνυται."
+        ]
+      },
+      {
+        id: 22,
+        table: "Πίνακας 3.15",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Ασθενής με παραλειτουργικές έξεις, κακή στοματική υγιεινή και σοβαρή διάβρωση αρνείται τη χρήση προστατευτικού νάρθηκα μετά τη λειτουργική του αποκατάσταση. Τι προβλέπει ο Πίνακας 3.15 για τον «Παράγοντα ασθενή»;",
+        options: [
+          "Μειώνεται σημαντικά η μακροπρόθεσμη επιβίωση και επιβαρύνεται η πρόγνωση της αποκατάστασης",
+          "Η αποκατάσταση προστατεύεται πλήρως εφόσον επιλεγούν κεραμικά αστρίου υψηλής διαφάνειας",
+          "Η απουσία νάρθηκα αντισταθμίζεται αν χρησιμοποιηθούν σύνθετα κεραμικά-πολυμερή",
+          "Η κακή στοματική υγιεινή δεν επηρεάζει την πρόγνωση όταν η αποκατάσταση είναι μονολιθική"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.15 — Παράγοντας ασθενής",
+        correctWhy: "Παρότι η αποτριβή, η διάβρωση και η παραλειτουργία αποτελούν ευνοϊκές συνθήκες για λειτουργική αποκατάσταση, η σοβαρή διάβρωση, η κακή στοματική υγιεινή ή η παραλειτουργία χωρίς νάρθηκα μειώνουν τη μακροπρόθεσμη επιβίωση και την πρόγνωση.",
+        exclusions: [
+          "Επιλογή Β (Αισθητική): Τα κεραμικά αστρίου αφορούν την αισθητική σε πρόσθια δόντια, όχι προστασία από βρυγμό χωρίς νάρθηκα.",
+          "Επιλογή Γ (Σύνθετα κεραμικά): Τα σύνθετα κεραμικά έχουν αυξημένη φθορά και περιορισμένα μακροχρόνια δεδομένα.",
+          "Επιλογή Δ (Παράγοντας ασθενής & Πίνακας 3.14): Η κακή στοματική υγιεινή υποβαθμίζει τόσο τη βιοσυμβατότητα όσο και τη μακροπρόθεσμη πρόγνωση."
+        ]
+      },
+
+      // ==================== ΔΙΑΣΥΝΔΕΣΗ ΠΙΝΑΚΩΝ 3.12–3.15 ====================
+      {
+        id: 23,
+        table: "Πίνακας 3.12",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Σε πρόσθια δόντια με διαστήματα και απώλεια πρόσθιας καθοδήγησης, όπου διατηρείται επαρκής αδαμαντίνη, ποια αποκατάσταση ενδείκνυται άμεσα στον Πίνακα 3.12;",
+        options: [
+          "Όψεις πορσελάνης για σύγκλειση διαστημάτων και επαναφορά πρόσθιας καθοδήγησης",
+          "Ρητινώδεις γέφυρες για ταυτόχρονη αποκατάσταση κυνοδόντων και πρόσθιας καθοδήγησης",
+          "Επένθετα και υπερεπένθετα για διατήρηση της κάθετης διάστασης στην πρόσθια περιοχή",
+          "Άμεση κάλυψη οδοντίνης και ανύψωση υποουλικών ορίων ως αυτόνομη θεραπεία"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.12 — Πρόσθια καθοδήγηση και διαστήματα",
+        correctWhy: "Οι όψεις πορσελάνης ενδείκνυνται για σύγκλειση διαστημάτων και επαναφορά πρόσθιας καθοδήγησης, υπό την προϋπόθεση επαρκούς αδαμαντίνης (αντενδείκνυνται σε υπόστρωμα οδοντίνης).",
+        exclusions: [
+          "Επιλογή Β (Ρητινώδεις γέφυρες): Αντενδείκνυνται για κυνόδοντες και αφορούν απώλεια δοντιού σε νεαρούς ασθενείς/τραύμα.",
+          "Επιλογή Γ (Φθορά μασητικής επιφάνειας): Τα επένθετα/υπερεπένθετα αφορούν τη φθορά και διάβρωση μασητικών επιφανειών.",
+          "Επιλογή Δ (Άμεση κάλυψη οδοντίνης): Αποτελεί υποστηρικτική τεχνική συγκόλλησης και όχι αυτόνομη αποκατάσταση διαστημάτων."
+        ]
+      },
+      {
+        id: 24,
+        table: "Πίνακας 3.12",
+        type: "Τύπος Β · Περιορισμοί / Αντενδείξεις",
+        typeKey: "B",
+        stem: "Σε περιστατικό με απώλεια πολλών δοντιών στην οπίσθια περιοχή εξετάζονται έμμεσες συγκολλούμενες αποκαταστάσεις. Ποιος συνδυασμός συνθηκών αποτελεί ρητή αντένδειξη στον Πίνακα 3.12;",
+        options: [
+          "Σοβαρά εξασθενημένα στηρίγματα ή αδυναμία επίτευξης αποτελεσματικής απομόνωσης",
+          "Ανάγκη αποκατάστασης της σύγκλεισης και της αισθητικής στις οπίσθιες περιοχές",
+          "Διατήρηση επαρκούς συγκολλούμενης επιφάνειας με εφικτή προστασία των φυμάτων",
+          "Συνδυασμός άμεσης κάλυψης οδοντίνης και ανύψωσης υποουλικών ορίων με ακρίβεια"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.12 — Απώλεια πολλών δοντιών ή κατεστραμμένα στηρίγματα",
+        correctWhy: "Παρότι στις οπίσθιες περιοχές οι έμμεσες αποκαταστάσεις αποκαθιστούν σύγκλειση και αισθητική, αντενδείκνυνται όταν τα στηρίγματα είναι σοβαρά εξασθενημένα ή δεν είναι δυνατή η απομόνωση.",
+        exclusions: [
+          "Επιλογή Β (Ίδια γραμμή — ένδειξη): Αποτελεί την κλινική ένδειξη της παραμέτρου, όχι αντένδειξη.",
+          "Επιλογή Γ (Βάθος παρασκευής — ένδειξη): Περιγράφει τις ευνοϊκές προϋποθέσεις για συγκολλητική αποκατάσταση.",
+          "Επιλογή Δ (Άμεση κάλυψη & ανύψωση ορίων — ένδειξη): Όταν εκτελούνται με ακρίβεια, παρατείνουν τη διάρκεια ζωής."
+        ]
+      },
+      {
+        id: 25,
+        table: "Πίνακας 3.13",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Σε πρόσθια δόντια με αυξημένες αισθητικές απαιτήσεις, επαρκή στήριξη χειλιών και ομαλή σύγκλειση, ποια ελάχιστα επεμβατική λύση προτείνεται στον Πίνακα 3.13;",
+        options: [
+          "Κεραμικές όψεις και υπερώιες αποκαταστάσεις με ελάχιστη αφαίρεση οδοντικών ιστών",
+          "Στεφάνες πλήρους κάλυψης με εκτεταμένη αποκοπή για εξασφάλιση μηχανικής συγκράτησης",
+          "Ενδορριζικοί άξονες με άμεση σύνθετη ρητίνη σε κάθε πρόσθιο αισθητικό περιστατικό",
+          "Κεραμικά επένθετα με κάλυψη φυμάτων για βελτίωση της πρόσθιας αισθητικής"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.13 — Πρόσθια δόντια με αισθητικές απαιτήσεις",
+        correctWhy: "Οι κεραμικές όψεις και οι υπερώιες αποκαταστάσεις αποκαθιστούν την αισθητική και τη λειτουργία με ελάχιστη αφαίρεση ιστών, εφόσον δεν υπάρχουν σκελετικές ανωμαλίες ή ανεπαρκής στήριξη χειλιών.",
+        exclusions: [
+          "Επιλογή Β (Σχεδιασμός παρασκευής): Η υπερβολική αποκοπή αποδυναμώνει το σύμπλεγμα δοντιού-αποκατάστασης.",
+          "Επιλογή Γ (Αναγκαιότητα): Ο άξονας απαιτείται μόνο σε εκτεταμένες πρόσθιες αποκαταστάσεις ή σοβαρή απώλεια δομής.",
+          "Επιλογή Δ (Κάλυψη φυμάτων): Τα κεραμικά επένθετα με κάλυψη φυμάτων αφορούν οπίσθια δόντια."
+        ]
+      },
+      {
+        id: 26,
+        table: "Πίνακας 3.14",
+        type: "Τύπος Α · Εφαρμογή Ενδείξεων",
+        typeKey: "A",
+        stem: "Ποιο βιολογικό πλεονέκτημα των κεραμικών όψεων πορσελάνης επισημαίνεται στην παράμετρο «Βιοσυμβατότητα» του Πίνακα 3.14;",
+        options: [
+          "Άριστη αντίδραση των περιοδοντικών ιστών, χαμηλή κατακράτηση μικροβιακής πλάκας και υψηλή μακροβιότητα",
+          "Πλήρης προστασία από ουλίτιδα ακόμη και όταν τα όρια είναι ασαφή ή η υγιεινή πλημμελής",
+          "Αυξημένη απορρόφηση μασητικών φορτίσεων σε περιστατικά βαθιάς δήξης χωρίς νάρθηκα",
+          "Αποτροπή αποχρωματισμού των λεπτών όψεων πάνω σε έντονα δυσχρωμικά δόντια"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.14 — Βιοσυμβατότητα",
+        correctWhy: "Τα κεραμικά παρουσιάζουν άριστη αντίδραση των ιστών, χαμηλή κατακράτηση μικροβιακής πλάκας και υψηλή μακροβιότητα, υπό την προϋπόθεση σαφών ορίων και καλής στοματικής υγιεινής.",
+        exclusions: [
+          "Επιλογή Β (Αντένδειξη ίδιας γραμμής): Ασαφή όρια ή κακή στοματική υγιεινή προκαλούν φλεγμονή παρά την ποιότητα του υλικού.",
+          "Επιλογή Γ (Πίνακας 3.15 — Σύνθετα κεραμικά): Η απορρόφηση φορτίσεων χαρακτηρίζει τα σύνθετα κεραμικά, όχι τη βιοσυμβατότητα των όψεων.",
+          "Επιλογή Δ (Πίνακας 3.14 — Διαφάνεια): Οι δυσχρωμικοί ιστοί μπορεί να αποχρωματίσουν τις λεπτές όψεις."
+        ]
+      },
+      {
+        id: 27,
+        table: "Πίνακας 3.15",
+        type: "Τύπος Γ · Σύγκριση Παραμέτρων",
+        typeKey: "C",
+        stem: "Συγκρίνοντας τα τέσσερα υλικά του Πίνακα 3.15 (διπυριτικό λίθιο, σύνθετα κεραμικά, ζιρκονία, κεραμικά αστρίου), ποια πρόταση είναι απολύτως ορθή;",
+        options: [
+          "Η ζιρκονία προορίζεται για οπίσθιες στεφάνες πλήρους κάλυψης, ενώ τα κεραμικά αστρίου για πρόσθια δόντια με απαίτηση διαφάνειας",
+          "Τα σύνθετα κεραμικά διαθέτουν υψηλότερη συγκολλητική ικανότητα από το διπυριτικό λίθιο και τα κεραμικά αστρίου",
+          "Η ζιρκονία αδροποιείται ευκολότερα από το διπυριτικό λίθιο και ενδείκνυται για συντηρητικά ένθετα",
+          "Τα κεραμικά αστρίου απορροφούν καλύτερα τις φορτίσεις από τα σύνθετα κεραμικά και δεν απαιτούν παχύτερο στρώμα σε δυσχρωμίες"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.15 — Ζιρκονία, Κεραμικά αστρίου, Σύνθετα κεραμικά, Διπυριτικό λίθιο",
+        correctWhy: "Η ζιρκονία είναι ιδανική για οπίσθιες στεφάνες πλήρους κάλυψης με αυξημένες απαιτήσεις αντοχής, ενώ τα κεραμικά αστρίου προσφέρουν φυσική αισθητική και διαφάνεια στα πρόσθια δόντια.",
+        exclusions: [
+          "Επιλογή Β (Σύνθετα κεραμικά): Έχουν χαμηλότερη —όχι υψηλότερη— συγκολλητική ικανότητα από τα κεραμικά.",
+          "Επιλογή Γ (Ζιρκονία): Δεν αδροποιείται και είναι ακατάλληλη για ένθετα/επένθετα.",
+          "Επιλογή Δ (Κεραμικά αστρίου): Σε έντονο αποχρωματισμό απαιτείται μεγαλύτερο πάχος ή αδιαφανή κεραμικά."
+        ]
+      },
+      {
+        id: 28,
+        table: "Πίνακας 3.12 / 3.13",
+        type: "Τύπος Γ · Σύγκριση Παραμέτρων",
+        typeKey: "C",
+        stem: "Συγκρίνοντας τις άμεσες με τις έμμεσες αποκαταστάσεις στους Πίνακες 3.12 και 3.13, ποια δήλωση διαχωρίζει ορθά τις ενδείξεις τους;",
+        options: [
+          "Οι άμεσες ρητίνες ταιριάζουν σε μικρά ελλείμματα με ακέραια φύματα και αυχενική αδαμαντίνη, ενώ οι έμμεσες σε μεγάλες κοιλότητες για καλύτερη ανατομία και πολυμερισμό",
+          "Οι έμμεσες αποκαταστάσεις είναι ταχύτερες και οικονομικότερες, οπότε προτιμώνται για προσωρινές λύσεις",
+          "Οι άμεσες ρητίνες υπερέχουν των έμμεσων στον έλεγχο των όμορων επαφών και στον πλήρη πολυμερισμό",
+          "Οι έμμεσες αποκαταστάσεις αντενδείκνυνται σε μεγάλες κοιλότητες τάξης II όταν απαιτείται κάλυψη φυμάτων"
+        ],
+        correct: 0,
+        ref: "Πίνακας 3.12 & Πίνακας 3.13 — Απώλεια δομής & Έμμεσες έναντι άμεσων",
+        correctWhy: "Οι άμεσες ρητίνες είναι ταχύτερες, οικονομικότερες και κατάλληλες για μικρά ελλείμματα ή όταν διατηρούνται ακέραια φύματα και αυχενική αδαμαντίνη, ενώ οι έμμεσες υπερέχουν σε μεγάλες κοιλότητες προσφέροντας καλύτερη ανατομία, έλεγχο επαφών και πολυμερισμό.",
+        exclusions: [
+          "Επιλογή Β (Αντιστροφή): Ταχύτερες, οικονομικότερες και κατάλληλες για προσωρινές λύσεις είναι οι άμεσες ρητίνες.",
+          "Επιλογή Γ (Αντιστροφή): Ο έλεγχος επαφών και ο πλήρης πολυμερισμός είναι πλεονεκτήματα των έμμεσων αποκαταστάσεων.",
+          "Επιλογή Δ (Αντιστροφή): Οι μεγάλες κοιλότητες τάξης II με ανάγκη κάλυψης φυμάτων αποτελούν κύρια ένδειξη έμμεσων αποκαταστάσεων."
+        ]
+      }
+    ];
+
+    // State
+    let activeIndices = QUESTIONS.map((_, idx) => idx);
+    let currentPos = 0;
+    let answers = {}; // { [questionId]: selectedOptionIndex }
+    let isReviewWrongMode = false;
+
+    // DOM Elements
+    const quizWorkspace = document.getElementById("quizWorkspace");
+    const resultsScreen = document.getElementById("resultsScreen");
+    const tableBadge = document.getElementById("tableBadge");
+    const typeBadge = document.getElementById("typeBadge");
+    const qCounter = document.getElementById("qCounter");
+    const questionStem = document.getElementById("questionStem");
+    const optionsList = document.getElementById("optionsList");
+    const rationaleBox = document.getElementById("rationaleBox");
+    const verdictLabel = document.getElementById("verdictLabel");
+    const refTag = document.getElementById("refTag");
+    const correctReason = document.getElementById("correctReason");
+    const exclusionList = document.getElementById("exclusionList");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const finishBtn = document.getElementById("finishBtn");
+    const questionGrid = document.getElementById("questionGrid");
+    const scorePill = document.getElementById("scorePill");
+    const answeredPill = document.getElementById("answeredPill");
+    const modePill = document.getElementById("modePill");
+    const progressFill = document.getElementById("progressFill");
+    const sidebarDrawer = document.getElementById("sidebarDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const openDrawerBtn = document.getElementById("openDrawerBtn");
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    const viewResultsSideBtn = document.getElementById("viewResultsSideBtn");
+    const resetSideBtn = document.getElementById("resetSideBtn");
+    const finalPct = document.getElementById("finalPct");
+    const finalRatio = document.getElementById("finalRatio");
+    const resultsSubtitle = document.getElementById("resultsSubtitle");
+    const breakdownGrid = document.getElementById("breakdownGrid");
+    const reviewWrongBtn = document.getElementById("reviewWrongBtn");
+    const restartAllBtn = document.getElementById("restartAllBtn");
+    const backToQuizBtn = document.getElementById("backToQuizBtn");
+
+    function getCurrentQuestion() {
+      return QUESTIONS[activeIndices[currentPos]];
+    }
+
+    function getSessionStats() {
+      let answered = 0;
+      let correct = 0;
+      const wrongIds = [];
+      activeIndices.forEach((qIdx) => {
+        const q = QUESTIONS[qIdx];
+        if (answers[q.id] !== undefined) {
+          answered++;
+          if (answers[q.id] === q.correct) {
+            correct++;
+          } else {
+            wrongIds.push(qIdx);
+          }
+        }
+      });
+      return { total: activeIndices.length, answered, correct, wrongIds };
+    }
+
+    function updateHeader() {
+      const stats = getSessionStats();
+      scorePill.textContent = `Σκορ: ${stats.correct} / ${stats.answered}`;
+      answeredPill.textContent = `Απαντημένες: ${stats.answered} / ${stats.total}`;
+      const pct = stats.total ? (stats.answered / stats.total) * 100 : 0;
+      progressFill.style.width = `${pct}%`;
+      modePill.style.display = isReviewWrongMode ? "inline-flex" : "none";
+    }
+
+    function renderGrid() {
+      questionGrid.innerHTML = "";
+      activeIndices.forEach((qIdx, pos) => {
+        const q = QUESTIONS[qIdx];
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "q-cell";
+        cell.textContent = q.id;
+        cell.setAttribute("aria-label", `Ερώτηση ${q.id}`);
+
+        if (pos === currentPos) cell.classList.add("current");
+        if (answers[q.id] !== undefined) {
+          cell.classList.add(answers[q.id] === q.correct ? "correct" : "wrong");
+        }
+
+        cell.addEventListener("click", () => {
+          currentPos = pos;
+          closeDrawer();
+          renderQuestion();
+        });
+        questionGrid.appendChild(cell);
+      });
+    }
+
+    function renderQuestion() {
+      const q = getCurrentQuestion();
+      const userChoice = answers[q.id];
+      const isLocked = userChoice !== undefined;
+
+      tableBadge.textContent = q.table;
+      typeBadge.textContent = q.type;
+      qCounter.textContent = `Ερώτηση ${currentPos + 1} από ${activeIndices.length} (Αρ. #${q.id})`;
+      questionStem.textContent = q.stem;
+
+      optionsList.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.disabled = isLocked;
+
+        if (isLocked) {
+          if (idx === q.correct) {
+            btn.classList.add("correct");
+          } else if (idx === userChoice) {
+            btn.classList.add("wrong");
+          } else {
+            btn.classList.add("dimmed");
+          }
+        }
+
+        const letterSpan = document.createElement("span");
+        letterSpan.className = "option-letter";
+        letterSpan.textContent = LETTERS[idx];
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = optText;
+
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+
+        btn.addEventListener("click", () => selectOption(idx));
+        optionsList.appendChild(btn);
+      });
+
+      if (isLocked) {
+        const isCorrect = userChoice === q.correct;
+        verdictLabel.textContent = isCorrect ? "✓ Σωστή απάντηση" : `✕ Λάθος απάντηση (Σωστή: ${LETTERS[q.correct]})`;
+        verdictLabel.className = `verdict ${isCorrect ? "ok" : "err"}`;
+        refTag.textContent = q.ref;
+        correctReason.textContent = q.correctWhy;
+        exclusionList.innerHTML = "";
+        q.exclusions.forEach((item) => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          exclusionList.appendChild(li);
+        });
+        rationaleBox.classList.add("visible");
+      } else {
+        rationaleBox.classList.remove("visible");
+      }
+
+      prevBtn.disabled = currentPos === 0;
+      const isLast = currentPos === activeIndices.length - 1;
+      nextBtn.style.display = isLast ? "none" : "inline-flex";
+
+      const stats = getSessionStats();
+      finishBtn.style.display = (isLast || stats.answered === stats.total) ? "inline-flex" : "none";
+
+      updateHeader();
+      renderGrid();
+    }
+
+    function selectOption(optionIdx) {
+      const q = getCurrentQuestion();
+      if (answers[q.id] !== undefined) return;
+      answers[q.id] = optionIdx;
+      renderQuestion();
+    }
+
+    function showResults() {
+      const stats = getSessionStats();
+      const pct = stats.total ? Math.round((stats.correct / stats.total) * 100) : 0;
+
+      quizWorkspace.style.display = "none";
+      resultsScreen.classList.add("active");
+      closeDrawer();
+
+      finalPct.textContent = `${pct}%`;
+      finalRatio.textContent = `${stats.correct} / ${stats.total} σωστές`;
+
+      const unanswered = stats.total - stats.answered;
+      resultsSubtitle.textContent = unanswered > 0
+        ? `Ολοκληρώθηκαν ${stats.answered} από ${stats.total} ερωτήσεις (${unanswered} αναπάντητες).`
+        : (pct >= 85
+            ? "Εξαιρετική επίδοση! Έχεις κατακτήσει σε βάθος τις παραμέτρους των πινάκων."
+            : pct >= 65
+              ? "Καλή επίδοση! Μια στοχευμένη επανάληψη στα λάθη θα σταθεροποιήσει πλήρως την ύλη."
+              : "Χρήσιμη αρχική αξιολόγηση — αξιοποίησε την επανάληψη λαθών για εστιασμένη μελέτη.");
+
+      // Breakdown by question type
+      const typeNames = {
+        A: "Τύπος Α · Ενδείξεις",
+        B: "Τύπος Β · Αντενδείξεις",
+        C: "Τύπος Γ · Σύγκριση",
+        D: "Τύπος Δ · «ΕΚΤΟΣ από»"
+      };
+      const typeStats = { A: [0, 0], B: [0, 0], C: [0, 0], D: [0, 0] };
+      activeIndices.forEach((qIdx) => {
+        const q = QUESTIONS[qIdx];
+        typeStats[q.typeKey][1]++;
+        if (answers[q.id] === q.correct) {
+          typeStats[q.typeKey][0]++;
+        }
+      });
+
+      breakdownGrid.innerHTML = "";
+      Object.keys(typeStats).forEach((key) => {
+        const [c, t] = typeStats[key];
+        if (t === 0) return;
+        const card = document.createElement("div");
+        card.className = "stat-card";
+        card.innerHTML = `
+          <div class="stat-card-label">${typeNames[key]}</div>
+          <div class="stat-card-val">${c} / ${t}</div>
+        `;
+        breakdownGrid.appendChild(card);
+      });
+
+      // Collect wrong + unanswered for review
+      const wrongOrMissed = activeIndices.filter((qIdx) => {
+        const q = QUESTIONS[qIdx];
+        return answers[q.id] !== undefined && answers[q.id] !== q.correct;
+      });
+
+      if (wrongOrMissed.length > 0) {
+        reviewWrongBtn.style.display = "inline-flex";
+        reviewWrongBtn.textContent = `Επανάληψη μόνο των λαθών (${wrongOrMissed.length})`;
+      } else {
+        reviewWrongBtn.style.display = "none";
+      }
+    }
+
+    function returnToQuiz() {
+      resultsScreen.classList.remove("active");
+      quizWorkspace.style.display = "";
+      renderQuestion();
+    }
+
+    function startWrongReview() {
+      const wrongIndices = activeIndices.filter((qIdx) => {
+        const q = QUESTIONS[qIdx];
+        return answers[q.id] !== undefined && answers[q.id] !== q.correct;
+      });
+      if (wrongIndices.length === 0) return;
+
+      wrongIndices.forEach((qIdx) => {
+        delete answers[QUESTIONS[qIdx].id];
+      });
+      activeIndices = wrongIndices;
+      currentPos = 0;
+      isReviewWrongMode = true;
+      returnToQuiz();
+    }
+
+    function restartAll() {
+      answers = {};
+      activeIndices = QUESTIONS.map((_, idx) => idx);
+      currentPos = 0;
+      isReviewWrongMode = false;
+      closeDrawer();
+      returnToQuiz();
+    }
+
+    // Drawer Helpers (Mobile)
+    function openDrawer() {
+      sidebarDrawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+    }
+
+    function closeDrawer() {
+      sidebarDrawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+    }
+
+    // Event Listeners
+    prevBtn.addEventListener("click", () => {
+      if (currentPos > 0) {
+        currentPos--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentPos < activeIndices.length - 1) {
+        currentPos++;
+        renderQuestion();
+      }
+    });
+
+    finishBtn.addEventListener("click", showResults);
+    viewResultsSideBtn.addEventListener("click", showResults);
+    resetSideBtn.addEventListener("click", restartAll);
+    reviewWrongBtn.addEventListener("click", startWrongReview);
+    restartAllBtn.addEventListener("click", restartAll);
+    backToQuizBtn.addEventListener("click", returnToQuiz);
+    openDrawerBtn.addEventListener("click", openDrawer);
+    closeDrawerBtn.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    // Keyboard Shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (resultsScreen.classList.contains("active")) return;
+      if (e.key === "ArrowRight" && currentPos < activeIndices.length - 1) {
+        currentPos++;
+        renderQuestion();
+      } else if (e.key === "ArrowLeft" && currentPos > 0) {
+        currentPos--;
+        renderQuestion();
+      } else if (["1", "2", "3", "4"].includes(e.key)) {
+        selectOption(Number(e.key) - 1);
+      } else if (e.key === "Escape") {
+        closeDrawer();
+      }
+    });
+
+    // Initial Render
+    renderQuestion();
+  </script>
+</body>
+</html>
+```[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9]
