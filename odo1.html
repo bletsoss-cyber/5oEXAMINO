@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Δείκτης Αποκαταστασιμότητας (1–5) | Active Recall Quiz</title>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-surface: rgba(255, 255, 255, 0.055);
+      --bg-surface-hover: rgba(255, 255, 255, 0.095);
+      --bg-card: rgba(17, 24, 39, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --glass-highlight: rgba(255, 255, 255, 0.22);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.28);
+      --purple: #a78bfa;
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --success-border: rgba(52, 211, 153, 0.55);
+      --error: #fb7185;
+      --error-bg: rgba(244, 63, 94, 0.16);
+      --error-border: rgba(251, 113, 133, 0.55);
+      --warning: #fbbf24;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(167, 139, 250, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.1) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    .app-container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Top Header */
+    .glass-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-glass);
+    }
+
+    .header {
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .title-group h1 {
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 60%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .title-group p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--glass-border);
+    }
+
+    .stat-pill.correct { color: var(--success); }
+    .stat-pill.wrong { color: var(--error); }
+    .stat-pill.score { color: var(--accent); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+      border-color: var(--glass-highlight);
+    }
+
+    /* Progress Bar */
+    .progress-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--purple));
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      min-width: 72px;
+      text-align: right;
+    }
+
+    /* Navigation Bar (Categories + Questions) */
+    .nav-panel {
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .nav-section-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .category-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 8px;
+    }
+
+    .cat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text-primary);
+    }
+
+    .cat-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.16);
+    }
+
+    .cat-badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cat-btn.active .cat-badge {
+      background: rgba(56, 189, 248, 0.25);
+      color: #e0f2fe;
+    }
+
+    .cat-btn.done .cat-badge {
+      background: rgba(16, 185, 129, 0.22);
+      color: var(--success);
+    }
+
+    .question-dots-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .question-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .q-dot {
+      width: 36px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-dot:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .q-dot.current {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.22);
+      color: #fff;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .q-dot.answered-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .q-dot.answered-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+
+    .q-dot.current.answered-correct,
+    .q-dot.current.answered-wrong {
+      box-shadow: 0 0 0 2px #fff;
+    }
+
+    /* Main Quiz Card */
+    .quiz-card {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .category-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(167, 139, 250, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      color: #ddd6fe;
+    }
+
+    .q-counter {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .question-prompt {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.5;
+      margin-bottom: 24px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--accent);
+    }
+
+    /* Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.095);
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .grade-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .option-btn[data-grade="1"] .grade-badge { color: #34d399; }
+    .option-btn[data-grade="2"] .grade-badge { color: #60a5fa; }
+    .option-btn[data-grade="3"] .grade-badge { color: #fbbf24; }
+    .option-btn[data-grade="4"] .grade-badge { color: #fb923c; }
+    .option-btn[data-grade="5"] .grade-badge { color: #fb7185; }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #ecfdf5;
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: #fff1f2;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.48;
+    }
+
+    /* Rationale Box */
+    .rationale-box {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--glass-border);
+      display: none;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .rationale-box.visible {
+      display: block;
+    }
+
+    .rationale-box.is-correct {
+      border-color: var(--success-border);
+      box-shadow: inset 3px 0 0 var(--success);
+    }
+
+    .rationale-box.is-wrong {
+      border-color: var(--error-border);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+
+    .rationale-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .rationale-verdict {
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .rationale-box.is-correct .rationale-verdict { color: var(--success); }
+    .rationale-box.is-wrong .rationale-verdict { color: var(--error); }
+
+    .source-tag {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .rationale-section {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      margin-top: 8px;
+    }
+
+    .rationale-section strong {
+      color: #bae6fd;
+    }
+
+    .clinical-example {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      font-size: 0.88rem;
+      color: #e0f2fe;
+    }
+
+    /* Footer Controls */
+    .card-footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--glass-highlight);
+    }
+
+    .nav-btn.primary {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .nav-btn.primary:hover:not(:disabled) {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .kbd-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Summary Modal / Section */
+    .summary-panel {
+      margin-top: 20px;
+      padding: 24px;
+      display: none;
+    }
+
+    .summary-panel.visible {
+      display: block;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .summary-cat-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .summary-cat-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .summary-cat-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .summary-cat-score {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .quiz-card { padding: 20px 16px; }
+      .question-text { font-size: 1.05rem; }
+      .category-tabs { grid-template-columns: 1fr 1fr; }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="glass-panel header">
+      <div class="header-top">
+        <div class="title-group">
+          <h1>Δείκτης Αποκαταστασιμότητας Δοντιού (1–5)</h1>
+          <p>40 Ερωτήσεις Active Recall · 8 Κατηγορίες × 5 Βαθμοί · 1 = Άριστη πρόγνωση, 5 = Κακή πρόγνωση</p>
+        </div>
+        <div class="stats-bar">
+          <span class="stat-pill correct" id="statCorrect">✓ 0</span>
+          <span class="stat-pill wrong" id="statWrong">✕ 0</span>
+          <span class="stat-pill score" id="statPercent">0%</span>
+          <button class="btn-ghost" id="btnToggleSummary" type="button">Επισκόπηση</button>
+          <button class="btn-ghost" id="btnReset" type="button">Επαναφορά</button>
+        </div>
+      </div>
+      <div class="progress-wrapper">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-label" id="progressLabel">0 / 40</div>
+      </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="glass-panel nav-panel" aria-label="Πλοήγηση κατηγοριών και ερωτήσεων">
+      <div class="nav-section-label">
+        <span>Κατηγορίες (ομαδοποίηση ανά 5 ερωτήσεις)</span>
+        <span id="activeCatStatus">Κατηγορία 1 από 8</span>
+      </div>
+      <div class="category-tabs" id="categoryTabs"></div>
+
+      <div class="question-dots-row">
+        <div class="nav-section-label" style="margin:0;">Ερωτήσεις Κατηγορίας:</div>
+        <div class="question-dots" id="questionDots"></div>
+      </div>
+    </nav>
+
+    <!-- Active Question Card -->
+    <main class="glass-panel quiz-card" id="quizCard">
+      <div class="meta-row">
+        <span class="category-chip" id="categoryChip">1. Ποσότητα οδοντικών ιστών / Κάθετα</span>
+        <span class="q-counter" id="qCounter">Ερώτηση 1 από 40 (1/5 στην κατηγορία)</span>
+      </div>
+
+      <div class="question-prompt">Σε ποιον βαθμό (1–5) του δείκτη αποκαταστασιμότητας ανήκει το παρακάτω κλινικό κριτήριο;</div>
+      <div class="question-text" id="questionText"></div>
+
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <div class="rationale-box" id="rationaleBox">
+        <div class="rationale-header">
+          <span class="rationale-verdict" id="rationaleVerdict"></span>
+          <span class="source-tag" id="sourceTag"></span>
+        </div>
+        <div class="rationale-section" id="rationaleDetail"></div>
+        <div class="clinical-example" id="clinicalExample"></div>
+      </div>
+
+      <div class="card-footer">
+        <button class="nav-btn" id="btnPrev" type="button">← Προηγούμενη</button>
+        <span class="kbd-hint">Πλήκτρα: 1–5 για απάντηση · ← / → για πλοήγηση</span>
+        <button class="nav-btn primary" id="btnNext" type="button">Επόμενη →</button>
+      </div>
+    </main>
+
+    <!-- Summary Breakdown -->
+    <section class="glass-panel summary-panel" id="summaryPanel">
+      <div class="header-top">
+        <div class="title-group">
+          <h1 style="font-size:1.15rem;">Αναλυτική Επίδοση ανά Κατηγορία</h1>
+          <p>Κάνε κλικ σε οποιαδήποτε κατηγορία για να μεταβείς απευθείας στις 5 ερωτήσεις της.</p>
+        </div>
+        <button class="btn-ghost" id="btnCloseSummary" type="button">Κλείσιμο</button>
+      </div>
+      <div class="summary-grid" id="summaryGrid"></div>
+    </section>
+  </div>
+
+  <script>
+    const GRADE_LABELS = [
+      { grade: 1, label: "Βαθμός 1 — Άριστη / Ευνοϊκή πρόγνωση" },
+      { grade: 2, label: "Βαθμός 2 — Καλή / Ήπια επιβάρυνση" },
+      { grade: 3, label: "Βαθμός 3 — Μέτρια / Οριακή πρόγνωση" },
+      { grade: 4, label: "Βαθμός 4 — Δύσκολη / Αυξημένος κίνδυνος" },
+      { grade: 5, label: "Βαθμός 5 — Κακή / Δυσμενής πρόγνωση" }
+    ];
+
+    const CATEGORIES = [
+      { id: 1, short: "1. Ιστοί / Κάθετα", full: "1. Ποσότητα οδοντικών ιστών / Κάθετα" },
+      { id: 2, short: "2. Ιστοί / Οριζόντια", full: "2. Ποσότητα οδοντικών ιστών / Οριζόντια" },
+      { id: 3, short: "3. Υποουλικά όρια", full: "3. Υποουλικά όρια" },
+      { id: 4, short: "4. Περιοδ. φαινότυπος", full: "4. Περιοδοντικός φαινότυπος & μαλακοί ιστοί" },
+      { id: 5, short: "5. Αποκατάσταση & συγκόλληση", full: "5. Αποκατάσταση και συγκόλληση" },
+      { id: 6, short: "6. Ενδοδοντία / Άξονας", full: "6. Ενδοδοντική θεραπεία / Άξονας" },
+      { id: 7, short: "7. Παραλειτουργικές έξεις", full: "7. Παραλειτουργικές έξεις & λειτουργικότητα" },
+      { id: 8, short: "8. Αισθητική", full: "8. Αισθητική" }
+    ];
+
+    // 40 ερωτήσεις (8 κατηγορίες × 5 βαθμοί), ανακατεμένες εντός κάθε πεντάδας για πραγματικό active recall
+    const QUESTIONS = [
+      // ==================== ΚΑΤΗΓΟΡΙΑ 1: Ποσότητα οδοντικών ιστών / Κάθετα (σελ. 32) ====================
+      {
+        id: 1, catId: 1, answer: 3,
+        prompt: "Ferrule effect σε 1 τοίχωμα.",
+        detail: "Αντιστοιχεί στον Βαθμό 3 (μέτρια κάθετη υπολειμματική δομή με περιορισμένο φαινόμενο στεφάνης σε ένα μόνο τοίχωμα).",
+        example: "Κεντρικός τομέας με ενδοδοντική θεραπεία χωρίς ακέραιη μύλη, όπου έχει παραμείνει μόνο το υπερώιο τοίχωμα ύψους 3 mm, προσφέροντας περιορισμένη δυνατότητα Ferrule effect.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32"
+      },
+      {
+        id: 2, catId: 1, answer: 1,
+        prompt: "Τοιχώματα δοντιού > 2 mm ύψος και 1 mm πάχος σε 3 τοιχώματα.",
+        detail: "Αντιστοιχεί στον Βαθμό 1 (βέλτιστη κάθετη ποσότητα οδοντικών ιστών για ασφαλή συγκράτηση έμμεσης αποκατάστασης).",
+        example: "Κάτω γομφίος με εκτεταμένη τερηδονική προσβολή της μασητικής επιφάνειας, όπου παραμένουν ακέραια τα παρειακά, γλωσσικά και άπω τοιχώματα, με επαρκές ύψος και πάχος για συγκράτηση έμμεσης αποκατάστασης τύπου ενθέτου.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32"
+      },
+      {
+        id: 3, catId: 1, answer: 5,
+        prompt: "Σχεδόν ανύπαρκτοι οδοντικοί ιστοί σε κάθετο επίπεδο.",
+        detail: "Αντιστοιχεί στον Βαθμό 5 (δυσμενέστερη κάθετη απώλεια, χωρίς κανένα αξιοποιήσιμο κάθετο τοίχωμα πάνω από τα ούλα).",
+        example: "Άνω δεύτερος γομφίος με εκτεταμένη τερηδόνα και αποτυχημένη ρητινώδη αποκατάσταση, στον οποίο απομένει μόνο επίπεδη επιφάνεια 1–2 mm υπερουλικά, χωρίς κανένα τοίχωμα να υπάρχει πάνω από τα ούλα.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32"
+      },
+      {
+        id: 4, catId: 1, answer: 2,
+        prompt: "Τοιχώματα > 2 mm ύψος και 1 mm πάχος σε 2 τοιχώματα.",
+        detail: "Αντιστοιχεί στον Βαθμό 2 (διατήρηση δύο επαρκών κάθετων τοιχωμάτων με καλή πρόγνωση αποκατάστασης).",
+        example: "Πρώτος προγόμφιος άνω γνάθου με εκτεταμένη αποκατάσταση σύνθετης ρητίνης που έχει αποτύχει. Διατηρούνται μόνο τα παρειακά και υπερώια τοιχώματα σε επαρκές ύψος, ενώ το εγγύς και άπω τοίχωμα έχουν καταστραφεί.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32"
+      },
+      {
+        id: 5, catId: 1, answer: 4,
+        prompt: "Μη συνεχή τοιχώματα < 2 mm.",
+        detail: "Αντιστοιχεί στον Βαθμό 4 (διάσπαρτα χαμηλά τμήματα τοιχωμάτων χωρίς συνέχεια και ανεπαρκές ύψος για Ferrule).",
+        example: "Πρώτος γομφίος με παλιά αποκατάσταση αμαλγάματος που έχει αποκολληθεί, αφήνοντας διάσπαρτα τμήματα από τα παρειακά και γλωσσικά τοιχώματα ύψους περίπου 1,5 mm, χωρίς καμία επικοινωνία μεταξύ τους.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32"
+      },
+
+      // ==================== ΚΑΤΗΓΟΡΙΑ 2: Ποσότητα οδοντικών ιστών / Οριζόντια (σελ. 32–33) ====================
+      {
+        id: 6, catId: 2, answer: 2,
+        prompt: "Διατήρηση 2 τοιχωμάτων σε αντίθετες θέσεις, χωρίς συνεχή σύνδεση (π.χ. παρειακό και γλωσσικό).",
+        detail: "Αντιστοιχεί στον Βαθμό 2 (η έλλειψη συνέχειας μεταξύ των δύο τοιχωμάτων μειώνει τη σταθερότητα σε σχέση με τα συνεχόμενα τοιχώματα).",
+        example: "Κάτω γομφίος με παρειακό και γλωσσικό τοίχωμα διατηρημένα, αλλά χωρίς εγγύς/άπω επαφή· η έλλειψη σύνδεσης μειώνει τη σταθερότητα της αποκατάστασης.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32"
+      },
+      {
+        id: 7, catId: 2, answer: 4,
+        prompt: "Απομένει μόνο η μασητική επιφάνεια, χωρίς ουσιαστική περιμετρική στήριξη.",
+        detail: "Αντιστοιχεί στον Βαθμό 4 (απώλεια των κάθετων περιμετρικών τοιχωμάτων, με διατήρηση μόνο οριζόντιας μασητικής επιφάνειας).",
+        example: "Δόντι με πλήρη απώλεια των κάθετων τοιχωμάτων, διατηρώντας μόνο μια οριζόντια μασητική επιφάνεια που δεν προσφέρει καμία περιφερειακή μηχανική συγκράτηση.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32"
+      },
+      {
+        id: 8, catId: 2, answer: 1,
+        prompt: "Διατήρηση 2 συνεχόμενων τοιχωμάτων (π.χ. παρειακό και υπερώιο) με πλήρες ύψος και πάχος.",
+        detail: "Αντιστοιχεί στον Βαθμό 1 (η συνεχής σύνδεση δύο ακέραιων τοιχωμάτων προσφέρει ικανοποιητική περιφερειακή στήριξη).",
+        example: "Πρώτος προγόμφιος άνω γνάθου όπου παραμένουν ακέραια και συνδεδεμένα τα παρειακό και υπερώιο τοίχωμα, προσφέροντας ικανοποιητική περιφερειακή στήριξη.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32"
+      },
+      {
+        id: 9, catId: 2, answer: 5,
+        prompt: "Ολική απώλεια ή τερηδονισμένα τοιχώματα περιμετρικά – παρουσία μόνο πολφικού θαλάμου.",
+        detail: "Αντιστοιχεί στον Βαθμό 5 (παραμένει μόνο το υποπολφικό τοίχωμα χωρίς καμία αξιοποιήσιμη οριζόντια δομή).",
+        example: "Ενδοδοντικά θεραπευμένος γομφίος όπου μετά την απομάκρυνση της αποκατάστασης και της τερηδόνας, παραμένει μόνο το υποπολφικό τοίχωμα χωρίς αξιοποιήσιμη οριζόντια δομή.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32–33"
+      },
+      {
+        id: 10, catId: 2, answer: 3,
+        prompt: "Μόνο ένα πλήρες τοίχωμα, χωρίς σύνδεση με άλλο.",
+        detail: "Αντιστοιχεί στον Βαθμό 3 (μοναδικό διατηρημένο τοίχωμα χωρίς υποστήριξη ή σύνδεση με άλλες επιφάνειες).",
+        example: "Άνω γομφίος με μοναδικό διατηρημένο παρειακό τοίχωμα, χωρίς υποστήριξη ή σύνδεση με άλλες επιφάνειες.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32"
+      },
+
+      // ==================== ΚΑΤΗΓΟΡΙΑ 3: Υποουλικά όρια (σελ. 33) ====================
+      {
+        id: 11, catId: 3, answer: 4,
+        prompt: "Υποουλικά όρια με μη προβλέψιμη προσβασιμότητα και πιθανή ανάγκη για οστεοπλαστική.",
+        detail: "Αντιστοιχεί στον Βαθμό 4 (πολύ βαθιά υποουλικά όρια που φτάνουν κάτω από το όριο του οστού και απαιτούν οστεοπλαστική).",
+        example: "Γομφίος με υπερβολικά βαθιά τερηδόνα κάτω από το όριο του οστού· η αποκατάσταση θα απαιτούσε οστεοπλαστική και πιθανή υφίζηση ούλων.",
+        source: "Π. Γρ. Μουρούζης, σελ. 33"
+      },
+      {
+        id: 12, catId: 3, answer: 1,
+        prompt: "Όρια σε υπερουλική ή ισοϋψώς με τα ούλα θέση, προσβάσιμα και καθαρά.",
+        detail: "Αντιστοιχεί στον Βαθμό 1 (ιδανική θέση ορίων για απομόνωση, αποτύπωση και συγκόλληση).",
+        example: "Κάτω γομφίος με παλαιά αποκατάσταση, η οποία αφαιρείται και αποκαλύπτεται σαφές περιμετρικό όριο 1 mm πάνω από το όριο του ελεύθερου ούλου.",
+        source: "Π. Γρ. Μουρούζης, σελ. 33"
+      },
+      {
+        id: 13, catId: 3, answer: 3,
+        prompt: "Υποουλικά όρια που εισέρχονται στο βιολογικό εύρος με περιορισμένη προσβασιμότητα.",
+        detail: "Αντιστοιχεί στον Βαθμό 3 (παραβίαση του βιολογικού εύρους που απαιτεί χειρουργική αποκατάσταση μαλακών ιστών, π.χ. ουλεκτομή).",
+        example: "Άνω δεύτερος γομφίος με βαθιά εγγύς κοιλότητα που εκτείνεται κάτω από την ουλοδοντική σχισμή – απαιτείται χειρουργική αποκατάσταση (π.χ. ουλεκτομή).",
+        source: "Π. Γρ. Μουρούζης, σελ. 33"
+      },
+      {
+        id: 14, catId: 3, answer: 5,
+        prompt: "Ανεπανόρθωτα υποουλικά όρια κάτω από τη φατνιακή κορυφή.",
+        detail: "Αντιστοιχεί στον Βαθμό 5 (η αποκατάσταση είναι ανέφικτη χωρίς εκτεταμένη χειρουργική παρέμβαση ή ορθοδοντική ανατολή).",
+        example: "Δόντι με διάβρωση ή κάταγμα που καταλήγει 2–3 mm κάτω από το επίπεδο του φατνιακού οστού· η αποκατάσταση θεωρείται ανέφικτη χωρίς εκτεταμένη χειρουργική παρέμβαση ή ορθοδοντική ανατολή.",
+        source: "Π. Γρ. Μουρούζης, σελ. 33"
+      },
+      {
+        id: 15, catId: 3, answer: 2,
+        prompt: "Υποουλικά όρια εντός της ουλοδοντικής σχισμής αλλά χωρίς εισβολή στον επιθηλιακό σύνδεσμο.",
+        detail: "Αντιστοιχεί στον Βαθμό 2 (διαχειρίσιμα υποουλικά όρια, π.χ. με τεχνική ανύψωσης ορίων / deep margin elevation, χωρίς προσβολή βιολογικού εύρους).",
+        example: "Πρώτος προγόμφιος με τερηδόνα στο αυχενικό χωρίς βαθιά είσοδο στην ουλοδοντική σχισμή, χωρίς σημεία αιμορραγίας ή χρόνιας φλεγμονής· δυνατότητα για διαχείριση με τεχνική ανύψωσης ορίων.",
+        source: "Π. Γρ. Μουρούζης, σελ. 33"
+      },
+
+      // ==================== ΚΑΤΗΓΟΡΙΑ 4: Περιοδοντικός φαινότυπος (σελ. 32–33) ====================
+      {
+        id: 16, catId: 4, answer: 3,
+        prompt: "Λεπτός φαινότυπος με ευαισθησία σε τραυματισμό και ερυθρότητα περιοχής.",
+        detail: "Αντιστοιχεί στον Βαθμό 3 (αυξημένη ευαισθησία και περιορισμένη προβλεψιμότητα επούλωσης χωρίς προληπτικά μέτρα).",
+        example: "Κάτω τομέας με έντονη ευαισθησία και ελαφρά αιμορραγία κατά την αποκοπή ρητινώδους αποκατάστασης· περιορισμένη προβλεψιμότητα επούλωσης χωρίς προληπτικά μέτρα.",
+        source: "Π. Γρ. Μουρούζης, σελ. 33"
+      },
+      {
+        id: 17, catId: 4, answer: 5,
+        prompt: "Λεπτός φαινότυπος με ενεργή φλεγμονή και υφίζηση (φλεγμονώδης/παθολογική περιοδοντική κατάσταση με απώλεια πρόσφυσης και θυλάκους).",
+        detail: "Αντιστοιχεί στον Βαθμό 5 (συνοπτικά: «Λεπτός + ενεργή φλεγμονή, υφίζηση»· κακή πρόβλεψη για σταθερό περιοδοντικό περιβάλλον).",
+        example: "Γομφίος με ιστορικό περιοδοντικής νόσου, κινητικότητα και απώλεια περιοδοντικών ιστών, όπου η πρόβλεψη για σταθερό περιβάλλον γύρω από την αποκατάσταση είναι κακή.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32–33"
+      },
+      {
+        id: 18, catId: 4, answer: 1,
+        prompt: "Παχύς και ανθεκτικός φαινότυπος, χωρίς σημείο φλεγμονής ή αιμορραγίας.",
+        detail: "Αντιστοιχεί στον Βαθμό 1 (επιτρέπει σταθερή επούλωση μετά από παρασκευή ή ανασχηματισμό ιστών).",
+        example: "Ασθενής με παχιά και ινώδη υπερώια ουλικά, χωρίς φλεγμονώδη συμπτώματα, σε γομφίους που επιτρέπουν σταθερή επούλωση μετά από παρασκευή ή ανασχηματισμό ιστών.",
+        source: "Π. Γρ. Μουρούζης, σελ. 33"
+      },
+      {
+        id: 19, catId: 4, answer: 4,
+        prompt: "Λεπτός φαινότυπος με πρόσφατη περιοδοντική θεραπεία / τάση για υφίζηση ούλων και χρόνιο ερεθισμό σε προεξέχοντα όρια.",
+        detail: "Αντιστοιχεί στον Βαθμό 4 (συνοπτικά: «Λεπτός + πρόσφατη περιοδοντική θεραπεία»· υψηλός κίνδυνος υποχώρησης και αποκάλυψης ορίων).",
+        example: "Άνω κεντρικός τομέας με λεπτό ουλικό βιότυπο, όπου μετά από την προσωρινή αποκατάσταση παρατηρείται αρχόμενη υποχώρηση και αποκάλυψη του ορίου της αποκατάστασης.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32–33"
+      },
+      {
+        id: 20, catId: 4, answer: 2,
+        prompt: "Μέτριος φαινότυπος, χωρίς ιδιαίτερη αιμορραγική προδιάθεση.",
+        detail: "Αντιστοιχεί στον Βαθμό 2 (κλινικά υγιής περιοδοντική κατάσταση με οριακά παχύ ουλικό ιστό και χαμηλή ευαισθησία σε μηχανικό τραύμα).",
+        example: "Κλινικά υγιής περιοδοντική κατάσταση σε άνω προγομφίους, με οριακά παχύ ουλικό ιστό, χωρίς ευαισθησία σε μηχανικό τραύμα κατά τη διάρκεια αποτύπωσης ή συγκόλλησης.",
+        source: "Π. Γρ. Μουρούζης, σελ. 33"
+      },
+
+      // ==================== ΚΑΤΗΓΟΡΙΑ 5: Αποκατάσταση και συγκόλληση (σελ. 32–33) ====================
+      {
+        id: 21, catId: 5, answer: 2,
+        prompt: "Συγκόλληση κυρίως σε οδοντίνη, καλά οριοθετημένη (επαρκής συνδυασμός αδαμαντίνης και οδοντίνης).",
+        detail: "Αντιστοιχεί στον Βαθμό 2 (συνοπτικά: «Συγκόλληση κυρίως σε οδοντίνη, καλά οριοθετημένη» · αναλυτικά: επαρκής συνδυασμός αδαμαντίνης και οδοντίνης).",
+        example: "Κάτω γομφίος με επαρκές ακέραιο παρειακό τοίχωμα (παρουσία αδαμαντίνης) και άθικτο αξονικό τοίχωμα κοιλότητας (παρουσία ακέραιας οδοντίνης).",
+        source: "Π. Γρ. Μουρούζης, σελ. 32–33"
+      },
+      {
+        id: 22, catId: 5, answer: 5,
+        prompt: "Ανεπαρκές υπόστρωμα (ανεπαρκής υπολειμματική δομή για συγκόλληση, ανάγκη μηχανικής συγκράτησης).",
+        detail: "Αντιστοιχεί στον Βαθμό 5 (συνοπτικά: «Ανεπαρκές υπόστρωμα» · σχεδόν πλήρης απώλεια σκληρών ιστών όπου απαιτείται στεφάνη και πιθανός άξονας).",
+        example: "Δόντι με σχεδόν πλήρη απώλεια σκληρών ιστών όπου η μόνη εναλλακτική είναι η τοποθέτηση στεφάνης και πιθανή τοποθέτηση άξονα.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32–33"
+      },
+      {
+        id: 23, catId: 5, answer: 1,
+        prompt: "Πλήρης συγκόλληση σε αδαμαντίνη (επαρκής ποσότητα αδαμαντίνης και δυνατότητα εφαρμογής ελαστικού απομονωτήρα).",
+        detail: "Αντιστοιχεί στον Βαθμό 1 (συνοπτικά: «Πλήρης συγκόλληση σε αδαμαντίνη» · το ιδανικό συγκολλητικό υπόστρωμα).",
+        example: "Προγόμφιος με 3 περιμετρικά ακέραια τοιχώματα και άθικτη υπερώια αδαμαντίνη, που επιτρέπει ασφαλή συγκόλληση με χρήση ρητινώδους κόλλας.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32–33"
+      },
+      {
+        id: 24, catId: 5, answer: 4,
+        prompt: "Περιορισμένος χώρος πρόσφυσης (περιορισμένη δυνατότητα συγκόλλησης λόγω αβέβαιης επιφάνειας προς συγκόλληση).",
+        detail: "Αντιστοιχεί στον Βαθμό 4 (συνοπτικά: «Περιορισμένος χώρος πρόσφυσης» · αβέβαιη συγκολλητική επιτυχία λόγω σκληρωτικής οδοντίνης ή τερηδονισμένης επιφάνειας κοντά στο όριο).",
+        example: "Άνω γομφίος με παραμένουσα τερηδονισμένη επιφάνεια ή σκληρωτική οδοντίνη κοντά στο όριο, που καθιστά αβέβαιη την πρόβλεψη συγκολλητικής επιτυχίας — απαιτείται μηχανική συγκράτηση.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32–33"
+      },
+      {
+        id: 25, catId: 5, answer: 3,
+        prompt: "Ανάγκη για μη συγκολλώμενη αποκατάσταση / κυρίως επιφάνεια οδοντίνης με ανάγκη ενίσχυσης συγκόλλησης (π.χ. immediate dentin sealing).",
+        detail: "Αντιστοιχεί στον Βαθμό 3 (συνοπτικά: «Ανάγκη για μη συγκολλώμενη αποκατάσταση» · αναλυτικά: κυρίως οδοντίνη με ανάγκη ενδιάμεσου συστήματος όπως άμεση σφράγιση οδοντίνης).",
+        example: "Ενδοδοντικά θεραπευμένος προγόμφιος με απώλεια αδαμαντίνης, στον οποίο εφαρμόζεται τεχνική άμεσης σφράγισης οδοντίνης πριν την τελική αποκατάσταση.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32–33"
+      },
+
+      // ==================== ΚΑΤΗΓΟΡΙΑ 6: Ενδοδοντική θεραπεία / Άξονας (σελ. 32 & 34) ====================
+      {
+        id: 26, catId: 6, answer: 4,
+        prompt: "Στενός σωλήνας, τεχνική δυσκολία (αμφίβολης ποιότητας ενδοδοντική θεραπεία και πολύπλοκη μορφολογία σωλήνα).",
+        detail: "Αντιστοιχεί στον Βαθμό 4 (συνοπτικά: «Στενός σωλήνας, τεχνική δυσκολία» · στένωση ή κάμψη ριζικού σωλήνα με αμφίβολη ποιότητα θεραπείας).",
+        example: "Δεύτερος γομφίος με στένωση ή και κάμψη του ριζικού σωλήνα.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32, 34"
+      },
+      {
+        id: 27, catId: 6, answer: 1,
+        prompt: "Άριστη ενδοδοντική θεραπεία, χωρίς ανάγκη άξονα.",
+        detail: "Αντιστοιχεί στον Βαθμό 1 (υψηλής ποιότητας ενδοδοντική θεραπεία με επαρκή υπολειμματική δομή που επιτρέπει αποκατάσταση χωρίς άξονα).",
+        example: "Κεντρικός τομέας με πρόσφατα ολοκληρωμένη ενδοδοντική θεραπεία με επαρκή υπολειμματική δομή (Ferrule 2 mm), επιτρέποντας συγκόλληση αποκατάστασης χωρίς την ανάγκη για άξονα.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32, 34"
+      },
+      {
+        id: 28, catId: 6, answer: 3,
+        prompt: "Ανεπαρκής θεραπεία, ανάγκη άξονα (απαιτείται καθαρισμός τερηδονισμένων τοιχωμάτων ή νέα τοποθέτηση ενδορριζικού άξονα).",
+        detail: "Αντιστοιχεί στον Βαθμό 3 (συνοπτικά: «Ανεπαρκής θεραπεία, ανάγκη άξονα» · απαιτείται επανάληψη έμφραξης ή καθαρισμός τερηδόνας πριν την ανασύσταση).",
+        example: "Πρώτος γομφίος με απουσία κατάλληλης έμφραξης ριζικού σωλήνα ή ύπαρξη τερηδόνας στο αυχενικό τμήμα – απαιτείται επανάληψη της έμφραξης ή καθαρισμός της τερηδόνας πριν την ανασύσταση.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32, 34"
+      },
+      {
+        id: 29, catId: 6, answer: 5,
+        prompt: "Αποτυχημένη θεραπεία / ρωγμές (κακή πρόγνωση ενδοδοντικής θεραπείας – μεγάλη περιακρορριζική αλλοίωση, εστία φλεγμονής).",
+        detail: "Αντιστοιχεί στον Βαθμό 5 (συνοπτικά: «Αποτυχημένη θεραπεία / ρωγμές» · διάτρηση, ανεπαρκής πλήρωση με ευαισθησία ή ακρορριζική αλλοίωση – υψηλός κίνδυνος).",
+        example: "Δόντι με διάτρηση ή ανεπαρκή πλήρωση ριζικού σωλήνα, με σημεία ευαισθησίας ή ακρορριζικής αλλοίωσης – η αποκατάσταση θεωρείται υψηλού κινδύνου.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32, 34"
+      },
+      {
+        id: 30, catId: 6, answer: 2,
+        prompt: "Μέτρια/καλή θεραπεία, εφικτός άξονας ρητίνης/υαλονημάτων χωρίς ανάγκη επανάληψης θεραπείας.",
+        detail: "Αντιστοιχεί στον Βαθμό 2 (συνοπτικά: «Μέτρια θεραπεία, εφικτός άξονας ρητίνης» · δυνατή η ασφαλής συγκόλληση άξονα υαλονημάτων χωρίς επανάληψη ενδοδοντίας).",
+        example: "Προγόμφιος με στενό και ίσιο ριζικό σωλήνα, χωρίς ακρορριζική αλλοίωση, επιτρέποντας ασφαλή συγκόλληση άξονα υαλονημάτων και ανασύσταση κολοβώματος.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32, 34"
+      },
+
+      // ==================== ΚΑΤΗΓΟΡΙΑ 7: Παραλειτουργικές έξεις (σελ. 32 & 34) ====================
+      {
+        id: 31, catId: 7, answer: 3,
+        prompt: "Μέτριος βρουξισμός, ανάγκη κάλυψης φυμάτων (ιστορικό μέτριας φθοράς με τοπική επίδραση ή σπασμένες αποκαταστάσεις).",
+        detail: "Αντιστοιχεί στον Βαθμό 3 (συνοπτικά: «Μέτριος βρουξισμός, ανάγκη κάλυψης φυμάτων» · απαιτείται ενισχυμένη αποκατάσταση και αξιολόγηση σύγκλεισης).",
+        example: "Γομφίος με ιστορικό ρητίνης που έχει επανειλημμένα σπάσει λόγω υπερβολικής φόρτισης – απαιτείται ενισχυμένη αποκατάσταση και αξιολόγηση σύγκλεισης.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32, 34"
+      },
+      {
+        id: 32, catId: 7, answer: 1,
+        prompt: "Φυσιολογική σύγκλειση, χωρίς βρουξισμό ή σημεία παραλειτουργίας.",
+        detail: "Αντιστοιχεί στον Βαθμό 1 (σταθερή σχέση σύγκλεισης χωρίς κλινικά σημεία φθοράς ή ιστορικό βρυγμού).",
+        example: "Νεαρός ενήλικας με φυσιολογικό εύρος κίνησης, σταθερή σχέση σύγκλεισης και χωρίς κλινικά σημεία φθοράς ή ιστορικό βρυγμού.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32, 34"
+      },
+      {
+        id: 33, catId: 7, answer: 5,
+        prompt: "Έντονος βρουξισμός, επαναλαμβανόμενες αποτυχίες (παραλειτουργία με σύγκλειση εκτός ισορροπίας, πόνο στη γνάθο ή δυσλειτουργία Κ.Φ.Γ.Σ.).",
+        detail: "Αντιστοιχεί στον Βαθμό 5 (συνοπτικά: «Έντονος βρουξισμός, επαναλαμβανόμενες αποτυχίες» · συνυπάρχει πόνος ΚΦΓΔ, μυϊκή κόπωση και ταχεία αποτυχία αποκαταστάσεων).",
+        example: "Ασθενής με έντονο πόνο στην κροταφογναθική άρθρωση και μυϊκή κόπωση, με ιστορικό αποκατάστασης που απέτυχε εντός 1 έτους λόγω λειτουργικών παραγόντων.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32, 34"
+      },
+      {
+        id: 34, catId: 7, answer: 2,
+        prompt: "Ήπιος βρουξισμός (ήπια παραλειτουργική δραστηριότητα χωρίς έντονες επιπτώσεις σε δόντια).",
+        detail: "Αντιστοιχεί στον Βαθμό 2 (αναφερόμενος νυχτερινός βρυγμός χωρίς εμφανή φθορά· ενδείκνυται προστατευτικός νάρθηκας).",
+        example: "Ασθενής με αναφερόμενο νυχτερινό βρυγμό αλλά χωρίς εμφανή φθορά οπισθίων ή πρόσθιων δοντιών – ενδείκνυται προστατευτικός νάρθηκας.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32, 34"
+      },
+      {
+        id: 35, catId: 7, answer: 4,
+        prompt: "Ιστορικό κατάγματος ή φθοράς (έντονος βρυγμός με γενικευμένη αποτριβή και συχνές αποκολλήσεις αποκαταστάσεων).",
+        detail: "Αντιστοιχεί στον Βαθμό 4 (συνοπτικά: «Ιστορικό κατάγματος ή φθοράς» · επίπεδες μασητικές επιφάνειες και ιστορικό αποτυχίας στεφανών).",
+        example: "Μέσης ηλικίας άνδρας με επίπεδες μασητικές επιφάνειες πρόσθιων και οπίσθιων δοντιών, ιστορικό αποτυχίας στεφανών και νυχτερινού βρυγμού.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32, 34"
+      },
+
+      // ==================== ΚΑΤΗΓΟΡΙΑ 8: Αισθητική (σελ. 32 & 34) ====================
+      {
+        id: 36, catId: 8, answer: 2,
+        prompt: "Μερική αισθητική εμπλοκή, π.χ. προγόμφιοι (μέτρια αισθητική απαίτηση – μερική ορατότητα).",
+        detail: "Αντιστοιχεί στον Βαθμό 2 (συνοπτικά: «Μερική αισθητική εμπλοκή (π.χ. προγόμφιοι)» · δόντι ορατό κατά την ομιλία/χαμόγελο αλλά όχι πλήρως εμφανές).",
+        example: "Πρώτος προγόμφιος άνω γνάθου που γίνεται ορατός κατά την ομιλία ή το χαμόγελο, αλλά όχι πλήρως εμφανής.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32, 34"
+      },
+      {
+        id: 37, catId: 8, answer: 5,
+        prompt: "Υψηλές αισθητικές απαιτήσεις, σημαντική δυσαρμονία (αισθητική αποκατάσταση αδύνατη χωρίς περιοδοντική και ορθοδοντική προσέγγιση).",
+        detail: "Αντιστοιχεί στον Βαθμό 5 (συνοπτικά: «Υψηλές αισθητικές απαιτήσεις, σημαντική δυσαρμονία» · απαιτείται διεπιστημονική περιοδοντική/ορθοδοντική παρέμβαση).",
+        example: "Ανωμαλία θέσης και ουλικού χαμόγελου στους τομείς με συμμετρική αποκατάσταση αδύνατη χωρίς περιοδοντικό εξισορροπισμό ή ορθοδοντική μετακίνηση.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32, 34"
+      },
+      {
+        id: 38, catId: 8, answer: 1,
+        prompt: "Οπίσθια δόντια, χαμηλή/ελάχιστη αισθητική απαίτηση (μη ορατή περιοχή στο χαμόγελο).",
+        detail: "Αντιστοιχεί στον Βαθμό 1 (συνοπτικά: «Οπίσθια δόντια, χαμηλή αισθητική απαίτηση»).",
+        example: "Δεύτερος κάτω γομφίος σε ασθενή με χαμηλή γραμμή χαμόγελου και μικρό στόμα, χωρίς ορατότητα ακόμα και κατά την ευρεία σύσπαση.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32, 34"
+      },
+      {
+        id: 39, catId: 8, answer: 4,
+        prompt: "Υφίζηση, ασυμμετρίες (πολύ υψηλή αισθητική απαίτηση – ορατότητα, συμμετρία).",
+        detail: "Αντιστοιχεί στον Βαθμό 4 (συνοπτικά: «Υφίζηση, ασυμμετρίες» · υψηλές προσδοκίες συμμετρίας, διαφάνειας και φυσικότητας στα πρόσθια δόντια).",
+        example: "Ασθενής με υψηλή προσδοκία συμμετρίας, διαφάνειας και φυσικότητας στα πρόσθια δόντια.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32, 34"
+      },
+      {
+        id: 40, catId: 8, answer: 3,
+        prompt: "Αισθητική ζώνη (υψηλή αισθητική απαίτηση – ορατό πρόσθιο δόντι χωρίς υπερβολικές προσδοκίες).",
+        detail: "Αντιστοιχεί στον Βαθμό 3 (συνοπτικά: «Αισθητική ζώνη» · πρόσθιο ορατό δόντι σε ασθενή ικανοποιημένο με φυσική απόχρωση και συμμετρία).",
+        example: "Κεντρικός τομέας με ανάγκη για αποκατάσταση, σε ασθενή χωρίς μεγάλες προσδοκίες – ικανοποιημένος με φυσική απόχρωση και συμμετρία.",
+        source: "Π. Γρ. Μουρούζης, σελ. 32, 34"
+      }
+    ];
+
+    const STORAGE_KEY = "restorability_index_quiz_v1";
+
+    let state = {
+      currentIndex: 0,
+      answers: {} // { [questionId]: selectedGrade }
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === "object") {
+            state.currentIndex = Number.isInteger(parsed.currentIndex) ? parsed.currentIndex : 0;
+            state.answers = parsed.answers || {};
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function computeStats() {
+      let answered = 0;
+      let correct = 0;
+      for (const q of QUESTIONS) {
+        const chosen = state.answers[q.id];
+        if (chosen !== undefined) {
+          answered++;
+          if (chosen === q.answer) correct++;
+        }
+      }
+      const wrong = answered - correct;
+      const percent = answered ? Math.round((correct / answered) * 100) : 0;
+      return { answered, correct, wrong, percent, total: QUESTIONS.length };
+    }
+
+    function notifyParent() {
+      const stats = computeStats();
+      try {
+        window.parent.postMessage({
+          type: "QUIZ_PROGRESS",
+          quizId: "restorability-index-40",
+          title: "Δείκτης Αποκαταστασιμότητας (1–5)",
+          ...stats,
+          completed: stats.answered === stats.total
+        }, "*");
+      } catch (e) {}
+    }
+
+    // DOM Elements
+    const elStatCorrect = document.getElementById("statCorrect");
+    const elStatWrong = document.getElementById("statWrong");
+    const elStatPercent = document.getElementById("statPercent");
+    const elProgressFill = document.getElementById("progressFill");
+    const elProgressLabel = document.getElementById("progressLabel");
+    const elCategoryTabs = document.getElementById("categoryTabs");
+    const elActiveCatStatus = document.getElementById("activeCatStatus");
+    const elQuestionDots = document.getElementById("questionDots");
+    const elCategoryChip = document.getElementById("categoryChip");
+    const elQCounter = document.getElementById("qCounter");
+    const elQuestionText = document.getElementById("questionText");
+    const elOptionsGrid = document.getElementById("optionsGrid");
+    const elRationaleBox = document.getElementById("rationaleBox");
+    const elRationaleVerdict = document.getElementById("rationaleVerdict");
+    const elSourceTag = document.getElementById("sourceTag");
+    const elRationaleDetail = document.getElementById("rationaleDetail");
+    const elClinicalExample = document.getElementById("clinicalExample");
+    const elBtnPrev = document.getElementById("btnPrev");
+    const elBtnNext = document.getElementById("btnNext");
+    const elSummaryPanel = document.getElementById("summaryPanel");
+    const elSummaryGrid = document.getElementById("summaryGrid");
+
+    function renderHeader() {
+      const { answered, correct, wrong, percent, total } = computeStats();
+      elStatCorrect.textContent = `✓ ${correct}`;
+      elStatWrong.textContent = `✕ ${wrong}`;
+      elStatPercent.textContent = `${percent}%`;
+      elProgressFill.style.width = `${(answered / total) * 100}%`;
+      elProgressLabel.textContent = `${answered} / ${total}`;
+    }
+
+    function renderNav() {
+      const currentQ = QUESTIONS[state.currentIndex];
+      const activeCatId = currentQ.catId;
+      elActiveCatStatus.textContent = `Κατηγορία ${activeCatId} από ${CATEGORIES.length}`;
+
+      // Category Tabs
+      elCategoryTabs.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const catQuestions = QUESTIONS.filter((q) => q.catId === cat.id);
+        const catAnswered = catQuestions.filter((q) => state.answers[q.id] !== undefined).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-btn" + (cat.id === activeCatId ? " active" : "") + (catAnswered === 5 ? " done" : "");
+        btn.innerHTML = `<span>${cat.short}</span><span class="cat-badge">${catAnswered}/5</span>`;
+        btn.addEventListener("click", () => {
+          const firstIdx = QUESTIONS.findIndex((q) => q.catId === cat.id);
+          if (firstIdx !== -1) {
+            state.currentIndex = firstIdx;
+            saveState();
+            renderAll();
+          }
+        });
+        elCategoryTabs.appendChild(btn);
+      });
+
+      // Question Dots for the active category (5 questions)
+      elQuestionDots.innerHTML = "";
+      const catStartIdx = (activeCatId - 1) * 5;
+      for (let i = 0; i < 5; i++) {
+        const qIdx = catStartIdx + i;
+        const q = QUESTIONS[qIdx];
+        const chosen = state.answers[q.id];
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "q-dot";
+        if (qIdx === state.currentIndex) dot.classList.add("current");
+        if (chosen !== undefined) {
+          dot.classList.add(chosen === q.answer ? "answered-correct" : "answered-wrong");
+        }
+        dot.textContent = qIdx + 1;
+        dot.title = `Ερώτηση ${qIdx + 1}`;
+        dot.addEventListener("click", () => {
+          state.currentIndex = qIdx;
+          saveState();
+          renderAll();
+        });
+        elQuestionDots.appendChild(dot);
+      }
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const cat = CATEGORIES.find((c) => c.id === q.catId);
+      const posInCat = (state.currentIndex % 5) + 1;
+      const chosen = state.answers[q.id];
+      const isLocked = chosen !== undefined;
+
+      elCategoryChip.textContent = cat.full;
+      elQCounter.textContent = `Ερώτηση ${state.currentIndex + 1} από ${QUESTIONS.length} (${posInCat}/5 στην κατηγορία)`;
+      elQuestionText.textContent = q.prompt;
+
+      // Options
+      elOptionsGrid.innerHTML = "";
+      GRADE_LABELS.forEach(({ grade, label }) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.grade = grade;
+        btn.disabled = isLocked;
+        btn.innerHTML = `<span class="grade-badge">${grade}</span><span>${label}</span>`;
+
+        if (isLocked) {
+          if (grade === q.answer) {
+            btn.classList.add("correct");
+          } else if (grade === chosen && chosen !== q.answer) {
+            btn.classList.add("wrong");
+          } else {
+            btn.classList.add("dimmed");
+          }
+        }
+
+        btn.addEventListener("click", () => selectAnswer(grade));
+        elOptionsGrid.appendChild(btn);
+      });
+
+      // Rationale
+      if (isLocked) {
+        const isCorrect = chosen === q.answer;
+        elRationaleBox.className = "rationale-box visible " + (isCorrect ? "is-correct" : "is-wrong");
+        elRationaleVerdict.textContent = isCorrect
+          ? `✓ Σωστή απάντηση — Βαθμός ${q.answer}`
+          : `✕ Λάθος επιλογή (Επέλεξες Βαθμό ${chosen} · Σωστό: Βαθμός ${q.answer})`;
+        elSourceTag.textContent = q.source;
+        elRationaleDetail.innerHTML = `<strong>Αιτιολόγηση:</strong> ${q.detail}`;
+        elClinicalExample.innerHTML = `<strong>Κλινικό παράδειγμα:</strong> ${q.example}`;
+      } else {
+        elRationaleBox.className = "rationale-box";
+      }
+
+      // Prev / Next
+      elBtnPrev.disabled = state.currentIndex === 0;
+      elBtnNext.textContent = state.currentIndex === QUESTIONS.length - 1 ? "Επισκόπηση →" : "Επόμενη →";
+    }
+
+    function renderSummary() {
+      elSummaryGrid.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const catQs = QUESTIONS.filter((q) => q.catId === cat.id);
+        const answered = catQs.filter((q) => state.answers[q.id] !== undefined).length;
+        const correct = catQs.filter((q) => state.answers[q.id] === q.answer).length;
+        const card = document.createElement("div");
+        card.className = "summary-cat-card";
+        card.innerHTML = `
+          <div class="summary-cat-title">${cat.short}</div>
+          <div class="summary-cat-score">
+            <span>Απαντημένες: ${answered}/5</span>
+            <span style="color:${correct === 5 ? 'var(--success)' : 'var(--accent)'};font-weight:700;">Σωστές: ${correct}/5</span>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          state.currentIndex = (cat.id - 1) * 5;
+          elSummaryPanel.classList.remove("visible");
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        elSummaryGrid.appendChild(card);
+      });
+    }
+
+    function selectAnswer(grade) {
+      const q = QUESTIONS[state.currentIndex];
+      if (state.answers[q.id] !== undefined) return;
+      state.answers[q.id] = grade;
+      saveState();
+      renderAll();
+      notifyParent();
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderNav();
+      renderQuestion();
+      if (elSummaryPanel.classList.contains("visible")) {
+        renderSummary();
+      }
+    }
+
+    // Event Listeners
+    elBtnPrev.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        renderAll();
+      }
+    });
+
+    elBtnNext.addEventListener("click", () => {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        saveState();
+        renderAll();
+      } else {
+        elSummaryPanel.classList.add("visible");
+        renderSummary();
+        elSummaryPanel.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("btnToggleSummary").addEventListener("click", () => {
+      elSummaryPanel.classList.toggle("visible");
+      if (elSummaryPanel.classList.contains("visible")) {
+        renderSummary();
+        elSummaryPanel.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("btnCloseSummary").addEventListener("click", () => {
+      elSummaryPanel.classList.remove("visible");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (confirm("Να γίνει επαναφορά όλων των απαντήσεων;")) {
+        state = { currentIndex: 0, answers: {} };
+        saveState();
+        renderAll();
+        notifyParent();
+      }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key >= "1" && e.key <= "5") {
+        selectAnswer(parseInt(e.key, 10));
+      } else if (e.key === "ArrowRight") {
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          state.currentIndex++;
+          saveState();
+          renderAll();
+        }
+      } else if (e.key === "ArrowLeft") {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          saveState();
+          renderAll();
+        }
+      }
+    });
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
