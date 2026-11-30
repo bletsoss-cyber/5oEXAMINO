@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Κεφ. Β15: Μεθοδολογία Ακτινογραφικής Εξέτασης & Διάγνωσης — Oral Radiology Mastery</title>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-surface: rgba(18, 25, 42, 0.68);
+      --bg-surface-strong: rgba(24, 34, 56, 0.85);
+      --bg-glass-hover: rgba(38, 52, 82, 0.72);
+      --border-glass: rgba(255, 255, 255, 0.12);
+      --border-glass-strong: rgba(255, 255, 255, 0.22);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-border: rgba(56, 189, 248, 0.45);
+      --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.14);
+      --success-border: rgba(52, 211, 153, 0.45);
+      --danger: #fb7185;
+      --danger-bg: rgba(251, 113, 133, 0.14);
+      --danger-border: rgba(251, 113, 133, 0.45);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.14);
+      --warning-border: rgba(251, 191, 36, 0.45);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-stack);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.10) 0%, transparent 45%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-glass);
+      overflow: hidden;
+    }
+
+    @supports not (backdrop-filter: blur(1px)) {
+      .app-shell { background: rgba(15, 23, 42, 0.96); }
+    }
+
+    /* macOS Window Header */
+    .window-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(10, 15, 28, 0.65);
+      border-bottom: 1px solid var(--border-glass);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .window-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .dot.red { background: #ff5f57; }
+    .dot.yellow { background: #febc2e; }
+    .dot.green { background: #28c840; }
+
+    .window-title-group {
+      flex: 1;
+      min-width: 220px;
+      padding-left: 8px;
+    }
+
+    .window-title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .window-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Pills */
+    .btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--border-glass-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #e0f2fe;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.28);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #ffe4e6;
+    }
+
+    .btn-success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #d1fae5;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-glass);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--accent-soft);
+      color: #e0f2fe;
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+    }
+
+    /* Main Content Layout */
+    .main-body {
+      padding: 24px;
+    }
+
+    .top-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-glass);
+      color: var(--text-secondary);
+    }
+
+    .badge.accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #bae6fd;
+    }
+
+    .badge.warning {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: #fde68a;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .question-card {
+      background: var(--bg-surface-strong);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    /* Confidence Bar */
+    .confidence-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .confidence-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-right: 4px;
+    }
+
+    .conf-btn {
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .conf-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--bg-glass-hover);
+      border-color: var(--border-glass-strong);
+    }
+
+    .option-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .option-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--success);
+      color: #06281c;
+      border-color: var(--success);
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--danger);
+      color: #3a0814;
+      border-color: var(--danger);
+    }
+
+    .option-status {
+      margin-left: auto;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      padding-left: 8px;
+    }
+
+    /* Feedback Panel */
+    .feedback-panel {
+      margin-top: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-glass);
+      background: rgba(8, 13, 25, 0.75);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feedback-banner {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .feedback-banner.correct {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: #a7f3d0;
+    }
+
+    .feedback-banner.wrong {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #fecdd3;
+    }
+
+    .rationale-block h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .rationale-block p {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .trap-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    .trap-option-label {
+      display: block;
+      font-weight: 600;
+      color: #fca5a5;
+      margin-bottom: 4px;
+    }
+
+    .takeaway-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 0.9rem;
+      color: #e0f2fe;
+    }
+
+    /* Navigation Footer */
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    /* Navigator Grid */
+    .navigator-box {
+      background: rgba(10, 15, 28, 0.55);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .navigator-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 7px;
+    }
+
+    .nav-cell {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-cell.current {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+      color: #fff;
+    }
+
+    .nav-cell.answered { background: var(--accent-soft); color: #e0f2fe; }
+    .nav-cell.correct { background: var(--success-bg); border-color: var(--success-border); color: #a7f3d0; }
+    .nav-cell.wrong { background: var(--danger-bg); border-color: var(--danger-border); color: #fecdd3; }
+
+    .nav-cell.bookmarked::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    /* Results Dashboard */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface-strong);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .analytics-card {
+      background: rgba(10, 15, 28, 0.6);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .analytics-card h3 {
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      color: #bae6fd;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .review-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .review-item {
+      background: var(--bg-surface-strong);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 10px 8px 32px; }
+      .main-body { padding: 14px; }
+      .question-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="window-header">
+      <div class="window-controls" aria-hidden="true">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <div class="window-title-group">
+        <div class="window-title" id="ui-title"></div>
+        <div class="window-subtitle" id="ui-subtitle"></div>
+      </div>
+      <div class="header-actions">
+        <div class="mode-switch" role="group" aria-label="Επιλογή λειτουργίας">
+          <button class="mode-btn active" id="btn-mode-study" type="button">Study Mode</button>
+          <button class="mode-btn" id="btn-mode-exam" type="button">Exam Mode</button>
+        </div>
+        <button class="btn" id="btn-export" type="button" title="Εξαγωγή προόδου JSON">Export</button>
+        <button class="btn" id="btn-import" type="button" title="Εισαγωγή προόδου JSON">Import</button>
+        <input type="file" id="file-import" accept="application/json" class="hidden" />
+        <button class="btn btn-danger" id="btn-reset" type="button">Reset</button>
+      </div>
+    </header>
+
+    <main class="main-body">
+      <section id="quiz-view">
+        <div class="top-meta-bar">
+          <div class="badge-row">
+            <span class="badge accent" id="ui-counter"></span>
+            <span class="badge" id="ui-topic"></span>
+            <span class="badge" id="ui-difficulty"></span>
+            <span class="badge" id="ui-page"></span>
+          </div>
+          <div class="badge-row">
+            <span class="badge" id="ui-timer">00:00</span>
+            <button class="btn" id="btn-bookmark" type="button">Bookmark (F)</button>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="ui-progress"></div>
+        </div>
+
+        <article class="question-card">
+          <div class="question-text" id="ui-question"></div>
+
+          <div class="confidence-bar" id="confidence-bar">
+            <span class="confidence-label">Βεβαιότητα:</span>
+            <button type="button" class="conf-btn" data-conf="low">Χαμηλή</button>
+            <button type="button" class="conf-btn" data-conf="medium">Μέτρια</button>
+            <button type="button" class="conf-btn" data-conf="high">Υψηλή</button>
+          </div>
+
+          <div class="options-list" id="ui-options"></div>
+
+          <div class="feedback-panel hidden" id="ui-feedback"></div>
+        </article>
+
+        <div class="nav-footer">
+          <button class="btn" id="btn-prev" type="button">← Προηγούμενη</button>
+          <div class="badge-row">
+            <button class="btn btn-success hidden" id="btn-finish-exam" type="button">Υποβολή Εξέτασης</button>
+            <button class="btn btn-primary" id="btn-next" type="button">Επόμενη →</button>
+          </div>
+        </div>
+
+        <div class="navigator-box">
+          <div class="navigator-title">
+            <span>Πλοήγηση Ερωτήσεων</span>
+            <span id="ui-nav-summary"></span>
+          </div>
+          <div class="nav-grid" id="ui-nav-grid"></div>
+        </div>
+      </section>
+
+      <section id="results-view" class="hidden">
+        <div class="top-meta-bar">
+          <h2>Αποτελέσματα &amp; Smart Review</h2>
+          <div class="badge-row">
+            <button class="btn btn-primary" id="btn-retry-all" type="button">Νέα Προσπάθεια (Σειριακά)</button>
+            <button class="btn" id="btn-retry-shuffle" type="button">Νέα Προσπάθεια (Τυχαία)</button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="ui-stats-grid"></div>
+        <div class="analytics-grid" id="ui-analytics-grid"></div>
+
+        <div class="review-controls" id="ui-smart-review-controls"></div>
+        <div class="review-controls" id="ui-filter-controls"></div>
+        <div id="ui-full-review"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const quizConfig = {
+      quizId: "oral-radiology-b15-methodology-v1",
+      title: "Κεφάλαιο Β15: Μεθοδολογία Ακτινογραφικής Εξέτασης και Διάγνωσης",
+      subtitle: "Ακτινολογία Στόματος — Active Recall & Exam Mastery",
+      sourceBook: "Γναθοπροσωπική Απεικόνιση — Κεφάλαιο Β15 (Σελ. 393–400)"
+    };
+
+    const mcqData = [
+      {
+        id: 1,
+        question: "Ποιος είναι ο βασικός λόγος για τον οποίο ο κλινικός πρέπει να ακολουθεί συγκεκριμένη μεθοδολογία στη λήψη και μελέτη ενός ακτινογραφήματος;",
+        type: "definition",
+        difficulty: "basic",
+        topic: "Εισαγωγή & Μεθοδολογία",
+        pages: [393],
+        sourceRef: "Σελ. 393 — Εισαγωγή",
+        options: [
+          { id: "opt1", text: "Επειδή τα ακτινογραφήματα μπορεί να μην δώσουν πληροφορίες ή να παρερμηνευτούν" },
+          { id: "opt2", text: "Επειδή τα ακτινογραφήματα αντικαθιστούν πλήρως την κλινική εξέταση του ασθενούς" },
+          { id: "opt3", text: "Επειδή η ακτινογραφική εξέταση απαιτείται υποχρεωτικά πριν από κάθε θεραπεία" },
+          { id: "opt4", text: "Επειδή η ερμηνεία των εικόνων εξαρτάται αποκλειστικά από την εμπειρία του ιατρού" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Το βιβλίο επισημαίνει ότι, παρότι τα ακτινογραφήματα δίνουν συνήθως σημαντικές πληροφορίες για τη διάγνωση, την εξέλιξη και τον έλεγχο της θεραπείας, ορισμένες φορές είναι δυνατόν να μη δώσουν καθόλου πληροφορίες ή να παρερμηνευτούν και να δημιουργήσουν διαγνωστικό πρόβλημα. Για να ληφθούν πληροφορίες υψηλής διαγνωστικής αξίας, απαιτείται συγκεκριμένη μεθοδολογία.",
+          wrong: {
+            opt2: "Το ακτινογράφημα δεν αντικαθιστά την κλινική εξέταση· αντιθέτως, σπάνια χρησιμεύει μόνο του ως βάση διάγνωσης και πρέπει πάντα να έπεται αυτής.",
+            opt3: "Η λήψη ακτινογραφήματος δεν είναι υποχρεωτική πριν από κάθε θεραπεία, αλλά αποφασίζεται μόνο όταν υπάρχουν συγκεκριμένες κλινικές ενδείξεις.",
+            opt4: "Η σωστή ερμηνεία δεν βασίζεται αποκλειστικά στην εμπειρία, αλλά στην εφαρμογή μεθοδικής ακτινογραφικής εξέτασης και τεκμηρίωσης."
+          },
+          takeaway: "Χωρίς συγκεκριμένη μεθοδολογία, ένα ακτινογράφημα μπορεί να μη δώσει πληροφορίες ή να παρερμηνευτεί δημιουργώντας διαγνωστικό πρόβλημα."
+        },
+        coverage: ["P393-K001", "P393-K002"]
+      },
+      {
+        id: 2,
+        question: "Τι σημαίνει ο όρος «τεκμηρίωση» στο πλαίσιο της ακτινογραφικής εξέτασης σύμφωνα με το σύγγραμμα;",
+        type: "definition",
+        difficulty: "basic",
+        topic: "Εισαγωγή & Τεκμηρίωση",
+        pages: [393],
+        sourceRef: "Σελ. 393 — Εισαγωγή",
+        options: [
+          { id: "opt1", text: "Η αρχειοθέτηση των ακτινογραφιών στον ατομικό φάκελο του ασθενούς" },
+          { id: "opt2", text: "Η απόδειξη ή στήριξη της εγκυρότητας λήψης με αποδεικτικά στοιχεία" },
+          { id: "opt3", text: "Η γραπτή συναίνεση του ασθενούς πριν από την έκθεση σε ακτινοβολία" },
+          { id: "opt4", text: "Η σύγκριση του νέου ακτινογραφήματος με προηγούμενες κλινικές φωτογραφίες" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Στη σελίδα 393 ορίζεται ρητά ότι η ακτινογραφική εξέταση πρέπει να βασίζεται στη τεκμηρίωση, η οποία σημαίνει την απόδειξη ή στήριξη της εγκυρότητας λήψης του ακτινογραφήματος με αποδεικτικά στοιχεία.",
+          wrong: {
+            opt1: "Η αρχειοθέτηση αποτελεί διοικητική διαδικασία και δεν ταυτίζεται με τον ορισμό της τεκμηρίωσης που δίνει το βιβλίο.",
+            opt3: "Η γραπτή συναίνεση δεν αναφέρεται ως ο ορισμός της τεκμηρίωσης της ακτινογραφικής εξέτασης στο κείμενο.",
+            opt4: "Η σύγκριση με παλαιότερες ακτινογραφίες αποτελεί κριτήριο αναγκαιότητας, όχι τον ορισμό της τεκμηρίωσης."
+          },
+          takeaway: "Τεκμηρίωση = απόδειξη ή στήριξη της εγκυρότητας λήψης του ακτινογραφήματος με αποδεικτικά στοιχεία."
+        },
+        coverage: ["P393-K003"]
+      },
+      {
+        id: 3,
+        question: "Ποια νομική διάταξη αναφέρεται στο σύγγραμμα σε σχέση με την υποχρέωση του οδοντιάτρου ως θεράποντα να προβαίνει στις ενδεικνυόμενες ενέργειες για την υγεία του ασθενούς;",
+        type: "numerical",
+        difficulty: "hard",
+        topic: "Νομική Ευθύνη & Μεθοδολογία",
+        pages: [393],
+        sourceRef: "Σελ. 393 — Εισαγωγή",
+        options: [
+          { id: "opt1", text: "Το άρθρο 5 του Ποινικού Κώδικα (ΠΚ)" },
+          { id: "opt2", text: "Το άρθρο 12 του Ποινικού Κώδικα (ΠΚ)" },
+          { id: "opt3", text: "Το άρθρο 15 του Ποινικού Κώδικα (ΠΚ)" },
+          { id: "opt4", text: "Το άρθρο 25 του Ποινικού Κώδικα (ΠΚ)" }
+        ],
+        correctId: "opt3",
+        rationale: {
+          correct: "Το κείμενο αναφέρει ότι σε περίπτωση σφαλμάτων ή παραλείψεων που οδηγούν σε λανθασμένη διάγνωση και ανεπαρκή θεραπεία μπορεί να αναζητηθούν ευθύνες, διότι ο οδοντίατρος από τη στιγμή που ορίζεται ως θεράπων έχει τη νομική υποχρέωση να προβεί στις ενδεικνυόμενες ενέργειες για την αποκατάσταση ή διατήρηση της υγείας του ασθενούς (άρθρο 15 ΠΚ).",
+          wrong: {
+            opt1: "Ο αριθμός άρθρου 5 ΠΚ είναι λανθασμένος· το σύγγραμμα παραπέμπει ρητά στο άρθρο 15 ΠΚ.",
+            opt2: "Ο αριθμός άρθρου 12 ΠΚ είναι λανθασμένος· η σωστή παραπομπή της σελίδας 393 είναι το άρθρο 15 ΠΚ.",
+            opt4: "Ο αριθμός άρθρου 25 ΠΚ δεν αναφέρεται στο κείμενο· η νομική υποχρέωση του θεράποντα συνδέεται με το άρθρο 15 ΠΚ."
+          },
+          takeaway: "Η νομική υποχρέωση του οδοντιάτρου ως θεράποντα για τις ενδεικνυόμενες ενέργειες εδράζεται στο άρθρο 15 ΠΚ."
+        },
+        coverage: ["P393-K004"]
+      },
+      {
+        id: 4,
+        question: "Πότε αξιολογείται ορθά ένα ακτινογραφικό εύρημα στην καθημερινή οδοντιατρική πράξη;",
+        type: "clinical",
+        difficulty: "intermediate",
+        topic: "Αξιολόγηση Ακτινογραφικών Ευρημάτων",
+        pages: [393],
+        sourceRef: "Σελ. 393 — Εισαγωγή",
+        options: [
+          { id: "opt1", text: "Όταν επιβεβαιώνεται αποκλειστικά από δεύτερο ακτινογράφημα υπό διαφορετική γωνία" },
+          { id: "opt2", text: "Όταν παρατηρείται σαφής αλλοίωση ανεξάρτητα από το ιατρικό ιστορικό" },
+          { id: "opt3", text: "Όταν συμφωνεί με τα συμπτώματα ακόμη και αν υπάρχει αμφιβολία" },
+          { id: "opt4", text: "Όταν είναι αληθώς θετικό σε συνδυασμό με ιστορικό και εξετάσεις" }
+        ],
+        correctId: "opt4",
+        rationale: {
+          correct: "Ένα ακτινογραφικό εύρημα αξιολογείται μόνο όταν δεν υπάρχει καμία αμφιβολία ότι είναι αληθώς θετικό και πάντα με βάση τις πληροφορίες από το ιστορικό, την κλινική εξέταση και τις άλλες συμπληρωματικές εξετάσεις.",
+          wrong: {
+            opt1: "Η λήψη δεύτερου ακτινογραφήματος δεν αρκεί από μόνη της χωρίς συσχέτιση με το ιστορικό και την κλινική εξέταση.",
+            opt2: "Η απομονωμένη αξιολόγηση ανεξάρτητα από το ιστορικό καταστρατηγεί τη μεθοδολογία της ακτινογραφικής διάγνωσης.",
+            opt3: "Το βιβλίο απαιτεί ρητά να μην υπάρχει καμία αμφιβολία ότι το εύρημα είναι αληθώς θετικό."
+          },
+          takeaway: "Ένα ακτινογραφικό εύρημα αξιολογείται μόνο όταν είναι αναμφίβολα αληθώς θετικό και συνδυάζεται με ιστορικό, κλινική και συμπληρωματικές εξετάσεις."
+        },
+        coverage: ["P393-K005"]
+      },
+      {
+        id: 5,
+        question: "Γιατί η μεγάλη διαγνωστική συμβολή της ακτινογραφικής εξέτασης δεν πρέπει να οδηγεί σε κατάχρηση ή αλόγιστη χρήση;",
+        type: "exception",
+        difficulty: "basic",
+        topic: "Ενδείξεις Λήψης Ακτινογραφήματος",
+        pages: [393],
+        sourceRef: "Σελ. 393 — Ενδείξεις λήψης ακτινογραφήματος",
+        options: [
+          { id: "opt1", text: "Κάθε επιπρόσθετη έκθεση σε ακτινοβολία αποτελεί κίνδυνο για τον ασθενή" },
+          { id: "opt2", text: "Η συχνή λήψη μειώνει τη διαγνωστική ευκρίνεια των επόμενων εικόνων" },
+          { id: "opt3", text: "Η διαγνωστική ακτινοβολία είναι επικίνδυνη μόνο σε ασθενείς υψηλού κινδύνου" },
+          { id: "opt4", text: "Οι επαναλαμβανόμενες λήψεις αυξάνουν το κόστος χωρίς καμία διαγνωστική αξία" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Το βιβλίο τονίζει ότι οποιαδήποτε έκθεση σε επιπρόσθετη ακτινοβολία αποτελεί κίνδυνο για τον ασθενή, έστω και εάν γίνεται για διαγνωστικούς λόγους, γι' αυτό πρέπει να αποφεύγεται η κατάχρηση και η αλόγιστη χρήση.",
+          wrong: {
+            opt2: "Η συχνότητα των λήψεων δεν επηρεάζει την ευκρίνεια των επόμενων ακτινογραφημάτων· ο λόγος περιορισμού είναι ο βιολογικός κίνδυνος ακτινοβολίας.",
+            opt3: "Ο κίνδυνος δεν περιορίζεται σε ομάδες υψηλού κινδύνου· αφορά οποιαδήποτε επιπρόσθετη έκθεση για κάθε ασθενή.",
+            opt4: "Το οικονομικό κόστος δεν αναφέρεται ως λόγος περιορισμού στο κείμενο· κεντρικό κριτήριο είναι ο κίνδυνος από την ακτινοβολία."
+          },
+          takeaway: "Οποιαδήποτε επιπρόσθετη έκθεση σε ακτινοβολία αποτελεί κίνδυνο για τον ασθενή, ακόμη και για διαγνωστικούς λόγους."
+        },
+        coverage: ["P393-K006"]
+      },
+      {
+        id: 6,
+        question: "Ποιο από τα παρακάτω ΔΕΝ αναφέρεται στο σύγγραμμα ως κριτήριο αναγκαιότητας για τη λήψη ακτινογραφήματος;",
+        type: "negative",
+        difficulty: "intermediate",
+        topic: "Ενδείξεις Λήψης Ακτινογραφήματος",
+        pages: [393],
+        sourceRef: "Σελ. 393 — Ενδείξεις λήψης ακτινογραφήματος",
+        options: [
+          { id: "opt1", text: "Οι πληροφορίες από ήδη υπάρχουσες παλαιότερες ακτινογραφίες του ασθενούς" },
+          { id: "opt2", text: "Η επιθυμία του ασθενούς για προληπτικό ακτινογραφικό έλεγχο ρουτίνας" },
+          { id: "opt3", text: "Η μη δυνατότητα λήψης της πληροφορίας από καμιά άλλη εξέταση" },
+          { id: "opt4", text: "Η εκτίμηση του οφέλους και του κινδύνου για τον ασθενή" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Η επιθυμία του ασθενούς για προληπτικό έλεγχο ρουτίνας ΔΕΝ αποτελεί κριτήριο αναγκαιότητας· αντίθετα, η λήψη πρέπει να βασίζεται σε τεκμηριωμένα κλινικά και διαγνωστικά κριτήρια ώστε να αποφεύγεται η άσκοπη ακτινοβόληση.",
+          wrong: {
+            opt1: "Είναι σωστό κριτήριο: το βιβλίο αναφέρει ρητά τις πληροφορίες από ήδη υπάρχουσες παλαιότερες ακτινογραφίες ή άλλο είδος ακτινογραφίας.",
+            opt3: "Είναι σωστό κριτήριο: απαιτείται η μη δυνατότητα λήψης της ζητούμενης πληροφορίας από καμιά άλλη εξέταση.",
+            opt4: "Είναι σωστό κριτήριο: απαιτείται εκτίμηση του οφέλους και του κινδύνου που συνεπάγεται η ακτινογραφική εξέταση."
+          },
+          takeaway: "Κριτήρια λήψης: ιστορικό/κλινική εξέταση, παλαιότερες ακτινογραφίες, αδυναμία λήψης πληροφορίας αλλιώς, σχέση οφέλους/κινδύνου."
+        },
+        coverage: ["P393-K007", "P393-K008"]
+      },
+      {
+        id: 7,
+        question: "Ποια είναι η ορθή χρονική και διαγνωστική σχέση του ακτινογραφήματος με το ιστορικό και την κλινική εξέταση;",
+        type: "sequence",
+        difficulty: "intermediate",
+        topic: "Ενδείξεις Λήψης Ακτινογραφήματος",
+        pages: [393],
+        sourceRef: "Σελ. 393 — Ενδείξεις λήψης ακτινογραφήματος",
+        options: [
+          { id: "opt1", text: "Προηγείται της κλινικής εξέτασης ώστε να κατευθύνει τον κλινικό έλεγχο" },
+          { id: "opt2", text: "Λαμβάνεται ταυτόχρονα με το ιστορικό για εξοικονόμηση κλινικού χρόνου" },
+          { id: "opt3", text: "Πρέπει πάντα να έπεται της λήψης ιστορικού και κλινικής εξέτασης" },
+          { id: "opt4", text: "Επαρκεί συνήθως μόνο του ως βάση για οριστική κλινική διάγνωση" }
+        ],
+        correctId: "opt3",
+        rationale: {
+          correct: "Το σύγγραμμα υπογραμμίζει ότι το ακτινογράφημα μόνο του σπάνια χρησιμεύει ως βάση για σωστή διάγνωση, και για τον λόγο αυτό πρέπει πάντα να έπεται της λήψης του ιστορικού και της κλινικής εξέτασης. Επίσης, ένας έμπειρος κλινικός μπορεί με λεπτομερή κλινική εξέταση να περιορίσει ή να αποφύγει άσκοπες λήψεις.",
+          wrong: {
+            opt1: "Η λήψη πριν την κλινική εξέταση αντιστρέφει τη σωστή ακολουθία και οδηγεί σε άσκοπη ακτινοβόληση.",
+            opt2: "Δεν λαμβάνεται ταυτόχρονα με το ιστορικό· πρώτα συγκεντρώνονται οι πληροφορίες από ιστορικό και κλινική εξέταση για να κριθεί η αναγκαιότητα.",
+            opt4: "Αντιφάσκει ευθέως με το κείμενο, το οποίο αναφέρει ότι το ακτινογράφημα μόνο του σπάνια χρησιμεύει ως βάση διάγνωσης."
+          },
+          takeaway: "Το ακτινογράφημα έπεται ΠΑΝΤΑ της λήψης ιστορικού και της κλινικής εξέτασης."
+        },
+        coverage: ["P393-K009", "P393-K010", "P393-K011"]
+      },
+      {
+        id: 8,
+        question: "Ποια από τις παρακάτω ομάδες περιλαμβάνει ΑΠΟΚΛΕΙΣΤΙΚΑ εξωστοματικά ακτινογραφήματα, όπως διακρίνονται στη σελίδα 394;",
+        type: "anatomy",
+        difficulty: "intermediate",
+        topic: "Κατηγοριοποίηση Ακτινογραφημάτων",
+        pages: [394],
+        sourceRef: "Σελ. 394 — Σωστή επιλογή του είδους του ακτινογραφήματος",
+        options: [
+          { id: "opt1", text: "Οπισθοφατνιακό, οπισθομυλικό, ακτινογράφημα δήξεως" },
+          { id: "opt2", text: "Ορθοπαντομογράφημα, κεφαλομετρική, ακτινογράφημα δήξεως" },
+          { id: "opt3", text: "Κεφαλομετρική, σιαλογραφία, μαγνητική τομογραφία" },
+          { id: "opt4", text: "Ορθοπαντομογράφημα, κεφαλομετρική, σιαλογραφία, ακτινογραφία ΚΓΔ" }
+        ],
+        correctId: "opt4",
+        rationale: {
+          correct: "Στη σελίδα 394 τα ακτινογραφήματα διακρίνονται σε ενδοστοματικά (οπισθοφατνιακό, οπισθομυλικό, δήξεως), σε εξωστοματικά (ορθοπαντομογράφημα, κεφαλομετρική, ακτινογραφία ΚΓΔ, σιαλογραφία, τομογραφία ΚΓΔ, τομογραφία οστών γνάθων σε εγκάρσιο επίπεδο) και σε άλλες εξειδικευμένες απεικονιστικές τεχνικές (CBCT, μαγνητική τομογραφία, υπερηχογράφημα, σπινθηρογράφημα).",
+          wrong: {
+            opt1: "Αυτά είναι τα τρία ενδοστοματικά ακτινογραφήματα, όχι εξωστοματικά.",
+            opt2: "Το ακτινογράφημα δήξεως ανήκει στα ενδοστοματικά ακτινογραφήματα.",
+            opt3: "Η μαγνητική τομογραφία κατατάσσεται στις άλλες εξειδικευμένες απεικονιστικές τεχνικές, όχι στα εξωστοματικά ακτινογραφήματα."
+          },
+          takeaway: "Ενδοστοματικά: οπισθοφατνιακό, οπισθομυλικό, δήξεως. Εξωστοματικά: πανοραμική, κεφαλομετρική, ΚΓΔ, σιαλογραφία, τομογραφίες. Εξειδικευμένες: CBCT, MRI, υπέρηχος, σπινθηρογράφημα."
+        },
+        coverage: ["P394-K001"]
+      },
+      {
+        id: 9,
+        question: "Ποιο σύνολο χαρακτηριστικών μιας βλάβης μπορούν να αποδώσουν τα ακτινογραφήματα, μεμονωμένα ή σε συνδυασμό;",
+        type: "entity-to-finding",
+        difficulty: "intermediate",
+        topic: "Κατηγοριοποίηση Ακτινογραφημάτων",
+        pages: [394],
+        sourceRef: "Σελ. 394 — Σωστή επιλογή του είδους του ακτινογραφήματος",
+        options: [
+          { id: "opt1", text: "Τη σύσταση, το μέγεθος, το σχήμα, την έκταση και την ακριβή θέση" },
+          { id: "opt2", text: "Την ιστολογική ταυτότητα, το μέγεθος, το σχήμα και την αγγείωση" },
+          { id: "opt3", text: "Τη σύσταση, τη μικροβιακή χλωρίδα, την έκταση και τη θερμοκρασία" },
+          { id: "opt4", text: "Τον βαθμό κακοήθειας, το σχήμα, την έκταση και την ακριβή θέση" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Το κείμενο αναφέρει ρητά ότι τα ακτινογραφήματα αυτά, μεμονωμένα ή σε συνδυασμό, δίνουν επαρκείς πληροφορίες για τη σύσταση, το μέγεθος, το σχήμα, την έκταση και την ακριβή θέση τυχόν υπάρχουσας βλάβης.",
+          wrong: {
+            opt2: "Η ιστολογική ταυτότητα και η αγγείωση δεν αναφέρονται στις πληροφορίες που παρέχουν τα ακτινογραφήματα στη σελίδα 394.",
+            opt3: "Η μικροβιακή χλωρίδα και η θερμοκρασία δεν αποτελούν ακτινογραφικές παραμέτρους.",
+            opt4: "Ο βαθμός κακοήθειας δεν καθορίζεται από μόνος του ακτινογραφικά και δεν περιλαμβάνεται στη λίστα των πέντε παραμέτρων του βιβλίου."
+          },
+          takeaway: "Τα ακτινογραφήματα (μεμονωμένα ή συνδυαστικά) δίνουν: σύσταση, μέγεθος, σχήμα, έκταση και ακριβή θέση της βλάβης."
+        },
+        coverage: ["P394-K002"]
+      },
+      {
+        id: 10,
+        question: "Ποιο ενδοστοματικό ακτινογράφημα παρέχει πληροφορίες για τη σχέση του δοντιού με το φατνίο, τον περιρριζικό χώρο, την ύπαρξη lamina dura, τους πολφόλιθους και τις περιακρορριζικές βλάβες;",
+        type: "entity-to-finding",
+        difficulty: "basic",
+        topic: "Ενδοστοματικά Ακτινογραφήματα",
+        pages: [394],
+        sourceRef: "Σελ. 394 — Οπισθοφατνιακό ακτινογράφημα (Εικ. Β15.2)",
+        options: [
+          { id: "opt1", text: "Το οπισθομυλικό ακτινογράφημα" },
+          { id: "opt2", text: "Το οπισθοφατνιακό ακτινογράφημα" },
+          { id: "opt3", text: "Το ακτινογράφημα δήξεως" },
+          { id: "opt4", text: "Η ψηφιακή αφαιρετική ακτινογραφία" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Το οπισθοφατνιακό ακτινογράφημα δίνει πληροφορίες για τη σχέση του δοντιού με το φατνίο, τον περιρριζικό χώρο, την ύπαρξη lamina dura, τερηδόνες, κατάγματα δοντιών, πολφόλιθους, δυσπλασίες δοντιών, μήκος/διάπλαση/απορρόφηση ρίζας, φατνιολυσία, τρυγία, εμφράξεις, ενδοδοντικές θεραπείες, προσθετικές αποκαταστάσεις και περιακρορριζικές βλάβες.",
+          wrong: {
+            opt1: "Το οπισθομυλικό περιορίζεται σε τερηδόνες, φατνιολυσία, εμφράξεις και τρυγία· δεν απεικονίζει το ακρορρίζιο και τις περιακρορριζικές βλάβες.",
+            opt3: "Το ακτινογράφημα δήξεως ενδείκνυται για υπεράριθμα/έγκλειστα δόντια, σιαλόλιθους, βλάβες υπερώας και σχιστίες ή οστικές προπέτειες.",
+            opt4: "Η ψηφιακή αφαιρετική ακτινογραφία εφαρμόζεται για πολύ μικρές μεταβολές/βλάβες και ποσοτική εκτίμηση οστικής απώλειας, όχι ως βασική εικόνα για lamina dura και πολφόλιθους."
+          },
+          takeaway: "Οπισθοφατνιακό = πλήρης εικόνα δοντιού, ρίζας, lamina dura, περιρριζικού χώρου, πολφολίθων, ενδοδοντικών θεραπειών και περιακρορριζικών βλαβών."
+        },
+        coverage: ["P394-K003", "P394-K004"]
+      },
+      {
+        id: 11,
+        question: "Ποιο σύνολο ευρημάτων αντιστοιχεί ΕΙΔΙΚΑ στις πληροφορίες που παρέχει το οπισθομυλικό ακτινογράφημα σύμφωνα με το βιβλίο;",
+        type: "differential",
+        difficulty: "intermediate",
+        topic: "Ενδοστοματικά Ακτινογραφήματα",
+        pages: [394],
+        sourceRef: "Σελ. 394 — Οπισθομυλικό ακτινογράφημα (Εικ. Β15.3)",
+        options: [
+          { id: "opt1", text: "Τερηδόνες, περιακρορριζικές βλάβες, εμφράξεις και απορρόφηση ρίζας" },
+          { id: "opt2", text: "Τερηδόνες, πολφόλιθοι, ενδοδοντικές θεραπείες και τρυγία" },
+          { id: "opt3", text: "Τερηδόνες, φατνιολυσία, εμφράξεις και τρυγία" },
+          { id: "opt4", text: "Τερηδόνες, κατάγματα ρίζας, εμφράξεις και lamina dura" }
+        ],
+        correctId: "opt3",
+        rationale: {
+          correct: "Στη σελίδα 394 (και στη λεζάντα της Εικ. Β15.3) αναφέρεται ρητά ότι το οπισθομυλικό ακτινογράφημα δίνει πληροφορίες για τέσσερα στοιχεία: τερηδόνες, φατνιολυσία, εμφράξεις και τρυγία.",
+          wrong: {
+            opt1: "Οι περιακρορριζικές βλάβες και η απορρόφηση ρίζας ανήκουν στις ενδείξεις του οπισθοφατνιακού ακτινογραφήματος.",
+            opt2: "Οι πολφόλιθοι και οι ενδοδοντικές θεραπείες ελέγχονται με οπισθοφατνιακό ακτινογράφημα, όχι με οπισθομυλικό.",
+            opt4: "Η lamina dura και τα κατάγματα δοντιών/ριζών αναφέρονται στις ενδείξεις του οπισθοφατνιακού ακτινογραφήματος."
+          },
+          takeaway: "Οπισθομυλικό ακτινογράφημα = τερηδόνες, φατνιολυσία, εμφράξεις και τρυγία."
+        },
+        coverage: ["P394-K005"]
+      },
+      {
+        id: 12,
+        question: "Σε ποια από τις παρακάτω περιπτώσεις ενδείκνυται ειδικά η λήψη ακτινογραφήματος δήξεως;",
+        type: "entity-to-finding",
+        difficulty: "intermediate",
+        topic: "Ενδοστοματικά Ακτινογραφήματα",
+        pages: [394],
+        sourceRef: "Σελ. 394 — Ακτινογράφημα δήξεως (Εικ. Β15.4)",
+        options: [
+          { id: "opt1", text: "Έλεγχος ενδοδοντικών θεραπειών και προσθετικών αποκαταστάσεων" },
+          { id: "opt2", text: "Ποσοτικός προσδιορισμός οστικής απώλειας γύρω από εμφυτεύματα" },
+          { id: "opt3", text: "Αξιολόγηση της σχέσης μαλακών μορίων προσώπου με τα οστά" },
+          { id: "opt4", text: "Υπεράριθμα ή έγκλειστα δόντια, σιαλόλιθοι, βλάβες υπερώας και σχιστίες" }
+        ],
+        correctId: "opt4",
+        rationale: {
+          correct: "Το ακτινογράφημα δήξεως πρέπει να ληφθεί σε περιπτώσεις ασθενών με υπεράριθμα ή έγκλειστα δόντια, σιαλόλιθους, βλάβες της υπερώας και σχιστίες ή οστικές προπέτειες (Εικ. Β15.4).",
+          wrong: {
+            opt1: "Ο έλεγχος ενδοδοντικών θεραπειών και προσθετικών αποκαταστάσεων αποτελεί ένδειξη του οπισθοφατνιακού ακτινογραφήματος.",
+            opt2: "Ο ποσοτικός προσδιορισμός περιεμφυτευματικών οστικών μεταβολών αποτελεί εφαρμογή της ψηφιακής αφαιρετικής ακτινογραφίας.",
+            opt3: "Η σχέση μαλακών μορίων προσώπου με τα υποκείμενα οστά αξιολογείται με την κεφαλομετρική ακτινογραφία."
+          },
+          takeaway: "Ακτινογράφημα δήξεως: υπεράριθμα/έγκλειστα δόντια, σιαλόλιθοι, βλάβες υπερώας, σχιστίες και οστικές προπέτειες."
+        },
+        coverage: ["P394-K006"]
+      },
+      {
+        id: 13,
+        question: "Για τη διάγνωση ποιας κατηγορίας αλλοιώσεων εφαρμόζεται πρωτίστως η ψηφιακή αφαιρετική ακτινογραφία;",
+        type: "physics-technique",
+        difficulty: "intermediate",
+        topic: "Ψηφιακή Αφαιρετική Ακτινογραφία",
+        pages: [394],
+        sourceRef: "Σελ. 394 — Ψηφιακή αφαιρετική ακτινογραφία",
+        options: [
+          { id: "opt1", text: "Πολύ μικρών βλαβών στη φατνιακή ακρολοφία, στα δόντια και περιακρορριζικά" },
+          { id: "opt2", text: "Εκτεταμένων καταγμάτων των γνάθων και ανωμαλιών διάπλασης των ριζών" },
+          { id: "opt3", text: "Παθήσεων των μειζόνων σιαλογόνων αδένων και μεγάλων σιαλολίθων" },
+          { id: "opt4", text: "Εκτεταμένων βλαβών της υπερώας και συγγενών σχιστιών των γνάθων" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Στη σελίδα 394 αναφέρεται ρητά ότι η ψηφιακή αφαιρετική ακτινογραφία εφαρμόζεται για τη διάγνωση πολύ μικρών βλαβών στην παρυφή της φατνιακής ακρολοφίας, στα δόντια και σε μικρές περιακρορριζικές βλάβες.",
+          wrong: {
+            opt2: "Τα κατάγματα γνάθων και οι ανωμαλίες διάπλασης αποτελούν ενδείξεις του ορθοπαντομογραφήματος.",
+            opt3: "Οι σιαλόλιθοι απεικονίζονται με ακτινογράφημα δήξεως ή σιαλογραφία, όχι με ψηφιακή αφαιρετική ακτινογραφία.",
+            opt4: "Οι βλάβες της υπερώας και οι σχιστίες αποτελούν ενδείξεις του ακτινογραφήματος δήξεως."
+          },
+          takeaway: "Η ψηφιακή αφαιρετική ακτινογραφία ανιχνεύει πολύ μικρές βλάβες στην παρυφή της φατνιακής ακρολοφίας, στα δόντια και περιακρορριζικά."
+        },
+        coverage: ["P394-K007"]
+      },
+      {
+        id: 14,
+        question: "Ποιο ιδιαίτερο πλεονέκτημα προσφέρει κλινικά η ψηφιακή αφαιρετική ακτινογραφία στη διάγνωση και παρακολούθηση περιοδοντικών και περιακρορριζικών βλαβών;",
+        type: "clinical",
+        difficulty: "hard",
+        topic: "Ψηφιακή Αφαιρετική Ακτινογραφία",
+        pages: [394],
+        sourceRef: "Σελ. 394 — Ψηφιακή αφαιρετική ακτινογραφία",
+        options: [
+          { id: "opt1", text: "Απεικονίζει τις βλάβες σε τρεις διαστάσεις χωρίς ανάγκη σύγκρισης εικόνων" },
+          { id: "opt2", text: "Απεικονίζει βλάβες ανεξάρτητα από την εντόπιση προσδιορίζοντας ποσοτικά οστική απώλεια" },
+          { id: "opt3", text: "Αντικαθιστά πλήρως το οπισθοφατνιακό ακτινογράφημα στην αρχική διάγνωση κάθε βλάβης" },
+          { id: "opt4", text: "Αξιολογεί αποκλειστικά περιοδοντικές βλάβες που έχουν ήδη υποβληθεί σε θεραπεία" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Κλινικά η ψηφιακή αφαιρετική ακτινογραφία εφαρμόζεται για την παρακολούθηση περιοδοντικών βλαβών (χωρίς θεραπεία ή για αξιολόγηση διαφορετικών θεραπειών), τη διάγνωση τερηδόνων και περιακρορριζικών βλαβών, και μπορεί να απεικονίσει βλάβες ανεξάρτητα από την εντόπισή τους προσδιορίζοντας ποσοτικά την οστική απώλεια.",
+          wrong: {
+            opt1: "Η τρισδιάστατη απεικόνιση αποτελεί χαρακτηριστικό της CBCT, όχι της ψηφιακής αφαιρετικής ακτινογραφίας.",
+            opt3: "Δεν αντικαθιστά πλήρως το οπισθοφατνιακό ακτινογράφημα· εστιάζει στη διάγνωση πολύ μικρών μεταβολών και παρακολούθηση εξέλιξης.",
+            opt4: "Το βιβλίο αναφέρει ρητά ότι εφαρμόζεται ΚΑΙ για την παρακολούθηση περιοδοντικών βλαβών που παραμένουν χωρίς θεραπεία."
+          },
+          takeaway: "Η ψηφιακή αφαιρετική ακτινογραφία απεικονίζει βλάβες ανεξάρτητα από την εντόπιση και προσδιορίζει ποσοτικά την οστική απώλεια."
+        },
+        coverage: ["P394-K008", "P394-K009"]
+      },
+      {
+        id: 15,
+        question: "Ποιος είναι ο ρόλος της ψηφιακής αφαιρετικής ακτινογραφίας στην εμφυτευματολογία σύμφωνα με το σύγγραμμα;",
+        type: "clinical",
+        difficulty: "hard",
+        topic: "Ψηφιακή Αφαιρετική Ακτινογραφία",
+        pages: [394],
+        sourceRef: "Σελ. 394 — Ψηφιακή αφαιρετική ακτινογραφία (Εικ. Β15.5)",
+        options: [
+          { id: "opt1", text: "Προεγχειρητικός σχεδιασμός της θέσης εμφυτευμάτων σε σχέση με τον γναθιαίο πόρο" },
+          { id: "opt2", text: "Εκτίμηση της παρειογλωσσικής διάστασης της φατνιακής ακρολοφίας προεγχειρητικά" },
+          { id: "opt3", text: "Παρακολούθηση εμφυτευμάτων στη φάση επούλωσης και διάγνωση μικρών οστικών μεταβολών" },
+          { id: "opt4", text: "Έλεγχος της εφαρμογής των προσθετικών υπερκατασκευών σε πολλαπλά εμφυτεύματα" }
+        ],
+        correctId: "opt3",
+        rationale: {
+          correct: "Στη σελίδα 394 αναφέρεται ρητά ότι η ψηφιακή αφαιρετική ακτινογραφία χρησιμεύει στην παρακολούθηση των εμφυτευμάτων στη φάση επούλωσης και προσαρμογής και για τη διάγνωση πολύ μικρών περιεμφυτευματικών οστικών μεταβολών (Εικ. Β15.5).",
+          wrong: {
+            opt1: "Ο προεγχειρητικός τρισδιάστατος σχεδιασμός δεν αποτελεί τη δηλωμένη ένδειξη της ψηφιακής αφαιρετικής ακτινογραφίας στο κείμενο.",
+            opt2: "Η παρειογλωσσική διάσταση δεν εκτιμάται με ψηφιακή αφαιρετική ακτινογραφία (δισδιάστατη μέθοδος).",
+            opt4: "Ο έλεγχος προσθετικών αποκαταστάσεων αναφέρεται στις ενδείξεις του οπισθοφατνιακού ακτινογραφήματος, όχι της αφαιρετικής."
+          },
+          takeaway: "Στα εμφυτεύματα, η ψηφιακή αφαιρετική ακτινογραφία παρακολουθεί τη φάση επούλωσης/προσαρμογής και διαγιγνώσκει πολύ μικρές περιεμφυτευματικές οστικές μεταβολές."
+        },
+        coverage: ["P394-K010"]
+      },
+      {
+        id: 16,
+        question: "Ποιες πληροφορίες παρέχει το ορθοπαντομογράφημα ειδικά σε σχέση με τα έγκλειστα δόντια;",
+        type: "entity-to-finding",
+        difficulty: "intermediate",
+        topic: "Εξωστοματικά Ακτινογραφήματα — Ορθοπαντομογράφημα",
+        pages: [394],
+        sourceRef: "Σελ. 394 — Ορθοπαντομογράφημα (Εικ. Β15.6)",
+        options: [
+          { id: "opt1", text: "Μόνο την ύπαρξή τους και το βαθμό ασβεστιοποίησης της μύλης" },
+          { id: "opt2", text: "Την ακριβή παρειογλωσσική τους θέση σε τρεις διαστάσεις του χώρου" },
+          { id: "opt3", text: "Την ύπαρξη πολφολίθων και τη συνέχεια της lamina dura γύρω τους" },
+          { id: "opt4", text: "Τη θέση, τη φορά και τη σχέση τους με παρακείμενα ανατομικά στοιχεία" }
+        ],
+        correctId: "opt4",
+        rationale: {
+          correct: "Το ορθοπαντομογράφημα δίνει πληροφορίες για την ύπαρξη ή μη οδοντικών σπερμάτων, υπεράριθμων ή ελλειπόντων δοντιών, το στάδιο διάπλασης των ριζών, ανωμαλίες διάπλασης δοντιών και γνάθων, καθώς και για έγκλειστα δόντια (θέση, φορά, σχέση με παρακείμενα ανατομικά στοιχεία).",
+          wrong: {
+            opt1: "Παρέχει πολύ περισσότερα από την απλή ύπαρξη· συγκεκριμένα θέση, φορά και σχέση με παρακείμενα ανατομικά στοιχεία.",
+            opt2: "Η τρισδιάστατη απεικόνιση αφορά την CBCT, όχι το ορθοπαντομογράφημα.",
+            opt3: "Οι πολφόλιθοι και η lamina dura αποτελούν ενδείξεις του οπισθοφατνιακού ακτινογραφήματος."
+          },
+          takeaway: "Για τα έγκλειστα δόντια, το ορθοπαντομογράφημα δείχνει: θέση, φορά και σχέση με παρακείμενα ανατομικά στοιχεία."
+        },
+        coverage: ["P394-K011"]
+      },
+      {
+        id: 17,
+        question: "Ποιο από τα παρακάτω ΔΕΝ περιλαμβάνεται στις ενδείξεις του ορθοπαντομογραφήματος στη σελίδα 394;",
+        type: "negative",
+        difficulty: "hard",
+        topic: "Εξωστοματικά Ακτινογραφήματα — Ορθοπαντομογράφημα",
+        pages: [394],
+        sourceRef: "Σελ. 394 — Ορθοπαντομογράφημα (Εικ. Β15.6)",
+        options: [
+          { id: "opt1", text: "Διάγνωση πολύ μικρών περιεμφυτευματικών οστικών μεταβολών" },
+          { id: "opt2", text: "Εκτεταμένες βλάβες και κατάγματα των γνάθων" },
+          { id: "opt3", text: "Ύπαρξη ή μη οδοντικών σπερμάτων και ελλειπόντων δοντιών" },
+          { id: "opt4", text: "Γενική εικόνα των γνάθων και των δοντιών" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Η διάγνωση πολύ μικρών περιεμφυτευματικών οστικών μεταβολών ΔΕΝ είναι ένδειξη του ορθοπαντομογραφήματος, αλλά της ψηφιακής αφαιρετικής ακτινογραφίας.",
+          wrong: {
+            opt2: "Είναι σωστή ένδειξη του ορθοπαντομογραφήματος: απεικονίζει εκτεταμένες βλάβες και κατάγματα των γνάθων.",
+            opt3: "Είναι σωστή ένδειξη: δείχνει την ύπαρξη ή μη οδοντικών σπερμάτων, υπεράριθμων ή ελλειπόντων δοντιών.",
+            opt4: "Είναι σωστή ένδειξη: το ορθοπαντομογράφημα παρέχει μια γενική εικόνα των γνάθων και των δοντιών."
+          },
+          takeaway: "Ορθοπαντομογράφημα = γενική εικόνα, οδοντικά σπέρματα, υπεράριθμα/ελλείποντα, στάδιο διάπλασης ριζών, έγκλειστα, εκτεταμένες βλάβες και κατάγματα γνάθων."
+        },
+        coverage: ["P394-K012"]
+      },
+      {
+        id: 18,
+        question: "Ποιες τέσσερις σχέσεις αξιολογεί η κεφαλομετρική ακτινογραφία για τη διάγνωση ανωμαλιών του οδοντογναθικού συστήματος, το σχέδιο θεραπείας και τον έλεγχο των αποτελεσμάτων της;",
+        type: "anatomy",
+        difficulty: "hard",
+        topic: "Εξωστοματικά Ακτινογραφήματα — Κεφαλομετρική",
+        pages: [394],
+        sourceRef: "Σελ. 394 — Κεφαλομετρική ακτινογραφία (Εικ. Β15.7)",
+        options: [
+          { id: "opt1", text: "Δοντιών με φατνίο, ριζών με νεύρα, οστών μεταξύ τους, μαλακών μορίων" },
+          { id: "opt2", text: "Δοντιών με οστά, δοντιών μεταξύ τους, οστών μεταξύ τους, μαλακών μορίων προς οστά" },
+          { id: "opt3", text: "Δοντιών με οστά, κονδύλου με κροταφική γλήνη, οστών μεταξύ τους, μαλακών μορίων" },
+          { id: "opt4", text: "Δοντιών μεταξύ τους, ριζών με ιγμόρειο, οστών μεταξύ τους, μαλακών μορίων" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Η κεφαλομετρική ακτινογραφία δίνει πληροφορίες για τη διάγνωση ανωμαλιών του οδοντογναθικού συστήματος, το σχέδιο θεραπείας και τον έλεγχο των αποτελεσμάτων της θεραπείας, αξιολογώντας: 1) τη σχέση των δοντιών με τα οστά, 2) των δοντιών μεταξύ τους, 3) των οστών μεταξύ τους και 4) τη σχέση των μαλακών μορίων του προσώπου προς τα υποκείμενα οστά.",
+          wrong: {
+            opt1: "Η σχέση δοντιού με φατνίο αφορά το οπισθοφατνιακό ακτινογράφημα, ενώ η σχέση ριζών με νεύρα δεν αποτελεί μία από τις τέσσερις σχέσεις της κεφαλομετρικής.",
+            opt3: "Η σχέση κονδύλου με κροταφική γλήνη αφορά την απεικόνιση της ΚΓΔ, όχι τις τέσσερις σχέσεις της κεφαλομετρικής.",
+            opt4: "Η σχέση ριζών με ιγμόρειο δεν περιλαμβάνεται στις τέσσερις αξιολογούμενες σχέσεις της κεφαλομετρικής."
+          },
+          takeaway: "Κεφαλομετρική: 1) δόντια–οστά, 2) δόντια–δόντια, 3) οστά–οστά, 4) μαλακά μόρια προσώπου–υποκείμενα οστά."
+        },
+        coverage: ["P394-K013"]
+      },
+      {
+        id: 19,
+        question: "Ποιο από τα παρακάτω ΔΕΝ αποτελεί ένδειξη για τη λήψη ακτινογραφίας της κροταφογναθικής διαρθρώσεως (ΚΓΔ) σύμφωνα με το σύγγραμμα;",
+        type: "negative",
+        difficulty: "intermediate",
+        topic: "Εξωστοματικά Ακτινογραφήματα — ΚΓΔ",
+        pages: [394, 395],
+        sourceRef: "Σελ. 394–395 — Ακτινογραφία ΚΓΔ",
+        options: [
+          { id: "opt1", text: "Υποψία κατάγματος του κονδύλου ή εκφυλιστικής αρθρίτιδας" },
+          { id: "opt2", text: "Αδυναμία διανοίξεως του στόματος ή έντονος τρισμός" },
+          { id: "opt3", text: "Απεικόνιση της ακριβούς θέσης του διάρθριου δίσκου" },
+          { id: "opt4", text: "Ασυμμετρία του προσώπου ή ανώμαλη θέση κάτω γνάθου" }
+        ],
+        correctId: "opt3",
+        rationale: {
+          correct: "Η απεικόνιση της θέσης του διάρθριου δίσκου και των ενδοαρθρικών ανωμαλιών των μαλακών μορίων της ΚΓΔ γίνεται με μαγνητική τομογραφία (σελ. 399, Εικ. Β15.11) και ΟΧΙ με τη συμβατική ακτινογραφία ΚΓΔ.",
+          wrong: {
+            opt1: "Είναι σωστή ένδειξη: η ακτινογραφία ΚΓΔ γίνεται σε υποψία κατάγματος κονδύλου, εκφυλιστικής αρθρίτιδας ή όγκου στην περιοχή της άρθρωσης.",
+            opt2: "Είναι σωστή ένδειξη: αναφέρεται ρητά η αδυναμία διανοίξεως του στόματος και ο έντονος τρισμός.",
+            opt4: "Είναι σωστή ένδειξη: περιλαμβάνει έντονο πόνο στις κινήσεις της κάτω γνάθου, ασυμμετρία προσώπου και ανώμαλη θέση της κάτω γνάθου."
+          },
+          takeaway: "Ακτινογραφία ΚΓΔ: πόνος στις κινήσεις, ασυμμετρία/ανώμαλη θέση κάτω γνάθου, κάταγμα κονδύλου, εκφυλιστική αρθρίτιδα, όγκος, αδυναμία διάνοιξης/τρισμός."
+        },
+        coverage: ["P395-K001"]
+      },
+      {
+        id: 20,
+        question: "Ποια εξειδικευμένη ακτινογραφική εξέταση επιλέγεται για τη διάγνωση παθήσεων των μειζόνων σιαλογόνων αδένων, όπως ακτινοσκιεροί σιαλόλιθοι και η σιαλαδενίτιδα που προκαλούν;",
+        type: "entity-to-finding",
+        difficulty: "basic",
+        topic: "Εξωστοματικά Ακτινογραφήματα — Σιαλογραφία",
+        pages: [395, 398],
+        sourceRef: "Σελ. 395 & Σελ. 398 — Σιαλογραφία (Εικ. Β15.8)",
+        options: [
+          { id: "opt1", text: "Η σιαλογραφία" },
+          { id: "opt2", text: "Η κεφαλομετρική ακτινογραφία" },
+          { id: "opt3", text: "Η ψηφιακή αφαιρετική ακτινογραφία" },
+          { id: "opt4", text: "Το οπισθομυλικό ακτινογράφημα" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Στη σελίδα 395 αναφέρεται ότι η σιαλογραφία γίνεται για τη διάγνωση παθήσεων των μειζόνων σιαλογόνων αδένων, ενώ στη λεζάντα της Εικ. Β15.8 (σελ. 398) επισημαίνεται ότι στις σιαλογραφίες απεικονίζονται ακτινοσκιεροί σιαλόλιθοι και η σιαλαδενίτιδα που προκάλεσε η παρουσία τους.",
+          wrong: {
+            opt2: "Η κεφαλομετρική ακτινογραφία αφορά τη διάγνωση ανωμαλιών του οδοντογναθικού συστήματος και τη σχέση δοντιών, οστών και μαλακών μορίων προσώπου.",
+            opt3: "Η ψηφιακή αφαιρετική ακτινογραφία εφαρμόζεται για πολύ μικρές οστικές/οδοντικές βλάβες και περιεμφυτευματικές μεταβολές.",
+            opt4: "Το οπισθομυλικό ακτινογράφημα χρησιμοποιείται για τερηδόνες, φατνιολυσία, εμφράξεις και τρυγία."
+          },
+          takeaway: "Σιαλογραφία = διάγνωση παθήσεων μειζόνων σιαλογόνων αδένων (π.χ. ακτινοσκιεροί σιαλόλιθοι και σιαλαδενίτιδα)."
+        },
+        coverage: ["P395-K002"]
+      },
+      {
+        id: 21,
+        question: "Ποια είναι η κύρια διαφορά στις ενδείξεις μεταξύ της αξονικής (υπολογιστικής) τομογραφίας και της οδοντιατρικής υπολογιστικής ακτινογραφίας (CBCT) σύμφωνα με τη σελίδα 395;",
+        type: "differential",
+        difficulty: "hard",
+        topic: "Αξονική Τομογραφία vs CBCT",
+        pages: [395, 398, 399],
+        sourceRef: "Σελ. 395, 398–399 — Αξονική τομογραφία (Εικ. Β15.9) & CBCT (Εικ. Β15.10)",
+        options: [
+          { id: "opt1", text: "Η CBCT ελέγχει μόνο μαλακά μόρια, ενώ η αξονική μόνο οστά" },
+          { id: "opt2", text: "Η αξονική ελέγχει οστά και μαλακά μόρια, ενώ η CBCT οστά γνάθων" },
+          { id: "opt3", text: "Η αξονική παρέχει δισδιάστατη εικόνα, ενώ η CBCT τρισδιάστατη εικόνα" },
+          { id: "opt4", text: "Η CBCT αποτελεί μέθοδο ρουτίνας, ενώ η αξονική εφαρμόζεται σε όγκους" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Στη σελίδα 395 (και στις Εικ. Β15.9 & Β15.10) διακρίνεται σαφώς ότι η αξονική ή υπολογιστική τομογραφία γίνεται για τον έλεγχο αλλοιώσεων των οστών ΚΑΙ των μαλακών μορίων, ενώ η CBCT γίνεται για τον έλεγχο αλλοιώσεων των οστών των γνάθων και δίνει ακριβείς πληροφορίες στις τρεις διαστάσεις του χώρου.",
+          wrong: {
+            opt1: "Αντιστρέφει πλήρως τις ενδείξεις: η CBCT ελέγχει αλλοιώσεις των οστών των γνάθων, όχι μαλακά μόρια.",
+            opt3: "Και οι δύο είναι τομογραφικές μέθοδοι· το κείμενο δεν χαρακτηρίζει την αξονική τομογραφία ως δισδιάστατη.",
+            opt4: "Η CBCT ρητά ΔΕΝ πρέπει να χρησιμοποιείται ως μέθοδος ρουτίνας για τερηδόνα, περιοδοντικές νόσους ή περιακρορριζικές βλάβες."
+          },
+          takeaway: "Αξονική τομογραφία = οστά ΚΑΙ μαλακά μόρια. CBCT = οστά των γνάθων σε 3 διαστάσεις."
+        },
+        coverage: ["P395-K003", "P395-K004"]
+      },
+      {
+        id: 22,
+        question: "Για ποιο σύνολο καταστάσεων τονίζεται ρητά ότι η οδοντιατρική υπολογιστική ακτινογραφία (CBCT) ΔΕΝ πρέπει να χρησιμοποιείται ως μέθοδος ρουτίνας;",
+        type: "exception",
+        difficulty: "intermediate",
+        topic: "Περιορισμοί CBCT",
+        pages: [395],
+        sourceRef: "Σελ. 395 — CBCT",
+        options: [
+          { id: "opt1", text: "Τερηδόνα, περιοδοντικές νόσους και περιακρορριζικές βλάβες" },
+          { id: "opt2", text: "Κατάγματα γνάθων, εκτεταμένες κύστεις και έγκλειστα δόντια" },
+          { id: "opt3", text: "Αλλοιώσεις οστών των γνάθων, οδοντογενείς όγκους και σχιστίες" },
+          { id: "opt4", text: "Πολύρριζα δόντια με ανεπαρκή ενδοστοματική απεικόνιση και κλινικά σημεία" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Το σύγγραμμα αναφέρει κατηγορηματικά ότι η CBCT δεν πρέπει να χρησιμοποιείται ως μέθοδος ρουτίνας για τη διάγνωση της τερηδόνας, των περιοδοντικών νόσων και των περιακρορριζικών βλαβών.",
+          wrong: {
+            opt2: "Δεν περιλαμβάνονται στην απαγόρευση χρήσης ρουτίνας της σελίδας 395.",
+            opt3: "Ο έλεγχος αλλοιώσεων των οστών των γνάθων στις τρεις διαστάσεις αποτελεί την κύρια ένδειξη της CBCT.",
+            opt4: "Αντιθέτως, τα πολύρριζα δόντια όταν η ενδοστοματική ακτινογραφία δεν επαρκεί αποτελούν επιλεγμένη εξαίρεση όπου η CBCT μπορεί να αιτιολογηθεί."
+          },
+          takeaway: "Η CBCT ΔΕΝ είναι μέθοδος ρουτίνας για: 1) τερηδόνα, 2) περιοδοντικές νόσους, 3) περιακρορριζικές βλάβες."
+        },
+        coverage: ["P395-K005"]
+      },
+      {
+        id: 23,
+        question: "Υπό ποια ακριβή προϋπόθεση επιτρέπεται η χρήση της CBCT για τη διάγνωση περιακρορριζικών βλαβών;",
+        type: "clinical",
+        difficulty: "hard",
+        topic: "Επιλεγμένες Ενδείξεις CBCT",
+        pages: [395],
+        sourceRef: "Σελ. 395 — CBCT",
+        options: [
+          { id: "opt1", text: "Όταν υπάρχουν θετικά ευρήματα στο συμβατικό ακτινογράφημα χωρίς κλινικά συμπτώματα" },
+          { id: "opt2", text: "Όταν υπάρχουν αρνητικά ευρήματα στο συμβατικό ακτινογράφημα αλλά θετικά κλινικά σημεία" },
+          { id: "opt3", text: "Σε κάθε ασθενή πριν από την έναρξη ενδοδοντικής θεραπείας σε μονόρριζα δόντια" },
+          { id: "opt4", text: "Όταν η περιακρορριζική βλάβη είναι ήδη σαφώς ορατή στο οπισθοφατνιακό ακτινογράφημα" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Το CBCT πρέπει να χρησιμοποιείται για τη διάγνωση περιακρορριζικών βλαβών μόνο σε επιλεγμένες περιπτώσεις, όταν υπάρχουν αρνητικά ευρήματα στο συμβατικό ακτινογράφημα, ενώ αντιθέτως υπάρχουν θετικά κλινικά σημεία και συμπτώματα.",
+          wrong: {
+            opt1: "Αντιστρέφει τη συνθήκη: όταν το συμβατικό ακτινογράφημα είναι ήδη θετικό, δεν δικαιολογείται η CBCT ως διαγνωστική επιβεβαίωση.",
+            opt3: "Αντιφάσκει με τον κανόνα ότι η CBCT δεν είναι μέθοδος ρουτίνας, ενώ η επιπλέον εξαίρεση (σελ. 399) αφορά ιδιαίτερα πολύρριζα δόντια.",
+            opt4: "Όταν η βλάβη φαίνεται ήδη σαφώς στο συμβατικό οπισθοφατνιακό, δεν συντρέχει η εξαίρεση των αρνητικών συμβατικών ευρημάτων."
+          },
+          takeaway: "CBCT σε περιακρορριζικές βλάβες = ΜΟΝΟ όταν: συμβατικό ακτινογράφημα (–) ΚΑΙ κλινικά σημεία/συμπτώματα (+)."
+        },
+        coverage: ["P395-K006"]
+      },
+      {
+        id: 24,
+        question: "Ποια επιπλέον επιλεγμένη περίπτωση αναφέρεται στη σελίδα 399 όπου η CBCT μπορεί ίσως να αιτιολογηθεί για το σχέδιο θεραπείας;",
+        type: "clinical",
+        difficulty: "hard",
+        topic: "Επιλεγμένες Ενδείξεις CBCT",
+        pages: [399],
+        sourceRef: "Σελ. 399 — CBCT (συνέχεια)",
+        options: [
+          { id: "opt1", text: "Όταν η ενδοστοματική ακτινογραφία δεν δίνει επαρκείς πληροφορίες, ιδιαίτερα σε πολύρριζα δόντια" },
+          { id: "opt2", text: "Όταν η πανοραμική ακτινογραφία αρκεί αλλά απαιτείται έλεγχος τερηδόνας σε πρόσθια δόντια" },
+          { id: "opt3", text: "Όταν απαιτείται αρχική διάγνωση ενδοαρθρικών ανωμαλιών του δίσκου της ΚΓΔ" },
+          { id: "opt4", text: "Όταν χρειάζεται ποσοτική παρακολούθηση μικρών περιοδοντικών βλαβών χωρίς θεραπεία" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Στη σελίδα 399 αναφέρεται ότι η CBCT μπορεί ίσως να αιτιολογηθεί σε επιλεγμένες περιπτώσεις όταν η ενδοστοματική ακτινογραφία δεν δίνει πληροφορίες που απαιτούνται για το σχέδιο θεραπείας, ιδιαίτερα στα πολύρριζα δόντια.",
+          wrong: {
+            opt2: "Η CBCT δεν χρησιμοποιείται για έλεγχο τερηδόνας.",
+            opt3: "Οι ενδοαρθρικές ανωμαλίες της ΚΓΔ και η θέση του δίσκου αποτελούν ένδειξη της μαγνητικής τομογραφίας (MRI).",
+            opt4: "Η ποσοτική παρακολούθηση μικρών περιοδοντικών βλαβών αποτελεί ένδειξη της ψηφιακής αφαιρετικής ακτινογραφίας."
+          },
+          takeaway: "CBCT μπορεί ίσως να αιτιολογηθεί όταν η ενδοστοματική δεν δίνει τις απαιτούμενες πληροφορίες για το σχέδιο θεραπείας, ιδιαίτερα σε πολύρριζα δόντια."
+        },
+        coverage: ["P399-K001"]
+      },
+      {
+        id: 25,
+        question: "Ποιες είναι οι δύο βασικές διαγνωστικές εφαρμογές της μαγνητικής τομογραφίας (MRI) σύμφωνα με τη σελίδα 399;",
+        type: "entity-to-finding",
+        difficulty: "basic",
+        topic: "Εξειδικευμένες Τεχνικές — Μαγνητική Τομογραφία",
+        pages: [399],
+        sourceRef: "Σελ. 399 — Μαγνητική τομογραφία (Εικ. Β15.11)",
+        options: [
+          { id: "opt1", text: "Αρχόμενες αλλοιώσεις σκληρών ιστών και κατάγματα του κονδύλου" },
+          { id: "opt2", text: "Αρχόμενες αλλοιώσεις μαλακών μορίων και ενδοαρθρικές ανωμαλίες της ΚΓΔ" },
+          { id: "opt3", text: "Εκτεταμένες οστικές βλάβες γνάθων και ακτινοσκιεροί σιαλόλιθοι" },
+          { id: "opt4", text: "Πολύ μικρές περιακρορριζικές βλάβες και περιεμφυτευματική οστική απώλεια" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Η μαγνητική τομογραφία εφαρμόζεται για τη διάγνωση αρχόμενων αλλοιώσεων των μαλακών μορίων και τη διάγνωση ενδοαρθρικών ανωμαλιών της ΚΓΔ (όπως η απεικόνιση της θέσης του δίσκου, Εικ. Β15.11).",
+          wrong: {
+            opt1: "Τα κατάγματα κονδύλου ελέγχονται με ακτινογραφία ΚΓΔ ή τομογραφία, όχι ως κύρια ένδειξη MRI στο κείμενο.",
+            opt3: "Οι ακτινοσκιεροί σιαλόλιθοι απεικονίζονται με ακτινογράφημα δήξεως ή σιαλογραφία.",
+            opt4: "Οι πολύ μικρές περιακρορριζικές και περιεμφυτευματικές μεταβολές ελέγχονται με ψηφιακή αφαιρετική ακτινογραφία."
+          },
+          takeaway: "MRI = αρχόμενες αλλοιώσεις μαλακών μορίων + ενδοαρθρικές ανωμαλίες ΚΓΔ (απεικόνιση θέσης δίσκου)."
+        },
+        coverage: ["P399-K002"]
+      },
+      {
+        id: 26,
+        question: "Γιατί απαιτείται πολλές φορές η λήψη περισσότερων του ενός ακτινογραφημάτων κατά τη διαγνωστική διερεύνηση μιας βλάβης;",
+        type: "clinical",
+        difficulty: "intermediate",
+        topic: "Συνδυαστική Ακτινογραφική Διερεύνηση",
+        pages: [399, 400],
+        sourceRef: "Σελ. 399–400 — Λήψη >1 ακτινογραφημάτων (Εικ. Β15.12)",
+        options: [
+          { id: "opt1", text: "Για να επιβεβαιωθεί ότι δεν υπάρχει σφάλμα εμφάνισης στο πρώτο πλακίδιο" },
+          { id: "opt2", text: "Για να αυξηθεί η αντίθεση της εικόνας μέσω σύγκρισης δύο διαφορετικών λήψεων" },
+          { id: "opt3", text: "Όταν η βλάβη δεν απεικονίζεται ολόκληρη ή για εκτίμηση παρειογλωσσικής έκτασης" },
+          { id: "opt4", text: "Επειδή το ορθοπαντομογράφημα δεν αποκαλύπτει ποτέ την ύπαρξη εκτεταμένων βλαβών" }
+        ],
+        correctId: "opt3",
+        rationale: {
+          correct: "Πολλές φορές απαιτείται η λήψη περισσότερων του ενός ακτινογραφημάτων, όπως όταν μια βλάβη δεν απεικονίζεται ολόκληρη, για να εκτιμηθεί η παρειογλωσσική έκταση της βλάβης ή η θέση της, ή η σχέση της με παρακείμενα ανατομικά στοιχεία (Εικ. Β15.12: ορθοπαντομογράφημα και Waters δείχνουν τη βλάβη, αλλά τα ακριβή όρια και οι σχέσεις φαίνονται στην αξονική).",
+          wrong: {
+            opt1: "Ο λόγος δεν είναι η επαλήθευση εμφάνισης, αλλά η πλήρης τρισδιάστατη/ανατομική εκτίμηση της βλάβης.",
+            opt2: "Η αντίθεση είναι ιδιότητα της κάθε εικόνας και δεν αυξάνεται με τη λήψη δεύτερου ακτινογραφήματος.",
+            opt4: "Στην Εικ. Β15.12 το ορθοπαντομογράφημα αποκαλύπτει την ύπαρξη της βλάβης, αλλά όχι τα ακριβή όρια και τη σχέση της με παρακείμενα ανατομικά στοιχεία."
+          },
+          takeaway: ">1 ακτινογραφήματα όταν: η βλάβη δεν φαίνεται ολόκληρη, για παρειογλωσσική έκταση/θέση και σχέση με παρακείμενα ανατομικά στοιχεία."
+        },
+        coverage: ["P399-K003"]
+      },
+      {
+        id: 27,
+        question: "Ποιο από τα παρακάτω ΔΕΝ περιλαμβάνεται στις απαραίτητες προϋποθέσεις για την ερμηνεία ενός ακτινογραφήματος σύμφωνα με τις σελίδες 399–400;",
+        type: "negative",
+        difficulty: "intermediate",
+        topic: "Προϋποθέσεις Ερμηνείας Ακτινογραφήματος",
+        pages: [399, 400],
+        sourceRef: "Σελ. 399–400 — Προϋποθέσεις ερμηνείας του ακτινογραφήματος",
+        options: [
+          { id: "opt1", text: "Η καλή ποιότητα του ακτινογραφήματος" },
+          { id: "opt2", text: "Οι κατάλληλες συνθήκες μελέτης του ακτινογραφήματος" },
+          { id: "opt3", text: "Η γνώση φυσιολογικών ανατομικών στοιχείων και παθολογικών καταστάσεων" },
+          { id: "opt4", text: "Η υποχρεωτική χρήση ψηφιακού συστήματος επεξεργασίας εικόνας" }
+        ],
+        correctId: "opt4",
+        rationale: {
+          correct: "Η υποχρεωτική χρήση ψηφιακού συστήματος ΔΕΝ αποτελεί μία από τις προϋποθέσεις ερμηνείας· η ψηφιακή ακτινογραφία απλώς προσφέρει δυνατότητα παρέμβασης στη φωτεινότητα και την αντίθεση.",
+          wrong: {
+            opt1: "Είναι ρητά η πρώτη απαραίτητη προϋπόθεση ερμηνείας (σελ. 399).",
+            opt2: "Είναι ρητά η δεύτερη απαραίτητη προϋπόθεση ερμηνείας (σελ. 399).",
+            opt3: "Είναι ρητά η τρίτη προϋπόθεση: γνώση αφενός των φυσιολογικών ανατομικών στοιχείων και της απεικόνισής τους στα διάφορα είδη ακτινογραφημάτων και αφετέρου των παθολογικών καταστάσεων δοντιών και γνάθων (σελ. 399–400)."
+          },
+          takeaway: "3 προϋποθέσεις ερμηνείας: 1) καλή ποιότητα, 2) κατάλληλες συνθήκες μελέτης, 3) γνώση φυσιολογικής ανατομίας (ανά είδος λήψης) & παθολογίας."
+        },
+        coverage: ["P399-K004"]
+      },
+      {
+        id: 28,
+        question: "Ποια δύο χαρακτηριστικά ορίζουν ένα «καλής ποιότητας» ακτινογράφημα σύμφωνα με τη σελίδα 400;",
+        type: "physics-technique",
+        difficulty: "hard",
+        topic: "Ποιότητα Ακτινογραφήματος",
+        pages: [400],
+        sourceRef: "Σελ. 400 — Ποιότητα ακτινογραφήματος (Εικ. Β15.13)",
+        options: [
+          { id: "opt1", text: "Έχει λεπτομέρεια (είναι σαφές) και ΔΕΝ έχει μεγάλη αντίθεση" },
+          { id: "opt2", text: "Έχει λεπτομέρεια (είναι σαφές) και έχει εξαιρετικά υψηλή αντίθεση" },
+          { id: "opt3", text: "Έχει χαμηλή λεπτομέρεια και πολύ μεγάλη διαβάθμιση πυκνότητας" },
+          { id: "opt4", text: "Έχει μεγάλη αντίθεση και ελάχιστα ενδιάμεσα επίπεδα αμαύρωσης" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Στη σελίδα 400 ορίζεται ρητά (προσοχή στην εξεταστική παγίδα!) ότι καλής ποιότητας ακτινογράφημα είναι αυτό στο οποίο η εικόνα του αντικειμένου έχει λεπτομέρεια, δηλαδή είναι σαφής, και ΔΕΝ έχει μεγάλη αντίθεση (Εικ. Β15.13).",
+          wrong: {
+            opt2: "Παγίδα: η υπερβολικά υψηλή αντίθεση δεν χαρακτηρίζει το καλής ποιότητας ακτινογράφημα σύμφωνα με το βιβλίο.",
+            opt3: "Ένα καλής ποιότητας ακτινογράφημα πρέπει να δίνει όσο το δυνατόν περισσότερες λεπτομέρειες, όχι χαμηλή λεπτομέρεια.",
+            opt4: "Αντιφάσκει ευθέως με το κείμενο που απορρίπτει τη μεγάλη αντίθεση."
+          },
+          takeaway: "Καλής ποιότητας ακτινογράφημα = έχει λεπτομέρεια (σαφές) + ΔΕΝ έχει μεγάλη αντίθεση."
+        },
+        coverage: ["P400-K001", "P400-K002"]
+      },
+      {
+        id: 29,
+        question: "Πώς ορίζεται η «αντίθεση» (contrast) ενός ακτινογραφήματος στο σύγγραμμα;",
+        type: "definition",
+        difficulty: "basic",
+        topic: "Ποιότητα Ακτινογραφήματος — Αντίθεση",
+        pages: [400],
+        sourceRef: "Σελ. 400 — Ποιότητα ακτινογραφήματος",
+        options: [
+          { id: "opt1", text: "Η απεικόνιση της λεπτής δομής και των σαφών ορίων της εξεταζόμενης περιοχής" },
+          { id: "opt2", text: "Η διαβάθμιση των διαφορών στην πυκνότητα (επίπεδα αμαύρωσης) στις διάφορες περιοχές" },
+          { id: "opt3", text: "Η σχέση της προσπίπτουσας ακτίνας με το αντικείμενο και το ακτινογραφικό πλακίδιο" },
+          { id: "opt4", text: "Η ικανότητα του ψηφιακού αισθητήρα να αυξάνει τη φωτεινότητα της αρχικής εικόνας" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Αντίθεση είναι η διαβάθμιση των διαφορών στην πυκνότητα (δηλαδή τα διάφορα επίπεδα αμαύρωσης) στις διάφορες περιοχές του ακτινογραφήματος. Όσο μεγαλύτερη είναι αυτή η διαβάθμιση, τόσο η αντίθεση είναι υψηλού βαθμού.",
+          wrong: {
+            opt1: "Αυτός είναι ο ορισμός της λεπτομέρειας ή ευκρίνειας, όχι της αντίθεσης.",
+            opt3: "Αφορά τη γωνία λήψης (κατεύθυνση ακτινοβολίας), όχι τον ορισμό της αντίθεσης.",
+            opt4: "Περιγράφει τη δυνατότητα επεξεργασίας της ψηφιακής εικόνας, όχι τον ορισμό της αντίθεσης."
+          },
+          takeaway: "Αντίθεση = διαβάθμιση των διαφορών στην πυκνότητα (επίπεδα αμαύρωσης) στις διάφορες περιοχές του ακτινογραφήματος."
+        },
+        coverage: ["P400-K003"]
+      },
+      {
+        id: 30,
+        question: "Πότε λέμε ότι ένα ακτινογράφημα έχει «λεπτομέρεια» (ή ευκρίνεια) σύμφωνα με τη σελίδα 400;",
+        type: "definition",
+        difficulty: "intermediate",
+        topic: "Ποιότητα Ακτινογραφήματος — Λεπτομέρεια / Ευκρίνεια",
+        pages: [400],
+        sourceRef: "Σελ. 400 — Ποιότητα ακτινογραφήματος",
+        options: [
+          { id: "opt1", text: "Όταν οι διαφορές στην πυκνότητα είναι αρκετές για εύκολη διάκριση και τα όρια είναι σαφή" },
+          { id: "opt2", text: "Όταν η διαβάθμιση των επιπέδων αμαύρωσης είναι η μέγιστη δυνατή σε όλη την εικόνα" },
+          { id: "opt3", text: "Όταν η πηγή ακτινοβολίας είναι μεγάλη και το αντικείμενο απέχει από το πλακίδιο" },
+          { id: "opt4", text: "Όταν η εικόνα έχει υποστεί ψηφιακή αύξηση της φωτεινότητας στην οθόνη" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Όταν οι διαφορές στην πυκνότητα (διαβαθμίσεις αμαύρωσης) των εξεταζόμενων δομών είναι αρκετές ώστε το μάτι να διακρίνει τη μια από την άλλη εύκολα και όταν τα όρια αυτών των δομών είναι σαφή, τότε το ακτινογράφημα έχει λεπτομέρεια (απεικόνιση της λεπτής δομής της εξεταζόμενης περιοχής).",
+          wrong: {
+            opt2: "Η μέγιστη διαβάθμιση ορίζει την υψηλού βαθμού αντίθεση, όχι τη λεπτομέρεια.",
+            opt3: "Μεγάλη πηγή και μεγάλη απόσταση αντικειμένου-πλακιδίου μειώνουν τη σαφήνεια (αντιστροφή του κανόνα).",
+            opt4: "Η ψηφιακή τροποποίηση βελτιώνει την ακρίβεια, αλλά δεν αποτελεί τον ορισμό της λεπτομέρειας."
+          },
+          takeaway: "Λεπτομέρεια/ευκρίνεια = απεικόνιση της λεπτής δομής με αρκετές διαφορές πυκνότητας για εύκολη διάκριση και σαφή όρια."
+        },
+        coverage: ["P400-K004"]
+      },
+      {
+        id: 31,
+        question: "Ποιος συνδυασμός παραγόντων οδηγεί στη μέγιστη δυνατή σαφήνεια της ακτινογραφικής εικόνας;",
+        type: "physics-technique",
+        difficulty: "intermediate",
+        topic: "Παράγοντες Σαφήνειας",
+        pages: [400],
+        sourceRef: "Σελ. 400 — Ποιότητα ακτινογραφήματος",
+        options: [
+          { id: "opt1", text: "Μεγαλύτερη πηγή ακτινοβολίας και μεγαλύτερη απόσταση αντικειμένου–πλακιδίου" },
+          { id: "opt2", text: "Μεγαλύτερη πηγή ακτινοβολίας και μικρότερη απόσταση αντικειμένου–πλακιδίου" },
+          { id: "opt3", text: "Μικρότερη πηγή ακτινοβολίας και μεγαλύτερη απόσταση αντικειμένου–πλακιδίου" },
+          { id: "opt4", text: "Μικρότερη πηγή ακτινοβολίας και μικρότερη απόσταση αντικειμένου–πλακιδίου" }
+        ],
+        correctId: "opt4",
+        rationale: {
+          correct: "Η σαφήνεια εξαρτάται από το μέγεθος της πηγής ακτινοβολίας και την απόσταση του ακτινογραφικού πλακιδίου από το αντικείμενο: όσο μικρότερη είναι η πηγή ακτινοβολίας και όσο πλησιέστερα είναι το αντικείμενο στο ακτινογραφικό πλακίδιο, τόσο σαφέστερη είναι η εικόνα.",
+          wrong: {
+            opt1: "Και οι δύο παράμετροι είναι αντεστραμμένες και μειώνουν τη σαφήνεια.",
+            opt2: "Η μεγαλύτερη πηγή ακτινοβολίας μειώνει τη σαφήνεια της εικόνας.",
+            opt3: "Η μεγαλύτερη απόσταση αντικειμένου–πλακιδίου μειώνει τη σαφήνεια της εικόνας."
+          },
+          takeaway: "Μέγιστη σαφήνεια = μικρότερη πηγή ακτινοβολίας + αντικείμενο όσο πλησιέστερα στο ακτινογραφικό πλακίδιο."
+        },
+        coverage: ["P400-K005"]
+      },
+      {
+        id: 32,
+        question: "Τι επιτυγχάνεται στην ψηφιακή ακτινογραφία μέσω των τροποποιήσεων στη φωτεινότητα και στην αντίθεση της εικόνας;",
+        type: "physics-technique",
+        difficulty: "basic",
+        topic: "Ψηφιακή Ακτινογραφία — Επεξεργασία Εικόνας",
+        pages: [400],
+        sourceRef: "Σελ. 400 — Ποιότητα ακτινογραφήματος",
+        options: [
+          { id: "opt1", text: "Μείωση του μεγέθους της πηγής ακτινοβολίας και της απόστασης πλακιδίου" },
+          { id: "opt2", text: "Διόρθωση των γεωμετρικών παραμορφώσεων που προήλθαν από λανθασμένη γωνία λήψης" },
+          { id: "opt3", text: "Βελτίωση διαγνωστικής ακρίβειας και απεικόνιση περισσότερων πληροφοριών από την αρχική εικόνα" },
+          { id: "opt4", text: "Πλήρης κατάργηση της ανάγκης γνώσης των βασικών αρχών ακτινολογίας κατά τη λήψη" }
+        ],
+        correctId: "opt3",
+        rationale: {
+          correct: "Στη σελίδα 400 αναφέρεται ότι στη ψηφιακή ακτινογραφία οι τροποποιήσεις στη φωτεινότητα και στην αντίθεση της εικόνας οδηγούν σε βελτίωση της διαγνωστικής ακρίβειας και σε απεικόνιση περισσότερων πληροφοριών σε σχέση με την αρχική εικόνα που εμφανίζεται στην οθόνη.",
+          wrong: {
+            opt1: "Το μέγεθος της πηγής και η απόσταση αντικειμένου–πλακιδίου είναι φυσικές/γεωμετρικές παράμετροι λήψης, δεν μεταβάλλονται ψηφιακά.",
+            opt2: "Η επεξεργασία φωτεινότητας/αντίθεσης δεν διορθώνει γεωμετρικά σφάλματα γωνίας λήψης.",
+            opt4: "Η γνώση των βασικών αρχών ακτινολογίας κατά τη λήψη παραμένει απαραίτητη για την ποιότητα του ακτινογραφήματος."
+          },
+          takeaway: "Ψηφιακή τροποποίηση φωτεινότητας & αντίθεσης → βελτίωση διαγνωστικής ακρίβειας + περισσότερες πληροφορίες από την αρχική εικόνα."
+        },
+        coverage: ["P400-K006", "P400-K007"]
+      }
+    ];
+
+    // === RUNTIME DATA VALIDATION ===
+    function validateMcqData(data) {
+      const seenIds = new Set();
+      data.forEach((q, idx) => {
+        if (seenIds.has(q.id)) throw new Error(`Duplicate question id: ${q.id}`);
+        seenIds.add(q.id);
+        if (!Array.isArray(q.options) || q.options.length !== 4) {
+          throw new Error(`Question ${q.id} must have exactly 4 options`);
+        }
+        const optIds = q.options.map(o => o.id);
+        if (!optIds.includes(q.correctId)) {
+          throw new Error(`Question ${q.id} has invalid correctId: ${q.correctId}`);
+        }
+        const wrongKeys = Object.keys(q.rationale.wrong || {});
+        if (wrongKeys.length !== 3 || wrongKeys.includes(q.correctId)) {
+          throw new Error(`Question ${q.id} must have exactly 3 wrong rationale keys`);
+        }
+      });
+    }
+    validateMcqData(mcqData);
+
+    // === UTILITIES ===
+    const STORAGE_KEY = `quiz_state_${quizConfig.quizId}`;
+    const BOOKMARKS_KEY = `quiz_bookmarks_${quizConfig.quizId}`;
+
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch { /* ignore */ }
+    }
+
+    function fisherYates(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    // === STATE ===
+    let bookmarks = new Set(JSON.parse(safeGetStorage(BOOKMARKS_KEY) || "[]"));
+    let state = null;
+    let timerInterval = null;
+    let currentFilter = "all";
+
+    function createFreshState(mode = "study", questionIds = null, shuffleQuestions = false) {
+      const baseIds = questionIds ? [...questionIds] : mcqData.map(q => q.id);
+      const order = shuffleQuestions ? fisherYates(baseIds) : baseIds;
+      const optionOrders = {};
+      order.forEach(id => {
+        const q = mcqData.find(item => item.id === id);
+        if (q) optionOrders[id] = fisherYates(q.options.map(o => o.id));
+      });
+      return {
+        mode,
+        order,
+        optionOrders,
+        currentIndex: 0,
+        answers: {},
+        locked: {},
+        confidence: {},
+        elapsedSeconds: 0,
+        completed: false,
+        postMessageSent: false
+      };
+    }
+
+    function loadState() {
+      const raw = safeGetStorage(STORAGE_KEY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          const validIds = new Set(mcqData.map(q => q.id));
+          parsed.order = (parsed.order || []).filter(id => validIds.has(id));
+          mcqData.forEach(q => {
+            if (!parsed.optionOrders) parsed.optionOrders = {};
+            if (!parsed.optionOrders[q.id]) {
+              parsed.optionOrders[q.id] = fisherYates(q.options.map(o => o.id));
+            }
+          });
+          if (parsed.order.length > 0) {
+            state = parsed;
+            return;
+          }
+        } catch { /* fallback */ }
+      }
+      state = createFreshState("study");
+    }
+
+    function saveState() {
+      safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+      safeSetStorage(BOOKMARKS_KEY, JSON.stringify([...bookmarks]));
+    }
+
+    function getQuestionById(id) {
+      return mcqData.find(q => q.id === id);
+    }
+
+    // === DOM REFERENCES ===
+    const elTitle = document.getElementById("ui-title");
+    const elSubtitle = document.getElementById("ui-subtitle");
+    const elQuizView = document.getElementById("quiz-view");
+    const elResultsView = document.getElementById("results-view");
+    const elCounter = document.getElementById("ui-counter");
+    const elTopic = document.getElementById("ui-topic");
+    const elDifficulty = document.getElementById("ui-difficulty");
+    const elPage = document.getElementById("ui-page");
+    const elTimer = document.getElementById("ui-timer");
+    const elProgress = document.getElementById("ui-progress");
+    const elQuestion = document.getElementById("ui-question");
+    const elOptions = document.getElementById("ui-options");
+    const elFeedback = document.getElementById("ui-feedback");
+    const elNavGrid = document.getElementById("ui-nav-grid");
+    const elNavSummary = document.getElementById("ui-nav-summary");
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnFinishExam = document.getElementById("btn-finish-exam");
+    const btnBookmark = document.getElementById("btn-bookmark");
+    const btnModeStudy = document.getElementById("btn-mode-study");
+    const btnModeExam = document.getElementById("btn-mode-exam");
+
+    elTitle.textContent = quizConfig.title;
+    elSubtitle.textContent = quizConfig.subtitle;
+
+    // === TIMER ===
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!state.completed) {
+          state.elapsedSeconds += 1;
+          elTimer.textContent = formatTime(state.elapsedSeconds);
+        }
+      }, 1000);
+    }
+
+    // === RENDER QUIZ ===
+    function render() {
+      btnModeStudy.classList.toggle("active", state.mode === "study");
+      btnModeExam.classList.toggle("active", state.mode === "exam");
+
+      if (state.completed) {
+        elQuizView.classList.add("hidden");
+        elResultsView.classList.remove("hidden");
+        renderResults();
+        return;
+      }
+
+      elQuizView.classList.remove("hidden");
+      elResultsView.classList.add("hidden");
+
+      const qId = state.order[state.currentIndex];
+      const q = getQuestionById(qId);
+      const answeredCount = state.order.filter(id => state.answers[id]).length;
+
+      elCounter.textContent = `Ερώτηση ${state.currentIndex + 1} / ${state.order.length}`;
+      elTopic.textContent = q.topic;
+      elDifficulty.textContent = `Δυσκολία: ${q.difficulty}`;
+      elPage.textContent = `Σελ. ${q.pages.join(", ")}`;
+      elTimer.textContent = formatTime(state.elapsedSeconds);
+      elProgress.style.width = `${(answeredCount / state.order.length) * 100}%`;
+      elQuestion.textContent = q.question;
+
+      const isBookmarked = bookmarks.has(qId);
+      btnBookmark.textContent = isBookmarked ? "★ Bookmarked (F)" : "☆ Bookmark (F)";
+      btnBookmark.classList.toggle("btn-primary", isBookmarked);
+
+      // Confidence buttons
+      document.querySelectorAll(".conf-btn").forEach(btn => {
+        btn.classList.toggle("active", state.confidence[qId] === btn.dataset.conf);
+        btn.disabled = state.mode === "study" && !!state.locked[qId];
+      });
+
+      // Options
+      elOptions.innerHTML = "";
+      const optOrder = state.optionOrders[qId] || q.options.map(o => o.id);
+      const userAns = state.answers[qId];
+      const isLocked = state.mode === "study" && !!state.locked[qId];
+
+      optOrder.forEach((optId, idx) => {
+        const opt = q.options.find(o => o.id === optId);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.disabled = isLocked;
+
+        const keySpan = document.createElement("span");
+        keySpan.className = "option-key";
+        keySpan.textContent = String(idx + 1);
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = opt.text;
+
+        btn.appendChild(keySpan);
+        btn.appendChild(textSpan);
+
+        if (state.mode === "exam") {
+          if (userAns === optId) btn.classList.add("selected");
+        } else if (isLocked) {
+          const statusSpan = document.createElement("span");
+          statusSpan.className = "option-status";
+          if (optId === q.correctId) {
+            btn.classList.add("correct");
+            statusSpan.textContent = "✓ Σωστή";
+            btn.appendChild(statusSpan);
+          } else if (userAns === optId) {
+            btn.classList.add("wrong");
+            statusSpan.textContent = "✕ Λάθος";
+            btn.appendChild(statusSpan);
+          }
+        }
+
+        btn.addEventListener("click", () => selectOption(qId, optId));
+        elOptions.appendChild(btn);
+      });
+
+      // Feedback Panel (Study Mode only)
+      if (state.mode === "study" && isLocked) {
+        renderFeedbackPanel(q, userAns);
+        elFeedback.classList.remove("hidden");
+      } else {
+        elFeedback.classList.add("hidden");
+        elFeedback.innerHTML = "";
+      }
+
+      // Navigation buttons
+      btnPrev.disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === state.order.length - 1;
+      if (state.mode === "exam") {
+        btnFinishExam.classList.remove("hidden");
+        btnNext.textContent = isLast ? "Τέλος" : "Επόμενη →";
+        btnNext.disabled = isLast;
+      } else {
+        btnFinishExam.classList.add("hidden");
+        btnNext.disabled = false;
+        btnNext.textContent = isLast ? "Ολοκλήρωση & Αποτελέσματα →" : "Επόμενη →";
+      }
+
+      renderNavigator();
+      saveState();
+    }
+
+    function renderFeedbackPanel(q, userAns) {
+      elFeedback.innerHTML = "";
+      const isCorrect = userAns === q.correctId;
+
+      const banner = document.createElement("div");
+      banner.className = `feedback-banner ${isCorrect ? "correct" : "wrong"}`;
+      banner.textContent = isCorrect
+        ? "✓ Σωστή απάντηση!"
+        : "✕ Λανθασμένη απάντηση — Δες την ανάλυση παρακάτω.";
+      elFeedback.appendChild(banner);
+
+      const correctBlock = document.createElement("div");
+      correctBlock.className = "rationale-block";
+      const hCorrect = document.createElement("h4");
+      hCorrect.textContent = "Τεκμηρίωση Σωστής Απάντησης";
+      const pCorrect = document.createElement("p");
+      pCorrect.textContent = q.rationale.correct;
+      correctBlock.append(hCorrect, pCorrect);
+      elFeedback.appendChild(correctBlock);
+
+      const trapsBlock = document.createElement("div");
+      trapsBlock.className = "rationale-block";
+      const hTraps = document.createElement("h4");
+      hTraps.textContent = "Ανάλυση Λανθασμένων Επιλογών (Παγίδες)";
+      trapsBlock.appendChild(hTraps);
+
+      Object.entries(q.rationale.wrong).forEach(([optId, explanation]) => {
+        const optObj = q.options.find(o => o.id === optId);
+        const item = document.createElement("div");
+        item.className = "trap-item";
+        const lbl = document.createElement("span");
+        lbl.className = "trap-option-label";
+        lbl.textContent = `«${optObj ? optObj.text : optId}»`;
+        const txt = document.createElement("span");
+        txt.textContent = explanation;
+        item.append(lbl, txt);
+        trapsBlock.appendChild(item);
+      });
+      elFeedback.appendChild(trapsBlock);
+
+      const takeaway = document.createElement("div");
+      takeaway.className = "takeaway-box";
+      takeaway.textContent = `High-Yield Takeaway: ${q.rationale.takeaway}`;
+      elFeedback.appendChild(takeaway);
+
+      const source = document.createElement("div");
+      source.className = "badge-row";
+      const srcBadge = document.createElement("span");
+      srcBadge.className = "badge accent";
+      srcBadge.textContent = `Πηγή: ${q.sourceRef}`;
+      source.appendChild(srcBadge);
+      elFeedback.appendChild(source);
+    }
+
+    function renderNavigator() {
+      elNavGrid.innerHTML = "";
+      const answeredCount = state.order.filter(id => state.answers[id]).length;
+      elNavSummary.textContent = `${answeredCount}/${state.order.length} απαντημένες`;
+
+      state.order.forEach((id, idx) => {
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "nav-cell";
+        cell.textContent = String(idx + 1);
+        if (idx === state.currentIndex) cell.classList.add("current");
+        if (bookmarks.has(id)) cell.classList.add("bookmarked");
+
+        const ans = state.answers[id];
+        if (ans) {
+          if (state.mode === "study" && state.locked[id]) {
+            const q = getQuestionById(id);
+            cell.classList.add(ans === q.correctId ? "correct" : "wrong");
+          } else {
+            cell.classList.add("answered");
+          }
+        }
+
+        cell.addEventListener("click", () => {
+          state.currentIndex = idx;
+          render();
+        });
+        elNavGrid.appendChild(cell);
+      });
+    }
+
+    function selectOption(qId, optId) {
+      if (state.mode === "study" && state.locked[qId]) return;
+      state.answers[qId] = optId;
+      if (state.mode === "study") {
+        state.locked[qId] = true;
+      }
+      render();
+    }
+
+    function completeQuiz() {
+      state.completed = true;
+      const stats = computeStats();
+      if (!state.postMessageSent) {
+        try {
+          window.parent.postMessage(
+            {
+              type: "QUIZ_COMPLETE",
+              score: stats.correct,
+              total: stats.total,
+              percentage: stats.percentage,
+              quizId: quizConfig.quizId
+            },
+            "*"
+          );
+          state.postMessageSent = true;
+        } catch { /* ignore outside iframe */ }
+      }
+      saveState();
+      render();
+    }
+
+// === ANALYTICS & RESULTS ===
+    function computeStats() {
+      const total = state.order.length;
+      let correct = 0, wrong = 0, unanswered = 0;
+      const byPage = {}, byTopic = {}, byDifficulty = {}, byType = {};
+      const highConfWrong = [], lowConfCorrect = [], wrongIds = [], unansweredIds = [], bookmarkedIds = [];
+
+      state.order.forEach(id => {
+        const q = getQuestionById(id);
+        const ans = state.answers[id];
+        const conf = state.confidence[id];
+        const isCorrect = ans === q.correctId;
+
+        if (!ans) { unanswered++; unansweredIds.push(id); }
+        else if (isCorrect) {
+          correct++;
+          if (conf === "low") lowConfCorrect.push(id);
+        } else {
+          wrong++;
+          wrongIds.push(id);
+          if (conf === "high") highConfWrong.push(id);
+        }
+
+        if (bookmarks.has(id)) bookmarkedIds.push(id);
+
+        const bump = (map, key) => {
+          if (!map[key]) map[key] = { correct: 0, total: 0 };
+          map[key].total++;
+          if (isCorrect) map[key].correct++;
+        };
+        q.pages.forEach(p => bump(byPage, `Σελ. ${p}`));
+        bump(byTopic, q.topic);
+        bump(byDifficulty, q.difficulty);
+        bump(byType, q.type);
+      });
+
+      const percentage = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const weakIds = [...new Set([...wrongIds, ...unansweredIds, ...lowConfCorrect, ...bookmarkedIds])];
+
+      return {
+        total, correct, wrong, unanswered, percentage,
+        byPage, byTopic, byDifficulty, byType,
+        highConfWrong, lowConfCorrect, wrongIds, unansweredIds, bookmarkedIds, weakIds
+      };
+    }
+
+    function renderResults() {
+      const s = computeStats();
+      const statsGrid = document.getElementById("ui-stats-grid");
+      statsGrid.innerHTML = "";
+      const cards = [
+        { label: "Ποσοστό Επιτυχίας", value: `${s.percentage}%` },
+        { label: "Σωστές", value: `${s.correct} / ${s.total}` },
+        { label: "Λανθασμένες", value: String(s.wrong) },
+        { label: "Αναπάντητες", value: String(s.unanswered) },
+        { label: "Bookmarks", value: String(s.bookmarkedIds.length) },
+        { label: "Χρόνος", value: formatTime(state.elapsedSeconds) }
+      ];
+      cards.forEach(c => {
+        const div = document.createElement("div");
+        div.className = "stat-card";
+        const val = document.createElement("div");
+        val.className = "stat-value";
+        val.textContent = c.value;
+        const lbl = document.createElement("div");
+        lbl.className = "stat-label";
+        lbl.textContent = c.label;
+        div.append(val, lbl);
+        statsGrid.appendChild(div);
+      });
+
+      const analyticsGrid = document.getElementById("ui-analytics-grid");
+      analyticsGrid.innerHTML = "";
+      const makeCard = (title, map) => {
+        const card = document.createElement("div");
+        card.className = "analytics-card";
+        const h3 = document.createElement("h3");
+        h3.textContent = title;
+        card.appendChild(h3);
+        Object.entries(map).forEach(([k, v]) => {
+          const row = document.createElement("div");
+          row.className = "metric-row";
+          const left = document.createElement("span");
+          left.textContent = k;
+          const right = document.createElement("span");
+          right.textContent = `${v.correct}/${v.total} (${Math.round((v.correct / v.total) * 100)}%)`;
+          row.append(left, right);
+          card.appendChild(row);
+        });
+        analyticsGrid.appendChild(card);
+      };
+      makeCard("Επίδοση ανά Σελίδα", s.byPage);
+      makeCard("Επίδοση ανά Θεματική", s.byTopic);
+      makeCard("Επίδοση ανά Δυσκολία", s.byDifficulty);
+
+      // Smart Review Buttons
+      const srControls = document.getElementById("ui-smart-review-controls");
+      srControls.innerHTML = "";
+      const srModes = [
+        { label: `Επανάληψη Λανθασμένων (${s.wrongIds.length})`, ids: s.wrongIds },
+        { label: `Αναπάντητες (${s.unansweredIds.length})`, ids: s.unansweredIds },
+        { label: `Bookmarks (${s.bookmarkedIds.length})`, ids: s.bookmarkedIds },
+        { label: `Υψηλής Βεβαιότητας Λάθη (${s.highConfWrong.length})`, ids: s.highConfWrong },
+        { label: `Χαμηλής Βεβαιότητας Σωστές (${s.lowConfCorrect.length})`, ids: s.lowConfCorrect },
+        { label: `Συνδυαστική Αδύναμων Σημείων (${s.weakIds.length})`, ids: s.weakIds }
+      ];
+      srModes.forEach(m => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn";
+        b.textContent = m.label;
+        b.disabled = m.ids.length === 0;
+        b.addEventListener("click", () => {
+          state = createFreshState("study", m.ids, false);
+          render();
+        });
+        srControls.appendChild(b);
+      });
+
+      // Filter Controls
+      const filterControls = document.getElementById("ui-filter-controls");
+      filterControls.innerHTML = "";
+      [
+        { key: "all", label: "Όλες" },
+        { key: "wrong", label: "Μόνο Λανθασμένες" },
+        { key: "correct", label: "Μόνο Σωστές" },
+        { key: "bookmarked", label: "Bookmarks" }
+      ].forEach(f => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `btn ${currentFilter === f.key ? "btn-primary" : ""}`;
+        b.textContent = f.label;
+        b.addEventListener("click", () => {
+          currentFilter = f.key;
+          renderResults();
+        });
+        filterControls.appendChild(b);
+      });
+
+      // Full Review List
+      const fullReview = document.getElementById("ui-full-review");
+      fullReview.innerHTML = "";
+      state.order.forEach((id, idx) => {
+        const q = getQuestionById(id);
+        const ans = state.answers[id];
+        const isCorrect = ans === q.correctId;
+        if (currentFilter === "wrong" && (isCorrect || !ans)) return;
+        if (currentFilter === "correct" && !isCorrect) return;
+        if (currentFilter === "bookmarked" && !bookmarks.has(id)) return;
+
+        const item = document.createElement("div");
+        item.className = "review-item";
+
+        const header = document.createElement("div");
+        header.className = "question-text";
+        header.textContent = `${idx + 1}. ${q.question}`;
+
+        const userOpt = q.options.find(o => o.id === ans);
+        const corrOpt = q.options.find(o => o.id === q.correctId);
+
+        const pAns = document.createElement("p");
+        pAns.textContent = `Η απάντησή σου: ${userOpt ? userOpt.text : "Αναπάντητη"} (${isCorrect ? "✓ Σωστή" : "✕ Λάθος"})`;
+        pAns.style.marginBottom = "6px";
+        pAns.style.color = isCorrect ? "var(--success)" : "var(--danger)";
+
+        const pCorr = document.createElement("p");
+        pCorr.textContent = `Σωστή απάντηση: ${corrOpt.text}`;
+        pCorr.style.marginBottom = "10px";
+
+        const pRat = document.createElement("p");
+        pRat.textContent = q.rationale.correct;
+        pRat.style.fontSize = "0.88rem";
+        pRat.style.color = "var(--text-secondary)";
+        pRat.style.marginBottom = "10px";
+
+        const pTake = document.createElement("div");
+        pTake.className = "takeaway-box";
+        pTake.textContent = `Takeaway: ${q.rationale.takeaway} (${q.sourceRef})`;
+
+        item.append(header, pAns, pCorr, pRat, pTake);
+        fullReview.appendChild(item);
+      });
+    }
+
+    // === EVENT LISTENERS ===
+    btnPrev.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        render();
+      }
+    });
+
+    btnNext.addEventListener("click", () => {
+      if (state.currentIndex < state.order.length - 1) {
+        state.currentIndex++;
+        render();
+      } else if (state.mode === "study") {
+        completeQuiz();
+      }
+    });
+
+    btnFinishExam.addEventListener("click", () => {
+      const unanswered = state.order.filter(id => !state.answers[id]).length;
+      const msg = unanswered > 0
+        ? `Έχεις ${unanswered} αναπάντητες ερωτήσεις. Θέλεις να υποβάλεις την εξέταση;`
+        : "Επιβεβαιώνεις την υποβολή της εξέτασης;";
+      if (confirm(msg)) completeQuiz();
+    });
+
+    btnBookmark.addEventListener("click", () => {
+      const qId = state.order[state.currentIndex];
+      if (bookmarks.has(qId)) bookmarks.delete(qId);
+      else bookmarks.add(qId);
+      render();
+    });
+
+    document.querySelectorAll(".conf-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qId = state.order[state.currentIndex];
+        state.confidence[qId] = btn.dataset.conf;
+        render();
+      });
+    });
+
+    btnModeStudy.addEventListener("click", () => {
+      if (state.mode === "study") return;
+      if (confirm("Η αλλαγή σε Study Mode θα ξεκινήσει νέα προσπάθεια. Συνέχεια;")) {
+        state = createFreshState("study");
+        render();
+      }
+    });
+
+    btnModeExam.addEventListener("click", () => {
+      if (state.mode === "exam") return;
+      if (confirm("Η αλλαγή σε Exam Mode θα ξεκινήσει νέα προσπάθεια χωρίς άμεσο feedback. Συνέχεια;")) {
+        state = createFreshState("exam");
+        render();
+      }
+    });
+
+    document.getElementById("btn-retry-all").addEventListener("click", () => {
+      state = createFreshState(state.mode, null, false);
+      render();
+    });
+
+    document.getElementById("btn-retry-shuffle").addEventListener("click", () => {
+      state = createFreshState(state.mode, null, true);
+      render();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      if (confirm("Επαναφορά όλης της προόδου για αυτό το κεφάλαιο;")) {
+        state = createFreshState(state.mode);
+        saveState();
+        render();
+      }
+    });
+
+    document.getElementById("btn-export").addEventListener("click", () => {
+      const payload = { state, bookmarks: [...bookmarks], quizId: quizConfig.quizId };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${quizConfig.quizId}-progress.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const fileImport = document.getElementById("file-import");
+    document.getElementById("btn-import").addEventListener("click", () => fileImport.click());
+    fileImport.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.state) state = parsed.state;
+          if (Array.isArray(parsed.bookmarks)) bookmarks = new Set(parsed.bookmarks);
+          saveState();
+          render();
+        } catch {
+          alert("Μη έγκυρο αρχείο JSON.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (state.completed) return;
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      const qId = state.order[state.currentIndex];
+      const optOrder = state.optionOrders[qId];
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        if (optOrder && optOrder[idx]) selectOption(qId, optOrder[idx]);
+      } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        btnNext.click();
+      } else if (e.key === "ArrowLeft") {
+        btnPrev.click();
+      } else if (e.key.toLowerCase() === "f") {
+        btnBookmark.click();
+      }
+    });
+
+    // === INIT ===
+    loadState();
+    startTimer();
+    render();
+  </script>
+</body>
+</html>
