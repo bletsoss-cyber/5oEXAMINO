@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ακτινολογία Στόματος — Κεφ. Β16: Διάγνωση Τερηδόνας & Καταγμάτων Δοντιών</title>
+<style>
+  :root {
+    --bg-base: #07090f;
+    --bg-elevated: rgba(20, 24, 38, 0.72);
+    --bg-glass: rgba(28, 34, 52, 0.56);
+    --bg-glass-hover: rgba(40, 48, 72, 0.72);
+    --border-glass: rgba(255, 255, 255, 0.11);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --text-primary: #f2f5ff;
+    --text-secondary: #a8b3cf;
+    --text-muted: #76829e;
+    --accent: #4f9cff;
+    --accent-soft: rgba(79, 156, 255, 0.16);
+    --success: #34d399;
+    --success-soft: rgba(52, 211, 153, 0.15);
+    --danger: #fb7185;
+    --danger-soft: rgba(251, 113, 133, 0.15);
+    --warning: #fbbf24;
+    --warning-soft: rgba(251, 191, 36, 0.15);
+    --purple: #a78bfa;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(circle at 12% 10%, rgba(79, 156, 255, 0.18), transparent 40%),
+      radial-gradient(circle at 88% 18%, rgba(167, 139, 250, 0.14), transparent 38%),
+      radial-gradient(circle at 50% 92%, rgba(52, 211, 153, 0.1), transparent 42%),
+      var(--bg-base);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.55;
+    padding: 20px 14px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+  }
+
+  .window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    background: rgba(12, 15, 25, 0.72);
+    border-bottom: 1px solid var(--border-glass);
+    flex-wrap: wrap;
+  }
+
+  .window-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .traffic-lights {
+    display: flex;
+    gap: 8px;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .dot.red { background: #ff5f57; }
+  .dot.yellow { background: #febc2e; }
+  .dot.green { background: #28c840; }
+
+  .title-group h1 {
+    font-size: 1.02rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .title-group p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-glass);
+    background: var(--bg-glass);
+    color: var(--text-primary);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--bg-glass-hover);
+    border-color: var(--border-strong);
+  }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: rgba(255,255,255,0.2);
+    color: #06101f;
+    font-weight: 650;
+  }
+  .btn-primary:hover:not(:disabled) { background: #6cb0ff; }
+
+  .btn-danger {
+    border-color: rgba(251, 113, 133, 0.35);
+    color: #fda4af;
+  }
+
+  .btn-active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: #93c5fd;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    background: rgba(10, 13, 22, 0.65);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    gap: 3px;
+  }
+  .mode-switch button {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mode-switch button.active {
+    background: var(--accent);
+    color: #06101f;
+  }
+
+  .main-content { padding: 22px; }
+
+  .status-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+  }
+
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--border-glass);
+    color: var(--text-secondary);
+  }
+  .badge.accent { background: var(--accent-soft); border-color: rgba(79,156,255,0.35); color: #93c5fd; }
+  .badge.diff-basic { color: #86efac; }
+  .badge.diff-intermediate { color: #93c5fd; }
+  .badge.diff-hard { color: #fcd34d; }
+  .badge.diff-very-hard { color: #fda4af; }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  .card {
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    margin-bottom: 18px;
+  }
+
+  .question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .question-text {
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+
+  .confidence-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 16px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+  .conf-btn {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-glass);
+    background: rgba(255,255,255,0.04);
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .conf-btn.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: #bfdbfe;
+    font-weight: 600;
+  }
+
+  .options-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-glass);
+    background: rgba(15, 20, 34, 0.65);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    line-height: 1.45;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .option-btn:hover:not(:disabled) {
+    background: rgba(34, 44, 70, 0.72);
+    border-color: var(--border-strong);
+  }
+  .option-btn:disabled { cursor: default; }
+
+  .option-key {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: rgba(255,255,255,0.08);
+    color: var(--text-secondary);
+  }
+
+  .option-btn.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+  .option-btn.correct .option-key { background: var(--success); color: #052e16; }
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .option-btn.wrong .option-key { background: var(--danger); color: #4c0519; }
+
+  .feedback-panel {
+    margin-top: 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-glass);
+    background: rgba(11, 15, 26, 0.78);
+    padding: 18px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .feedback-banner {
+    font-weight: 700;
+    font-size: 0.96rem;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+  }
+  .feedback-banner.ok { background: var(--success-soft); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
+  .feedback-banner.err { background: var(--danger-soft); color: #fda4af; border: 1px solid rgba(251,113,133,0.35); }
+
+  .fb-section h4 {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .fb-correct-box {
+    background: rgba(52, 211, 153, 0.08);
+    border-left: 3px solid var(--success);
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+  }
+  .fb-wrong-list {
+    display: grid;
+    gap: 8px;
+  }
+  .fb-wrong-item {
+    background: rgba(251, 113, 133, 0.06);
+    border-left: 3px solid rgba(251, 113, 133, 0.55);
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+  }
+  .fb-wrong-item strong { color: #fecdd3; display: block; margin-bottom: 3px; }
+  .fb-takeaway {
+    background: rgba(79, 156, 255, 0.1);
+    border-left: 3px solid var(--accent);
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #dbeafe;
+  }
+
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .navigator-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .nav-cell {
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border-glass);
+    background: rgba(255,255,255,0.04);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+  }
+  .nav-cell.current { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(79,156,255,0.3); color: #fff; }
+  .nav-cell.answered { background: var(--accent-soft); color: #bfdbfe; }
+  .nav-cell.ok { background: var(--success-soft); border-color: rgba(52,211,153,0.45); color: #6ee7b7; }
+  .nav-cell.err { background: var(--danger-soft); border-color: rgba(251,113,133,0.45); color: #fda4af; }
+  .nav-cell.bookmarked::after {
+    content: "★";
+    position: absolute;
+    top: -4px;
+    right: 2px;
+    font-size: 0.65rem;
+    color: var(--warning);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .stat-box {
+    background: rgba(14, 19, 32, 0.72);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-val { font-size: 1.5rem; font-weight: 750; color: var(--text-primary); }
+  .stat-lbl { font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px; }
+
+  .analytics-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    margin-top: 8px;
+  }
+  .analytics-table th, .analytics-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-glass);
+    text-align: left;
+  }
+  .analytics-table th { color: var(--text-muted); font-weight: 600; }
+
+  .smart-review-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+
+  .review-item {
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: rgba(13, 18, 30, 0.68);
+  }
+
+  .hidden { display: none !important; }
+  .muted { color: var(--text-muted); font-size: 0.82rem; }
+  .shortcuts-hint { margin-top: 12px; font-size: 0.78rem; color: var(--text-muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="window-bar">
+    <div class="window-left">
+      <div class="traffic-lights" aria-hidden="true">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <div class="title-group">
+        <h1 id="quizTitle"></h1>
+        <p id="quizSubtitle"></p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="mode-switch" role="group" aria-label="Επιλογή λειτουργίας">
+        <button id="btnStudyMode" type="button">Study Mode</button>
+        <button id="btnExamMode" type="button">Exam Mode</button>
+      </div>
+      <button id="btnExport" class="btn" type="button">Export JSON</button>
+      <button id="btnImport" class="btn" type="button">Import JSON</button>
+      <input id="importFile" type="file" accept="application/json" class="hidden" />
+      <button id="btnReset" class="btn btn-danger" type="button">Reset</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div id="validationAlert" class="feedback-banner err hidden" style="margin-bottom:14px;"></div>
+
+    <section id="quizView">
+      <div class="status-strip">
+        <div class="badges" id="questionBadges"></div>
+        <div id="counterText"></div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <article class="card">
+        <div class="question-header">
+          <h2 class="question-text" id="questionText"></h2>
+          <button id="btnBookmark" class="btn" type="button" title="Επισήμανση (F)">☆ Bookmark</button>
+        </div>
+
+        <div class="confidence-row">
+          <span>Βεβαιότητα (προαιρετικό):</span>
+          <button class="conf-btn" data-conf="low" type="button">Χαμηλή</button>
+          <button class="conf-btn" data-conf="medium" type="button">Μέτρια</button>
+          <button class="conf-btn" data-conf="high" type="button">Υψηλή</button>
+        </div>
+
+        <div class="options-list" id="optionsList"></div>
+
+        <div id="feedbackPanel" class="feedback-panel hidden"></div>
+
+        <div class="nav-bar">
+          <div style="display:flex; gap:8px;">
+            <button id="btnPrev" class="btn" type="button">← Προηγούμενη</button>
+            <button id="btnNext" class="btn btn-primary" type="button">Επόμενη →</button>
+          </div>
+          <button id="btnFinish" class="btn btn-primary" type="button">Ολοκλήρωση & Αποτελέσματα</button>
+        </div>
+
+        <div class="shortcuts-hint">
+          Συντομεύσεις: <strong>1–4</strong> επιλογή · <strong>Enter</strong> επόμενη · <strong>← / →</strong> πλοήγηση · <strong>F</strong> bookmark
+        </div>
+      </article>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="font-size:0.9rem;">Πλοήγηση Ερωτήσεων (Question Navigator)</strong>
+          <span class="muted" id="navSummary"></span>
+        </div>
+        <div class="navigator-grid" id="navigatorGrid"></div>
+      </div>
+    </section>
+
+    <section id="resultsView" class="hidden">
+      <div class="card">
+        <h2 style="margin-bottom:14px;">Αποτελέσματα & Αναλυτική Αξιολόγηση</h2>
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div style="margin-top:14px;">
+          <strong style="font-size:0.9rem;">Smart Review — Στοχευμένη Επανάληψη</strong>
+          <div class="smart-review-bar" id="smartReviewBar"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px; font-size:1rem;">Επίδοση ανά Σελίδα, Θεματική Ενότητα & Δυσκολία</h3>
+        <div id="analyticsContainer"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h3 style="font-size:1rem;">Πλήρης Ανασκόπηση Ερωτήσεων</h3>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" id="reviewFilters">
+            <button class="btn btn-active" data-filter="all" type="button">Όλες</button>
+            <button class="btn" data-filter="wrong" type="button">Λανθασμένες</button>
+            <button class="btn" data-filter="unanswered" type="button">Αναπάντητες</button>
+            <button class="btn" data-filter="bookmarked" type="button">Bookmarked</button>
+          </div>
+        </div>
+        <div id="fullReviewList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const quizConfig = {
+  quizId: "oral-radiology-ch-b16-caries-fractures",
+  title: "Κεφ. Β16 — Διάγνωση Τερηδόνας και Καταγμάτων Δοντιών",
+  subtitle: "Ακτινολογία Στόματος — Active Recall & Exam Mastery",
+  sourceBook: "Γναθοπροσωπική Απεικόνιση — Κεφάλαιο Β16 (σελ. 411–417)"
+};
+
+const mcqData = [
+  {
+    id: 1,
+    question: "Ποια από τις παρακάτω προτάσεις αποδίδει με ακρίβεια τον ορισμό και την αιτιοπαθογένεια της οδοντικής τερηδόνας;",
+    type: "definition",
+    difficulty: "basic",
+    topic: "Τερηδόνα — Ορισμός & Αιτιοπαθογένεια",
+    pages: [411],
+    sourceRef: "Σελ. 411 — Ενότητα: Τερηδόνα",
+    options: [
+      { id: "opt1", text: "Νόσος μονοπαραγοντικής αιτιολογίας που καταστρέφει σταδιακά αδαμαντίνη, οδοντίνη και οστεΐνη μέσω οξέων πλάκας." },
+      { id: "opt2", text: "Νόσος πολυπαραγοντικής αιτιολογίας που καταστρέφει σταδιακά αδαμαντίνη, οδοντίνη και οστεΐνη μέσω οξέων πλάκας." },
+      { id: "opt3", text: "Νόσος πολυπαραγοντικής αιτιολογίας που καταστρέφει αιφνίδια μόνο αδαμαντίνη και οδοντίνη μέσω αλκάλεων πλάκας." },
+      { id: "opt4", text: "Νόσος πολυπαραγοντικής αιτιολογίας που καταστρέφει σταδιακά αδαμαντίνη, οστεΐνη και πολφό χωρίς μικροβιακή πλάκα." }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Η οδοντική τερηδόνα ορίζεται ως νόσος πολυπαραγοντικής αιτιολογίας που προκαλεί τη σταδιακή καταστροφή των σκληρών οδοντικών ιστών (αδαμαντίνης, οδοντίνης και οστεΐνης), με βασική προϋπόθεση τη μικροβιακή πλάκα της οποίας τα μικρόβια παράγουν οξέα που προκαλούν απασβεστίωση.",
+      wrong: {
+        opt1: "Παγίδα αιτιολογίας: η τερηδόνα δεν είναι μονοπαραγοντικής αλλά πολυπαραγοντικής αιτιολογίας.",
+        opt3: "Παγίδα μηχανισμού και ιστών: η καταστροφή είναι σταδιακή (όχι αιφνίδια), περιλαμβάνει και την οστεΐνη και προκαλείται από οξέα (όχι αλκάλια).",
+        opt4: "Παγίδα προϋπόθεσης: η μικροβιακή πλάκα αποτελεί βασική προϋπόθεση για τη δημιουργία της τερηδόνας, ενώ οι ιστοί που αναφέρονται στον ορισμό είναι οι σκληροί οδοντικοί ιστοί (αδαμαντίνη, οδοντίνη, οστεΐνη)."
+      },
+      takeaway: "Τερηδόνα = πολυπαραγοντική, σταδιακή καταστροφή αδαμαντίνης–οδοντίνης–οστεΐνης, με βασική προϋπόθεση τη μικροβιακή πλάκα και παραγωγή οξέων."
+    },
+    coverage: ["P411-K001", "P411-K003"]
+  },
+  {
+    id: 2,
+    question: "Ποια από τις παρακάτω προτάσεις σχετικά με την επιδημιολογία και την αρχική κλινική εμφάνιση της τερηδόνας είναι ΛΑΝΘΑΣΜΕΝΗ;",
+    type: "negative",
+    difficulty: "basic",
+    topic: "Τερηδόνα — Επιδημιολογία & Κλινική Εμφάνιση",
+    pages: [411],
+    sourceRef: "Σελ. 411 — Ενότητα: Τερηδόνα & Εικ. Β16.1",
+    options: [
+      { id: "opt1", text: "Εμφανίζεται σε όλες τις ηλικιακές ομάδες καθώς και σε άνδρες και γυναίκες." },
+      { id: "opt2", text: "Αποτελεί μία από τις συχνότερες νόσους που εμφανίζονται στον δυτικό κόσμο." },
+      { id: "opt3", text: "Αρχικά μπορεί να εμφανιστεί ως λευκή ή φαιά κηλίδα πριν εξελιχθεί σε κοιλότητα." },
+      { id: "opt4", text: "Η μικροβιακή πλάκα σχηματίζεται αποκλειστικά από άλατα σάλιου χωρίς συσσώρευση τροφών." }
+    ],
+    correctId: "opt4",
+    rationale: {
+      correct: "Η πρόταση αυτή είναι λανθασμένη διότι, σύμφωνα με το βιβλίο, η μικροβιακή πλάκα δημιουργείται από τη συσσώρευση τροφών και μικροβίων.",
+      wrong: {
+        opt1: "Επιστημονικά σωστή: το κείμενο αναφέρει ρητά ότι η τερηδόνα εμφανίζεται σε όλες τις ηλικίες, σε άνδρες και γυναίκες.",
+        opt2: "Επιστημονικά σωστή: αποτελεί μία από τις συχνότερες νόσους που εμφανίζονται στον δυτικό κόσμο.",
+        opt3: "Επιστημονικά σωστή: στο κείμενο και στη λεζάντα της Εικ. Β16.1 αναφέρεται ότι αρχικά μπορεί να εμφανιστεί ως λευκή ή φαιά κηλίδα που μπορεί σύντομα να προχωρήσει σε μεγάλου μεγέθους κοιλότητα."
+      },
+      takeaway: "Η μικροβιακή πλάκα προέρχεται από συσσώρευση τροφών και μικροβίων· η αρχική βλάβη είναι λευκή ή φαιά κηλίδα."
+    },
+    coverage: ["P411-K002", "P411-K003", "P411-K004"]
+  },
+  {
+    id: 3,
+    question: "Σε ποιες από τις παρακάτω περιπτώσεις η τερηδόνα απεικονίζεται συχνά ΜΟΝΟ στις ακτινογραφίες;",
+    type: "entity-to-finding",
+    difficulty: "intermediate",
+    topic: "Τερηδόνα — Ακτινογραφική Εντόπιση",
+    pages: [411],
+    sourceRef: "Σελ. 411 — Ενότητα: Τερηδόνα (Εικ. Β16.2, Β16.3)",
+    options: [
+      { id: "opt1", text: "Στα μεσοδόντια διαστήματα, κάτω από εμφράξεις ή στεφάνες και στη ρίζα δοντιών ηλικιωμένων." },
+      { id: "opt2", text: "Στις προστομιακές επιφάνειες, στις κοπτικές ακμές και στις αρχόμενες μασητικές αύλακες νεαρών ατόμων." },
+      { id: "opt3", text: "Αποκλειστικά στις γλωσσικές επιφάνειες, στα σημεία επαφής και σε λευκές κηλίδες προσθίων δοντιών." },
+      { id: "opt4", text: "Μόνο κάτω από ορθοδοντικούς δακτυλίους, σε ρίζες νεογιλών δοντιών και σε μασητικά φύματα." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Το κείμενο αναφέρει ρητά τρεις περιπτώσεις όπου η τερηδόνα απεικονίζεται μόνο στις ακτινογραφίες: στα μεσοδόντια διαστήματα (σημεία επαφής, Εικ. Β16.2), κάτω από εμφράξεις και στεφάνες (Εικ. Β16.3), και στη ρίζα των δοντιών σε ηλικιωμένα άτομα.",
+      wrong: {
+        opt2: "Παγίδα εντόπισης: οι προστομιακές επιφάνειες και οι αρχόμενες μασητικές βλάβες δεν αποτελούν τις χαρακτηριστικές κρυφές ακτινογραφικές εντοπίσεις του κειμένου (μάλιστα στις αρχόμενες μασητικές η ακτινογραφία έχει μικρή αξία).",
+        opt3: "Παγίδα κλινικής εξέτασης: οι γλωσσικές επιφάνειες και οι λευκές κηλίδες εξετάζονται κυρίως κλινικά με κάτοπτρο και ανιχνευτήρα.",
+        opt4: "Παγίδα εξωτερικού/λανθασμένου στοιχείου: δεν αναφέρονται ορθοδοντικοί δακτύλιοι ή ρίζες νεογιλών δοντιών, αλλά ρίζες δοντιών σε ηλικιωμένα άτομα."
+      },
+      takeaway: "Αποκλειστικά ακτινογραφική απεικόνιση: μεσοδόντια (σημεία επαφής), κάτω από εμφράξεις/στεφάνες, ρίζα σε ηλικιωμένους."
+    },
+    coverage: ["P411-K005"]
+  },
+  {
+    id: 4,
+    question: "Κατά την κλινική εξέταση για τη διάγνωση της τερηδόνας, ποια μέσα χρησιμοποιούνται και ποιο είναι το κύριο μειονέκτημα της οπτικής ανίχνευσης αρχόμενης βλάβης;",
+    type: "clinical",
+    difficulty: "intermediate",
+    topic: "Τερηδόνα — Κλινική Εξέταση",
+    pages: [411],
+    sourceRef: "Σελ. 411 — Ενότητα: Τερηδόνα (δεξιά στήλη)",
+    options: [
+      { id: "opt1", text: "Οδοντιατρικό κάτοπτρο, ανιχνευτήρας και οδοντικό νήμα· η οπτική εξέταση έχει χαμηλό ποσοστό ακρίβειας." },
+      { id: "opt2", text: "Οδοντιατρικό κάτοπτρο, ανιχνευτήρας και οδοντικό νήμα· η οπτική εξέταση έχει υψηλό ποσοστό ακρίβειας." },
+      { id: "opt3", text: "Οδοντιατρικό κάτοπτρο, περιοδοντικός ανιχνευτήρας και laser· η οπτική εξέταση αδυνατεί να εντοπίσει λευκές κηλίδες." },
+      { id: "opt4", text: "Μόνο οδοντιατρικό κάτοπτρο και ανιχνευτήρας· η οπτική εξέταση ανιχνεύει με ακρίβεια τις μεσοδόντιες βλάβες." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Η κλινική επισκόπηση γίνεται με οδοντιατρικό κάτοπτρο, ανιχνευτήρα και οδοντικό νήμα (που βοηθούν σε γλωσσικές επιφάνειες και μεσοδόντια διαστήματα). Αν και η οπτική εξέταση είναι εξαιρετικά χρήσιμη στον έγκαιρο εντοπισμό πολλών τερηδόνων, χαρακτηρίζεται από χαμηλό ποσοστό ακρίβειας.",
+      wrong: {
+        opt2: "Παγίδα αντιστροφής: το βιβλίο τονίζει ρητά ότι η οπτική εξέταση αρχόμενης τερηδόνας χαρακτηρίζεται από χαμηλό (όχι υψηλό) ποσοστό ακρίβειας.",
+        opt3: "Παγίδα οργάνων: το κείμενο αναφέρει οδοντικό νήμα (όχι laser) για την κλινική επισκόπηση, ενώ η επισκόπηση στοχεύει ακριβώς στον εντοπισμό λευκών κηλίδων και κοιλοτήτων.",
+        opt4: "Παγίδα παράλειψης και ακρίβειας: παραλείπει το οδοντικό νήμα και αποδίδει εσφαλμένα υψηλή ακρίβεια της οπτικής εξέτασης στις μεσοδόντιες βλάβες."
+      },
+      takeaway: "Κλινική εξέταση = κάτοπτρο + ανιχνευτήρας + οδοντικό νήμα· χρήσιμη, αλλά με χαμηλό ποσοστό ακρίβειας στην αρχόμενη τερηδόνα."
+    },
+    coverage: ["P411-K006", "P411-K007"]
+  },
+  {
+    id: 5,
+    question: "Όταν από την κλινική εξέταση προκύπτουν ενδείξεις ύπαρξης τερηδόνας, ποιες τρεις παραμέτρους ελέγχει ο οδοντίατρος με την ακτινογραφική εξέταση;",
+    type: "clinical",
+    difficulty: "basic",
+    topic: "Τερηδόνα — Στόχοι Ακτινογραφικής Εξέτασης",
+    pages: [411],
+    sourceRef: "Σελ. 411 — Ενότητα: Τερηδόνα (δεξιά στήλη)",
+    options: [
+      { id: "opt1", text: "Την έκταση της βλάβης, το βάθος της βλάβης και τη σχέση της με τον πολφό." },
+      { id: "opt2", text: "Τη ζωτικότητα του πολφού, το βάθος της βλάβης και την παρουσία μικροβιακής πλάκας." },
+      { id: "opt3", text: "Την έκταση της βλάβης, το χρώμα της κηλίδας και το πάχος του φατνιακού οστού." },
+      { id: "opt4", text: "Τη σχέση με τον πολφό, την υφή της οδοντίνης και το ποσοστό ασβεστίωσης του σάλιου." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Όταν υπάρχουν κλινικές ενδείξεις τερηδόνας, η ακτινογραφική εξέταση διενεργείται για να ελεγχθούν: (1) η έκταση της βλάβης του δοντιού, (2) το βάθος της βλάβης και (3) η σχέση της βλάβης με τον πολφό του δοντιού.",
+      wrong: {
+        opt2: "Παγίδα κλινικής παραμέτρου: η ζωτικότητα του πολφού και η μικροβιακή πλάκα δεν ελέγχονται ακτινογραφικά.",
+        opt3: "Παγίδα οπτικής παραμέτρου: το χρώμα της κηλίδας διαπιστώνεται κλινικά, όχι ακτινογραφικά.",
+        opt4: "Παγίδα μη αναφερόμενων παραμέτρων: η υφή της οδοντίνης και η ασβεστίωση σάλιου δεν αποτελούν ακτινογραφικούς στόχους."
+      },
+      takeaway: "Ακτινογραφικός έλεγχος τερηδόνας: έκταση, βάθος και σχέση της βλάβης με τον πολφό."
+    },
+    coverage: ["P411-K008"]
+  },
+  {
+    id: 6,
+    question: "Ποιες είναι οι ακτινογραφίες επιλογής για τη διάγνωση της τερηδόνας όταν υπάρχουν σχετικές ενδείξεις;",
+    type: "physics-technique",
+    difficulty: "basic",
+    topic: "Τερηδόνα — Ακτινογραφική Εξέταση",
+    pages: [411, 412],
+    sourceRef: "Σελ. 411–412 — Ενότητα: Ακτινογραφική Εξέταση",
+    options: [
+      { id: "opt1", text: "Η οπισθομυλική (μετά πτερυγίου) ακτινογραφία και η οπισθοφατνιακή ακτινογραφία." },
+      { id: "opt2", text: "Η πανοραμική ακτινογραφία και η οδοντιατρική υπολογιστική τομογραφία (CBCT)." },
+      { id: "opt3", text: "Η ακτινογραφία δήξεως και η κεφαλομετρική ακτινογραφία." },
+      { id: "opt4", text: "Η οπισθοφατνιακή ακτινογραφία και η πανοραμική ακτινογραφία." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Σύμφωνα με το κείμενο, ακτινογραφία επιλογής για τη διάγνωση τερηδόνας είναι η οπισθομυλική ακτινογραφία (ή μετά πτερυγίου) και η οπισθοφατνιακή ακτινογραφία, οι οποίες επιτρέπουν τη διάγνωση τόσο αρχικών όσο και προχωρημένων σταδίων.",
+      wrong: {
+        opt2: "Παγίδα τεχνικής: η πανοραμική και η υπολογιστική τομογραφία δεν αναφέρονται ως ακτινογραφίες επιλογής για τερηδόνα (η υπολογιστική τομογραφία αναφέρεται αργότερα για κατάγματα ρίζας).",
+        opt3: "Παγίδα ενδοστοματικής/εξωστοματικής λήψης: δεν αναφέρονται η δήξεως ή η κεφαλομετρική για διάγνωση τερηδόνας.",
+        opt4: "Παγίδα μερικής ορθότητας: περιλαμβάνει την οπισθοφατνιακή, αλλά αντικαθιστά λανθασμένα την οπισθομυλική με την πανοραμική."
+      },
+      takeaway: "Ακτινογραφίες επιλογής για τερηδόνα: οπισθομυλική (μετά πτερυγίου) και οπισθοφατνιακή."
+    },
+    coverage: ["P412-K001"]
+  },
+  {
+    id: 7,
+    question: "Πώς συγκρίνεται η διαγνωστική αξία της ακτινογραφικής εξέτασης στις μεσοδόντιες περιοχές έναντι των αρχόμενων μασητικών τερηδόνων και για ποιον λόγο;",
+    type: "differential",
+    difficulty: "intermediate",
+    topic: "Τερηδόνα — Διαγνωστική Αξία Ακτινογραφίας",
+    pages: [412],
+    sourceRef: "Σελ. 412 — Ενότητα: Ακτινογραφική Εξέταση",
+    options: [
+      { id: "opt1", text: "Είναι ιδιαίτερα χρήσιμη στις μεσοδόντιες περιοχές, αλλά έχει μικρή αξία στις αρχόμενες μασητικές λόγω του ύψους των φυμάτων." },
+      { id: "opt2", text: "Είναι ιδιαίτερα χρήσιμη στις αρχόμενες μασητικές περιοχές, αλλά έχει μικρή αξία στις μεσοδόντιες λόγω επικάλυψης των ριζών." },
+      { id: "opt3", text: "Είναι εξίσου υψηλή σε μεσοδόντιες και αρχόμενες μασητικές περιοχές ανεξάρτητα από το ύψος των φυμάτων." },
+      { id: "opt4", text: "Έχει μικρή αξία στις μεσοδόντιες περιοχές και υψηλή αξία στις αρχόμενες μασητικές λόγω του πάχους της οδοντίνης." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Η ακτινογραφική εξέταση είναι ιδιαίτερα χρήσιμη για τον εντοπισμό τερηδόνων στις μεσοδόντιες περιοχές (όπου άλλες μέθοδοι αποτυγχάνουν), αλλά έχει μικρή διαγνωστική αξία στις αρχόμενες μασητικές τερηδόνες λόγω του ύψους των φυμάτων.",
+      wrong: {
+        opt2: "Παγίδα αντιστροφής: αντιστρέφει πλήρως τη διαγνωστική αξία μεταξύ μεσοδόντιων και αρχόμενων μασητικών τερηδόνων.",
+        opt3: "Παγίδα εξίσωσης: αγνοεί τον σαφή περιορισμό που προκαλεί το ύψος των φυμάτων στις αρχόμενες μασητικές βλάβες.",
+        opt4: "Παγίδα αντιστροφής & αιτίας: η ακτινογραφία υπερέχει στις μεσοδόντιες (όχι στις αρχόμενες μασητικές) και ο περιορισμός οφείλεται στο ύψος των φυμάτων."
+      },
+      takeaway: "Ακτινογραφία: πολύτιμη στις μεσοδόντιες τερηδόνες, μικρή αξία στις αρχόμενες μασητικές λόγω ύψους φυμάτων."
+    },
+    coverage: ["P412-K002"]
+  },
+  {
+    id: 8,
+    question: "Τι καταδεικνύουν τα ερευνητικά δεδομένα σχετικά με τη σχέση της ακτινογραφικής απεικόνισης και της πραγματικής ιστολογικής βλάβης της τερηδόνας;",
+    type: "clinical",
+    difficulty: "hard",
+    topic: "Τερηδόνα — Ιστολογική vs Ακτινογραφική Βλάβη",
+    pages: [412],
+    sourceRef: "Σελ. 412 — Ενότητα: Ακτινογραφική Εξέταση",
+    options: [
+      { id: "opt1", text: "Η ιστολογική βλάβη προηγείται ένα ολόκληρο στάδιο από αυτό που απεικονίζεται στην ακτινογραφία." },
+      { id: "opt2", text: "Η ακτινογραφική εικόνα υπερεκτιμά τη βλάβη κατά ένα ολόκληρο στάδιο σε σχέση με την ιστολογική." },
+      { id: "opt3", text: "Η ιστολογική βλάβη ταυτίζεται απόλυτα με το στάδιο που απεικονίζεται στην οπισθομυλική ακτινογραφία." },
+      { id: "opt4", text: "Η ιστολογική βλάβη υπολείπεται κατά το ήμισυ της αδαμαντίνης σε σχέση με την ακτινογραφική διαύγαση." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Τα ερευνητικά δεδομένα δείχνουν ότι η τερηδόνα (ιστολογική βλάβη) προηγείται ένα ολόκληρο στάδιο από αυτό που δείχνει η ακτινογραφία — εύρημα που πρέπει να λαμβάνεται σοβαρά υπόψη στην απόφαση για αποκατάσταση.",
+      wrong: {
+        opt2: "Παγίδα αντιστροφής: η ακτινογραφία υποεκτιμά (δεν υπερεκτιμά) την πραγματική έκταση της ιστολογικής βλάβης.",
+        opt3: "Παγίδα ταύτισης: δεν υπάρχει απόλυτη ταύτιση· η πραγματική βλάβη είναι προχωρημένη κατά ένα στάδιο.",
+        opt4: "Παγίδα αντιστροφής & ποσοτικοποίησης: η ιστολογική βλάβη προηγείται (δεν υπολείπεται) κατά ένα ολόκληρο στάδιο."
+      },
+      takeaway: "Η ιστολογική τερηδονική βλάβη προηγείται κατά 1 ολόκληρο στάδιο από την ακτινογραφική εικόνα."
+    },
+    coverage: ["P412-K003"]
+  },
+  {
+    id: 9,
+    question: "Με βάση την ακτινογραφική ταξινόμηση τεσσάρων κατηγοριών, πώς ορίζεται η «μέτρια» τερηδόνα;",
+    type: "radiographic-id",
+    difficulty: "hard",
+    topic: "Τερηδόνα — Ακτινογραφική Ταξινόμηση",
+    pages: [412, 413],
+    sourceRef: "Σελ. 412 & Εικ. Β16.4 (σελ. 413)",
+    options: [
+      { id: "opt1", text: "Διαύγαση μέχρι το μισό του πάχους της αδαμαντίνης χωρίς προσβολή της υπόλοιπης αδαμαντίνης." },
+      { id: "opt2", text: "Διαύγαση σε όλη την αδαμαντίνη, η οποία όμως δεν περιλαμβάνει την αδαμαντινοοδοντινική ένωση." },
+      { id: "opt3", text: "Διαύγαση που φτάνει ή ξεπερνά την αδαμαντινοοδοντινική ένωση μέχρι το μισό της οδοντίνης." },
+      { id: "opt4", text: "Διαύγαση σε όλη την αδαμαντίνη που επεκτείνεται ελαφρώς πέραν της αδαμαντινοοδοντινικής ένωσης." }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Στην ταξινόμηση 4 κατηγοριών (βάσει του ποσού αδαμαντίνης και οδοντίνης που προσβλήθηκε), η μέτρια τερηδόνα ορίζεται ως διαύγαση σε όλη την αδαμαντίνη που ΔΕΝ περιλαμβάνει την αδαμαντινοοδοντινική ένωση.",
+      wrong: {
+        opt1: "Παγίδα κατηγορίας: διαύγαση μέχρι το μισό της αδαμαντίνης αντιστοιχεί στην αρχόμενη τερηδόνα (κατηγορία 1).",
+        opt3: "Παγίδα κατηγορίας: διαύγαση που φτάνει/ξεπερνά την αδαμαντινοοδοντινική ένωση αλλά δεν υπερβαίνει το μισό της απόστασης προς τον πολφό είναι η προχωρημένη τερηδόνα (κατηγορία 3).",
+        opt4: "Παγίδα ορίου: μόλις η διαύγαση φτάσει ή ξεπεράσει την αδαμαντινοοδοντινική ένωση, ταξινομείται πλέον ως προχωρημένη, όχι μέτρια."
+      },
+      takeaway: "Αρχόμενη: ≤ 1/2 αδαμαντίνης · Μέτρια: όλη η αδαμαντίνη, ΟΧΙ η αδαμαντινοοδοντινική ένωση."
+    },
+    coverage: ["P412-K004", "P412-K005", "P412-K006"]
+  },
+  {
+    id: 10,
+    question: "Ποιο είναι το ακριβές ακτινογραφικό όριο που διαχωρίζει την «προχωρημένη» από την «πολύ προχωρημένη» τερηδόνα;",
+    type: "differential",
+    difficulty: "hard",
+    topic: "Τερηδόνα — Ακτινογραφική Ταξινόμηση",
+    pages: [412, 413],
+    sourceRef: "Σελ. 412 & Εικ. Β16.4 (σελ. 413)",
+    options: [
+      { id: "opt1", text: "Η υπέρβαση του μισού της απόστασης της οδοντίνης μέχρι τον πολφό." },
+      { id: "opt2", text: "Η υπέρβαση της αδαμαντινοοδοντινικής ένωσης προς την εξωτερική οδοντίνη." },
+      { id: "opt3", text: "Η πλήρης καταστροφή του μισού της αδαμαντίνης πριν την αδαμαντινοοδοντινική ένωση." },
+      { id: "opt4", text: "Η άμεση ακτινογραφική επαφή της διαύγασης με το τοίχωμα του πολφικού θαλάμου." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Στην προχωρημένη τερηδόνα (κατηγορία 3), η διαύγαση φτάνει ή ξεπερνά την αδαμαντινοοδοντινική ένωση αλλά ΔΕΝ εκτείνεται περισσότερο από το μισό της απόστασης μέχρι τον πολφό. Στην πολύ προχωρημένη (κατηγορία 4), εκτείνεται σε αδαμαντίνη, οδοντίνη και ΠΕΡΙΣΣΟΤΕΡΟ από το μισό της απόστασης μέχρι τον πολφό.",
+      wrong: {
+        opt2: "Παγίδα ορίου: η αδαμαντινοοδοντινική ένωση διαχωρίζει τη μέτρια (κατηγορία 2) από την προχωρημένη (κατηγορία 3).",
+        opt3: "Παγίδα ορίου: το μισό της αδαμαντίνης διαχωρίζει την αρχόμενη (κατηγορία 1) από τη μέτρια (κατηγορία 2).",
+        opt4: "Παγίδα αυστηρότητας: για την πολύ προχωρημένη δεν απαιτείται επαφή με τον πολφικό θάλαμο, αλλά επέκταση πέραν του μισού της απόστασης προς τον πολφό."
+      },
+      takeaway: "Όριο Προχωρημένης vs Πολύ Προχωρημένης = το 1/2 της απόστασης της οδοντίνης μέχρι τον πολφό."
+    },
+    coverage: ["P412-K007", "P412-K008"]
+  },
+  {
+    id: 11,
+    question: "Σε ποια φυσική αρχή βασίζεται η μέθοδος FOTI (Fiber Optic Transillumination) και ποια είναι τα κύρια πλεονεκτήματά της;",
+    type: "physics-technique",
+    difficulty: "hard",
+    topic: "Εναλλακτικές Μέθοδοι Διάγνωσης — FOTI",
+    pages: [412, 413],
+    sourceRef: "Σελ. 412–413 — Μέθοδος FOTI",
+    options: [
+      { id: "opt1", text: "Χαμηλότερη διαπερατότητα φωτός απασβεστιωμένων ιστών που προκαλεί σκίαση· μη ιονίζουσα, χωρίς πλακίδιο, άμεση διάγνωση πρώιμων βλαβών." },
+      { id: "opt2", text: "Υψηλότερη διαπερατότητα φωτός απασβεστιωμένων ιστών που προκαλεί λάμψη· χαμηλή δόση ακτίνων Χ, χωρίς πλακίδιο, άμεση διάγνωση." },
+      { id: "opt3", text: "Μείωση φθορισμού σε μήκος κύματος 488 nm που δίνει μαύρες ζώνες· μη ιονίζουσα, χωρίς κάμερα, μόνο για μασητικές βλάβες." },
+      { id: "opt4", text: "Χρώση του οργανικού υποστρώματος απασβεστιωμένης οδοντίνης· μη ιονίζουσα, χωρίς υπολογιστή, υψηλή διαγνωστική αξιοπιστία." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Στη μέθοδο FOTI, εστιασμένη δέσμη φωτός κατευθύνεται μέσω οπτικών ινών (με κάμερα και επεξεργασία σε Η/Υ). Διαταραχές δομής της αδαμαντίνης (τερηδόνα, υποπλασία, ρωγμή) εμποδίζουν τη διέλευση φωτός προκαλώντας σκίαση, καθώς οι απασβεστιωμένοι ιστοί έχουν χαμηλότερη διαπερατότητα από τους υγιείς. Πλεονεκτήματα: μη ιονίζουσα ακτινοβολία, απουσία ακτινογραφικού πλακιδίου, άμεση διάγνωση ιδίως σε πρώιμες μη ακτινογραφικά ορατές βλάβες.",
+      wrong: {
+        opt2: "Παγίδα αντιστροφής & ακτινοβολίας: οι απασβεστιωμένοι ιστοί έχουν χαμηλότερη (όχι υψηλότερη) διαπερατότητα και η μέθοδος χρησιμοποιεί μη ιονίζουσα ακτινοβολία (όχι ακτίνες Χ).",
+        opt3: "Παγίδα σύγχυσης μεθόδων: η μείωση φθορισμού στα 488 nm με μαύρες ζώνες αφορά τον φθορισμό Laser (μέθοδος QLF), όχι τη FOTI.",
+        opt4: "Παγίδα σύγχυσης μεθόδων: η χρώση οργανικού υποστρώματος αφορά τη χρήση χρωστικών, η οποία μάλιστα έχει χαμηλή αξιοπιστία."
+      },
+      takeaway: "FOTI = οπτικές ίνες + κάμερα + Η/Υ· απασβεστίωση → χαμηλότερη διαπερατότητα → σκίαση· μη ιονίζουσα, χωρίς πλακίδιο."
+    },
+    coverage: ["P412-K009", "P413-K001", "P413-K002"]
+  },
+  {
+    id: 12,
+    question: "Ποια από τις παρακάτω προτάσεις περιγράφει σωστά τη μέθοδο Φθορισμού LED για τη διάγνωση της τερηδόνας;",
+    type: "entity-to-finding",
+    difficulty: "intermediate",
+    topic: "Εναλλακτικές Μέθοδοι Διάγνωσης — Φθορισμός LED",
+    pages: [413],
+    sourceRef: "Σελ. 413 — Φθορισμός LED",
+    options: [
+      { id: "opt1", text: "Κατασκευάστηκε από τη Dürr Dental GmbH το 2006, εντοπίζει πρώιμες βλάβες και χρωματίζει την τερηδόνα κόκκινη και τους υγιείς ιστούς πράσινους." },
+      { id: "opt2", text: "Κατασκευάστηκε από τη Dürr Dental GmbH το 2006, εντοπίζει μόνο προχωρημένες βλάβες και χρωματίζει την τερηδόνα πράσινη και τους υγιείς κόκκινους." },
+      { id: "opt3", text: "Κατασκευάστηκε από τη Dürr Dental GmbH το 2016, λειτουργεί χωρίς υπολογιστή και απεικονίζει τις απασβεστιωμένες ζώνες ως μαύρες γραμμές." },
+      { id: "opt4", text: "Χρησιμοποιεί ενδοστοματική κάμερα με ακτίνες Χ και χρωματίζει τις βλάβες σε οπές και σχισμές μπλε ιώδεις." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Ο Φθορισμός LED κατασκευάστηκε από την εταιρεία Dürr Dental GmbH το 2006, αποτελείται από ενδοστοματική κάμερα με φωτισμό LED συνδεδεμένη με Η/Υ και λογισμικό, εντοπίζει πρώιμες βλάβες σε οπές, σχισμές και λείες επιφάνειες (μη ορατές με γυμνό οφθαλμό ή ακτινογραφία) και χρωματίζει την τερηδονική βλάβη κόκκινη και τους υγιείς οδοντικούς ιστούς πράσινους.",
+      wrong: {
+        opt2: "Παγίδα αντιστροφής χρωμάτων: η τερηδόνα χρωματίζεται κόκκινη (όχι πράσινη) και οι υγιείς ιστοί πράσινοι, ενώ στοχεύει πρώιμες (όχι μόνο προχωρημένες) βλάβες.",
+        opt3: "Παγίδα έτους & σύγχυσης με QLF: το έτος είναι 2006 (όχι 2016), συνδέεται με Η/Υ και οι μαύρες ζώνες ανήκουν στη μέθοδο QLF.",
+        opt4: "Παγίδα ακτινοβολίας & χρώματος: χρησιμοποιεί φωτισμό LED (όχι ακτίνες Χ), ενώ το μπλε ιώδες φως (488 nm) αφορά τη μέθοδο QLF."
+      },
+      takeaway: "Φθορισμός LED (Dürr Dental GmbH, 2006): κάμερα LED + Η/Υ· Τερηδόνα = Κόκκινη, Υγιείς ιστοί = Πράσινοι."
+    },
+    coverage: ["P413-K003"]
+  },
+  {
+    id: 13,
+    question: "Ποιο είναι το μήκος κύματος και το χαρακτηριστικό εύρημα της μεθόδου QLF (Φθορισμός Laser) στην απασβεστιωμένη αδαμαντίνη;",
+    type: "numerical",
+    difficulty: "hard",
+    topic: "Εναλλακτικές Μέθοδοι Διάγνωσης — Φθορισμός Laser (QLF)",
+    pages: [413],
+    sourceRef: "Σελ. 413 — Φθορισμός Laser",
+    options: [
+      { id: "opt1", text: "Μπλε ιώδες φως με λ = 488 nm, όπου παρατηρείται μείωση φθορισμού και οι απασβεστιωμένες περιοχές φαίνονται ως μαύρες ζώνες." },
+      { id: "opt2", text: "Μπλε ιώδες φως με λ = 488 nm, όπου παρατηρείται αύξηση φθορισμού και οι απασβεστιωμένες περιοχές φαίνονται ως κόκκινες ζώνες." },
+      { id: "opt3", text: "Υπέρυθρο φως με λ = 848 nm, όπου παρατηρείται μείωση φθορισμού και οι απασβεστιωμένες περιοχές φαίνονται ως πράσινες ζώνες." },
+      { id: "opt4", text: "Μπλε ιώδες φως με λ = 408 nm, όπου παρατηρείται εξαφάνιση σκίασης και οι απασβεστιωμένες περιοχές φαίνονται ως λευκές κηλίδες." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Στη μέθοδο QLF (που στηρίζεται στον φθορισμό Laser της υγιούς αδαμαντίνης και οδοντίνης), παρατηρείται μείωση του φθορισμού σε απασβεστιωμένη αδαμαντίνη όταν εκτίθεται σε μπλε ιώδες φως με μήκος κύματος λ = 488 nm, οπότε οι απασβεστιωμένες περιοχές φαίνονται ως μαύρες ζώνες.",
+      wrong: {
+        opt2: "Παγίδα αντιστροφής & χρώματος: στην QLF παρατηρείται μείωση (όχι αύξηση) φθορισμού και οι ζώνες είναι μαύρες (κόκκινες είναι στον Φθορισμό LED).",
+        opt3: "Παγίδα αριθμού & φάσματος: το φως είναι μπλε ιώδες στα 488 nm (όχι υπέρυθρο στα 848 nm) και οι ζώνες είναι μαύρες (όχι πράσινες).",
+        opt4: "Παγίδα αριθμού & ευρήματος: το μήκος κύματος είναι 488 nm (όχι 408 nm) και οι περιοχές απεικονίζονται ως μαύρες ζώνες."
+      },
+      takeaway: "QLF (Φθορισμός Laser): μπλε ιώδες λ = 488 nm → μείωση φθορισμού → απασβεστιωμένη αδαμαντίνη = μαύρες ζώνες."
+    },
+    coverage: ["P413-K004"]
+  },
+  {
+    id: 14,
+    question: "Ποια είναι η κύρια αδυναμία της χρήσης χρωστικών για τη διάγνωση τερηδόνας και με ποια εξέταση πρέπει να συνδυάζονται;",
+    type: "exception",
+    difficulty: "hard",
+    topic: "Εναλλακτικές Μέθοδοι Διάγνωσης — Χρωστικές",
+    pages: [413],
+    sourceRef: "Σελ. 413 — Χρήση χρωστικών",
+    options: [
+      { id: "opt1", text: "Βάφουν και τη φυσιολογική οδοντίνη γύρω από τον πολφό και την υγιή στην αδαμαντινοοδοντινική ένωση· συνδυάζονται με οπισθομυλική ακτινογραφία." },
+      { id: "opt2", text: "Βάφουν μόνο την απασβεστιωμένη αδαμαντίνη χωρίς να χρωματίζουν την οδοντίνη· συνδυάζονται με πανοραμική ακτινογραφία." },
+      { id: "opt3", text: "Βάφουν αποκλειστικά την υγιή αδαμαντίνη στις μασητικές οπές· συνδυάζονται με μέθοδο FOTI." },
+      { id: "opt4", text: "Είναι ειδικές πρωτεΐνες που καταστρέφουν το οργανικό υπόστρωμα της οδοντίνης· συνδυάζονται με οπισθοφατνιακή ακτινογραφία." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Οι χρωστικές είναι μη ειδικές πρωτεΐνες που βάφουν το οργανικό υπόστρωμα απασβεστιωμένης οδοντίνης. Η αδυναμία τους είναι ότι βάφουν επίσης τη φυσιολογική οδοντίνη γύρω από τον πολφό και την υγιή οδοντίνη στην αδαμαντινοοδοντινική ένωση. Λόγω χαμηλής αξιοπιστίας πρέπει να συνδυάζονται με οπισθομυλική (μετά πτερυγίου) ακτινογραφία.",
+      wrong: {
+        opt2: "Παγίδα ιστού & λήψης: βάφουν το οργανικό υπόστρωμα της οδοντίνης (όχι μόνο αδαμαντίνη) και συνδυάζονται με οπισθομυλική (όχι πανοραμική) ακτινογραφία.",
+        opt3: "Παγίδα ιστού & συνδυασμού: δεν βάφουν αποκλειστικά την υγιή αδαμαντίνη και το βιβλίο ορίζει συνδυασμό με οπισθομυλική ακτινογραφία.",
+        opt4: "Παγίδα φύσης & λήψης: είναι μη ειδικές (όχι ειδικές) πρωτεΐνες, δεν καταστρέφουν την οδοντίνη και συνδυάζονται ειδικά με οπισθομυλική (μετά πτερυγίου) ακτινογραφία."
+      },
+      takeaway: "Χρωστικές = μη ειδικές πρωτεΐνες → βάφουν και υγιή οδοντίνη (γύρω από πολφό & ΑΟΕ) → χαμηλή αξιοπιστία → συνδυασμός με οπισθομυλική."
+    },
+    coverage: ["P413-K005"]
+  },
+  {
+    id: 15,
+    question: "Πώς διακρίνονται τα κατάγματα των δοντιών ανάλογα με την εντόπισή τους και ποια ηλικιακή ομάδα είναι πιο επιρρεπής σε τραυματισμό προσθίων δοντιών από πτώση;",
+    type: "clinical",
+    difficulty: "basic",
+    topic: "Κατάγματα Δοντιών — Εισαγωγή & Αιτιολογία",
+    pages: [413],
+    sourceRef: "Σελ. 413 — Ενότητα: Κατάγματα Δοντιών",
+    options: [
+      { id: "opt1", text: "Σε κατάγματα μύλης, ρίζας και μύλης-ρίζας· πιο επιρρεπή σε πτώση είναι τα μικρά παιδιά λόγω αστάθειας." },
+      { id: "opt2", text: "Σε κατάγματα αδαμαντίνης, οδοντίνης και οστεΐνης· πιο επιρρεπή σε πτώση είναι τα ηλικιωμένα άτομα." },
+      { id: "opt3", text: "Σε κατάγματα μύλης, αυχένα και ακρορριζίου· πιο επιρρεπείς σε πτώση είναι οι έφηβοι αθλητές." },
+      { id: "opt4", text: "Σε κατάγματα μύλης, ρίζας και φατνιακού οστού· πιο επιρρεπή σε πτώση είναι τα παιδιά σχολικής ηλικίας." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Ανάλογα με την εντόπισή τους, τα κατάγματα διακρίνονται σε κατάγματα μύλης, ρίζας και μύλης-ρίζας. Ως προς τον τραυματισμό από πτώση, πιο επιρρεπή είναι τα μικρά παιδιά που λόγω αστάθειας μπορεί να πέσουν και να τραυματίσουν τα πρόσθια δόντια τους.",
+      wrong: {
+        opt2: "Παγίδα ταξινόμησης & ηλικίας: η εντοπιστική διάκριση είναι μύλης, ρίζας και μύλης-ρίζας, ενώ τα ηλικιωμένα άτομα αναφέρονται στη ριζική τερηδόνα (σελ. 411), όχι στις πτώσεις.",
+        opt3: "Παγίδα όρων: δεν χρησιμοποιείται η διάκριση «αυχένα και ακρορριζίου», ενώ οι αθλητές σχετίζονται με αθλήματα (μπάσκετ, μποξ) και όχι με αστάθεια πτώσης.",
+        opt4: "Παγίδα όρων & ηλικίας: το φατνιακό οστό δεν περιλαμβάνεται στην εντοπιστική διάκριση των καταγμάτων δοντιών και η ευάλωτη ομάδα λόγω αστάθειας είναι τα μικρά παιδιά."
+      },
+      takeaway: "Διάκριση καταγμάτων: μύλης, ρίζας, μύλης-ρίζας. Πτώσεις σε πρόσθια δόντια: πιο επιρρεπή τα μικρά παιδιά λόγω αστάθειας."
+    },
+    coverage: ["P413-K006", "P413-K007"]
+  },
+  {
+    id: 16,
+    question: "Ποιο από τα παρακάτω σύνολα περιλαμβάνει αποκλειστικά αιτίες καταγμάτων δοντιών όπως αναφέρονται στο βιβλίο;",
+    type: "integrative",
+    difficulty: "intermediate",
+    topic: "Κατάγματα Δοντιών — Αιτιολογία",
+    pages: [413],
+    sourceRef: "Σελ. 413 — Ενότητα: Κατάγματα Δοντιών",
+    options: [
+      { id: "opt1", text: "Τραυματισμός, βαθιά τερηδόνα που υποσκάπτει τα τοιχώματα και εκτεταμένες εργασίες όπως ενδορριζικοί άξονες." },
+      { id: "opt2", text: "Τραυματισμός, αρχόμενη λευκή κηλίδα αδαμαντίνης και λήψη οπισθομυλικών ακτινογραφιών." },
+      { id: "opt3", text: "Βαθιά τερηδόνα, χρήση χρωστικών ανίχνευσης και προσθετικές εργασίες σε μεγάλο αριθμό δοντιών." },
+      { id: "opt4", text: "Τροχαίο ατύχημα, φθορισμός Laser και μικρές εμφράξεις σε υγιή πρόσθια δόντια." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Οι αιτίες καταγμάτων που παρατίθενται στη σελ. 413 είναι: (1) τραυματισμός (πτώση, τροχαίο, βίαιο χτύπημα, αθλήματα όπως μπάσκετ/μποξ), (2) βαθιά τερηδόνα που έχει υποσκάψει τα τοιχώματα του δοντιού και (3) εκτεταμένες οδοντιατρικές εργασίες (σφραγίσματα, προσθετικές εργασίες που στηρίζονται σε μικρό αριθμό δοντιών, ενδορριζικοί άξονες).",
+      wrong: {
+        opt2: "Παγίδα βαρύτητας & διαγνωστικού μέσου: απαιτείται βαθιά τερηδόνα που υποσκάπτει τα τοιχώματα (όχι αρχόμενη λευκή κηλίδα) και οι ακτινογραφίες δεν προκαλούν κατάγματα.",
+        opt3: "Παγίδα αντιστροφής: οι προσθετικές εργασίες που προκαλούν κατάγματα στηρίζονται σε μικρό (όχι μεγάλο) αριθμό δοντιών, ενώ οι χρωστικές δεν είναι αιτία κατάγματος.",
+        opt4: "Παγίδα αντιστροφής: αιτία είναι οι εκτεταμένες οδοντιατρικές εργασίες (όχι μικρές εμφράξεις), ενώ ο φθορισμός Laser είναι διαγνωστική μέθοδος."
+      },
+      takeaway: "Αιτίες καταγμάτων (σελ. 413): τραυματισμός, βαθιά υποσκάπτουσα τερηδόνα, εκτεταμένες εργασίες (σφραγίσματα, προσθετικές σε λίγα δόντια, ενδορριζικοί άξονες)."
+    },
+    coverage: ["P413-K007"]
+  },
+  {
+    id: 17,
+    question: "Ποια από τις παρακάτω αιτίες αποτελεί τη συχνότερη αιτία των καταγμάτων ρίζας σύμφωνα με το βιβλίο και ποιοι είναι οι δύο κύριοι στόχοι της ακτινογραφικής εξέτασης στα κατάγματα δοντιών;",
+    type: "clinical",
+    difficulty: "intermediate",
+    topic: "Κατάγματα Δοντιών — Αιτιολογία & Διάγνωση",
+    pages: [414],
+    sourceRef: "Σελ. 414 — Συνέχεια Ενότητας: Κατάγματα Δοντιών",
+    options: [
+      { id: "opt1", text: "Ενδορριζικοί άξονες· εντοπισμός της γραμμής του κατάγματος και προσδιορισμός του σταδίου διάπλασης του δοντιού." },
+      { id: "opt2", text: "Βαθιά υποσκάπτουσα τερηδόνα· εντοπισμός της γραμμής του κατάγματος και εκτίμηση της ζωτικότητας του πολφού." },
+      { id: "opt3", text: "Ενδοδοντικά θεραπευμένα δόντια· εκτίμηση του βαθμού αποχρωματισμού και του πάχους της αδαμαντίνης." },
+      { id: "opt4", text: "Προσθετικές εργασίες σε λίγα δόντια· προσδιορισμός του σταδίου διάπλασης και της κινητικότητας του δοντιού." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Στη σελ. 414 επισημαίνεται ρητά ότι οι ενδορριζικοί άξονες αποτελούν τη συχνότερη αιτία των καταγμάτων ρίζας (αναφέρονται επίσης τα ενδοδοντικά θεραπευμένα δόντια). Η ακτινογραφική εξέταση γίνεται προκειμένου να εντοπισθεί η γραμμή του κατάγματος και να προσδιοριστεί το στάδιο διάπλασης του δοντιού.",
+      wrong: {
+        opt2: "Παγίδα αιτίας & στόχου: η βαθιά τερηδόνα είναι γενική αιτία καταγμάτων αλλά όχι η συχνότερη αιτία καταγμάτων ρίζας, ενώ η ζωτικότητα του πολφού δεν εκτιμάται ακτινογραφικά.",
+        opt3: "Παγίδα αιτίας & στόχου: τα ενδοδοντικά θεραπευμένα δόντια αναφέρονται ως αιτία, όχι όμως ως η συχνότερη αιτία καταγμάτων ρίζας, και ο αποχρωματισμός είναι κλινικό εύρημα.",
+        opt4: "Παγίδα αιτίας & στόχου: η κινητικότητα του δοντιού ελέγχεται κλινικά και όχι ακτινογραφικά."
+      },
+      takeaway: "Συχνότερη αιτία καταγμάτων ρίζας = ενδορριζικοί άξονες. Ακτινογραφία = εντοπισμός γραμμής κατάγματος + στάδιο διάπλασης δοντιού."
+    },
+    coverage: ["P414-K001", "P414-K002"]
+  },
+  {
+    id: 18,
+    question: "Ποια από τις παρακάτω προτάσεις περιγράφει με ακρίβεια την κλινική εικόνα και τις επιπλοκές ενός κατάγματος μύλης;",
+    type: "clinical",
+    difficulty: "basic",
+    topic: "Τύποι Καταγμάτων — Κάταγμα Μύλης",
+    pages: [414],
+    sourceRef: "Σελ. 414 — Ενότητα: Κάταγμα μύλης (Εικ. Β16.5–Β16.7)",
+    options: [
+      { id: "opt1", text: "Λείπει τμήμα ή κουνιέται στηριζόμενο μόνο στα ούλα· σε αποκάλυψη πολφού το δόντι νεκρώνεται και συχνά αποχρωματίζεται." },
+      { id: "opt2", text: "Δεν λείπει ποτέ τμήμα του δοντιού· σε αποκάλυψη πολφού το δόντι παραμένει ζωτικό χωρίς κλινικό αποχρωματισμό." },
+      { id: "opt3", text: "Περιορίζεται αποκλειστικά στην αδαμαντίνη της μύλης και δεν επεκτείνεται ποτέ κατά μήκος της μασητικής επιφάνειας." },
+      { id: "opt4", text: "Εμφανίζει πάντα συρίγγιο στο μέσον της ρίζας και σπάνια επηρεάζει την αδαμαντίνη ή την οδοντίνη." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Στα κατάγματα μύλης συνήθως λείπει κάποιο κομμάτι του δοντιού ή το σπασμένο τμήμα κουνιέται και στηρίζεται μόνο από τα ούλα (Εικ. Β16.5). Μπορεί να περιορίζεται στην αδαμαντίνη, να επεκτείνεται σε αδαμαντίνη και οδοντίνη ή να αποκαλύπτει τον πολφό (Εικ. Β16.6), οπότε το δόντι νεκρώνεται και πολλές φορές αποχρωματίζεται. Επίσης μπορεί να γίνει κατά μήκος της μασητικής επιφάνειας (Εικ. Β16.7).",
+      wrong: {
+        opt2: "Παγίδα αντιστροφής: συνήθως λείπει κομμάτι και σε αποκάλυψη πολφού το δόντι νεκρώνεται και συχνά αποχρωματίζεται.",
+        opt3: "Παγίδα περιορισμού: μπορεί να επεκτείνεται σε οδοντίνη/πολφό καθώς και κατά μήκος της μασητικής επιφάνειας (Εικ. Β16.7).",
+        opt4: "Παγίδα σύγχυσης τύπων: το συρίγγιο στο μέσον της ρίζας χαρακτηρίζει το οριζόντιο ή πλάγιο κάταγμα ρίζας (σελ. 415), όχι το κάταγμα μύλης."
+      },
+      takeaway: "Κάταγμα μύλης: απώλεια/κινητικότητα τμήματος (στήριξη μόνο στα ούλα), πιθανή αποκάλυψη πολφού → νέκρωση & αποχρωματισμός, ή κατά μήκος μασητικής επιφάνειας."
+    },
+    coverage: ["P414-K003", "P414-K004", "P414-K005"]
+  },
+  {
+    id: 19,
+    question: "Ποιες συγκεκριμένες πληροφορίες παρέχουν οι ακτινογραφίες στις περιπτώσεις καταγμάτων της μύλης;",
+    type: "entity-to-finding",
+    difficulty: "basic",
+    topic: "Τύποι Καταγμάτων — Κάταγμα Μύλης",
+    pages: [414],
+    sourceRef: "Σελ. 414 — Ενότητα: Κάταγμα μύλης (Εικ. Β16.8)",
+    options: [
+      { id: "opt1", text: "Τη σχέση της γραμμής του κατάγματος με τον πολφικό (μυλικό) θάλαμο και το στάδιο διάπλασης της ρίζας." },
+      { id: "opt2", text: "Τη σχέση της γραμμής του κατάγματος με τον γναθιαίο πόρο και τον βαθμό αποχρωματισμού της μύλης." },
+      { id: "opt3", text: "Την ύπαρξη κοκκιώδους ιστού μεταξύ των τμημάτων και το βάθος του περιοδοντικού θυλάκου." },
+      { id: "opt4", text: "Τη ζωτικότητα του πολφικού ιστού και την ακριβή κατεύθυνση της ρωγμής στην αδαμαντίνη." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Όπως αναφέρεται τόσο στο κείμενο της σελ. 414 όσο και στη λεζάντα της Εικ. Β16.8, οι ακτινογραφίες στα κατάγματα μύλης δίνουν πληροφορίες για τη σχέση της γραμμής του κατάγματος με τον πολφικό (μυλικό) θάλαμο και το στάδιο διάπλασης της ρίζας.",
+      wrong: {
+        opt2: "Παγίδα ανατομικής δομής & κλινικού ευρήματος: δεν αναφέρεται ο γναθιαίος πόρος και ο αποχρωματισμός είναι κλινικό εύρημα.",
+        opt3: "Παγίδα σύγχυσης τύπων: ο κοκκιώδης ιστός αφορά την απομάκρυνση τμημάτων σε κάταγμα ρίζας (σελ. 415–416) και ο βαθύς θύλακος το επίμηκες κάταγμα ρίζας (σελ. 416).",
+        opt4: "Παγίδα αδυναμίας μεθόδου: η ζωτικότητα του πολφού δεν φαίνεται ακτινογραφικά και οι μικρές ρωγμές αδαμαντίνης σπάνια αποκαλύπτονται."
+      },
+      takeaway: "Ακτινογραφία σε κάταγμα μύλης (Εικ. Β16.8): σχέση γραμμής κατάγματος με πολφικό (μυλικό) θάλαμο + στάδιο διάπλασης ρίζας."
+    },
+    coverage: ["P414-K006"]
+  },
+  {
+    id: 20,
+    question: "Ποια είναι η συνήθης κλινική εικόνα ενός οριζόντιου ή πλάγιου κατάγματος ρίζας και με ποιες άλλες παθολογικές καταστάσεις συγχέεται συχνά;",
+    type: "differential",
+    difficulty: "intermediate",
+    topic: "Τύποι Καταγμάτων — Κάταγμα Ρίζας",
+    pages: [414, 415],
+    sourceRef: "Σελ. 414–415 — Ενότητα: Κάταγμα ρίζας",
+    options: [
+      { id: "opt1", text: "Μικρός ερεθισμός ούλων, μικρή διόγκωση ή συρίγγιο στο μέσον της ρίζας και ήπια κινητικότητα· μοιάζει με απόστημα ή περιοδοντική/ενδοδοντική βλάβη." },
+      { id: "opt2", text: "Έντονη αιμορραγία ούλων, αποχρωματισμός μύλης και πλήρης ακινησία του δοντιού· μοιάζει με αρχόμενη τερηδόνα ή υποπλασία αδαμαντίνης." },
+      { id: "opt3", text: "Απουσία οποιουδήποτε ερεθισμού στα ούλα και βαθύς θύλακος σε υγιή φραγμό· μοιάζει αποκλειστικά με κάταγμα-αποκόλληση οστεΐνης." },
+      { id: "opt4", text: "Οξύς πόνος μόνο στο κρύο χωρίς κινητικότητα ή διόγκωση· μοιάζει με σύνδρομο ραγισμένου δοντιού και ρωγμή αδαμαντίνης." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Το κάταγμα ρίζας δεν γίνεται εύκολα αντιληπτό και τα συμπτώματά του ποικίλλουν ανάλογα με το είδος και την εντόπιση. Όταν είναι οριζόντιο ή πλάγιο, εμφανίζεται συνήθως μικρός ερεθισμός στα ούλα, μικρή διόγκωση ή συρίγγιο αντίστοιχα προς το μέσον της ρίζας, ελαφρύς πόνος ή ευαισθησία στην επαφή και ήπια κινητικότητα. Η διάγνωση δυσχεραίνεται επειδή η κλινική εικόνα μοιάζει με απόστημα ή περιοδοντική και ενδοδοντική βλάβη.",
+      wrong: {
+        opt2: "Παγίδα συμπτωμάτων & ΔΔ: ο αποχρωματισμός αφορά νέκρωση σε κάταγμα μύλης και δεν συγχέεται με αρχόμενη τερηδόνα ή υποπλασία.",
+        opt3: "Παγίδα σύγχυσης τύπων: ο βαθύς θύλακος σε περιοδοντικά υγιή φραγμό χαρακτηρίζει το επίμηκες κάταγμα ρίζας (σελ. 416).",
+        opt4: "Παγίδα σύγχυσης τύπων: ο οξύς πόνος στο δάγκωμα και η ευαισθησία στο κρύο χαρακτηρίζουν τις ρωγμές-κατάγματα (σελ. 417)."
+      },
+      takeaway: "Οριζόντιο/πλάγιο κάταγμα ρίζας: ερεθισμός ούλων, διόγκωση/συρίγγιο στο μέσον της ρίζας, ήπια κινητικότητα· ΔΔ από απόστημα & περιοδοντική/ενδοδοντική βλάβη."
+    },
+    coverage: ["P414-K007", "P415-K001", "P415-K002", "P415-K003"]
+  },
+  {
+    id: 21,
+    question: "Για ποιον λόγο τα κατάγματα ρίζας συχνά ΔΕΝ διακρίνονται στο συμβατικό ακτινογράφημα και ποια τεχνική στρατηγική ή απεικονιστική μέθοδος εφαρμόζεται;",
+    type: "physics-technique",
+    difficulty: "hard",
+    topic: "Κάταγμα Ρίζας — Ακτινογραφική Απεικόνιση",
+    pages: [415, 416],
+    sourceRef: "Σελ. 415–416 — Εικ. Β16.9 & Εικ. Β16.10",
+    options: [
+      { id: "opt1", text: "Επειδή σπάνια είναι οριζόντια (συνήθως διαγώνια)· απαιτούνται περισσότερες λήψεις ώστε η ακτινοβολία να περάσει από τη γραμμή του κατάγματος ή οδοντιατρική υπολογιστική τομογραφία." },
+      { id: "opt2", text: "Επειδή είναι σχεδόν πάντα οριζόντια· απαιτείται μία μόνο ορθοπαντομογραφία με αυξημένο kVp ώστε να απεικονιστεί η γραμμή." },
+      { id: "opt3", text: "Επειδή καλύπτονται από το ύψος των φυμάτων· απαιτείται οπισθομυλική ακτινογραφία ή μέθοδος φθορισμού LED." },
+      { id: "opt4", text: "Επειδή η οστεΐνη είναι ακτινοδιαυγής· απαιτείται χρήση χρωστικών πρωτεϊνών σε συνδυασμό με πανοραμική ακτινογραφία." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Σε πολλές περιπτώσεις τα κατάγματα ρίζας δεν διακρίνονται στο συμβατικό ακτινογράφημα επειδή πολύ σπάνια είναι οριζόντια — συνήθως η κατεύθυνσή τους είναι διαγώνια (Εικ. Β16.9). Ο οδοντίατρος πρέπει να κάνει περισσότερες λήψεις ώστε η ακτινοβολία να περάσει μέσα από τη γραμμή του κατάγματος, ενώ αποκαλύπτονται με την οδοντιατρική υπολογιστική τομογραφία (όπως στον 26 της 52χρονης ασθενούς στην Εικ. Β16.10, όπου το ορθοπαντομογράφημα ήταν αρνητικό).",
+      wrong: {
+        opt2: "Παγίδα αντιστροφής & μεθόδου: πολύ σπάνια (όχι σχεδόν πάντα) είναι οριζόντια, και στην Εικ. Β16.10 το ορθοπαντομογράφημα απέτυχε να απεικονίσει το κάταγμα.",
+        opt3: "Παγίδα σύγχυσης ενότητας: το ύψος των φυμάτων και ο φθορισμός LED αφορούν τις αρχόμενες μασητικές τερηδόνες (σελ. 412–413).",
+        opt4: "Παγίδα σύγχυσης ενότητας: οι χρωστικές χρησιμοποιούνται στη διάγνωση τερηδόνας και όχι στα κατάγματα ρίζας."
+      },
+      takeaway: "Κατάγματα ρίζας: συνήθως διαγώνια (σπάνια οριζόντια) → πολλαπλές λήψεις για διέλευση δέσμης από τη γραμμή ή οδοντιατρική υπολογιστική τομογραφία."
+    },
+    coverage: ["P415-K004", "P415-K005", "P416-K001"]
+  },
+  {
+    id: 22,
+    question: "Υπό ποια βιολογική συνθήκη καθίσταται δυνατή η ακτινογραφική απεικόνιση των κατεαγότων τμημάτων της ρίζας όταν αυτά απομακρυνθούν μεταξύ τους;",
+    type: "radiographic-id",
+    difficulty: "intermediate",
+    topic: "Κάταγμα Ρίζας — Ακτινογραφική Απεικόνιση",
+    pages: [415, 416],
+    sourceRef: "Σελ. 415–416 & Εικ. Β16.11",
+    options: [
+      { id: "opt1", text: "Λόγω σχηματισμού κοκκιώδους ιστού μεταξύ των απομακρυσμένων κατεαγότων τμημάτων." },
+      { id: "opt2", text: "Λόγω εναπόθεσης δευτερογενούς οστεΐνης που ενώνει τα απομακρυσμένα τμήματα." },
+      { id: "opt3", text: "Λόγω ασβεστίωσης του πολφικού θαλάμου κατά μήκος της γραμμής του κατάγματος." },
+      { id: "opt4", text: "Λόγω απορρόφησης της αδαμαντίνης στην αυχενική περιοχή της μύλης." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Τόσο στο κείμενο (σελ. 415–416) όσο και στη λεζάντα της Εικ. Β16.11 αναφέρεται ρητά ότι όταν απομακρυνθούν τα κατεαγότα τμήματα του δοντιού, λόγω σχηματισμού κοκκιώδους ιστού μεταξύ τους, τότε είναι δυνατή η απεικόνισή τους.",
+      wrong: {
+        opt2: "Παγίδα μηχανισμού: δεν αναφέρεται εναπόθεση δευτερογενούς οστεΐνης, αλλά σχηματισμός κοκκιώδους ιστού.",
+        opt3: "Παγίδα μηχανισμού: η ασβεστίωση του πολφικού θαλάμου δεν αποτελεί τον μηχανισμό απεικόνισης του διαστήματος κατάγματος.",
+        opt4: "Παγίδα εντόπισης: η απορρόφηση αδαμαντίνης δεν σχετίζεται με την απεικόνιση απομακρυσμένων ριζικών τμημάτων."
+      },
+      takeaway: "Απομάκρυνση κατεαγότων τμημάτων ρίζας + σχηματισμός κοκκιώδους ιστού μεταξύ τους → δυνατή η ακτινογραφική απεικόνιση (Εικ. Β16.11)."
+    },
+    coverage: ["P415-K006"]
+  },
+  {
+    id: 23,
+    question: "Ποιο είναι το χαρακτηριστικό κλινικό και ακτινογραφικό εύρημα που θέτει την υποψία για επίμηκες κάταγμα ρίζας;",
+    type: "clinical",
+    difficulty: "hard",
+    topic: "Τύποι Καταγμάτων — Επίμηκες Κάταγμα Ρίζας",
+    pages: [416],
+    sourceRef: "Σελ. 416 — Ενότητα: Επίμηκες κάταγμα ρίζας (Εικ. Β16.12)",
+    options: [
+      { id: "opt1", text: "Βαθύς εντοπισμένος θύλακος και διαυγάσεις που μοιάζουν με μεμονωμένη περιοδοντική βλάβη, σε κατά τα άλλα περιοδοντικά υγιή φραγμό." },
+      { id: "opt2", text: "Γενικευμένη οριζόντια οστική απώλεια σε όλο τον φραγμό με έντονο συρίγγιο και απώλεια τμήματος της μύλης." },
+      { id: "opt3", text: "Έντονος διαξιφιστικός πόνος από την πρώτη ημέρα χωρίς κανένα περιοδοντικό θύλακο ή οστική διαύγαση." },
+      { id: "opt4", text: "Ακτινοσκίαση κατά μήκος της ρίζας σε ασθενή με προχωρημένη γενικευμένη περιοδοντίτιδα." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Το επίμηκες κάταγμα ρίζας (ξεκινά από τη ρίζα και καταλήγει στη μύλη) είναι συνήθως ασυμπτωματικό ή με ευαισθησία/ελαφρύ πόνο. Κλινικά μπορεί να ανιχνευτεί βαθύς θύλακος στο δόντι ενώ ο φραγμός είναι συνήθως περιοδοντικά υγιής (Εικ. Β16.12). Όταν επηρεαστούν το περιβάλλον οστούν και τα ούλα, παρατηρούνται διαυγάσεις που μοιάζουν με μεμονωμένη εντοπισμένη περιοδοντική βλάβη σε υγιή περιοδοντικά φραγμό.",
+      wrong: {
+        opt2: "Παγίδα έκτασης: η βλάβη είναι μεμονωμένη/εντοπισμένη σε περιοδοντικά υγιή φραγμό (όχι γενικευμένη) και δεν αφορά απώλεια τμήματος μύλης.",
+        opt3: "Παγίδα συμπτωματολογίας: ο ασθενής συνήθως δεν έχει συμπτώματα (οπότε παραμένει αδιάγνωστο) και χαρακτηριστικά ανιχνεύεται βαθύς θύλακος.",
+        opt4: "Παγίδα ακτινοπυκνότητας & φραγμού: παρατηρούνται διαυγάσεις (όχι ακτινοσκίαση) σε περιοδοντικά υγιή φραγμό."
+      },
+      takeaway: "Επίμηκες κάταγμα ρίζας: συχνά ασυμπτωματικό· βαθύς θύλακος + διαύγαση σαν μεμονωμένη περιοδοντική βλάβη σε περιοδοντικά υγιή φραγμό."
+    },
+    coverage: ["P416-K002", "P416-K003"]
+  },
+  {
+    id: 24,
+    question: "Ποια δύο ειδικά ακτινογραφικά ευρήματα μπορούν να παρατηρηθούν σε περιπτώσεις επιμήκων καταγμάτων ρίζας;",
+    type: "radiographic-id",
+    difficulty: "hard",
+    topic: "Επίμηκες Κάταγμα Ρίζας — Ακτινογραφικά Ευρήματα",
+    pages: [416, 417],
+    sourceRef: "Σελ. 416–417 — Ενότητα: Επίμηκες κάταγμα ρίζας",
+    options: [
+      { id: "opt1", text: "Διαύγαση μεταξύ ενδορριζικού άξονα και ρίζας, καθώς και ημισεληνοειδής διαύγαση γύρω από το ακρορριζικό τριτημόριο που συχνά εκτείνεται προς το μέσον ή τη μύλη." },
+      { id: "opt2", text: "Ακτινοσκίαση μεταξύ ενδορριζικού άξονα και ρίζας, καθώς και κυκλική ακτινοσκίαση περιορισμένη αυστηρά στο αυχενικό τριτημόριο." },
+      { id: "opt3", text: "Διαύγαση κατά μήκος της ρίζας με κεντρική σκίαση στο μέσον της διαύγασης, χωρίς συμμετοχή του ακρορριζίου." },
+      { id: "opt4", text: "Πλήρης εξαφάνιση του πολφικού θαλάμου και οριζόντια ακτινοδιαυγής γραμμή αποκλειστικά στη μύλη του δοντιού." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Στα επιμήκη κατάγματα ρίζας: (1) σε δόντια με ενδορριζικό άξονα μπορεί να φανεί διαύγαση μεταξύ του άξονα και του ενδορριζικού τμήματος της ρίζας, και (2) προκαλούν ημισεληνοειδή διαύγαση γύρω από το ακρορριζικό τριτημόριο της ρίζας ή γύρω από το ακρορρίζιο, η οποία συχνά εκτείνεται έως το μέσον της ρίζας ή και προς τη μύλη.",
+      wrong: {
+        opt2: "Παγίδα αντιστροφής ακτινοπυκνότητας & θέσης: πρόκειται για διαύγαση (όχι ακτινοσκίαση) που εντοπίζεται στο ακρορριζικό τριτημόριο/ακρορρίζιο.",
+        opt3: "Παγίδα σύγχυσης οντότητας: η διαύγαση κατά μήκος της ρίζας με σκίαση στο μέσον της είναι το εύρημα του κατάγματος-αποκόλλησης οστεΐνης (σελ. 417).",
+        opt4: "Παγίδα εντόπισης: το επίμηκες κάταγμα ξεκινά από τη ρίζα και δεν δίνει οριζόντια γραμμή αποκλειστικά στη μύλη."
+      },
+      takeaway: "Επίμηκες κάταγμα ρίζας: διαύγαση μεταξύ άξονα–ρίζας + ημισεληνοειδής διαύγαση γύρω από το ακρορριζικό τριτημόριο/ακρορρίζιο (έως μέσον ή μύλη)."
+    },
+    coverage: ["P417-K001", "P417-K002"]
+  },
+  {
+    id: 25,
+    question: "Πώς επηρεάζει η κατεύθυνση ενός επιμήκους κατάγματος ρίζας τη δυνατότητα ακτινογραφικής απεικόνισής του;",
+    type: "physics-technique",
+    difficulty: "very-hard",
+    topic: "Επίμηκες Κάταγμα Ρίζας — Προσανατολισμός & Απεικόνιση",
+    pages: [417],
+    sourceRef: "Σελ. 417 — Ενότητα: Επίμηκες κάταγμα ρίζας",
+    options: [
+      { id: "opt1", text: "Όταν είναι παρειογλωσσικά είναι δυνατόν να απεικονιστούν, ενώ όταν εκτείνονται κατά την εγγύς-άπω διάσταση είναι πολύ σπάνια εμφανή." },
+      { id: "opt2", text: "Όταν εκτείνονται κατά την εγγύς-άπω διάσταση απεικονίζονται εύκολα, ενώ όταν είναι παρειογλωσσικά είναι πολύ σπάνια εμφανή." },
+      { id: "opt3", text: "Τόσο τα παρειογλωσσικά όσο και τα εγγύς-άπω απεικονίζονται πάντα με σαφήνεια χωρίς να απαιτείται εξαγωγή για διάγνωση." },
+      { id: "opt4", text: "Ούτε τα παρειογλωσσικά ούτε τα εγγύς-άπω μπορούν ποτέ να απεικονιστούν ακτινογραφικά, ανεξαρτήτως γωνίωσης." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Όπως αναφέρεται ρητά στη σελ. 417, τα επιμήκη κατάγματα ρίζας όταν είναι παρειογλωσσικά είναι δυνατόν να απεικονιστούν στο ακτινογράφημα, ενώ όταν εκτείνονται κατά την εγγύς-άπω διάσταση του δοντιού είναι πολύ σπάνια εμφανή στα ακτινογραφήματα (πολλές φορές το κάταγμα διαπιστώνεται μετά την εξαγωγή του δοντιού).",
+      wrong: {
+        opt2: "Παγίδα αντιστροφής επιπέδου: αντιστρέφει πλήρως την απεικονισιμότητα παρειογλωσσικών και εγγύς-άπω επιμήκων καταγμάτων.",
+        opt3: "Παγίδα απόλυτης διατύπωσης: τα εγγύς-άπω σπάνια φαίνονται και πολλές φορές η διάγνωση γίνεται μόλις μετά την εξαγωγή.",
+        opt4: "Παγίδα απόλυτης άρνησης: τα παρειογλωσσικά είναι δυνατόν να απεικονιστούν στο ακτινογράφημα."
+      },
+      takeaway: "Επίμηκες κάταγμα ρίζας: Παρειογλωσσικό → δυνατόν να απεικονιστεί · Εγγύς-άπω → πολύ σπάνια εμφανές (συχνά διαπιστώνεται μετά την εξαγωγή)."
+    },
+    coverage: ["P417-K003"]
+  },
+  {
+    id: 26,
+    question: "Ποιο είναι το χαρακτηριστικό ακτινογραφικό εύρημα και η κλινική συνέπεια του κατάγματος-αποκόλλησης οστεΐνης;",
+    type: "radiographic-id",
+    difficulty: "hard",
+    topic: "Τύποι Καταγμάτων — Κάταγμα-Αποκόλληση Οστεΐνης",
+    pages: [417],
+    sourceRef: "Σελ. 417 — Ενότητα: Κάταγμα-αποκόλληση οστεΐνης (Εικ. Β16.13)",
+    options: [
+      { id: "opt1", text: "Διαύγαση κατά μήκος της ρίζας με σκίαση στο μέσον της διαύγασης· προκαλεί εντοπισμένη περιοδοντική βλάβη και δυσδιάγνωστο πόνο." },
+      { id: "opt2", text: "Ημισεληνοειδής διαύγαση στο ακρορρίζιο χωρίς σκίαση· προκαλεί γενικευμένη περιοδοντική βλάβη χωρίς πόνο." },
+      { id: "opt3", text: "Οριζόντια διαύγαση στο μέσον της ρίζας με συρίγγιο· προκαλεί άμεση νέκρωση και αποχρωματισμό της μύλης." },
+      { id: "opt4", text: "Ακτινοσκίαση κατά μήκος της αδαμαντίνης· προκαλεί ευαισθησία μόνο σε κρύα ερεθίσματα χωρίς περιοδοντική βλάβη." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Το κάταγμα-αποκόλληση οστεΐνης είναι η μερική ή πλήρης αποκόλληση τμήματος οστεΐνης από την επιφάνεια της ρίζας (Εικ. Β16.13). Προκαλεί εντοπισμένη περιοδοντική βλάβη και πόνο που είναι δύσκολο να διαγνωστεί. Ακτινογραφικά μπορεί να παρατηρηθεί διαύγαση κατά μήκος της ρίζας και στο μέσον της διαύγασης να φαίνεται σκίαση (το αποκολλημένο τμήμα οστεΐνης).",
+      wrong: {
+        opt2: "Παγίδα σύγχυσης οντότητας: η ημισεληνοειδής διαύγαση στο ακρορρίζιο ανήκει στο επίμηκες κάταγμα ρίζας.",
+        opt3: "Παγίδα σύγχυσης οντότητας: συνδυάζει στοιχεία από οριζόντιο κάταγμα ρίζας (συρίγγιο) και κάταγμα μύλης (νέκρωση/αποχρωματισμός).",
+        opt4: "Παγίδα ιστού & συμπτώματος: αφορά την οστεΐνη της ρίζας (όχι την αδαμαντίνη) και προκαλεί εντοπισμένη περιοδοντική βλάβη."
+      },
+      takeaway: "Κάταγμα-αποκόλληση οστεΐνης: εντοπισμένη περιοδοντική βλάβη + δυσδιάγνωστος πόνος· ακτινογραφικά = διαύγαση κατά μήκος της ρίζας με σκίαση στο μέσον της."
+    },
+    coverage: ["P417-K004"]
+  },
+  {
+    id: 27,
+    question: "Ποιοι παράγοντες εξηγούν τη συχνή εμφάνιση ρωγμών-καταγμάτων στους ενήλικες σύμφωνα με το βιβλίο;",
+    type: "clinical",
+    difficulty: "intermediate",
+    topic: "Τύποι Καταγμάτων — Ρωγμές-Κατάγματα",
+    pages: [417],
+    sourceRef: "Σελ. 417 — Ενότητα: Ρωγμές-κατάγματα",
+    options: [
+      { id: "opt1", text: "Διατήρηση φυσικών δοντιών για περισσότερα χρόνια, αύξηση οδοντιατρικών επεμβάσεων, αύξηση διάρκειας ζωής και στρες (φθορά, σκληρές τροφές, βρυγμός)." },
+      { id: "opt2", text: "Μείωση της διάρκειας ζωής των φυσικών δοντιών, αποφυγή οδοντιατρικών επεμβάσεων και κατανάλωση αποκλειστικά μαλακών τροφών." },
+      { id: "opt3", text: "Πτώσεις λόγω αστάθειας σε μικρή ηλικία, παρουσία μικροβιακής πλάκας και έλλειψη φθορισμού της αδαμαντίνης." },
+      { id: "opt4", text: "Αποκλειστικά η τοποθέτηση ενδορριζικών αξόνων σε νεογιλά δόντια και η χρήση χρωστικών ανίχνευσης τερηδόνας." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Οι ρωγμές-κατάγματα είναι συνήθεις στους ενήλικες επειδή οι άνθρωποι διατηρούν τον φυσικό τους φραγμό για περισσότερα χρόνια, αυξάνεται ο αριθμός των οδοντιατρικών επεμβάσεων σε κάθε δόντι, ενώ η αύξηση της διάρκειας ζωής και του στρες (φυσική φθορά, σκληρές τροφές, βρυγμός, κακές συνήθειες όπως δάγκωμα σκληρών αντικειμένων) αυξάνουν την πιθανότητα εμφάνισής τους.",
+      wrong: {
+        opt2: "Παγίδα αντιστροφής: οι παράγοντες είναι η μεγαλύτερη διατήρηση των δοντιών, η αύξηση επεμβάσεων και οι σκληρές τροφές.",
+        opt3: "Παγίδα σύγχυσης ενότητας: οι πτώσεις λόγω αστάθειας αφορούν μικρά παιδιά (σελ. 413) και η πλάκα την τερηδόνα (σελ. 411).",
+        opt4: "Παγίδα ενότητας: οι ενδορριζικοί άξονες είναι η συχνότερη αιτία καταγμάτων ρίζας και δεν αφορούν νεογιλά δόντια."
+      },
+      takeaway: "Ρωγμές-κατάγματα (ενήλικες): μακροβιότητα φυσικών δοντιών + περισσότερες επεμβάσεις + στρες/βρυγμός/φθορά/σκληρές τροφές."
+    },
+    coverage: ["P417-K005"]
+  },
+  {
+    id: 28,
+    question: "Ποια είναι η εξέλιξη των ρωγμών αδαμαντίνης και ποια συμπτώματα αναφέρει χαρακτηριστικά ο ασθενής όταν μια ρωγμή γίνει συμπτωματική;",
+    type: "clinical",
+    difficulty: "intermediate",
+    topic: "Ρωγμές-Κατάγματα — Κλινική Εικόνα",
+    pages: [417],
+    sourceRef: "Σελ. 417 — Ενότητα: Ρωγμές-κατάγματα",
+    options: [
+      { id: "opt1", text: "Ξεκινούν μικρές/επιφανειακές στην αδαμαντίνη (συχνά μόνο αισθητικό πρόβλημα)· όταν προκαλέσουν συμπτώματα δίνουν οξύ πόνο στο δάγκωμα χωρίς σαφή εντόπιση δοντιού και ευαισθησία στο κρύο." },
+      { id: "opt2", text: "Ξεκινούν από το ακρορρίζιο προς τη μύλη· δίνουν πάντα εντοπισμένο συρίγγιο και ο ασθενής δείχνει με ακρίβεια το υπεύθυνο δόντι." },
+      { id: "opt3", text: "Εμφανίζουν άμεσα έντονα συμπτώματα από την αρχή και προκαλούν ευαισθησία αποκλειστικά σε γλυκά ερεθίσματα χωρίς πόνο στο δάγκωμα." },
+      { id: "opt4", text: "Περιορίζονται μόνιμα στην οστεΐνη και προκαλούν βαθύ περιοδοντικό θύλακο χωρίς καμία αντίδραση στις αλλαγές θερμοκρασίας." }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Οι ρωγμές ξεκινούν μικρές, επιφανειακές, επηρεάζοντας μόνο την αδαμαντίνη (ρωγμές αδαμαντίνης), μεγαλώνουν σταδιακά και αγνοούνται για μεγάλο διάστημα (συνήθως χωρίς λόγο ανησυχίας εκτός από την αισθητική αλλοίωση). Ο ασθενής μπορεί όμως να αναφέρει οξύ πόνο κατά το δάγκωμα σε μια περιοχή χωρίς να μπορεί να εντοπίσει ποιο συγκεκριμένο δόντι πονάει, καθώς και ευαισθησία κυρίως σε κρύα ερεθίσματα και απότομες αλλαγές θερμοκρασίας.",
+      wrong: {
+        opt2: "Παγίδα σύγχυσης τύπων: η πορεία από ρίζα προς μύλη αφορά το επίμηκες κάταγμα ρίζας, ενώ στις ρωγμές ο ασθενής συχνά ΔΕΝ μπορεί να εντοπίσει το συγκεκριμένο δόντι.",
+        opt3: "Παγίδα χρονικής εξέλιξης & ερεθίσματος: υπάρχουν για μεγάλο διάστημα πριν δώσουν συμπτώματα και προκαλούν οξύ πόνο στο δάγκωμα και ευαισθησία στο κρύο.",
+        opt4: "Παγίδα ιστού & ερεθίσματος: αφορούν αρχικά την αδαμαντίνη (όχι την οστεΐνη) και παρουσιάζουν ευαισθησία στις απότομες αλλαγές θερμοκρασίας."
+      },
+      takeaway: "Ρωγμές: αρχικά επιφανειακές (αδαμαντίνη, κυρίως αισθητικό θέμα) → οξύς πόνος στο δάγκωμα (ασαφής εντόπιση δοντιού) + ευαισθησία στο κρύο/θερμοκρασία."
+    },
+    coverage: ["P417-K006", "P417-K007", "P417-K008"]
+  },
+  {
+    id: 29,
+    question: "Ποια από τις παρακάτω προτάσεις σχετικά με τη διάγνωση και την ακτινογραφική απεικόνιση του συνδρόμου ραγισμένου δοντιού (ρωγμής) είναι ΛΑΝΘΑΣΜΕΝΗ;",
+    type: "negative",
+    difficulty: "hard",
+    topic: "Ρωγμές-Κατάγματα — Διάγνωση & Ακτινογραφία",
+    pages: [417],
+    sourceRef: "Σελ. 417 — Ενότητα: Ρωγμές-κατάγματα (Εικ. Β16.14)",
+    options: [
+      { id: "opt1", text: "Η διάγνωση είναι συχνά δύσκολη, καθώς μπορεί να υπάρχει έντονος πόνος χωρίς εμφανές κλινικό ή ακτινογραφικό πρόβλημα." },
+      { id: "opt2", text: "Το λεπτομερές ιστορικό (τραυματισμοί, βρυγμός, διατροφή, διόρθωση σύγκλεισης, πρόσφατες εργασίες) βοηθά σημαντικά στη διάγνωση." },
+      { id: "opt3", text: "Πρέπει να ελέγχεται η πιθανή ύπαρξη τερηδόνας, περιακρορριζικής ή περιοδοντικής βλάβης ως εναλλακτικών αιτιών." },
+      { id: "opt4", text: "Οι ακτινογραφίες αποκαλύπτουν με υψηλή αξιοπιστία τις μικρές ρωγμές, ενώ οι μεγάλες ρωγμές φαίνονται ως διαυγάσεις." }
+    ],
+    correctId: "opt4",
+    rationale: {
+      correct: "Η πρόταση αυτή είναι λανθασμένη διότι, σύμφωνα με τη σελ. 417, οι ακτινογραφίες σπάνια αποκαλύπτουν τις μικρές ρωγμές, ενώ βοηθούν σε ορισμένες περιπτώσεις σχετικά μεγάλων ρωγμών που (όπως αναφέρει το κείμενο) φαίνονται ως σκιάσεις.",
+      wrong: {
+        opt1: "Επιστημονικά σωστή: αναφέρεται ρητά στο κείμενο και στη λεζάντα της Εικ. Β16.14.",
+        opt2: "Επιστημονικά σωστή: το λεπτομερές οδοντιατρικό ιστορικό με αυτά ακριβώς τα στοιχεία βοηθά σημαντικά στη διάγνωση του συνδρόμου ραγισμένου δοντιού.",
+        opt3: "Επιστημονικά σωστή: το κείμενο επιβάλλει έλεγχο για τερηδόνα, περιακρορριζική ή περιοδοντική βλάβη που θα μπορούσαν να είναι αιτίες του προβλήματος."
+      },
+      takeaway: "Σύνδρομο ραγισμένου δοντιού: δύσκολη διάγνωση → κρίσιμο το λεπτομερές ιστορικό + αποκλεισμός τερηδόνας/περιακρορριζικής/περιοδοντικής βλάβης· οι ακτινογραφίες σπάνια δείχνουν μικρές ρωγμές."
+    },
+    coverage: ["P417-K009", "P417-K010"]
+  }
+];
+
+/* ================= QUIZ ENGINE ================= */
+const STORAGE_KEY = `oral_rad_quiz_state_${quizConfig.quizId}`;
+const BOOKMARKS_KEY = `oral_rad_quiz_bookmarks_${quizConfig.quizId}`;
+
+let state = {
+  mode: "study", // study | exam
+  order: [],
+  optionOrders: {},
+  currentIndex: 0,
+  answers: {},
+  locked: {},
+  confidence: {},
+  bookmarks: {},
+  finished: false,
+  startedAt: Date.now(),
+  elapsedSec: 0,
+  postMessageSent: false,
+  reviewFilter: "all"
+};
+
+function safeStorageGet(key) {
+  try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+}
+function safeStorageSet(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+}
+
+function fisherYates(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function validateData() {
+  const errs = [];
+  const ids = new Set();
+  mcqData.forEach((q, idx) => {
+    if (ids.has(q.id)) errs.push(`Διπλότυπο ID: ${q.id}`);
+    ids.add(q.id);
+    if (!Array.isArray(q.options) || q.options.length !== 4) errs.push(`Q${q.id}: απαιτούνται 4 επιλογές`);
+    const optIds = new Set(q.options.map(o => o.id));
+    if (!optIds.has(q.correctId)) errs.push(`Q${q.id}: μη έγκυρο correctId`);
+    const wrongKeys = Object.keys(q.rationale?.wrong || {});
+    if (wrongKeys.length !== 3 || wrongKeys.includes(q.correctId)) errs.push(`Q${q.id}: σφάλμα στα wrong rationales`);
+  });
+  const el = document.getElementById("validationAlert");
+  if (errs.length) {
+    el.textContent = "Data Validation Error: " + errs.join(" | ");
+    el.classList.remove("hidden");
+  } else {
+    el.classList.add("hidden");
+  }
+}
+
+function initOptionOrders(ids) {
+  ids.forEach(id => {
+    if (!state.optionOrders[id]) {
+      const q = mcqData.find(x => x.id === id);
+      if (q) state.optionOrders[id] = fisherYates(q.options.map(o => o.id));
+    }
+  });
+}
+
+function loadState() {
+  const savedBm = safeStorageGet(BOOKMARKS_KEY);
+  if (savedBm && typeof savedBm === "object") state.bookmarks = savedBm;
+
+  const saved = safeStorageGet(STORAGE_KEY);
+  const allIds = mcqData.map(q => q.id);
+
+  if (saved && Array.isArray(saved.order)) {
+    const validOrder = saved.order.filter(id => allIds.includes(id));
+    const missing = allIds.filter(id => !validOrder.includes(id));
+    state = {
+      ...state,
+      ...saved,
+      order: validOrder.length ? [...validOrder, ...missing] : allIds,
+      bookmarks: state.bookmarks
+    };
+    if (state.currentIndex >= state.order.length) state.currentIndex = 0;
+  } else {
+    state.order = allIds;
+  }
+  initOptionOrders(state.order);
+  saveState();
+}
+
+function saveState() {
+  safeStorageSet(STORAGE_KEY, state);
+  safeStorageSet(BOOKMARKS_KEY, state.bookmarks);
+}
+
+function startNewAttempt(customOrder, shuffleOrder = false) {
+  const ids = customOrder && customOrder.length ? customOrder.slice() : mcqData.map(q => q.id);
+  state.order = shuffleOrder ? fisherYates(ids) : ids;
+  state.optionOrders = {};
+  initOptionOrders(state.order);
+  state.currentIndex = 0;
+  state.answers = {};
+  state.locked = {};
+  state.confidence = {};
+  state.finished = false;
+  state.startedAt = Date.now();
+  state.elapsedSec = 0;
+  state.postMessageSent = false;
+  saveState();
+  render();
+}
+
+function getCurrentQuestion() {
+  const id = state.order[state.currentIndex];
+  return mcqData.find(q => q.id === id);
+}
+
+function renderHeader() {
+  document.getElementById("quizTitle").textContent = quizConfig.title;
+  document.getElementById("quizSubtitle").textContent = `${quizConfig.subtitle} · ${quizConfig.sourceBook}`;
+  document.getElementById("btnStudyMode").classList.toggle("active", state.mode === "study");
+  document.getElementById("btnExamMode").classList.toggle("active", state.mode === "exam");
+}
+
+function renderQuestion() {
+  const q = getCurrentQuestion();
+  if (!q) return;
+
+  const badgesEl = document.getElementById("questionBadges");
+  badgesEl.textContent = "";
+  const badgeDefs = [
+    { text: `Σελ. ${q.pages.join(", ")}`, cls: "badge accent" },
+    { text: q.topic, cls: "badge" },
+    { text: q.type, cls: "badge" },
+    { text: q.difficulty, cls: `badge diff-${q.difficulty}` }
+  ];
+  badgeDefs.forEach(b => {
+    const span = document.createElement("span");
+    span.className = b.cls;
+    span.textContent = b.text;
+    badgesEl.appendChild(span);
+  });
+
+  document.getElementById("counterText").textContent = `Ερώτηση ${state.currentIndex + 1} από ${state.order.length}`;
+  const answeredCount = state.order.filter(id => state.answers[id]).length;
+  document.getElementById("progressFill").style.width = `${(answeredCount / state.order.length) * 100}%`;
+
+  document.getElementById("questionText").textContent = `${state.currentIndex + 1}. ${q.question}`;
+
+  const bmBtn = document.getElementById("btnBookmark");
+  const isBm = !!state.bookmarks[q.id];
+  bmBtn.textContent = isBm ? "★ Bookmarked" : "☆ Bookmark";
+  bmBtn.classList.toggle("btn-active", isBm);
+
+  document.querySelectorAll(".conf-btn").forEach(btn => {
+    btn.classList.toggle("selected", state.confidence[q.id] === btn.dataset.conf);
+    btn.disabled = state.mode === "study" && !!state.locked[q.id];
+  });
+
+  const optContainer = document.getElementById("optionsList");
+  optContainer.textContent = "";
+  const optOrder = state.optionOrders[q.id] || q.options.map(o => o.id);
+  const selectedId = state.answers[q.id];
+  const isLocked = state.mode === "study" && !!state.locked[q.id];
+
+  optOrder.forEach((optId, idx) => {
+    const opt = q.options.find(o => o.id === optId);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option-btn";
+    btn.disabled = isLocked;
+
+    if (isLocked) {
+      if (opt.id === q.correctId) btn.classList.add("correct");
+      else if (opt.id === selectedId) btn.classList.add("wrong");
+    } else if (opt.id === selectedId) {
+      btn.classList.add("selected");
+    }
+
+    const keySpan = document.createElement("span");
+    keySpan.className = "option-key";
+    keySpan.textContent = String(idx + 1);
+
+    const textSpan = document.createElement("span");
+    textSpan.textContent = opt.text;
+
+    btn.appendChild(keySpan);
+    btn.appendChild(textSpan);
+    btn.addEventListener("click", () => selectOption(q.id, opt.id));
+    optContainer.appendChild(btn);
+  });
+
+  renderFeedback(q, isLocked, selectedId);
+
+  document.getElementById("btnPrev").disabled = state.currentIndex === 0;
+  document.getElementById("btnNext").disabled = state.currentIndex === state.order.length - 1;
+
+  renderNavigator();
+}
+
+function renderFeedback(q, isLocked, selectedId) {
+  const panel = document.getElementById("feedbackPanel");
+  panel.textContent = "";
+  if (!isLocked) {
+    panel.classList.add("hidden");
+    return;
+  }
+  panel.classList.remove("hidden");
+
+  const isCorrect = selectedId === q.correctId;
+  const banner = document.createElement("div");
+  banner.className = `feedback-banner ${isCorrect ? "ok" : "err"}`;
+  banner.textContent = isCorrect ? "✓ Σωστή απάντηση!" : "✕ Λανθασμένη απάντηση";
+  panel.appendChild(banner);
+
+  const corrSec = document.createElement("div");
+  corrSec.className = "fb-section";
+  const corrH = document.createElement("h4");
+  corrH.textContent = "Τεκμηρίωση Σωστής Απάντησης";
+  const corrBox = document.createElement("div");
+  corrBox.className = "fb-correct-box";
+  corrBox.textContent = q.rationale.correct;
+  corrSec.append(corrH, corrBox);
+  panel.appendChild(corrSec);
+
+  const wrongSec = document.createElement("div");
+  wrongSec.className = "fb-section";
+  const wrongH = document.createElement("h4");
+  wrongH.textContent = "Ανάλυση Παγίδων (Λανθασμένες Επιλογές)";
+  const wrongList = document.createElement("div");
+  wrongList.className = "fb-wrong-list";
+
+  q.options.filter(o => o.id !== q.correctId).forEach(opt => {
+    const item = document.createElement("div");
+    item.className = "fb-wrong-item";
+    const strong = document.createElement("strong");
+    strong.textContent = `«${opt.text}»`;
+    const p = document.createElement("div");
+    p.textContent = q.rationale.wrong[opt.id];
+    item.append(strong, p);
+    wrongList.appendChild(item);
+  });
+  wrongSec.append(wrongH, wrongList);
+  panel.appendChild(wrongSec);
+
+  const tkSec = document.createElement("div");
+  tkSec.className = "fb-section";
+  const tkH = document.createElement("h4");
+  tkH.textContent = "High-Yield Takeaway & Πηγή";
+  const tkBox = document.createElement("div");
+  tkBox.className = "fb-takeaway";
+  tkBox.textContent = `${q.rationale.takeaway} (${q.sourceRef})`;
+  tkSec.append(tkH, tkBox);
+  panel.appendChild(tkSec);
+}
+
+function renderNavigator() {
+  const grid = document.getElementById("navigatorGrid");
+  grid.textContent = "";
+  let answered = 0;
+  state.order.forEach((id, idx) => {
+    const q = mcqData.find(x => x.id === id);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nav-cell";
+    btn.textContent = String(idx + 1);
+    if (idx === state.currentIndex) btn.classList.add("current");
+    if (state.bookmarks[id]) btn.classList.add("bookmarked");
+    if (state.answers[id]) {
+      answered++;
+      if (state.mode === "study" && state.locked[id]) {
+        btn.classList.add(state.answers[id] === q.correctId ? "ok" : "err");
+      } else {
+        btn.classList.add("answered");
+      }
+    }
+    btn.addEventListener("click", () => {
+      state.currentIndex = idx;
+      saveState();
+      renderQuestion();
+    });
+    grid.appendChild(btn);
+  });
+  document.getElementById("navSummary").textContent = `Απαντημένες: ${answered}/${state.order.length}`;
+}
+
+function selectOption(qId, optId) {
+  if (state.mode === "study" && state.locked[qId]) return;
+  state.answers[qId] = optId;
+  if (state.mode === "study") state.locked[qId] = true;
+  saveState();
+  renderQuestion();
+}
+
+function finishQuiz() {
+  if (state.mode === "exam") {
+    const unanswered = state.order.filter(id => !state.answers[id]).length;
+    const msg = unanswered > 0
+      ? `Έχετε ${unanswered} αναπάντητες ερωτήσεις. Θέλετε σίγουρα να υποβάλετε το τεστ;`
+      : "Επιβεβαιώνετε την υποβολή του τεστ;";
+    if (!confirm(msg)) return;
+  }
+  state.finished = true;
+  state.elapsedSec = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+
+  let score = 0;
+  state.order.forEach(id => {
+    const q = mcqData.find(x => x.id === id);
+    if (state.answers[id] === q.correctId) score++;
+  });
+  const total = state.order.length;
+  const percentage = Math.round((score / total) * 100);
+
+  if (!state.postMessageSent) {
+    try {
+      window.parent.postMessage({
+        type: "QUIZ_COMPLETE",
+        score,
+        total,
+        percentage,
+        quizId: quizConfig.quizId
+      }, "*");
+    } catch {}
+    state.postMessageSent = true;
+  }
+  saveState();
+  render();
+}
+
+function renderResults() {
+  const qs = state.order.map(id => mcqData.find(x => x.id === id));
+  let correct = 0, wrong = 0, unanswered = 0, bmCount = 0;
+  const wrongIds = [], unansIds = [], bmIds = [], lowConfCorrect = [], highConfWrong = [];
+
+  qs.forEach(q => {
+    const ans = state.answers[q.id];
+    const conf = state.confidence[q.id];
+    if (state.bookmarks[q.id]) { bmCount++; bmIds.push(q.id); }
+    if (!ans) { unanswered++; unansIds.push(q.id); }
+    else if (ans === q.correctId) {
+      correct++;
+      if (conf === "low") lowConfCorrect.push(q.id);
+    } else {
+      wrong++;
+      wrongIds.push(q.id);
+      if (conf === "high") highConfWrong.push(q.id);
+    }
+  });
+
+  const pct = Math.round((correct / qs.length) * 100);
+  const mins = Math.floor(state.elapsedSec / 60);
+  const secs = state.elapsedSec % 60;
+
+  const statsGrid = document.getElementById("statsGrid");
+  statsGrid.textContent = "";
+  [
+    { v: `${pct}%`, l: "Επιτυχία" },
+    { v: `${correct}/${qs.length}`, l: "Σωστές" },
+    { v: String(wrong), l: "Λανθασμένες" },
+    { v: String(unanswered), l: "Αναπάντητες" },
+    { v: String(bmCount), l: "Bookmarks" },
+    { v: `${mins}λ ${secs}δ`, l: "Χρόνος" }
+  ].forEach(s => {
+    const box = document.createElement("div");
+    box.className = "stat-box";
+    const val = document.createElement("div");
+    val.className = "stat-val";
+    val.textContent = s.v;
+    const lbl = document.createElement("div");
+    lbl.className = "stat-lbl";
+    lbl.textContent = s.l;
+    box.append(val, lbl);
+    statsGrid.appendChild(box);
+  });
+
+  const weakIds = Array.from(new Set([...wrongIds, ...unansIds, ...lowConfCorrect, ...bmIds]));
+  const srBar = document.getElementById("smartReviewBar");
+  srBar.textContent = "";
+  const srButtons = [
+    { label: "Επανάληψη Όλων (Σειριακά)", ids: mcqData.map(q => q.id), shuf: false },
+    { label: "Επανάληψη Όλων (Τυχαία)", ids: mcqData.map(q => q.id), shuf: true },
+    { label: `Μόνο Λανθασμένες (${wrongIds.length})`, ids: wrongIds, shuf: true },
+    { label: `Αναπάντητες (${unansIds.length})`, ids: unansIds, shuf: false },
+    { label: `Bookmarked (${bmIds.length})`, ids: bmIds, shuf: false },
+    { label: `Σωστές Χαμηλής Βεβαιότητας (${lowConfCorrect.length})`, ids: lowConfCorrect, shuf: false },
+    { label: `Λανθασμένες Υψηλής Βεβαιότητας (${highConfWrong.length})`, ids: highConfWrong, shuf: false },
+    { label: `Αδύναμα Σημεία (${weakIds.length})`, ids: weakIds, shuf: true }
+  ];
+  srButtons.forEach(b => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn";
+    btn.textContent = b.label;
+    btn.disabled = b.ids.length === 0;
+    btn.addEventListener("click", () => startNewAttempt(b.ids, b.shuf));
+    srBar.appendChild(btn);
+  });
+
+  renderAnalytics(qs);
+  renderFullReview(qs);
+}
+
+function renderAnalytics(qs) {
+  const container = document.getElementById("analyticsContainer");
+  container.textContent = "";
+
+  const groups = [
+    { title: "Ανά Σελίδα Βιβλίου", getKeys: q => q.pages.map(p => `Σελ. ${p}`) },
+    { title: "Ανά Θεματική Ενότητα", getKeys: q => [q.topic] },
+    { title: "Ανά Δυσκολία", getKeys: q => [q.difficulty] }
+  ];
+
+  groups.forEach(g => {
+    const map = {};
+    qs.forEach(q => {
+      const ok = state.answers[q.id] === q.correctId;
+      g.getKeys(q).forEach(k => {
+        if (!map[k]) map[k] = { ok: 0, total: 0 };
+        map[k].total++;
+        if (ok) map[k].ok++;
+      });
+    });
+
+    const h = document.createElement("h4");
+    h.style.margin = "14px 0 6px";
+    h.style.fontSize = "0.86rem";
+    h.style.color = "var(--text-secondary)";
+    h.textContent = g.title;
+
+    const tbl = document.createElement("table");
+    tbl.className = "analytics-table";
+    const thead = document.createElement("thead");
+    const trH = document.createElement("tr");
+    ["Κατηγορία", "Σωστές", "Σύνολο", "Ποσοστό"].forEach(txt => {
+      const th = document.createElement("th");
+      th.textContent = txt;
+      trH.appendChild(th);
+    });
+    thead.appendChild(trH);
+
+    const tbody = document.createElement("tbody");
+    Object.entries(map).forEach(([k, v]) => {
+      const tr = document.createElement("tr");
+      const p = Math.round((v.ok / v.total) * 100);
+      [k, String(v.ok), String(v.total), `${p}%`].forEach(val => {
+        const td = document.createElement("td");
+        td.textContent = val;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    tbl.append(thead, tbody);
+    container.append(h, tbl);
+  });
+}
+
+function renderFullReview(qs) {
+  const list = document.getElementById("fullReviewList");
+  list.textContent = "";
+
+  const filtered = qs.filter(q => {
+    const ans = state.answers[q.id];
+    if (state.reviewFilter === "wrong") return ans && ans !== q.correctId;
+    if (state.reviewFilter === "unanswered") return !ans;
+    if (state.reviewFilter === "bookmarked") return !!state.bookmarks[q.id];
+    return true;
+  });
+
+  if (!filtered.length) {
+    const p = document.createElement("p");
+    p.className = "muted";
+    p.textContent = "Δεν υπάρχουν ερωτήσεις για αυτό το φίλτρο.";
+    list.appendChild(p);
+    return;
+  }
+
+  filtered.forEach(q => {
+    const ans = state.answers[q.id];
+    const userOpt = q.options.find(o => o.id === ans);
+    const corrOpt = q.options.find(o => o.id === q.correctId);
+    const isOk = ans === q.correctId;
+
+    const div = document.createElement("div");
+    div.className = "review-item";
+
+    const title = document.createElement("div");
+    title.style.fontWeight = "650";
+    title.style.marginBottom = "8px";
+    title.textContent = `[Q${q.id}] ${q.question}`;
+
+    const meta = document.createElement("div");
+    meta.className = "muted";
+    meta.style.marginBottom = "8px";
+    meta.textContent = `${q.sourceRef} · Κατάσταση: ${!ans ? "Αναπάντητη" : isOk ? "✓ Σωστή" : "✕ Λανθασμένη"}`;
+
+    const ansLine = document.createElement("div");
+    ansLine.style.fontSize = "0.88rem";
+    ansLine.style.marginBottom = "6px";
+    ansLine.textContent = `Η απάντησή σας: ${userOpt ? userOpt.text : "—"}`;
+
+    const corrLine = document.createElement("div");
+    corrLine.style.fontSize = "0.88rem";
+    corrLine.style.color = "var(--success)";
+    corrLine.style.marginBottom = "8px";
+    corrLine.textContent = `Σωστή απάντηση: ${corrOpt.text}`;
+
+    const rat = document.createElement("div");
+    rat.style.fontSize = "0.86rem";
+    rat.style.color = "var(--text-secondary)";
+    rat.textContent = `Τεκμηρίωση: ${q.rationale.correct} — Takeaway: ${q.rationale.takeaway}`;
+
+    div.append(title, meta, ansLine, corrLine, rat);
+    list.appendChild(div);
+  });
+}
+
+function render() {
+  renderHeader();
+  document.getElementById("quizView").classList.toggle("hidden", state.finished);
+  document.getElementById("resultsView").classList.toggle("hidden", !state.finished);
+  if (state.finished) renderResults();
+  else renderQuestion();
+}
+
+/* Events */
+document.getElementById("btnStudyMode").addEventListener("click", () => {
+  if (state.mode === "study") return;
+  state.mode = "study";
+  startNewAttempt(mcqData.map(q => q.id), false);
+});
+document.getElementById("btnExamMode").addEventListener("click", () => {
+  if (state.mode === "exam") return;
+  state.mode = "exam";
+  startNewAttempt(mcqData.map(q => q.id), false);
+});
+
+document.getElementById("btnPrev").addEventListener("click", () => {
+  if (state.currentIndex > 0) { state.currentIndex--; saveState(); renderQuestion(); }
+});
+document.getElementById("btnNext").addEventListener("click", () => {
+  if (state.currentIndex < state.order.length - 1) { state.currentIndex++; saveState(); renderQuestion(); }
+});
+document.getElementById("btnFinish").addEventListener("click", finishQuiz);
+
+document.getElementById("btnBookmark").addEventListener("click", () => {
+  const q = getCurrentQuestion();
+  if (!q) return;
+  state.bookmarks[q.id] = !state.bookmarks[q.id];
+  saveState();
+  renderQuestion();
+});
+
+document.querySelectorAll(".conf-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const q = getCurrentQuestion();
+    if (!q || (state.mode === "study" && state.locked[q.id])) return;
+    state.confidence[q.id] = btn.dataset.conf;
+    saveState();
+    renderQuestion();
+  });
+});
+
+document.querySelectorAll("#reviewFilters button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.reviewFilter = btn.dataset.filter;
+    document.querySelectorAll("#reviewFilters button").forEach(b => b.classList.toggle("btn-active", b === btn));
+    renderFullReview(state.order.map(id => mcqData.find(x => x.id === id)));
+  });
+});
+
+document.getElementById("btnExport").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({ state, bookmarks: state.bookmarks }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${quizConfig.quizId}-progress.json`;
+  a.click();
+});
+
+document.getElementById("btnImport").addEventListener("click", () => document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (parsed.state) state = { ...state, ...parsed.state };
+      if (parsed.bookmarks) state.bookmarks = parsed.bookmarks;
+      saveState();
+      render();
+    } catch { alert("Μη έγκυρο αρχείο JSON."); }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById("btnReset").addEventListener("click", () => {
+  if (confirm("Επαναφορά όλης της προόδου για αυτό το κεφάλαιο;")) {
+    state.bookmarks = {};
+    startNewAttempt(mcqData.map(q => q.id), false);
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (state.finished || e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  const q = getCurrentQuestion();
+  if (!q) return;
+  if (["1", "2", "3", "4"].includes(e.key)) {
+    const idx = Number(e.key) - 1;
+    const optId = (state.optionOrders[q.id] || [])[idx];
+    if (optId) selectOption(q.id, optId);
+  } else if (e.key === "ArrowRight" || e.key === "Enter") {
+    if (state.currentIndex < state.order.length - 1) { state.currentIndex++; saveState(); renderQuestion(); }
+  } else if (e.key === "ArrowLeft") {
+    if (state.currentIndex > 0) { state.currentIndex--; saveState(); renderQuestion(); }
+  } else if (e.key.toLowerCase() === "f") {
+    state.bookmarks[q.id] = !state.bookmarks[q.id];
+    saveState();
+    renderQuestion();
+  }
+});
+
+validateData();
+loadState();
+render();
+</script>
+</body>
+</html>
