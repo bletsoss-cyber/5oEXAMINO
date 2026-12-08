@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Παθολογία - Νοσολογία: Κεφάλαιο 2 — Πυρετός (Πλήρες)</title>
+    <style>
+        :root {
+            --bg-base: #07090e;
+            --glass-bg: rgba(22, 27, 38, 0.62);
+            --glass-bg-elevated: rgba(30, 37, 52, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.11);
+            --glass-border-strong: rgba(255, 255, 255, 0.22);
+            --text-primary: #f2f5f9;
+            --text-secondary: #a4b1c5;
+            --text-muted: #76849b;
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.16);
+            --success: #34d399;
+            --success-soft: rgba(52, 211, 153, 0.16);
+            --danger: #fb7185;
+            --danger-soft: rgba(251, 113, 133, 0.16);
+            --warning: #fbbf24;
+            --warning-soft: rgba(251, 191, 36, 0.16);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --shadow-window: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-base);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 42%),
+                radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.12), transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(52, 211, 153, 0.08), transparent 45%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.55;
+            padding: 20px 14px 48px;
+            -webkit-font-smoothing: antialiased;
+        }
+        .app-window {
+            max-width: 1080px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-window);
+            overflow: hidden;
+            backdrop-filter: blur(24px) saturate(140%);
+            -webkit-backdrop-filter: blur(24px) saturate(140%);
+        }
+        @supports not (backdrop-filter: blur(24px)) {
+            .app-window { background: rgba(18, 22, 32, 0.96); }
+        }
+        .window-header {
+            display: flex; align-items: center; justify-content: space-between; gap: 16px;
+            padding: 14px 20px; background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--glass-border); flex-wrap: wrap;
+        }
+        .window-controls-title { display: flex; align-items: center; gap: 14px; }
+        .traffic-lights { display: flex; gap: 8px; align-items: center; }
+        .light { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+        .light.red { background: #ff5f56; box-shadow: 0 0 8px rgba(255, 95, 86, 0.45); }
+        .light.yellow { background: #ffbd2e; box-shadow: 0 0 8px rgba(255, 189, 46, 0.45); }
+        .light.green { background: #27c93f; box-shadow: 0 0 8px rgba(39, 201, 63, 0.45); }
+        .title-group h1 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+        .title-group p { font-size: 0.78rem; color: var(--text-secondary); }
+        .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        button, select {
+            font-family: inherit; color: var(--text-primary); background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border); border-radius: var(--radius-sm);
+            padding: 8px 13px; font-size: 0.84rem; font-weight: 500; cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease;
+        }
+        button:hover:not(:disabled), select:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--glass-border-strong); }
+        button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        button:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-primary { background: var(--accent-soft); border-color: rgba(56, 189, 248, 0.45); color: #e0f2fe; }
+        .btn-primary:hover:not(:disabled) { background: rgba(56, 189, 248, 0.28); }
+        .btn-danger { background: var(--danger-soft); border-color: rgba(251, 113, 133, 0.45); color: #ffe4e6; }
+        .btn-success { background: var(--success-soft); border-color: rgba(52, 211, 153, 0.45); color: #d1fae5; }
+        .progress-track { height: 4px; background: rgba(255, 255, 255, 0.06); width: 100%; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #818cf8); transition: width 0.25s ease; }
+        .app-body { padding: 22px; }
+        .hidden { display: none !important; }
+        .setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
+        .glass-card { background: var(--glass-bg-elevated); border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: 18px; }
+        .glass-card h2, .glass-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+        .glass-card p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px; }
+        .stat-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .pill { font-size: 0.76rem; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); border: 1px solid var(--glass-border); color: var(--text-secondary); }
+        .pill.accent { background: var(--accent-soft); color: #bae6fd; border-color: rgba(56, 189, 248, 0.35); }
+        .pill.success { background: var(--success-soft); color: #a7f3d0; border-color: rgba(52, 211, 153, 0.35); }
+        .pill.warning { background: var(--warning-soft); color: #fde68a; border-color: rgba(251, 191, 36, 0.35); }
+        .pill.danger { background: var(--danger-soft); color: #fecdd3; border-color: rgba(251, 113, 133, 0.35); }
+        .quiz-layout { display: grid; grid-template-columns: 1fr 260px; gap: 20px; align-items: start; }
+        @media (max-width: 860px) { .quiz-layout { grid-template-columns: 1fr; } }
+        .question-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 18px; line-height: 1.5; }
+        .options-list { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { display: flex; align-items: flex-start; gap: 12px; text-align: left; padding: 13px 15px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); font-size: 0.93rem; line-height: 1.45; width: 100%; }
+        .option-key { flex-shrink: 0; width: 24px; height: 24px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
+        .option-btn.selected { background: var(--accent-soft); border-color: rgba(56, 189, 248, 0.65); }
+        .option-btn.selected .option-key { background: var(--accent); color: #07131d; }
+        .option-btn.correct { background: var(--success-soft); border-color: rgba(52, 211, 153, 0.75); }
+        .option-btn.correct .option-key { background: var(--success); color: #052e1e; }
+        .option-btn.wrong { background: var(--danger-soft); border-color: rgba(251, 113, 133, 0.75); }
+        .option-btn.wrong .option-key { background: var(--danger); color: #2f060d; }
+        .confidence-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--glass-border); }
+        .confidence-label { font-size: 0.82rem; color: var(--text-secondary); margin-right: 4px; }
+        .conf-btn.active { background: var(--accent-soft); border-color: var(--accent); color: #e0f2fe; }
+        .action-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+        .feedback-panel { margin-top: 18px; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--glass-border); background: rgba(10, 14, 22, 0.55); }
+        .feedback-panel.is-correct { border-color: rgba(52, 211, 153, 0.5); }
+        .feedback-panel.is-wrong { border-color: rgba(251, 113, 133, 0.5); }
+        .feedback-status { font-weight: 700; font-size: 0.96rem; margin-bottom: 10px; }
+        .feedback-section { margin-bottom: 10px; font-size: 0.88rem; }
+        .wrong-list { list-style: none; margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
+        .wrong-list li { font-size: 0.84rem; color: var(--text-secondary); padding-left: 10px; border-left: 2px solid rgba(251, 113, 133, 0.45); }
+        .takeaway-box { margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--accent-soft); border: 1px solid rgba(56, 189, 248, 0.35); font-size: 0.85rem; }
+        .source-ref { margin-top: 10px; font-size: 0.78rem; color: var(--text-muted); }
+        .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+        .nav-cell { padding: 7px 0; font-size: 0.8rem; text-align: center; position: relative; }
+        .nav-cell.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+        .nav-cell.answered { background: rgba(56, 189, 248, 0.18); }
+        .nav-cell.correct { background: var(--success-soft); border-color: rgba(52, 211, 153, 0.55); }
+        .nav-cell.wrong { background: var(--danger-soft); border-color: rgba(251, 113, 133, 0.55); }
+        .nav-cell.bookmarked::after { content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--warning); }
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+        .metric-card { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 14px; }
+        .metric-value { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
+        .metric-label { font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px; }
+        .analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 16px; }
+        .bar-row { margin-bottom: 10px; }
+        .bar-header { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; color: var(--text-secondary); }
+        .bar-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #34d399); border-radius: 999px; }
+        .review-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+        .modal-box { max-width: 520px; width: 100%; background: #141925; border: 1px solid var(--glass-border-strong); border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow-window); }
+        .modal-box textarea { width: 100%; min-height: 120px; margin: 12px 0; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); color: var(--text-primary); padding: 10px; font-family: monospace; font-size: 0.8rem; }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+    </style>
+</head>
+<body>
+    <div class="app-window" role="application" aria-label="Σύστημα Ενεργητικής Ανάκλησης Παθολογίας - Νοσολογίας">
+        <header class="window-header">
+            <div class="window-controls-title">
+                <div class="traffic-lights" aria-hidden="true">
+                    <span class="light red"></span>
+                    <span class="light yellow"></span>
+                    <span class="light green"></span>
+                </div>
+                <div class="title-group">
+                    <h1 id="appTitle"></h1>
+                    <p id="appSubtitle"></p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button type="button" id="btnHome">Αρχική</button>
+                <button type="button" id="btnExportImport">JSON Πρόοδος</button>
+                <button type="button" id="btnReset" class="btn-danger">Επαναφορά</button>
+            </div>
+        </header>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+        <main class="app-body">
+            <section id="viewHome">
+                <div class="glass-card">
+                    <h2>Επισκόπηση Τράπεζας Ερωτήσεων (Σελ. 8–18, εκτός 12 & 16)</h2>
+                    <p>Πλήρης κάλυψη του Κεφαλαίου 2 (Πυρετός): φυσιολογία θερμορύθμισης, παθοφυσιολογία, στάδια, μορφολογικοί τύποι και Πυρετός Αγνώστου Αιτιολογίας (FUO).</p>
+                    <div class="stat-pills" id="homeStats"></div>
+                    <div class="review-controls">
+                        <select id="filterSelect" aria-label="Φίλτρο επιλογής ερωτήσεων">
+                            <option value="all-serial">Όλες οι ερωτήσεις (Σειριακά)</option>
+                            <option value="all-random">Όλες οι ερωτήσεις (Τυχαία σειρά)</option>
+                            <option value="type-definition">Μόνο Ορισμοί (Definition)</option>
+                            <option value="type-integrative">Μόνο Συνδυαστικές (Integrative)</option>
+                            <option value="type-classification">Μόνο Ταξινομήσεις (Classification)</option>
+                            <option value="type-comparison">Μόνο Συγκρίσεις (Comparison)</option>
+                            <option value="type-numerical">Μόνο Αριθμητικά Όρια (Numerical)</option>
+                            <option value="diff-basic">Δυσκολία: Basic</option>
+                            <option value="diff-intermediate">Δυσκολία: Intermediate</option>
+                            <option value="diff-hard">Δυσκολία: Hard</option>
+                            <option value="page-8">Σελίδα 8</option>
+                            <option value="page-9">Σελίδα 9</option>
+                            <option value="page-10">Σελίδα 10</option>
+                            <option value="page-11">Σελίδα 11</option>
+                            <option value="page-13">Σελίδα 13</option>
+                            <option value="page-14">Σελίδα 14</option>
+                            <option value="page-15">Σελίδα 15</option>
+                            <option value="page-17">Σελίδα 17</option>
+                            <option value="page-18">Σελίδα 18</option>
+                            <option value="bookmarked">Μόνο Επισημασμένες (Bookmarks)</option>
+                            <option value="wrong-last">Μόνο Λανθασμένες τελευταίας προσπάθειας</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setup-grid">
+                    <div class="glass-card">
+                        <h3>Study Mode (Ενεργητική Μάθηση)</h3>
+                        <p>Άμεσο feedback, ανάλυση distractors, High-Yield Takeaway, Confidence Rating και παραπομπή σελίδας.</p>
+                        <button type="button" class="btn-primary" id="btnStartStudy">Έναρξη Study Mode</button>
+                    </div>
+                    <div class="glass-card">
+                        <h3>Exam Mode (Προσομοίωση Εξέτασης)</h3>
+                        <p>Χωρίς άμεσο feedback, ελεύθερη πλοήγηση και αναλυτική αξιολόγηση μετά την τελική υποβολή.</p>
+                        <button type="button" class="btn-primary" id="btnStartExam">Έναρξη Exam Mode</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="viewQuiz" class="hidden">
+                <div class="quiz-layout">
+                    <div class="glass-card">
+                        <div class="question-meta">
+                            <div class="stat-pills" id="qBadges"></div>
+                            <button type="button" id="btnBookmark" aria-pressed="false">☆ Επισήμανση (F)</button>
+                        </div>
+                        <div class="question-text" id="questionText"></div>
+                        <div class="options-list" id="optionsList" role="radiogroup" aria-label="Επιλογές απάντησης"></div>
+                        <div class="confidence-bar" id="confidenceBar">
+                            <span class="confidence-label">Βεβαιότητα (προαιρετικό):</span>
+                            <button type="button" class="conf-btn" data-conf="low">Χαμηλή</button>
+                            <button type="button" class="conf-btn" data-conf="medium">Μέτρια</button>
+                            <button type="button" class="conf-btn" data-conf="high">Υψηλή</button>
+                        </div>
+                        <div class="action-row">
+                            <div>
+                                <button type="button" id="btnPrev">← Προηγούμενη</button>
+                                <button type="button" id="btnNext">Επόμενη →</button>
+                            </div>
+                            <div>
+                                <button type="button" id="btnSubmitAnswer" class="btn-primary">Υποβολή Απάντησης (Enter)</button>
+                                <button type="button" id="btnFinishQuiz" class="btn-success hidden">Ολοκλήρωση & Αποτελέσματα</button>
+                            </div>
+                        </div>
+                        <div id="feedbackPanel" class="feedback-panel hidden" aria-live="polite"></div>
+                    </div>
+
+                    <aside class="glass-card" aria-label="Πλοηγός ερωτήσεων">
+                        <h3>Πλοηγός (<span id="navCounter">0/0</span>)</h3>
+                        <p id="timerDisplay" style="margin-bottom:8px;font-size:0.82rem;">Χρόνος: 00:00</p>
+                        <div class="nav-grid" id="navGrid"></div>
+                        <div style="margin-top:14px;font-size:0.76rem;color:var(--text-muted);">
+                            Συντομεύσεις: 1–4 επιλογή, Enter υποβολή/επόμενη, ←/→ πλοήγηση, F bookmark.
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="viewResults" class="hidden">
+                <div class="glass-card">
+                    <h2>Αποτελέσματα & Αναλυτική Αξιολόγηση</h2>
+                    <div class="metrics-grid" id="resultsMetrics"></div>
+                    <div class="review-controls" id="smartReviewControls"></div>
+                </div>
+                <div class="analytics-grid" id="analyticsGrid"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="jsonModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+            <h3 id="modalTitle">Εξαγωγή / Εισαγωγή Προόδου (JSON)</h3>
+            <p style="font-size:0.84rem;color:var(--text-secondary);margin-top:4px;">Αντίγραψε το JSON για backup ή επικόλλησε αποθηκευμένο JSON για επαναφορά.</p>
+            <textarea id="jsonTextarea" aria-label="Δεδομένα JSON προόδου"></textarea>
+            <div class="action-row" style="margin-top:8px;">
+                <button type="button" id="btnCopyJson">Αντιγραφή</button>
+                <div>
+                    <button type="button" id="btnImportJson" class="btn-primary">Εισαγωγή JSON</button>
+                    <button type="button" id="btnCloseModal">Κλείσιμο (Esc)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quizConfig = {
+            quizId: "pathology-nosology-ch2-fever-v1",
+            title: "Κεφάλαιο 2: Πυρετός (Πλήρες — Σελ. 8–18)",
+            subtitle: "Παθολογία - Νοσολογία — Active Recall & Exam Mastery",
+            sourceBook: "Εσωτερική Παθολογία - Νοσολογία, Κεφάλαιο 2: Πυρετός (Χ. Γ. Σαββόπουλος)",
+            schemaVersion: 1,
+            dataVersion: 2,
+            parentOrigin: null
+        };
+
+        const mcqData = [
+            // --- ΠΑΡΤΙΔΑ 1 (Σελ. 8–10) ---
+            {
+                id: 1, question: "Ποια από τις παρακάτω προτάσεις αποδίδει ακριβέστερα τον ορισμό των «γενικών συμπτωμάτων» στη Νοσολογία;",
+                type: "definition", difficulty: "basic", topic: "Γενικά συμπτώματα & Ορισμός πυρετού", pages: [8], sourceRef: "Σελ. 8 — Πυρετός",
+                options: [
+                    { id: "opt1", text: "Συμπτώματα που εμφανίζονται αποκλειστικά σε οξείες λοιμώξεις του αναπνευστικού." },
+                    { id: "opt2", text: "Συμπτώματα που εμφανίζονται κατά την πορεία πολλών νοσημάτων διαφορετικής αιτιολογίας." },
+                    { id: "opt3", text: "Συμπτώματα που εκδηλώνονται μόνο σε ασθενείς με κακοήθη νεοπλάσματα." },
+                    { id: "opt4", text: "Συμπτώματα που οφείλονται αποκλειστικά σε βλάβες του κεντρικού νευρικού συστήματος." }
+                ],
+                correctId: "opt2",
+                rationale: {
+                    correct: "Γενικά συμπτώματα (πυρετός, αδυναμία, κόπωση, καταβολή, απώλεια βάρους, κεφαλαλγία) εμφανίζονται σε πολλά νοσήματα διαφορετικής αιτιολογίας.",
+                    wrong: { opt1: "Δεν περιορίζονται στο αναπνευστικό.", opt3: "Οι κακοήθειες είναι μόνο μία πιθανή αιτία.", opt4: "Οι βλάβες ΚΝΣ προκαλούν ειδικά πυρετό κεντρικής αιτιολογίας." },
+                    takeaway: "Γενικά συμπτώματα = μη ειδικά συμπτώματα κοινά σε πολλά νοσήματα."
+                }, coverage: ["S08-K001"]
+            },
+            {
+                id: 2, question: "Πώς ορίζεται ορθότερα ο πυρετός λαμβάνοντας υπόψη τη φυσιολογία της θερμοκρασίας του σώματος;",
+                type: "definition", difficulty: "basic", topic: "Γενικά συμπτώματα & Ορισμός πυρετού", pages: [8], sourceRef: "Σελ. 8 — Πυρετός",
+                options: [
+                    { id: "opt1", text: "Ως η αύξηση της θερμοκρασίας του σώματος πάνω από το όριο των φυσιολογικών διακυμάνσεών της." },
+                    { id: "opt2", text: "Ως η αύξηση της θερμοκρασίας του σώματος πάνω από τους 38°C σε όλες τις περιπτώσεις." },
+                    { id: "opt3", text: "Ως η απότομη πτώση της θερμοκρασίας του δέρματος λόγω έντονης περιφερικής αγγειοσύσπασης." },
+                    { id: "opt4", text: "Ως η μόνιμη διατήρηση της θερμοκρασίας του σώματος ακριβώς στους 37°C όλο το 24ωρο." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Λόγω των μικρών φυσιολογικών ημερήσιων διακυμάνσεων γύρω από τους 37°C, ορθότερος ορισμός είναι η αύξηση πάνω από το όριο των φυσιολογικών διακυμάνσεων.",
+                    wrong: { opt2: "Οι 38°C είναι το όριο του ελαφρού πυρετού.", opt3: "Η αγγειοσύσπαση είναι μηχανισμός συντήρησης θερμότητας.", opt4: "Η σταθερή θερμοκρασία ~37°C αφορά τα υγιή άτομα." },
+                    takeaway: "Πυρετός = αύξηση θερμοκρασίας πάνω από το όριο των φυσιολογικών διακυμάνσεων."
+                }, coverage: ["S08-K002"]
+            },
+            {
+                id: 3, question: "Πού εντοπίζονται τα δύο θερμορυθμιστικά κέντρα του κεντρικού νευρικού συστήματος;",
+                type: "definition", difficulty: "basic", topic: "Θερμορύθμιση", pages: [8], sourceRef: "Σελ. 8 — Πυρετός",
+                options: [
+                    { id: "opt1", text: "Στον προμήκη μυελό." },
+                    { id: "opt2", text: "Στην παρεγκεφαλίδα." },
+                    { id: "opt3", text: "Στον πρόσθιο υποθάλαμο." },
+                    { id: "opt4", text: "Στον μετωπιαίο λοβό." }
+                ],
+                correctId: "opt3",
+                rationale: {
+                    correct: "Τα δύο θερμορυθμιστικά κέντρα του ΚΝΣ βρίσκονται στον πρόσθιο υποθάλαμο.",
+                    wrong: { opt1: "Δεν εδράζονται στον προμήκη μυελό.", opt2: "Η παρεγκεφαλίδα δεν ρυθμίζει τη θερμοκρασία.", opt4: "Ο μετωπιαίος λοβός δεν φιλοξενεί τα κέντρα αυτά." },
+                    takeaway: "Θερμορυθμιστικά κέντρα → πρόσθιος υποθάλαμος."
+                }, coverage: ["S08-K003"]
+            },
+            {
+                id: 4, question: "Με βάση τη σχέση παλίνδρομης ρύθμισης των θερμορυθμιστικών κέντρων, τι προκαλεί η άνοδος της θερμοκρασίας του σώματος;",
+                type: "integrative", difficulty: "intermediate", topic: "Θερμορύθμιση", pages: [8], sourceRef: "Σελ. 8 — Πυρετός",
+                options: [
+                    { id: "opt1", text: "Διέγερση του κέντρου συντήρησης θερμοκρασίας με αγγειοσύσπαση και ρίγος." },
+                    { id: "opt2", text: "Διέγερση του κέντρου αποβολής θερμότητας με αγγειοδιαστολή και εφιδρώσεις." },
+                    { id: "opt3", text: "Αναστολή του κέντρου αποβολής θερμότητας με αγγειοσύσπαση και εφιδρώσεις." },
+                    { id: "opt4", text: "Διέγερση του κέντρου συντήρησης θερμοκρασίας με αγγειοδιαστολή και ρίγος." }
+                ],
+                correctId: "opt2",
+                rationale: {
+                    correct: "Η άνοδος της θερμοκρασίας διεγείρει το κέντρο αποβολής θερμότητας από το δέρμα (αγγειοδιαστολή + εφιδρώσεις).",
+                    wrong: { opt1: "Το κέντρο συντήρησης διεγείρεται από την πτώση της θερμοκρασίας.", opt3: "Η άνοδος διεγείρει (δεν αναστέλλει) το κέντρο αποβολής.", opt4: "Το κέντρο συντήρησης προκαλεί αγγειοσύσπαση, όχι αγγειοδιαστολή." },
+                    takeaway: "Άνοδος → αποβολή (αγγειοδιαστολή/εφίδρωση). Πτώση → συντήρηση (αγγειοσύσπαση/ρίγος)."
+                }, coverage: ["S08-K004"]
+            },
+            {
+                id: 5, question: "Ποιες είναι οι φυσιολογικές τιμές θερμοκρασίας στη μασχάλη, στο στόμα και στο ορθό αντίστοιχα;",
+                type: "numerical", difficulty: "basic", topic: "Θερμορύθμιση", pages: [8], sourceRef: "Σελ. 8 — Πυρετός",
+                options: [
+                    { id: "opt1", text: "36.6°C (±0.2°C), 37°C (±0.2°C) και 37.4°C (±0.2°C)." },
+                    { id: "opt2", text: "36.2°C (±0.2°C), 36.8°C (±0.2°C) και 37.2°C (±0.2°C)." },
+                    { id: "opt3", text: "37°C (±0.2°C), 37.4°C (±0.2°C) και 37.8°C (±0.2°C)." },
+                    { id: "opt4", text: "36.6°C (±0.5°C), 37°C (±0.5°C) και 37.6°C (±0.5°C)." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Μασχάλη 36.6°C (±0.2°C), στόμα 37°C (±0.2°C), ορθό 37.4°C (±0.2°C).",
+                    wrong: { opt2: "Χαμηλότερες από τις τιμές αναφοράς.", opt3: "Μετατοπισμένες προς τα πάνω κατά 0.4°C.", opt4: "Λάθος απόκλιση (±0.5°C) και λάθος τιμή ορθού." },
+                    takeaway: "Μασχάλη 36.6°C < Στόμα 37°C < Ορθό 37.4°C (±0.2°C)."
+                }, coverage: ["S08-K005"]
+            },
+            {
+                id: 6, question: "Πότε εμφανίζεται ο «πυρετός κεντρικής αιτιολογίας» και ποια ερεθίσματα διεγείρουν φυσιολογικά τα θερμορυθμιστικά κέντρα;",
+                type: "integrative", difficulty: "intermediate", topic: "Θερμορύθμιση", pages: [8], sourceRef: "Σελ. 8 — Πυρετός",
+                options: [
+                    { id: "opt1", text: "Σε λοιμώξεις του αίματος· φυσιολογικά διεγείρονται μόνο από ενδογενή πυρετογόνα." },
+                    { id: "opt2", text: "Σε παθήσεις του ΚΝΣ (όγκοι, αιμορραγίες)· φυσιολογικά διεγείρονται από θερμοϋποδοχείς δέρματος ή θερμοκρασία αίματος." },
+                    { id: "opt3", text: "Σε κακοήθη νοσήματα του ήπατος· φυσιολογικά διεγείρονται από προσταγλανδίνες των αγγείων." },
+                    { id: "opt4", text: "Σε παθήσεις του δέρματος· φυσιολογικά διεγείρονται από τα μονοπύρηνα κύτταρα του αίματος." }
+                ],
+                correctId: "opt2",
+                rationale: {
+                    correct: "Φυσιολογικά διεγείρονται από θερμοϋποδοχείς δέρματος ή μεταβολές θερμοκρασίας αίματος· σε παθήσεις ΚΝΣ (όγκοι/αιμορραγίες) απορρυθμίζονται δίνοντας πυρετό κεντρικής αιτιολογίας.",
+                    wrong: { opt1: "Οι λοιμώξεις δρουν μέσω πυρετογόνων.", opt3: "Οι προσταγλανδίνες εμπλέκονται στον πυρετό, όχι στη φυσιολογική ρύθμιση.", opt4: "Οι παθήσεις δέρματος δεν προκαλούν κεντρικό πυρετό." },
+                    takeaway: "Παθήσεις ΚΝΣ (όγκοι, αιμορραγίες) → πυρετός κεντρικής αιτιολογίας."
+                }, coverage: ["S08-K006"]
+            },
+            {
+                id: 7, question: "Ποιο από τα παρακάτω αποτελεί παράδειγμα «ενδογενούς πυρετογόνου» και από ποια κύτταρα παράγεται;",
+                type: "integrative", difficulty: "intermediate", topic: "Παθοφυσιολογία του πυρετού", pages: [8], sourceRef: "Σελ. 8 — Παθοφυσιολογία του πυρετού",
+                options: [
+                    { id: "opt1", text: "Η ιντερλευκίνη-1 και η ιντερφερόνη, από μονοπύρηνα και μακροφάγα κύτταρα του αίματος." },
+                    { id: "opt2", text: "Η προσταγλανδίνη Ε1, από τα μονοπύρηνα και τα ερυθρά αιμοσφαίρια του αίματος." },
+                    { id: "opt3", text: "Τα μικρόβια και οι ιοί, από τα ενδοθηλιακά κύτταρα των αγγείων του υποθαλάμου." },
+                    { id: "opt4", text: "Οι εξωγενείς τοξίνες, από τα νευρικά κύτταρα του πρόσθιου υποθαλάμου." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Τα εξωγενή πυρετογόνα (μικρόβια, ιοί, ουσίες σε κακοήθειες) επάγουν παραγωγή ενδογενών πυρετογόνων (IL-1, ιντερφερόνη) από μονοπύρηνα και μακροφάγα.",
+                    wrong: { opt2: "Η PGE1 παράγεται από το ενδοθήλιο αγγείων του υποθαλάμου.", opt3: "Μικρόβια/ιοί είναι εξωγενή πυρετογόνα.", opt4: "Οι εξωγενείς ουσίες δεν παράγονται από τον υποθάλαμο." },
+                    takeaway: "Εξωγενή πυρετογόνα → μονοπύρηνα/μακροφάγα → ενδογενή πυρετογόνα (IL-1, ιντερφερόνη)."
+                }, coverage: ["S08-K007", "S08-K008"]
+            },
+            {
+                id: 8, question: "Ποια από τις παρακάτω συσχετίσεις από τον Πίνακα 1 (φυσιολογικές διακυμάνσεις θερμοκρασίας) είναι ΛΑΝΘΑΣΜΕΝΗ;",
+                type: "negative", difficulty: "hard", topic: "Φυσιολογικές διακυμάνσεις θερμοκρασίας", pages: [9], sourceRef: "Σελ. 9 — Πίνακας 1",
+                options: [
+                    { id: "opt1", text: "Η θερμοκρασία στο 24ωρο είναι χαμηλότερη στις 2–6 π.μ. και υψηλότερη στις 18:00–23:00 μ.μ." },
+                    { id: "opt2", text: "Η πέψη (μεταγευματική θερμοκρασία) προκαλεί αύξηση κατά 0.2–0.5°C." },
+                    { id: "opt3", text: "Ο καταμήνιος κύκλος και η κύηση προκαλούν αύξηση της θερμοκρασίας κατά 1.4°C." },
+                    { id: "opt4", text: "Η υψηλή θερμοκρασία περιβάλλοντος μπορεί να προκαλέσει αύξηση έως 0.7°C." }
+                ],
+                correctId: "opt3",
+                rationale: {
+                    correct: "Καταμήνιος κύκλος και κύηση προκαλούν αύξηση κατά 0.4°C (όχι 1.4°C).",
+                    wrong: { opt1: "Σωστό κατά Πίνακα 1.", opt2: "Σωστό κατά Πίνακα 1.", opt4: "Σωστό κατά Πίνακα 1 (επίσης μυϊκή εργασία 0.3–0.6°C, stress έως 0.5°C)." },
+                    takeaway: "Πίνακας 1: Καταμήνιος κύκλος/Κύηση ↑ 0.4°C."
+                }, coverage: ["S09-K001"]
+            },
+            {
+                id: 9, question: "Ποια είναι η αλληλουχία γεγονότων όταν τα ενδογενή πυρετογόνα φτάσουν στον υποθάλαμο;",
+                type: "integrative", difficulty: "intermediate", topic: "Παθοφυσιολογία του πυρετού", pages: [9], sourceRef: "Σελ. 9 — Παθοφυσιολογία",
+                options: [
+                    { id: "opt1", text: "Διεγείρουν τα ενδοθηλιακά κύτταρα των αγγείων → παραγωγή προσταγλανδινών (κυρίως PGE1) → απορρύθμιση θερμορυθμιστικών κέντρων." },
+                    { id: "opt2", text: "Καταστρέφουν τα ενδοθηλιακά κύτταρα των αγγείων → αναστολή προσταγλανδίνης PGE1 → άμεση εφίδρωση." },
+                    { id: "opt3", text: "Διεγείρουν τους θερμοϋποδοχείς του δέρματος → παραγωγή ιντερλευκίνης-1 → σταθεροποίηση στους 37°C." },
+                    { id: "opt4", text: "Εισέρχονται απευθείας στα μακροφάγα του υποθαλάμου → παραγωγή εξωγενών πυρετογόνων → αποβολή θερμότητας." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Τα ενδογενή πυρετογόνα διεγείρουν το ενδοθήλιο αγγείων του υποθαλάμου → παραγωγή PGE1 → απορρύθμιση θερμορυθμιστικών κέντρων → πυρετός.",
+                    wrong: { opt2: "Η PGE1 παράγεται, δεν αναστέλλεται.", opt3: "Η IL-1 παράγεται περιφερικά στο αίμα.", opt4: "Δεν παράγονται εξωγενή πυρετογόνα." },
+                    takeaway: "Ενδογενή πυρετογόνα → ενδοθήλιο υποθαλάμου → PGE1 → πυρετός."
+                }, coverage: ["S09-K002"]
+            },
+            {
+                id: 10, question: "Ποια είναι τα τρία κύρια στάδια της πορείας του πυρετού και τι ισχύει για την παρουσία τους;",
+                type: "classification", difficulty: "basic", topic: "Στάδια του πυρετού", pages: [9], sourceRef: "Σελ. 9 — Στάδια και τύποι",
+                options: [
+                    { id: "opt1", text: "Πρόδρομο στάδιο, στάδιο ρίγους και στάδιο λύσης· όλα είναι υποχρεωτικά." },
+                    { id: "opt2", text: "Στάδιο ανόδου, στάδιο ακμής και στάδιο πτώσης· δεν είναι υποχρεωτική η παρουσία όλων πλην του ίδιου του πυρετού." },
+                    { id: "opt3", text: "Στάδιο ανόδου, στάδιο κρίσης και στάδιο απυρεξίας· εμφανίζονται μόνο σε ιώσεις." },
+                    { id: "opt4", text: "Στάδιο εισβολής, στάδιο ακμής και στάδιο υποθερμίας· εξαρτώνται μόνο από την ηλικία." }
+                ],
+                correctId: "opt2",
+                rationale: {
+                    correct: "Τα τρία στάδια είναι ανόδου, ακμής και πτώσης (ενίοτε προηγείται πρόδρομο). Δεν είναι υποχρεωτική η παρουσία όλων.",
+                    wrong: { opt1: "Το πρόδρομο δεν είναι υποχρεωτικό.", opt3: "Η κρίση είναι τρόπος πτώσης.", opt4: "Λανθασμένη ονοματολογία σταδίων." },
+                    takeaway: "Τρία στάδια: ανόδου, ακμής, πτώσης (όχι υποχρεωτικά όλα)."
+                }, coverage: ["S09-K003"]
+            },
+            {
+                id: 11, question: "Τι συμβαίνει κατά την ταχεία άνοδο του πυρετού και πότε σταματά το ρίγος;",
+                type: "integrative", difficulty: "intermediate", topic: "Στάδια του πυρετού", pages: [9], sourceRef: "Σελ. 9 — Στάδιο ανόδου",
+                options: [
+                    { id: "opt1", text: "Προηγούνται φρίκια ή ρίγος με αίσθημα ψύχους· το ρίγος σταματά όταν η θερμοκρασία ανέλθει και στο δέρμα." },
+                    { id: "opt2", text: "Προηγούνται άφθονοι ιδρώτες και αγγειοδιαστολή· το ρίγος σταματά κατά την πτώση του πυρετού." },
+                    { id: "opt3", text: "Ο ασθενής αισθάνεται έντονη ζέστη χωρίς να κρυώνει· το ρίγος σταματά μόνο με αντιπυρετικά." },
+                    { id: "opt4", text: "Προηγούνται μυαλγίες χωρίς ψύχος· το ρίγος σταματά όταν η θερμοκρασία πέσει κάτω από 37°C." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Στην ταχεία άνοδο προηγούνται φρίκια/ρίγος (ο ασθενής πραγματικά κρυώνει) και το ρίγος σταματά όταν η θερμοκρασία ανέλθει και στο δέρμα.",
+                    wrong: { opt2: "Οι ιδρώτες αφορούν την πτώση (κρίση).", opt3: "Ο ασθενής πραγματικά κρυώνει.", opt4: "Υπάρχει έντονο αίσθημα ψύχους." },
+                    takeaway: "Ταχεία άνοδος → ρίγος → σταματά μόλις ανέλθει η θερμοκρασία και στο δέρμα."
+                }, coverage: ["S09-K004"]
+            },
+            {
+                id: 12, question: "Ποιο ζεύγος νοσημάτων αντιστοιχεί σωστά στη σταδιακή έναντι της απότομης ανόδου του πυρετού;",
+                type: "comparison", difficulty: "intermediate", topic: "Στάδια του πυρετού", pages: [9], sourceRef: "Σελ. 9 — Στάδιο ανόδου",
+                options: [
+                    { id: "opt1", text: "Σταδιακή άνοδος: ιώσεις, αμυγδαλίτιδα — Απότομη άνοδος: μελιταίος πυρετός, τύφος." },
+                    { id: "opt2", text: "Σταδιακή άνοδος: μελιταίος πυρετός, τύφος, κακοήθη νοσήματα — Απότομη άνοδος: ιώσεις, αμυγδαλίτιδα, οξεία πυελονεφρίτιδα, πνευμονία." },
+                    { id: "opt3", text: "Σταδιακή άνοδος: πνευμονία, οξεία πυελονεφρίτιδα — Απότομη άνοδος: κακοήθη νοσήματα, τύφος." },
+                    { id: "opt4", text: "Σταδιακή άνοδος: αμυγδαλίτιδα, πνευμονία — Απότομη άνοδος: μελιταίος πυρετός, κακοήθη νοσήματα." }
+                ],
+                correctId: "opt2",
+                rationale: {
+                    correct: "Βραδεία εισβολή (σταδιακή): μελιταίος, τύφος, κακοήθη. Ταχεία εισβολή (απότομη): ιώσεις, αμυγδαλίτιδα, οξεία πυελονεφρίτιδα, πνευμονία.",
+                    wrong: { opt1: "Αντιστρέφει τις κατηγορίες.", opt3: "Πνευμονία/πυελονεφρίτιδα έχουν απότομη άνοδο.", opt4: "Μελιταίος/κακοήθη έχουν σταδιακή άνοδο." },
+                    takeaway: "Σταδιακή: μελιταίος, τύφος, κακοήθη | Απότομη: ιώσεις, αμυγδαλίτιδα, πυελονεφρίτιδα, πνευμονία."
+                }, coverage: ["S09-K005"]
+            },
+            {
+                id: 13, question: "Ποια είναι η διαφορά μεταξύ «κρίσης» και «λύσης» κατά το στάδιο πτώσης του πυρετού;",
+                type: "comparison", difficulty: "basic", topic: "Στάδια του πυρετού", pages: [9], sourceRef: "Σελ. 9 — Στάδιο πτώσης",
+                options: [
+                    { id: "opt1", text: "Κρίση είναι η ταχεία πτώση (λίγες ώρες) με άφθονους ιδρώτες, ενώ λύση η βραδεία πτώση (3–4 ημέρες) με προοδευτικά φθίνουσες διακυμάνσεις." },
+                    { id: "opt2", text: "Κρίση είναι η βραδεία πτώση (3–4 ημέρες) χωρίς ιδρώτες, ενώ λύση η απότομη πτώση (λίγες ώρες) με ρίγος." },
+                    { id: "opt3", text: "Κρίση είναι η απότομη άνοδος του πυρετού με φρίκια, ενώ λύση η παραμονή του πυρετού στο στάδιο ακμής." },
+                    { id: "opt4", text: "Κρίση είναι η πτώση της θερμοκρασίας μόνο το πρωί, ενώ λύση η πτώση της θερμοκρασίας μόνο το απόγευμα." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Κρίση = ταχεία πτώση (ώρες) με άφθονους ιδρώτες. Λύση = βραδεία πτώση (3–4 ημέρες) με φθίνουσες διακυμάνσεις.",
+                    wrong: { opt2: "Αντιστρέφει τους ορισμούς.", opt3: "Αφορούν το στάδιο πτώσης, όχι ανόδου/ακμής.", opt4: "Δεν ορίζονται από την ώρα της ημέρας." },
+                    takeaway: "Κρίση = ταχεία πτώση + ιδρώτες | Λύση = βραδεία πτώση (3–4 ημέρες)."
+                }, coverage: ["S09-K006"]
+            },
+            {
+                id: 14, question: "Ποιο στάδιο του πυρετού παρουσιάζει συνήθως τις διακυμάνσεις βάσει των οποίων διακρίνονται οι διάφοροι τύποι πυρετού;",
+                type: "definition", difficulty: "basic", topic: "Στάδια του πυρετού", pages: [9], sourceRef: "Σελ. 9 — Στάδιο ακμής",
+                options: [
+                    { id: "opt1", text: "Το πρόδρομο στάδιο." },
+                    { id: "opt2", text: "Το στάδιο ανόδου." },
+                    { id: "opt3", text: "Το στάδιο ακμής." },
+                    { id: "opt4", text: "Το στάδιο πτώσης." }
+                ],
+                correctId: "opt3",
+                rationale: {
+                    correct: "Οι διάφοροι τύποι πυρετού διακρίνονται από τις διακυμάνσεις που εμφανίζονται στο στάδιο ακμής.",
+                    wrong: { opt1: "Περιλαμβάνει άτυπα συμπτώματα.", opt2: "Αφορά τον τρόπο εγκατάστασης.", opt4: "Αφορά κρίση ή λύση." },
+                    takeaway: "Στάδιο ακμής → διακυμάνσεις που καθορίζουν τον τύπο του πυρετού."
+                }, coverage: ["S09-K007"]
+            },
+            {
+                id: 15, question: "Πώς χαρακτηρίζεται ο πυρετός στους 38.4°C και πότε ονομάζεται «υπερπυρεξία»;",
+                type: "numerical", difficulty: "intermediate", topic: "Ταξινόμηση πυρετού (Ύψος)", pages: [10], sourceRef: "Σελ. 10 — Ύψος θερμοκρασίας",
+                options: [
+                    { id: "opt1", text: "Ελαφρός πυρετός (38.4°C) και υπερπυρεξία όταν υπερβαίνει τους 40°C." },
+                    { id: "opt2", text: "Μέτριος πυρετός (38.4°C) και υπερπυρεξία όταν υπερβαίνει τους 40.5°C." },
+                    { id: "opt3", text: "Υψηλός πυρετός (38.4°C) και υπερπυρεξία όταν υπερβαίνει τους 41°C." },
+                    { id: "opt4", text: "Δεκατική πυρετική κίνηση (38.4°C) και υπερπυρεξία όταν υπερβαίνει τους 40.5°C." }
+                ],
+                correctId: "opt2",
+                rationale: {
+                    correct: "Πυρέτιο ≤37.5°C, ελαφρός ≤38°C, μέτριος ≤38.5°C (άρα 38.4°C = μέτριος), υψηλός ≤40.5°C, υπερπυρεξία >40.5°C.",
+                    wrong: { opt1: "Ελαφρός είναι ≤38°C και υπερπυρεξία >40.5°C.", opt3: "Υψηλός είναι >38.5°C έως 40.5°C.", opt4: "Δεκατική είναι ≤37.5°C." },
+                    takeaway: "Πυρέτιο ≤37.5 | Ελαφρός ≤38 | Μέτριος ≤38.5 | Υψηλός ≤40.5 | Υπερπυρεξία >40.5°C."
+                }, coverage: ["S10-K001"]
+            },
+            {
+                id: 16, question: "Ποιος από τους παρακάτω ΔΕΝ περιλαμβάνεται στους έξι τύπους πυρετού με βάση τη μορφολογία τους;",
+                type: "negative", difficulty: "basic", topic: "Τύποι πυρετού (Μορφολογία)", pages: [10], sourceRef: "Σελ. 10 — Μορφολογία",
+                options: [
+                    { id: "opt1", text: "Ο συνεχής και ο υφέσιμος πυρετός." },
+                    { id: "opt2", text: "Ο διαλείπων και ο υπόστροφος πυρετός." },
+                    { id: "opt3", text: "Ο κυματοειδής και ο ακανόνιστος πυρετός." },
+                    { id: "opt4", text: "Ο δεκατικός και ο κεντρικός πυρετός." }
+                ],
+                correctId: "opt4",
+                rationale: {
+                    correct: "Ο δεκατικός αφορά το ύψος θερμοκρασίας και ο κεντρικός την αιτιολογία (ΚΝΣ), όχι τη μορφολογία.",
+                    wrong: { opt1: "Ανήκουν στους 6 μορφολογικούς τύπους.", opt2: "Ανήκουν στους 6 μορφολογικούς τύπους.", opt3: "Ανήκουν στους 6 μορφολογικούς τύπους." },
+                    takeaway: "6 μορφολογικοί τύποι: συνεχής, υφέσιμος, διαλείπων, υπόστροφος, κυματοειδής, ακανόνιστος."
+                }, coverage: ["S10-K002"]
+            },
+            {
+                id: 17, question: "Ασθενής με πνευμονία παρουσιάζει υψηλό πυρετό επί ημέρες με 24ωρες διακυμάνσεις ≤ 1°C. Ποιος τύπος πυρετού περιγράφεται;",
+                type: "integrative", difficulty: "intermediate", topic: "Συνεχής πυρετός", pages: [10], sourceRef: "Σελ. 10 — Συνεχής πυρετός",
+                options: [
+                    { id: "opt1", text: "Συνεχής πυρετός." },
+                    { id: "opt2", text: "Υφέσιμος πυρετός." },
+                    { id: "opt3", text: "Ανάστροφος πυρετός." },
+                    { id: "opt4", text: "Ακανόνιστος πυρετός." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Συνεχής πυρετός: 24ωρες διακυμάνσεις ≤ 1°C, συνήθως υψηλός (π.χ. πνευμονία, βαριές ιογενείς λοιμώξεις).",
+                    wrong: { opt2: "Ο υφέσιμος έχει διακυμάνσεις > 1°C.", opt3: "Ο ανάστροφος είναι παραλλαγή του υφέσιμου.", opt4: "Ο ακανόνιστος δεν έχει σταθερό πρότυπο." },
+                    takeaway: "Συνεχής = διακυμάνσεις ≤ 1°C/24ωρο (πνευμονία, βαριές ιώσεις)."
+                }, coverage: ["S10-K003"]
+            },
+            {
+                id: 18, question: "Ποιος συνδυασμός χαρακτηρίζει τον υφέσιμο πυρετό (remittent fever) και την ανάστροφη μορφή του;",
+                type: "integrative", difficulty: "hard", topic: "Υφέσιμος πυρετός", pages: [10], sourceRef: "Σελ. 10 — Υφέσιμος πυρετός",
+                options: [
+                    { id: "opt1", text: "Διακυμάνσεις > 1°C στο 24ωρο με απυρεξία· πνευμονία και βαριές ιογενείς λοιμώξεις." },
+                    { id: "opt2", text: "Διακυμάνσεις > 1°C στο 24ωρο χωρίς απυρεξία (συνήθως πρωινές υφέσεις/απογευματινές εξάρσεις, αντίστροφα στον ανάστροφο)· χολαγγειίτιδες, πυελονεφρίτιδες, αποστήματα, σηψαιμία." },
+                    { id: "opt3", text: "Διακυμάνσεις ≤ 1°C στο 24ωρο χωρίς απυρεξία· χολαγγειίτιδες και αποστήματα." },
+                    { id: "opt4", text: "Διακυμάνσεις > 1°C στο 24ωρο με υποθερμία· αποκλειστικά σε κακοήθη νοσήματα." }
+                ],
+                correctId: "opt2",
+                rationale: {
+                    correct: "Υφέσιμος: διακυμάνσεις > 1°C χωρίς απυρεξία (αντίστροφη ημερήσια πορεία = ανάστροφος), χαρακτηριστικός σε χολαγγειίτιδες, πυελονεφρίτιδες, αποστήματα, σηψαιμία.",
+                    wrong: { opt1: "Δεν φτάνει σε απυρεξία· η πνευμονία δίνει συνεχή.", opt3: "Διακυμάνσεις ≤ 1°C αφορούν τον συνεχή.", opt4: "Δεν φτάνει σε υποθερμία." },
+                    takeaway: "Υφέσιμος = >1°C ΧΩΡΙΣ απυρεξία (χολαγγειίτιδα, πυελονεφρίτιδα, αποστήματα, σηψαιμία)."
+                }, coverage: ["S10-K004"]
+            },
+
+            // --- ΠΑΡΤΙΔΑ 2 (Σελ. 11, 13, 14, 15, 17, 18) ---
+            {
+                id: 19, question: "Ποιος τύπος πυρετού ανέρχεται απότομα (έως 40–41°C) με ρίγος, υποχωρεί απότομα μέχρι απυρεξίας με εφιδρώσεις και διακρίνεται σε αμφημερινό, τριταίο (κάθε 48 ώρες) και τεταρταίο (κάθε 72 ώρες);",
+                type: "integrative", difficulty: "intermediate", topic: "Διαλείπων πυρετός", pages: [11], sourceRef: "Σελ. 11 — Διαλείπων πυρετός",
+                options: [
+                    { id: "opt1", text: "Ο διαλείπων πυρετός (τυπικό παράδειγμα: ελονοσία)." },
+                    { id: "opt2", text: "Ο υφέσιμος πυρετός (τυπικό παράδειγμα: χολαγγειίτιδα)." },
+                    { id: "opt3", text: "Ο υπόστροφος πυρετός (τυπικό παράδειγμα: πνευμονία)." },
+                    { id: "opt4", text: "Ο κυματοειδής πυρετός (τυπικό παράδειγμα: μελιταίος πυρετός)." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Ο διαλείπων πυρετός (intermittent) ανεβαίνει απότομα έως 40–41°C με ρίγος, πέφτει απότομα σε απυρεξία/υποθερμία με εφιδρώσεις, και στην ελονοσία εμφανίζεται ως αμφημερινός (κάθε μέρα), τριταίος (48ωρο) ή τεταρταίος (72ωρο).",
+                    wrong: { opt2: "Ο υφέσιμος δεν φτάνει σε απυρεξία.", opt3: "Ο υπόστροφος έχει πολυήμερα πυρετικά κύματα.", opt4: "Ο κυματοειδής έχει περιόδους 1–2 εβδομάδων." },
+                    takeaway: "Διαλείπων = απότομη άνοδος/πτώση μέχρι απυρεξίας (ελονοσία: αμφημερινός, τριταίος 48h, τεταρταίος 72h)."
+                }, coverage: ["S11-K001", "S11-K002"]
+            },
+            {
+                id: 20, question: "Ποια είναι τα χαρακτηριστικά του σηπτικού πυρετού και σε ποιες καταστάσεις παρατηρείται;",
+                type: "definition", difficulty: "basic", topic: "Σηπτικός πυρετός", pages: [11], sourceRef: "Σελ. 11 — Σηπτικός πυρετός",
+                options: [
+                    { id: "opt1", text: "Είναι αμφημερινός διαλείπων, με μέγιστη ένταση το απόγευμα, υποχώρηση τη νύχτα, έντονο ρίγος/εφιδρώσεις· μικροβιαιμία και σηψαιμία." },
+                    { id: "opt2", text: "Είναι τεταρταίος διαλείπων, με μέγιστη ένταση το πρωί και απουσία εφιδρώσεων· ελονοσία." },
+                    { id: "opt3", text: "Είναι συνεχής πυρετός χωρίς ρίγος που διαρκεί 1–2 εβδομάδες· λέμφωμα Hodgkin." },
+                    { id: "opt4", text: "Είναι υπόστροφος πυρετός με προοδευτικά μικρότερα κύματα· ιογενείς λοιμώξεις." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Ο σηπτικός πυρετός είναι ιδιαίτερη μορφή αμφημερινού διαλείποντος πυρετού με απογευματινή αιχμή, νυχτερινή υποχώρηση, έντονο ρίγος και εφιδρώσεις· παρατηρείται σε μικροβιαιμία και σηψαιμία.",
+                    wrong: { opt2: "Είναι αμφημερινός, όχι τεταρταίος.", opt3: "Αυτό περιγράφει τον κυματοειδή/Pel-Ebstein.", opt4: "Αυτό περιγράφει τον υπόστροφο πυρετό." },
+                    takeaway: "Σηπτικός = αμφημερινός διαλείπων (απόγευμα ↑, νύχτα ↓, ρίγος/ιδρώτες) → μικροβιαιμία, σηψαιμία."
+                }, coverage: ["S11-K003"]
+            },
+            {
+                id: 21, question: "Πώς ορίζεται ο υπόστροφος πυρετός (recurrent fever);",
+                type: "definition", difficulty: "basic", topic: "Υπόστροφος πυρετός", pages: [11], sourceRef: "Σελ. 11 — Υπόστροφος πυρετός",
+                options: [
+                    { id: "opt1", text: "Περίοδοι πυρετού 1–2 εβδομάδων που εναλλάσσονται με ίσες περιόδους απυρεξίας." },
+                    { id: "opt2", text: "Περίοδοι πυρετού ολίγων ημερών που εναλλάσσονται με απυρεξία ολίγων ημερών, όπου κάθε επόμενο κύμα και απυρεξία διαρκούν λιγότερες μέρες." },
+                    { id: "opt3", text: "Καθημερινά πυρετικά κύματα που υποχωρούν απότομα σε υποθερμία μέσα σε λίγες ώρες." },
+                    { id: "opt4", text: "Σταθερός πυρετός με 24ωρες διακυμάνσεις μικρότερες από 1°C." }
+                ],
+                correctId: "opt2",
+                rationale: {
+                    correct: "Ο υπόστροφος πυρετός χαρακτηρίζεται από πολυήμερες (ολίγων ημερών) περιόδους πυρετού και απυρεξίας, όπου το 2ο κύμα/απυρεξία διαρκεί λιγότερο από το 1ο, το 3ο λιγότερο από το 2ο κ.ο.κ.",
+                    wrong: { opt1: "Αυτός είναι ο κυματοειδής πυρετός.", opt3: "Αυτός είναι ο διαλείπων πυρετός.", opt4: "Αυτός είναι ο συνεχής πυρετός." },
+                    takeaway: "Υπόστροφος = περίοδοι ολίγων ημερών πυρετού/απυρεξίας με φθίνουσα διάρκεια κάθε κύματος."
+                }, coverage: ["S11-K004"]
+            },
+            {
+                id: 22, question: "Ποια είναι η σχέση μεταξύ του κυματοειδούς πυρετού (Malta fever) και του πυρετού Pel–Ebstein;",
+                type: "comparison", difficulty: "intermediate", topic: "Κυματοειδής πυρετός & Pel–Ebstein", pages: [13], sourceRef: "Σελ. 13 — Κυματοειδής & Pel–Ebstein",
+                options: [
+                    { id: "opt1", text: "Και οι δύο έχουν περιόδους πυρετού/απυρεξίας 1–2 εβδομάδων· ο κυματοειδής είναι τυπικός στον μελιταίο πυρετό (και βραδεία ενδοκαρδίτιδα), ενώ ο Pel–Ebstein εμφανίζεται στη νόσο Hodgkin." },
+                    { id: "opt2", text: "Ο κυματοειδής διαρκεί 1–2 ημέρες στην ελονοσία, ενώ ο Pel–Ebstein διαρκεί 1–2 εβδομάδες στη σηψαιμία." },
+                    { id: "opt3", text: "Ο Pel–Ebstein είναι μορφή συνεχούς πυρετού σε πνευμονία, ενώ ο κυματοειδής είναι μορφή διαλείποντος σε χολαγγειίτιδα." },
+                    { id: "opt4", text: "Και οι δύο εμφανίζονται αποκλειστικά σε ασθενείς που λαμβάνουν αντιπυρετικά φάρμακα." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Ο κυματοειδής πυρετός έχει περιόδους 1–2 εβδομάδων (μελιταίος πυρετός, σπανιότερα βραδεία ενδοκαρδίτιδα). Ο Pel–Ebstein είναι κυματοειδής πυρετός που εμφανίζεται στη νόσο (λέμφωμα) Hodgkin.",
+                    wrong: { opt2: "Και οι δύο έχουν περιόδους 1–2 εβδομάδων.", opt3: "Ο Pel–Ebstein είναι κυματοειδής, όχι συνεχής.", opt4: "Τα αντιπυρετικά αλλοιώνουν το διάγραμμα σε υφέσιμο ή ακανόνιστο." },
+                    takeaway: "Κυματοειδής (1–2 εβδ.): μελιταίος, βραδεία ενδοκαρδίτιδα | Pel–Ebstein: λέμφωμα Hodgkin."
+                }, coverage: ["S13-K001", "S13-K002"]
+            },
+            {
+                id: 23, question: "Γιατί απαιτείται κατά το δυνατόν αποφυγή αντιπυρετικών φαρμάκων όταν διερευνάται πυρετός αγνώστου αιτιολογίας (FUO);",
+                type: "integrative", difficulty: "basic", topic: "Ακανόνιστος πυρετός & FUO", pages: [13], sourceRef: "Σελ. 13 — Ακανόνιστος πυρετός",
+                options: [
+                    { id: "opt1", text: "Διότι δεν επιτρέπουν την πραγματική καταγραφή του πυρετού, προσδίδοντας σε όλους σχεδόν τους πυρετούς χαρακτήρες υφέσιμου ή ακανόνιστου." },
+                    { id: "opt2", text: "Διότι μετατρέπουν όλους τους πυρετούς σε τυπικό κυματοειδή πυρετό Pel–Ebstein." },
+                    { id: "opt3", text: "Διότι αυξάνουν την παραγωγή ενδογενών πυρετογόνων από τα μονοπύρηνα κύτταρα." },
+                    { id: "opt4", text: "Διότι απαγορεύονται απόλυτα σε κάθε ασθενή με θερμοκρασία πάνω από 38.3°C." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Η χρήση αντιπυρετικών αλλοιώνει την πραγματική καμπύλη του πυρετού, κάνοντας σχεδόν όλους τους πυρετούς να μοιάζουν με υφέσιμο ή ακανόνιστο (irregular fever).",
+                    wrong: { opt2: "Δεν προκαλούν πυρετό Pel–Ebstein.", opt3: "Δεν αυξάνουν τα ενδογενή πυρετογόνα.", opt4: "Αποφεύγονται κατά το δυνατόν για διαγνωστικούς λόγους, όχι λόγω απόλυτης αντένδειξης." },
+                    takeaway: "Αντιπυρετικά → αλλοίωση καμπύλης (υφέσιμος/ακανόνιστος) → αποφυγή κατά τη διερεύνηση FUO."
+                }, coverage: ["S13-K003"]
+            },
+            {
+                id: 24, question: "Ποιοι καθιέρωσαν τον όρο «Fever of Unknown Origin (FUO)» στις ΗΠΑ το 1930 και ποια είναι η κλινική του σημασία;",
+                type: "definition", difficulty: "basic", topic: "Πυρετός Αγνώστου Αιτιολογίας (FUO)", pages: [13], sourceRef: "Σελ. 13 — FUO",
+                options: [
+                    { id: "opt1", text: "Οι Alt και Barker (JAMA 1930)· αποτελεί μικρή αλλά σημαντική ομάδα επίμονων και δύσκολων στη διάγνωση πυρετών." },
+                    { id: "opt2", text: "Οι Pel και Ebstein (1930)· αφορά αποκλειστικά τους πυρετούς από κακοήθη λεμφώματα." },
+                    { id: "opt3", text: "Ο Sutton (1930)· αφορά μόνο τους πυρετούς που υποχωρούν αυτόματα σε 3–4 ημέρες." },
+                    { id: "opt4", text: "Ο Wright (1930)· αφορά αποκλειστικά τον μελιταίο πυρετό." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Ο όρος FUO χρησιμοποιείται στις ΗΠΑ από το 1930 (Alt & Barker, JAMA 1930) και αφορά επίμονους, δύσκολους στη διάγνωση πυρετούς που παραμένουν κλινική πρόκληση.",
+                    wrong: { opt2: "Pel–Ebstein αφορά τον κυματοειδή πυρετό στο Hodgkin.", opt3: "Ο νόμος του Sutton αφορά τη διαγνωστική στρατηγική (PDCs).", opt4: "Η αντίδραση Wright είναι εργαστηριακή εξέταση." },
+                    takeaway: "FUO: Alt & Barker (JAMA 1930) — επίμονοι, διαγνωστικά απαιτητικοί πυρετοί."
+                }, coverage: ["S13-K004"]
+            },
+            {
+                id: 25, question: "Ποια είναι τα κριτήρια του σύγχρονου ορισμού του «κλασικού FUO»;",
+                type: "numerical", difficulty: "basic", topic: "Ορισμός & Διάκριση FUO", pages: [14], sourceRef: "Σελ. 14 — Σύγχρονος ορισμός κλασικού FUO",
+                options: [
+                    { id: "opt1", text: "Θερμοκρασία ≥ 38,3°C σε ≥ 2 περιπτώσεις, διάρκεια ≥ 3 εβδομάδες (ή πολλαπλά εμπύρετα σε ≥ 3 εβδ.), μη ανοσοκατεσταλμένος ασθενής." },
+                    { id: "opt2", text: "Θερμοκρασία ≥ 37,5°C σε 1 περίπτωση, διάρκεια ≥ 1 εβδομάδα, αποκλειστικά σε ανοσοκατεσταλμένο ασθενή." },
+                    { id: "opt3", text: "Θερμοκρασία ≥ 39,5°C για ≥ 2 εβδομάδες, ανεξάρτητα από την ανοσολογική κατάσταση." },
+                    { id: "opt4", text: "Θερμοκρασία ≥ 38,0°C για ≥ 6 εβδομάδες, αποκλειστικά σε νοσηλευόμενο ασθενή." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Κλασικό FUO: ≥ 38,3°C σε τουλάχιστον 2 περιπτώσεις, διάρκεια ≥ 3 εβδομάδες (ή πολλαπλά εμπύρετα σε ≥ 3 εβδομάδες) και όχι ανοσοκατεσταλμένος ασθενής. (Οι 4 τύποι FUO είναι: κλασικό, νοσοκομειακό, ουδετεροπενικό/ανοσολογικής ένδειας, HIV).",
+                    wrong: { opt2: "Το κλασικό FUO αποκλείει ανοσοκατεσταλμένους και απαιτεί ≥38,3°C και ≥3 εβδομάδες.", opt3: "Λανθασμένο όριο θερμοκρασίας και διάρκειας.", opt4: "Ο νοσηλευόμενος αφορά το νοσοκομειακό FUO." },
+                    takeaway: "Κλασικό FUO: ≥38,3°C (≥2 φορές) + ≥3 εβδομάδες + όχι ανοσοκατεσταλμένος."
+                }, coverage: ["S14-K001", "S14-K002"]
+            },
+            {
+                id: 26, question: "Τι περιλαμβάνει η ελάχιστη διαγνωστική διερεύνηση για τον χαρακτηρισμό του FUO(I);",
+                type: "classification", difficulty: "intermediate", topic: "Διαγνωστική διερεύνηση FUO", pages: [14], sourceRef: "Σελ. 14 — Ελάχιστη διαγνωστική διερεύνηση",
+                options: [
+                    { id: "opt1", text: "Πλήρες ιστορικό, επαναλαμβανόμενη κλινική εξέταση, βασικό εργαστηριακό/ανοσολογικό έλεγχο, 3 σετ αιμοκαλλιεργειών χωρίς αντιβιοτικά, Mantoux, HIV, Α/α θώρακος και CT κοιλίας ή PET-CT." },
+                    { id: "opt2", text: "Μόνο γενική αίματος, ΤΚΕ/CRP και άμεση έναρξη αντιβιοτικών ευρέος φάσματος πριν από τις αιμοκαλλιέργειες." },
+                    { id: "opt3", text: "Αποκλειστικά δερμοαντίδραση Mantoux, αντίδραση Wright και βιοψία μυελού των οστών." },
+                    { id: "opt4", text: "Μόνο αξονική τομογραφία θώρακος και ορολογικό έλεγχο ηπατιτίδων σε όλους τους ασθενείς." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Περιλαμβάνει ιστορικό, επαναλαμβανόμενη κλινική, γενική αίματος+επίχρισμα, βιοχημικό, ΤΚΕ/CRP, γενική ούρων, ANA/RA, 3 σετ αιμοκαλλιεργειών & καλλιέργειες ούρων χωρίς αντιβιοτικά, CMV/EBV, Wright/Coxiella, Mantoux, HIV, ηπατίτιδες (επί διαταραχής ηπατικών ενζύμων), Α/α θώρακος, CT κοιλίας ή PET-CT.",
+                    wrong: { opt2: "Οι αιμοκαλλιέργειες πρέπει να λαμβάνονται χωρίς αντιβιοτικά.", opt3: "Ελλιπής έλεγχος· η βιοψία μυελού δεν αναφέρεται στον ελάχιστο έλεγχο.", opt4: "Ο έλεγχος ηπατιτίδων γίνεται αν υπάρχει διαταραχή ηπατικών ενζύμων." },
+                    takeaway: "Ελάχιστος έλεγχος FUO(I): ιστορικό + επαναλαμβανόμενη κλινική + 3 σετ αιμοκαλλιεργειών (χωρίς αντιβιοτικά) + απεικόνιση (Α/α, CT/PET-CT)."
+                }, coverage: ["S14-K003"]
+            },
+            {
+                id: 27, question: "Ποιες είναι οι 3 ελάσσονες κατηγορίες που πρέπει να αποκλειστούν πρώιμα στη διαγνωστική στρατηγική του FUO;",
+                type: "classification", difficulty: "basic", topic: "Αίτια & Στρατηγική FUO", pages: [14], sourceRef: "Σελ. 14 — Διαγνωστική Στρατηγική",
+                options: [
+                    { id: "opt1", text: "Τεχνητός πυρετός, φαρμακευτικός πυρετός και καθ’ έξιν υπερθερμία." },
+                    { id: "opt2", text: "Λοιμώξεις, νεοπλάσματα και μη λοιμώδη φλεγμονώδη νοσήματα." },
+                    { id: "opt3", text: "Συνεχής, υφέσιμος και διαλείπων πυρετός." },
+                    { id: "opt4", text: "Νοσοκομειακό, ουδετεροπενικό και σχετιζόμενο με HIV FUO." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Πρώιμα αποκλείονται: τεχνητός πυρετός, φαρμακευτικός πυρετός και καθ’ έξιν υπερθερμία. (Οι 5 μείζονες κατηγορίες από >200 αίτια είναι: Λοιμώξεις, Νεοπλάσματα, Μη λοιμώδη φλεγμονώδη, Διάφορα άλλα, Αδιάγνωστα).",
+                    wrong: { opt2: "Αυτές είναι οι 3 πρώτες από τις 5 μείζονες κατηγορίες αιτίων FUO.", opt3: "Είναι μορφολογικοί τύποι πυρετού.", opt4: "Είναι κατηγορίες ταξινόμησης του FUO." },
+                    takeaway: "Πρώιμος αποκλεισμός στον FUO: τεχνητός, φαρμακευτικός, καθ’ έξιν υπερθερμία."
+                }, coverage: ["S14-K004", "S14-K005"]
+            },
+            {
+                id: 28, question: "Σύμφωνα με την Εικόνα 6 (Συνολική συχνότητα μειζόνων διαγνωστικών κατηγοριών FUO), ποια είναι η συχνότερη κατηγορία και με τι ποσοστό;",
+                type: "numerical", difficulty: "basic", topic: "Επιδημιολογία αιτίων FUO", pages: [15], sourceRef: "Σελ. 15 — Εικόνα 6",
+                options: [
+                    { id: "opt1", text: "Λοιμώξεις (34%), ακολουθούμενες από Νεοπλάσματα (20%) και Διάφορα (20%)." },
+                    { id: "opt2", text: "Νεοπλάσματα (34%), ακολουθούμενα από Λοιμώξεις (20%) και Αδιάγνωστα (20%)." },
+                    { id: "opt3", text: "Νοσήματα Συνδετικού Ιστού (34%), ακολουθούμενα από Λοιμώξεις (25%)." },
+                    { id: "opt4", text: "Αδιάγνωστα (34%), ακολουθούμενα από Νεοπλάσματα (20%)." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Συνολικά (Εικ. 6): Λοιμώξεις 34%, Νεοπλάσματα 20%, Διάφορα 20%, Νοσήματα Συνδετικού Ιστού 13%, Αδιάγνωστα 13%.",
+                    wrong: { opt2: "Τα νεοπλάσματα είναι 20%, όχι 34%.", opt3: "Τα νοσήματα συνδετικού ιστού είναι 13%.", opt4: "Τα αδιάγνωστα είναι 13%." },
+                    takeaway: "Εικ. 6 (Συνολικά): Λοιμώξεις 34% > Νεοπλάσματα 20% = Διάφορα 20% > Συνδετικού ιστού 13% = Αδιάγνωστα 13%."
+                }, coverage: ["S15-K001"]
+            },
+            {
+                id: 29, question: "Τι αντιπροσωπεύουν τα PDCs (νόμος του Sutton: «go where the money is») και ποιες είναι οι επιλογές όταν απουσιάζουν;",
+                type: "integrative", difficulty: "intermediate", topic: "Διαγνωστική προσέγγιση (PDCs)", pages: [15], sourceRef: "Σελ. 15 — Νόμος Sutton & PDCs",
+                options: [
+                    { id: "opt1", text: "Ενδεικτικά διαγνωστικά κλινικά ή παρακλινικά σημεία· σε απουσία τους: «wait and see», σπινθηρογράφημα φλεγμονής, οργανωμένη προσέγγιση ή θεραπευτικές δοκιμές." },
+                    { id: "opt2", text: "Ειδικά αντιπυρετικά πρωτόκολλα· σε απουσία τους χορηγούνται άμεσα κορτικοστεροειδή." },
+                    { id: "opt3", text: "Πρωτοπαθή διαγνωστικά κριτήρια ελονοσίας· σε απουσία τους διακόπτεται ο έλεγχος." },
+                    { id: "opt4", text: "Παθογνωμονικά σημεία κακοήθειας· σε απουσία τους γίνεται χειρουργική διερεύνηση." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "PDCs = ενδεικτικά διαγνωστικά κλινικά ή παρακλινικά σημεία που κατευθύνουν τη διερεύνηση. Όταν απουσιάζουν ή δεν αποκαλύπτουν την αιτία: α) wait and see, β) σπινθηρογράφημα ανιχνευτή φλεγμονής, γ) οργανωμένη προσέγγιση, δ) θεραπευτικές δοκιμές.",
+                    wrong: { opt2: "Τα PDCs είναι διαγνωστικά σημεία, όχι φαρμακευτικά πρωτόκολλα.", opt3: "Αφορούν τη γενική διερεύνηση FUO.", opt4: "Προέρχονται από ιστορικό, κλινική και βασικές εξετάσεις για κάθε αίτιο FUO." },
+                    takeaway: "Νόμος Sutton → PDCs (ενδεικτικά διαγνωστικά σημεία). Χωρίς PDCs: wait & see, σπινθηρογράφημα, οργανωμένη προσέγγιση, θεραπευτικές δοκιμές."
+                }, coverage: ["S15-K002", "S15-K003"]
+            },
+            {
+                id: 30, question: "Ποιοι ραδιοϊχνηθέτες χρησιμοποιούνται στο σπινθηρογράφημα ανίχνευσης φλεγμονής του σώματος στη διερεύνηση του FUO;",
+                type: "classification", difficulty: "intermediate", topic: "Πυρηνική ιατρική στον FUO", pages: [15], sourceRef: "Σελ. 15 — Σπινθηρογράφημα",
+                options: [
+                    { id: "opt1", text: "Gallium 67-citrate, labeled leucocytes (In-111, Tc-99), labeled polyclonal human immunoglobulins και 18-FDG." },
+                    { id: "opt2", text: "Μόνο ραδιενεργό ιώδιο και σκιαγραφικό βαρίου." },
+                    { id: "opt3", text: "Ιντερλευκίνη-1, προσταγλανδίνη Ε1 και ιντερφερόνη." },
+                    { id: "opt4", text: "Αντιδραστήρια Wright, Mantoux και RA test." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Συμμετέχουν: Gallium 67-citrate, επισημασμένα λευκοκύτταρα (indium-111, technetium-99), επισημασμένες πολυκλωνικές ανθρώπινες ανοσοσφαιρίνες και 18-fluoro-deoxy-glucose (FDG).",
+                    wrong: { opt2: "Δεν αναφέρονται στη διερεύνηση FUO.", opt3: "Είναι ενδογενείς μεσολαβητές του πυρετού.", opt4: "Είναι ορολογικές/δερματικές δοκιμασίες." },
+                    takeaway: "Πυρηνική ιατρική FUO: Ga-67, labeled leucocytes, immunoglobulins, 18-FDG."
+                }, coverage: ["S15-K004"]
+            },
+            {
+                id: 31, question: "Τι ισχύει για τη διαγνωστική αξία της FDG-PET/CT στην εκτίμηση του FUO;",
+                type: "integrative", difficulty: "intermediate", topic: "FDG-PET/CT στον FUO", pages: [17], sourceRef: "Σελ. 17 — FDG-PET/CT",
+                options: [
+                    { id: "opt1", text: "Είναι ευαίσθητη τεχνική (αυξημένη απόδοση με CT) που ανιχνεύει κακοήθειες, λοιμώξεις και φλεγμονές· σε αγγειίτιδα μεγάλων αγγείων έχει ευαισθησία 77–92% και ειδικότητα 89–100%." },
+                    { id: "opt2", text: "Ανιχνεύει αποκλειστικά κακοήθειες και έχει χαμηλή διαγνωστική αξία σε αγγειίτιδες." },
+                    { id: "opt3", text: "Πρέπει να χρησιμοποιείται μόνο στο τελικό στάδιο, μετά από αποτυχία όλων των θεραπευτικών δοκιμών." },
+                    { id: "opt4", text: "Παρουσιάζει ευαισθησία κάτω από 50% σε αγγειίτιδα μεγάλων αγγείων." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Η FDG-PET/CT είναι ευαίσθητη, ανιχνεύει κακοήθειες, λοιμώξεις και φλεγμονώδεις διαταραχές, και σε αγγειίτιδα μεγάλων αγγείων έχει ευαισθησία 77–92% και ειδικότητα 89–100%. (Πρέπει να χρησιμοποιείται πρώιμα — Σελ. 18).",
+                    wrong: { opt2: "Ανιχνεύει και λοιμώξεις/φλεγμονές με υψηλή εγκυρότητα σε αγγειίτιδες.", opt3: "Στη σύνοψη (σελ. 18) τονίζεται ότι πρέπει να χρησιμοποιείται πρώιμα.", opt4: "Η ευαισθησία είναι 77–92%." },
+                    takeaway: "FDG-PET/CT: πρώιμη χρήση, υψηλή απόδοση (κακοήθειες/λοιμώξεις/φλεγμονές), αγγειίτιδα μεγάλων αγγείων 77–92% / 89–100%."
+                }, coverage: ["S17-K001"]
+            },
+            {
+                id: 32, question: "Ποια είναι η σύσταση σχετικά με τις «θεραπευτικές δοκιμές» (αντιβιοτικά, κορτικοστεροειδή, αντιφυματικά) στον FUO;",
+                type: "definition", difficulty: "basic", topic: "Θεραπευτικές δοκιμές", pages: [17], sourceRef: "Σελ. 17 — Θεραπευτικές δοκιμές",
+                options: [
+                    { id: "opt1", text: "Πρέπει να αποφεύγονται, με εξαίρεση την περίπτωση κλινικής επιδείνωσης του ασθενούς." },
+                    { id: "opt2", text: "Πρέπει να εφαρμόζονται πρώιμα σε όλους τους σταθερούς ασθενείς." },
+                    { id: "opt3", text: "Ενδείκνυνται αποκλειστικά σε ασθενείς με καθ’ έξιν υπερθερμία." },
+                    { id: "opt4", text: "Αντικαθιστούν πλήρως την ανάγκη για FDG-PET/CT." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Οι θεραπευτικές δοκιμές με αντιβιοτικά, κορτικοστεροειδή ή αντιφυματικά πρέπει να αποφεύγονται, εκτός εάν υπάρχει κλινική επιδείνωση του ασθενούς.",
+                    wrong: { opt2: "Σε σταθερούς ασθενείς αποφεύγονται.", opt3: "Η καθ’ έξιν υπερθερμία δεν απαιτεί θεραπευτική δοκιμή.", opt4: "Δεν αντικαθιστούν τον απεικονιστικό έλεγχο." },
+                    takeaway: "Θεραπευτικές δοκιμές στον FUO → αποφεύγονται, ΕΚΤΟΣ κλινικής επιδείνωσης."
+                }, coverage: ["S17-K002"]
+            },
+            {
+                id: 33, question: "Ποιο από τα παρακάτω ισχύει για τον FUO στους ηλικιωμένους ασθενείς;",
+                type: "integrative", difficulty: "intermediate", topic: "FUO στους ηλικιωμένους", pages: [17], sourceRef: "Σελ. 17 — FUO στους ηλικιωμένους",
+                options: [
+                    { id: "opt1", text: "Τα μη λοιμώδη φλεγμονώδη νοσήματα είναι η πιο συχνή αιτία, αυξάνεται η πιθανότητα διάγνωσης (ιδίως κακοήθειας), τα αδιάγνωστα είναι λιγότερα και η καθ’ έξιν υπερθερμία δεν αναφέρεται ποτέ." },
+                    { id: "opt2", text: "Η καθ’ έξιν υπερθερμία και ο τεχνητός πυρετός αποτελούν τις δύο συχνότερες αιτίες." },
+                    { id: "opt3", text: "Όσο μεγαλύτερος είναι ο ασθενής, τόσο μικρότερη είναι η πιθανότητα να τεθεί διάγνωση." },
+                    { id: "opt4", text: "Ο αριθμός των αδιάγνωστων περιπτώσεων είναι σημαντικά υψηλότερος στους ηλικιωμένους." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Στους ηλικιωμένους: πιο συχνή αιτία τα μη λοιμώδη φλεγμονώδη, όσο μεγαλύτερη ηλικία τόσο μεγαλύτερη πιθανότητα διάγνωσης και κακοήθειας, σημαντικά λιγότερα αδιάγνωστα, ποτέ καθ’ έξιν υπερθερμία, σπάνια τεχνητός πυρετός.",
+                    wrong: { opt2: "Η καθ’ έξιν υπερθερμία δεν αναφέρεται ποτέ και ο τεχνητός σπάνια.", opt3: "Ισχύει το αντίθετο: η πιθανότητα διάγνωσης αυξάνεται.", opt4: "Τα αδιάγνωστα είναι σημαντικά χαμηλότερα." },
+                    takeaway: "Ηλικιωμένοι με FUO: #1 μη λοιμώδη φλεγμονώδη, ↑ πιθανότητα διάγνωσης/κακοήθειας, ↓ αδιάγνωστα, ποτέ καθ’ έξιν υπερθερμία."
+                }, coverage: ["S17-K003"]
+            },
+            {
+                id: 34, question: "Σύμφωνα με τον προτεινόμενο αλγόριθμο (Εικόνα 9) για υπερήλικα ασθενή με FUO υπό κλινική παρατήρηση, ποια είναι η ενδεδειγμένη αντιμετώπιση;",
+                type: "integrative", difficulty: "intermediate", topic: "Αλγόριθμος υπερήλικα με FUO", pages: [17], sourceRef: "Σελ. 17 — Εικόνα 9",
+                options: [
+                    { id: "opt1", text: "Σταθερή εικόνα → Τακτικά Εξωτερικά Ιατρεία & επανάληψη μη επεμβατικού ελέγχου· Επιδείνωση → αντιβιοτικά ευρέος φάσματος για 10–14 ημέρες." },
+                    { id: "opt2", text: "Σταθερή εικόνα → αντιβιοτικά ευρέος φάσματος για 10–14 ημέρες· Επιδείνωση → παρακολούθηση στα ΤΕΙ." },
+                    { id: "opt3", text: "Σταθερή εικόνα → άμεση χορήγηση κορτικοστεροειδών· Επιδείνωση → επανάληψη μη επεμβατικού ελέγχου." },
+                    { id: "opt4", text: "Τόσο στη σταθερή εικόνα όσο και στην επιδείνωση χορηγούνται αντιφυματικά για 10–14 ημέρες." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Βάσει Εικ. 9: Σταθερή κλινική εικόνα → Παρακολούθηση στα ΤΕΙ → Επανάληψη μη επεμβατικού παρακλινικού ελέγχου. Επιδείνωση κλινικής εικόνας → Χορήγηση σχήματος αντιβιοτικών ευρέος φάσματος για 10–14 ημέρες.",
+                    wrong: { opt2: "Αντιστρέφει τους δύο κλάδους του αλγορίθμου.", opt3: "Δεν προβλέπονται κορτικοστεροειδή σε σταθερή εικόνα.", opt4: "Δεν χορηγούνται αντιφυματικά σε όλους." },
+                    takeaway: "Εικ. 9 (Υπερήλικας FUO): Σταθερός → ΤΕΙ & μη επεμβατικός έλεγχος | Επιδείνωση → αντιβιοτικά ευρέος φάσματος 10–14 ημέρες."
+                }, coverage: ["S17-K004"]
+            },
+            {
+                id: 35, question: "Ποιοι αποτελούν ανεξάρτητους προγνωστικούς δείκτες σοβαρής έκβασης στον FUO και ποιοι ασθενείς έχουν τη χειρότερη πρόγνωση;",
+                type: "integrative", difficulty: "hard", topic: "Πρόγνωση FUO", pages: [18], sourceRef: "Σελ. 18 — Πρόγνωση",
+                options: [
+                    { id: "opt1", text: "Δείκτες: αναιμία, παθολογικός αριθμός λευκών, υψηλές τιμές ALT και χολερυθρίνης· χειρότερη πρόγνωση σε ηλικιωμένους και κακοήθη νεοπλάσματα." },
+                    { id: "opt2", text: "Δείκτες: μόνο η υψηλή ΤΚΕ και το RA test· χειρότερη πρόγνωση σε νέους με ιογενείς λοιμώξεις." },
+                    { id: "opt3", text: "Δείκτες: μόνο ο χρόνος τεκμηρίωσης της διάγνωσης· χειρότερη πρόγνωση στον φαρμακευτικό πυρετό." },
+                    { id: "opt4", text: "Δείκτες: φυσιολογική αιμοσφαιρίνη και χαμηλή ALT· χειρότερη πρόγνωση στα αδιάγνωστα νοσήματα." }
+                ],
+                correctId: "opt1",
+                rationale: {
+                    correct: "Ανεξάρτητοι προγνωστικοί δείκτες σοβαρής έκβασης: αναιμία, παθολογικός αριθμός λευκών, υψηλές τιμές ALT και χολερυθρίνης. Χειρότερη πρόγνωση: ηλικιωμένοι και κακοήθη νεοπλάσματα (ενώ η διαγνωστική καθυστέρηση βλάπτει σε ενδοκοιλιακές λοιμώξεις, κεγχροειδή φυματίωση, συστηματικές μυκητιάσεις και υποτροπιάζουσες πνευμονικές εμβολές).",
+                    wrong: { opt2: "Δεν αναφέρονται ΤΚΕ/RA test ως ανεξάρτητοι δείκτες σοβαρής έκβασης.", opt3: "Ο χρόνος τεκμηρίωσης αναφέρεται ως λιγότερο σημαντικός σε σχέση με την αιτία/υποκείμενη νόσο.", opt4: "Αντιστρέφει τους παθολογικούς δείκτες." },
+                    takeaway: "Πρόγνωση FUO: χειρότερη σε ηλικιωμένους/κακοήθειες. Δείκτες σοβαρής έκβασης: αναιμία, λευκά, ↑ALT, ↑χολερυθρίνη."
+                }, coverage: ["S18-K001", "S18-K002"]
+            }
+        ];
+
+        const coverageData = [
+            { page: 8, aku: "S08-K001", desc: "Ορισμός γενικών συμπτωμάτων", qIds: [1], status: "covered" },
+            { page: 8, aku: "S08-K002", desc: "Ορισμός πυρετού", qIds: [2], status: "covered" },
+            { page: 8, aku: "S08-K003", desc: "Θερμορυθμιστικά κέντρα (πρόσθιος υποθάλαμος)", qIds: [3], status: "covered" },
+            { page: 8, aku: "S08-K004", desc: "Παλίνδρομη ρύθμιση (συντήρηση vs αποβολή)", qIds: [4], status: "covered" },
+            { page: 8, aku: "S08-K005", desc: "Φυσιολογική θερμοκρασία ανά σημείο", qIds: [5], status: "covered" },
+            { page: 8, aku: "S08-K006", desc: "Ερεθίσματα & πυρετός κεντρικής αιτιολογίας", qIds: [6], status: "covered" },
+            { page: 8, aku: "S08-K007", desc: "Εξωγενή πυρετογόνα", qIds: [7], status: "covered" },
+            { page: 8, aku: "S08-K008", desc: "Ενδογενή πυρετογόνα (IL-1, ιντερφερόνη)", qIds: [7], status: "covered" },
+            { page: 9, aku: "S09-K001", desc: "Πίνακας 1: Φυσιολογικές διακυμάνσεις", qIds: [8], status: "covered" },
+            { page: 9, aku: "S09-K002", desc: "Μηχανισμός PGE1 στον υποθάλαμο", qIds: [9], status: "covered" },
+            { page: 9, aku: "S09-K003", desc: "Τρία στάδια πυρετού & πρόδρομο", qIds: [10], status: "covered" },
+            { page: 9, aku: "S09-K004", desc: "Ταχεία άνοδος, φρίκια/ρίγος", qIds: [11], status: "covered" },
+            { page: 9, aku: "S09-K005", desc: "Σταδιακή vs απότομη άνοδος (νοσήματα)", qIds: [12], status: "covered" },
+            { page: 9, aku: "S09-K006", desc: "Στάδιο πτώσης: Κρίση vs Λύση", qIds: [13], status: "covered" },
+            { page: 9, aku: "S09-K007", desc: "Στάδιο ακμής & τύποι πυρετού", qIds: [14], status: "covered" },
+            { page: 10, aku: "S10-K001", desc: "Ταξινόμηση βάσει ύψους θερμοκρασίας", qIds: [15], status: "covered" },
+            { page: 10, aku: "S10-K002", desc: "Έξι μορφολογικοί τύποι πυρετού", qIds: [16], status: "covered" },
+            { page: 10, aku: "S10-K003", desc: "Συνεχής πυρετός", qIds: [17], status: "covered" },
+            { page: 10, aku: "S10-K004", desc: "Υφέσιμος & ανάστροφος πυρετός", qIds: [18], status: "covered" },
+            { page: 11, aku: "S11-K001", desc: "Διαλείπων πυρετός (ορισμός)", qIds: [19], status: "covered" },
+            { page: 11, aku: "S11-K002", desc: "Αμφημερινός, τριταίος, τεταρταίος & ελονοσία", qIds: [19], status: "covered" },
+            { page: 11, aku: "S11-K003", desc: "Σηπτικός πυρετός (μικροβιαιμία/σηψαιμία)", qIds: [20], status: "covered" },
+            { page: 11, aku: "S11-K004", desc: "Υπόστροφος πυρετός", qIds: [21], status: "covered" },
+            { page: 13, aku: "S13-K001", desc: "Κυματοειδής πυρετός (μελιταίος, ενδοκαρδίτιδα)", qIds: [22], status: "covered" },
+            { page: 13, aku: "S13-K002", desc: "Πυρετός Pel–Ebstein (Hodgkin)", qIds: [22], status: "covered" },
+            { page: 13, aku: "S13-K003", desc: "Ακανόνιστος πυρετός & επίδραση αντιπυρετικών", qIds: [23], status: "covered" },
+            { page: 13, aku: "S13-K004", desc: "Εισαγωγή FUO (Alt & Barker 1930)", qIds: [24], status: "covered" },
+            { page: 14, aku: "S14-K001", desc: "4 τύποι FUO", qIds: [25], status: "covered" },
+            { page: 14, aku: "S14-K002", desc: "Σύγχρονος ορισμός κλασικού FUO", qIds: [25], status: "covered" },
+            { page: 14, aku: "S14-K003", desc: "Ελάχιστη διαγνωστική διερεύνηση FUO(I)", qIds: [26], status: "covered" },
+            { page: 14, aku: "S14-K004", desc: "5 μείζονες κατηγορίες αιτίων FUO", qIds: [27], status: "covered" },
+            { page: 14, aku: "S14-K005", desc: "3 ελάσσονες κατηγορίες πρώιμου αποκλεισμού", qIds: [27], status: "covered" },
+            { page: 15, aku: "S15-K001", desc: "Εικ. 6: Συχνότητα κατηγοριών FUO", qIds: [28], status: "covered" },
+            { page: 15, aku: "S15-K002", desc: "Νόμος Sutton & PDCs", qIds: [29], status: "covered" },
+            { page: 15, aku: "S15-K003", desc: "4 προσεγγίσεις σε απουσία PDCs", qIds: [29], status: "covered" },
+            { page: 15, aku: "S15-K004", desc: "Σπινθηρογράφημα φλεγμονής (ραδιοϊχνηθέτες)", qIds: [30], status: "covered" },
+            { page: 17, aku: "S17-K001", desc: "FDG-PET/CT & αγγειίτιδα μεγάλων αγγείων", qIds: [31], status: "covered" },
+            { page: 17, aku: "S17-K002", desc: "Θεραπευτικές δοκιμές στον FUO", qIds: [32], status: "covered" },
+            { page: 17, aku: "S17-K003", desc: "FUO στους ηλικιωμένους ασθενείς", qIds: [33], status: "covered" },
+            { page: 17, aku: "S17-K004", desc: "Εικ. 9: Αλγόριθμος υπερήλικα με FUO", qIds: [34], status: "covered" },
+            { page: 18, aku: "S18-K001", desc: "Πρόγνωση FUO & διαγνωστική καθυστέρηση", qIds: [35], status: "covered" },
+            { page: 18, aku: "S18-K002", desc: "Ανεξάρτητοι προγνωστικοί δείκτες (αναιμία, λευκά, ALT, χολερυθρίνη)", qIds: [35], status: "covered" }
+        ];
+
+        const STORAGE_KEY = "med_quiz_state_" + quizConfig.quizId;
+        let persistent = { bookmarks: [], lastWrongIds: [], history: [] };
+        let session = { mode: "study", questions: [], shuffledOptions: {}, currentIndex: 0, answers: {}, locked: {}, confidence: {}, startTime: 0, elapsedSec: 0, timerInterval: null, completed: false };
+
+        (function validateData() {
+            const ids = new Set();
+            mcqData.forEach(q => {
+                if (ids.has(q.id)) console.error("Duplicate ID:", q.id);
+                ids.add(q.id);
+                if (!Array.isArray(q.options) || q.options.length !== 4) console.error("Invalid options:", q.id);
+                if (!q.options.map(o => o.id).includes(q.correctId)) console.error("Invalid correctId:", q.id);
+                if (Object.keys(q.rationale.wrong || {}).length !== 3) console.error("Invalid wrong keys:", q.id);
+            });
+        })();
+
+        function loadPersistent() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const p = JSON.parse(raw);
+                    if (p && Array.isArray(p.bookmarks)) persistent = { bookmarks: p.bookmarks || [], lastWrongIds: p.lastWrongIds || [], history: p.history || [] };
+                }
+            } catch (e) {}
+        }
+        function savePersistent() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(persistent)); } catch (e) {} }
+        function shuffleArray(arr) {
+            const c = arr.slice();
+            for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+            return c;
+        }
+        function formatTime(sec) { return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"); }
+        function showView(id) { ["viewHome", "viewQuiz", "viewResults"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id)); }
+
+        function renderHome() {
+            clearInterval(session.timerInterval);
+            document.getElementById("progressFill").style.width = "0%";
+            const el = document.getElementById("homeStats");
+            el.textContent = "";
+            [
+                { text: "Σύνολο: " + mcqData.length + " ερωτήσεις", cls: "accent" },
+                { text: "Ορισμοί: " + mcqData.filter(q => q.type === "definition").length, cls: "" },
+                { text: "Συνδυαστικές: " + mcqData.filter(q => q.type === "integrative").length, cls: "" },
+                { text: "Επισημασμένες: " + persistent.bookmarks.length, cls: "warning" },
+                { text: "AKUs: " + coverageData.length + " (100% διαθέσιμων σελίδων)", cls: "success" }
+            ].forEach(it => { const s = document.createElement("span"); s.className = "pill " + it.cls; s.textContent = it.text; el.appendChild(s); });
+            showView("viewHome");
+        }
+
+        function getFilteredQuestions(val) {
+            let list = mcqData.slice();
+            if (val === "all-random") return shuffleArray(list);
+            if (val.startsWith("type-")) return list.filter(q => q.type === val.replace("type-", ""));
+            if (val.startsWith("diff-")) return list.filter(q => q.difficulty === val.replace("diff-", ""));
+            if (val.startsWith("page-")) return list.filter(q => q.pages.includes(Number(val.replace("page-", ""))));
+            if (val === "bookmarked") return list.filter(q => persistent.bookmarks.includes(q.id));
+            if (val === "wrong-last") return list.filter(q => persistent.lastWrongIds.includes(q.id));
+            return list;
+        }
+
+        function startQuiz(mode, customList) {
+            const qList = customList || getFilteredQuestions(document.getElementById("filterSelect").value);
+            if (!qList.length) { alert("Δεν βρέθηκαν ερωτήσεις για το επιλεγμένο φίλτρο."); return; }
+            session = { mode, questions: qList, shuffledOptions: {}, currentIndex: 0, answers: {}, locked: {}, confidence: {}, startTime: Date.now(), elapsedSec: 0, timerInterval: null, completed: false };
+            qList.forEach(q => { session.shuffledOptions[q.id] = shuffleArray(q.options); });
+            clearInterval(session.timerInterval);
+            session.timerInterval = setInterval(() => {
+                session.elapsedSec = Math.floor((Date.now() - session.startTime) / 1000);
+                document.getElementById("timerDisplay").textContent = "Χρόνος: " + formatTime(session.elapsedSec);
+            }, 1000);
+            showView("viewQuiz");
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = session.questions[session.currentIndex];
+            const total = session.questions.length;
+            const answeredCount = Object.keys(session.mode === "study" ? session.locked : session.answers).length;
+            document.getElementById("progressFill").style.width = ((answeredCount / total) * 100) + "%";
+            document.getElementById("navCounter").textContent = (session.currentIndex + 1) + "/" + total;
+
+            const badges = document.getElementById("qBadges");
+            badges.textContent = "";
+            [
+                { text: "Ερώτηση " + (session.currentIndex + 1) + " / " + total, cls: "accent" },
+                { text: q.type.toUpperCase(), cls: "" },
+                { text: q.difficulty.toUpperCase(), cls: q.difficulty === "hard" ? "danger" : (q.difficulty === "intermediate" ? "warning" : "success") },
+                { text: "Σελ. " + q.pages.join(", "), cls: "" }
+            ].forEach(b => { const s = document.createElement("span"); s.className = "pill " + b.cls; s.textContent = b.text; badges.appendChild(s); });
+
+            const isBm = persistent.bookmarks.includes(q.id);
+            const btnBm = document.getElementById("btnBookmark");
+            btnBm.textContent = isBm ? "★ Επισημασμένη (F)" : "☆ Επισήμανση (F)";
+            btnBm.setAttribute("aria-pressed", String(isBm));
+            document.getElementById("questionText").textContent = q.question;
+
+            const optsEl = document.getElementById("optionsList");
+            optsEl.textContent = "";
+            const isLocked = Boolean(session.locked[q.id]);
+            const selId = session.answers[q.id];
+
+            session.shuffledOptions[q.id].forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button"; btn.className = "option-btn";
+                btn.setAttribute("role", "radio"); btn.setAttribute("aria-checked", String(selId === opt.id));
+                if (selId === opt.id) btn.classList.add("selected");
+                if (session.mode === "study" && isLocked) {
+                    btn.disabled = true;
+                    if (opt.id === q.correctId) btn.classList.add("correct");
+                    else if (selId === opt.id) btn.classList.add("wrong");
+                }
+                const k = document.createElement("span"); k.className = "option-key"; k.textContent = String(idx + 1);
+                const t = document.createElement("span"); t.textContent = opt.text;
+                btn.appendChild(k); btn.appendChild(t);
+                btn.addEventListener("click", () => selectOption(opt.id));
+                optsEl.appendChild(btn);
+            });
+
+            const confBar = document.getElementById("confidenceBar");
+            confBar.classList.toggle("hidden", session.mode !== "study");
+            confBar.querySelectorAll(".conf-btn").forEach(btn => {
+                btn.classList.toggle("active", session.confidence[q.id] === btn.dataset.conf);
+                btn.disabled = isLocked;
+            });
+
+            document.getElementById("btnPrev").disabled = session.currentIndex === 0;
+            document.getElementById("btnNext").disabled = session.currentIndex === total - 1;
+            const btnSub = document.getElementById("btnSubmitAnswer");
+            const btnFin = document.getElementById("btnFinishQuiz");
+            if (session.mode === "study") {
+                btnSub.classList.toggle("hidden", isLocked);
+                btnSub.disabled = !selId;
+                btnFin.classList.toggle("hidden", answeredCount < total);
+            } else {
+                btnSub.classList.add("hidden");
+                btnFin.classList.remove("hidden");
+            }
+
+            const fb = document.getElementById("feedbackPanel");
+            if (session.mode === "study" && isLocked) { renderFeedback(q, selId, fb); fb.classList.remove("hidden"); }
+            else fb.classList.add("hidden");
+
+            renderNavigator();
+        }
+
+        function selectOption(optId) {
+            const q = session.questions[session.currentIndex];
+            if (session.mode === "study" && session.locked[q.id]) return;
+            session.answers[q.id] = optId;
+            renderQuestion();
+        }
+
+        function submitCurrentStudyAnswer() {
+            const q = session.questions[session.currentIndex];
+            if (!session.answers[q.id] || session.locked[q.id]) return;
+            session.locked[q.id] = true;
+            renderQuestion();
+        }
+
+        function renderFeedback(q, selId, container) {
+            container.textContent = "";
+            const ok = selId === q.correctId;
+            container.className = "feedback-panel " + (ok ? "is-correct" : "is-wrong");
+
+            const st = document.createElement("div"); st.className = "feedback-status";
+            st.style.color = ok ? "var(--success)" : "var(--danger)";
+            st.textContent = ok ? "✓ Σωστή Απάντηση" : "✕ Λανθασμένη Απάντηση";
+            container.appendChild(st);
+
+            const cDiv = document.createElement("div"); cDiv.className = "feedback-section";
+            const cLbl = document.createElement("strong"); cLbl.textContent = "Τεκμηρίωση: ";
+            cDiv.appendChild(cLbl); cDiv.appendChild(document.createTextNode(q.rationale.correct));
+            container.appendChild(cDiv);
+
+            const wDiv = document.createElement("div"); wDiv.className = "feedback-section";
+            const wLbl = document.createElement("strong"); wLbl.textContent = "Λοιπές επιλογές:";
+            wDiv.appendChild(wLbl);
+            const ul = document.createElement("ul"); ul.className = "wrong-list";
+            session.shuffledOptions[q.id].forEach((opt, idx) => {
+                if (opt.id !== q.correctId && q.rationale.wrong[opt.id]) {
+                    const li = document.createElement("li");
+                    li.textContent = "Επιλογή " + (idx + 1) + ": " + q.rationale.wrong[opt.id];
+                    ul.appendChild(li);
+                }
+            });
+            wDiv.appendChild(ul); container.appendChild(wDiv);
+
+            const tk = document.createElement("div"); tk.className = "takeaway-box";
+            const tLbl = document.createElement("strong"); tLbl.textContent = "Takeaway: ";
+            tk.appendChild(tLbl); tk.appendChild(document.createTextNode(q.rationale.takeaway));
+            container.appendChild(tk);
+
+            const ref = document.createElement("div"); ref.className = "source-ref";
+            ref.textContent = "Πηγή: " + q.sourceRef + " | AKUs: " + q.coverage.join(", ");
+            container.appendChild(ref);
+        }
+
+        function renderNavigator() {
+            const grid = document.getElementById("navGrid"); grid.textContent = "";
+            session.questions.forEach((q, idx) => {
+                const b = document.createElement("button"); b.type = "button"; b.className = "nav-cell"; b.textContent = String(idx + 1);
+                if (idx === session.currentIndex) b.classList.add("current");
+                if (persistent.bookmarks.includes(q.id)) b.classList.add("bookmarked");
+                const ans = session.answers[q.id];
+                if (session.mode === "study" && session.locked[q.id]) b.classList.add(ans === q.correctId ? "correct" : "wrong");
+                else if (ans) b.classList.add("answered");
+                b.addEventListener("click", () => { session.currentIndex = idx; renderQuestion(); });
+                grid.appendChild(b);
+            });
+        }
+
+        function finishQuiz() {
+            if (session.mode === "exam") {
+                const un = session.questions.filter(q => !session.answers[q.id]).length;
+                if (un > 0 && !confirm("Υπάρχουν " + un + " αναπάντητες ερωτήσεις. Ολοκλήρωση;")) return;
+            }
+            clearInterval(session.timerInterval); session.completed = true;
+            const total = session.questions.length;
+            let score = 0, wrongIds = [], unIds = [];
+            session.questions.forEach(q => {
+                const a = session.answers[q.id];
+                if (!a) unIds.push(q.id); else if (a === q.correctId) score++; else wrongIds.push(q.id);
+            });
+            const pct = total > 0 ? Math.round((score / total) * 1000) / 10 : 0;
+            persistent.lastWrongIds = wrongIds;
+            persistent.history.push({ date: new Date().toISOString(), mode: session.mode, score, total, percentage: pct, elapsedSec: session.elapsedSec });
+            savePersistent();
+
+            if (window.parent !== window) {
+                window.parent.postMessage({ type: "QUIZ_COMPLETE", score, total, percentage: pct, quizId: quizConfig.quizId }, quizConfig.parentOrigin || "*");
+            }
+            renderResults(score, total, wrongIds, unIds, pct);
+        }
+
+        function renderResults(score, total, wrongIds, unIds, pct) {
+            showView("viewResults");
+            const metrics = document.getElementById("resultsMetrics"); metrics.textContent = "";
+            const avg = total > 0 ? Math.round(session.elapsedSec / total) : 0;
+            [
+                { val: pct + "%", lbl: "Επιτυχία" }, { val: score + " / " + total, lbl: "Σωστές" },
+                { val: String(wrongIds.length), lbl: "Λανθασμένες" }, { val: String(unIds.length), lbl: "Αναπάντητες" },
+                { val: formatTime(session.elapsedSec), lbl: "Χρόνος" }, { val: avg + "s", lbl: "Μέσος Χρόνος/Ερ." }
+            ].forEach(m => {
+                const c = document.createElement("div"); c.className = "metric-card";
+                const v = document.createElement("div"); v.className = "metric-value"; v.textContent = m.val;
+                const l = document.createElement("div"); l.className = "metric-label"; l.textContent = m.lbl;
+                c.appendChild(v); c.appendChild(l); metrics.appendChild(c);
+            });
+
+            const rev = document.getElementById("smartReviewControls"); rev.textContent = "";
+            const addBtn = (lbl, list, cls) => {
+                const b = document.createElement("button"); b.type = "button"; b.className = cls || ""; b.textContent = lbl; b.disabled = !list.length;
+                b.addEventListener("click", () => startQuiz("study", list)); rev.appendChild(b);
+            };
+            addBtn("Επανάληψη Λανθασμένων (" + wrongIds.length + ")", mcqData.filter(q => wrongIds.includes(q.id)), "btn-primary");
+            addBtn("Επανάληψη Αναπάντητων (" + unIds.length + ")", mcqData.filter(q => unIds.includes(q.id)));
+            addBtn("Επανάληψη Επισημασμένων (" + persistent.bookmarks.length + ")", mcqData.filter(q => persistent.bookmarks.includes(q.id)));
+            addBtn("Νέα Προσπάθεια (Τυχαία)", shuffleArray(mcqData));
+
+            const grid = document.getElementById("analyticsGrid"); grid.textContent = "";
+            const build = (title, fn) => {
+                const map = {};
+                session.questions.forEach(q => fn(q).forEach(k => { if (!map[k]) map[k] = { ok: 0, tot: 0 }; map[k].tot++; if (session.answers[q.id] === q.correctId) map[k].ok++; }));
+                const card = document.createElement("div"); card.className = "glass-card";
+                const h = document.createElement("h3"); h.textContent = title; card.appendChild(h);
+                Object.keys(map).forEach(k => {
+                    const p = Math.round((map[k].ok / map[k].tot) * 100);
+                    const row = document.createElement("div"); row.className = "bar-row";
+                    const hdr = document.createElement("div"); hdr.className = "bar-header";
+                    const s1 = document.createElement("span"); s1.textContent = k;
+                    const s2 = document.createElement("span"); s2.textContent = map[k].ok + "/" + map[k].tot + " (" + p + "%)";
+                    hdr.appendChild(s1); hdr.appendChild(s2);
+                    const tr = document.createElement("div"); tr.className = "bar-track";
+                    const fl = document.createElement("div"); fl.className = "bar-fill"; fl.style.width = p + "%";
+                    tr.appendChild(fl); row.appendChild(hdr); row.appendChild(tr); card.appendChild(row);
+                });
+                grid.appendChild(card);
+            };
+            build("Ανάλυση ανά Σελίδα", q => q.pages.map(p => "Σελ. " + p));
+            build("Ανάλυση ανά Τύπο", q => [q.type]);
+            build("Ανάλυση ανά Δυσκολία", q => [q.difficulty]);
+
+            const gap = document.createElement("div"); gap.className = "glass-card";
+            const gh = document.createElement("h3"); gh.textContent = "Confidence & Knowledge Gaps"; gap.appendChild(gh);
+            const hcw = session.questions.filter(q => session.confidence[q.id] === "high" && session.answers[q.id] !== q.correctId).length;
+            const lcr = session.questions.filter(q => session.confidence[q.id] === "low" && session.answers[q.id] === q.correctId).length;
+            const p1 = document.createElement("p"); p1.textContent = "Λανθασμένες υψηλής βεβαιότητας: " + hcw + " | Σωστές χαμηλής βεβαιότητας: " + lcr; gap.appendChild(p1);
+            const missed = new Set();
+            session.questions.forEach(q => { if (session.answers[q.id] !== q.correctId) q.coverage.forEach(a => missed.add(a)); });
+            const p2 = document.createElement("p"); p2.textContent = missed.size ? "AKUs προς επανάληψη: " + Array.from(missed).join(", ") : "Κανένα γνωστικό κενό!"; gap.appendChild(p2);
+            grid.appendChild(gap);
+        }
+
+        document.getElementById("btnHome").addEventListener("click", renderHome);
+        document.getElementById("btnStartStudy").addEventListener("click", () => startQuiz("study"));
+        document.getElementById("btnStartExam").addEventListener("click", () => startQuiz("exam"));
+        document.getElementById("btnPrev").addEventListener("click", () => { if (session.currentIndex > 0) { session.currentIndex--; renderQuestion(); } });
+        document.getElementById("btnNext").addEventListener("click", () => { if (session.currentIndex < session.questions.length - 1) { session.currentIndex++; renderQuestion(); } });
+        document.getElementById("btnSubmitAnswer").addEventListener("click", submitCurrentStudyAnswer);
+        document.getElementById("btnFinishQuiz").addEventListener("click", finishQuiz);
+        document.getElementById("btnBookmark").addEventListener("click", () => {
+            const id = session.questions[session.currentIndex].id;
+            const i = persistent.bookmarks.indexOf(id);
+            if (i === -1) persistent.bookmarks.push(id); else persistent.bookmarks.splice(i, 1);
+            savePersistent(); renderQuestion();
+        });
+        document.querySelectorAll(".conf-btn").forEach(b => b.addEventListener("click", () => {
+            const q = session.questions[session.currentIndex];
+            if (!session.locked[q.id]) { session.confidence[q.id] = b.dataset.conf; renderQuestion(); }
+        }));
+        document.getElementById("btnReset").addEventListener("click", () => {
+            if (confirm("Διαγραφή όλης της αποθηκευμένης προόδου;")) {
+                localStorage.removeItem(STORAGE_KEY); persistent = { bookmarks: [], lastWrongIds: [], history: [] }; renderHome();
+            }
+        });
+
+        const modal = document.getElementById("jsonModal"), jsonArea = document.getElementById("jsonTextarea");
+        document.getElementById("btnExportImport").addEventListener("click", () => { jsonArea.value = JSON.stringify(persistent, null, 2); modal.classList.remove("hidden"); });
+        document.getElementById("btnCloseModal").addEventListener("click", () => modal.classList.add("hidden"));
+        document.getElementById("btnCopyJson").addEventListener("click", () => navigator.clipboard?.writeText(jsonArea.value));
+        document.getElementById("btnImportJson").addEventListener("click", () => {
+            try {
+                const p = JSON.parse(jsonArea.value);
+                if (!Array.isArray(p.bookmarks)) throw new Error();
+                persistent = { bookmarks: p.bookmarks, lastWrongIds: p.lastWrongIds || [], history: p.history || [] };
+                savePersistent(); modal.classList.add("hidden"); renderHome();
+            } catch (e) { alert("Μη έγκυρο JSON."); }
+        });
+
+        document.addEventListener("keydown", e => {
+            if (!modal.classList.contains("hidden")) { if (e.key === "Escape") modal.classList.add("hidden"); return; }
+            if (document.getElementById("viewQuiz").classList.contains("hidden")) return;
+            if (["1", "2", "3", "4"].includes(e.key)) {
+                const q = session.questions[session.currentIndex];
+                const opt = session.shuffledOptions[q.id][Number(e.key) - 1];
+                if (opt) selectOption(opt.id);
+            } else if (e.key === "Enter") {
+                const q = session.questions[session.currentIndex];
+                if (session.mode === "study" && !session.locked[q.id] && session.answers[q.id]) submitCurrentStudyAnswer();
+                else if (session.currentIndex < session.questions.length - 1) { session.currentIndex++; renderQuestion(); }
+            } else if (e.key === "ArrowLeft" && session.currentIndex > 0) { session.currentIndex--; renderQuestion(); }
+            else if (e.key === "ArrowRight" && session.currentIndex < session.questions.length - 1) { session.currentIndex++; renderQuestion(); }
+            else if (e.key.toLowerCase() === "f") document.getElementById("btnBookmark").click();
+        });
+
+        document.getElementById("appTitle").textContent = quizConfig.title;
+        document.getElementById("appSubtitle").textContent = quizConfig.subtitle;
+        loadPersistent();
+        renderHome();
+    </script>
+</body>
+</html>
