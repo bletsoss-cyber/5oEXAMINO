@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Παθολογία - Νοσολογία | Κεφάλαιο 5: COVID-19 & Θρομβοεμβολική Νόσος</title>
+  <style>
+    :root {
+      --bg-base: #07090f;
+      --bg-radial-1: rgba(56, 189, 248, 0.14);
+      --bg-radial-2: rgba(99, 102, 241, 0.14);
+      --glass-bg: rgba(20, 24, 38, 0.62);
+      --glass-bg-strong: rgba(26, 32, 50, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-highlight: rgba(255, 255, 255, 0.06);
+      --text-primary: #f5f7ff;
+      --text-secondary: #a8b3cf;
+      --text-muted: #7c87a6;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --correct: #34d399;
+      --correct-bg: rgba(52, 211, 153, 0.14);
+      --correct-border: rgba(52, 211, 153, 0.45);
+      --wrong: #fb7185;
+      --wrong-bg: rgba(251, 113, 133, 0.14);
+      --wrong-border: rgba(251, 113, 133, 0.45);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 15%, var(--bg-radial-1), transparent 42%),
+        radial-gradient(circle at 85% 20%, var(--bg-radial-2), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 45%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 16px 48px;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-glass);
+    }
+
+    /* Header */
+    .header {
+      grid-column: 1 / -1;
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .title-group h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .title-group p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--glass-highlight);
+      border: 1px solid var(--glass-border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill strong {
+      color: var(--text-primary);
+    }
+
+    .stat-pill.correct strong { color: var(--correct); }
+    .stat-pill.wrong strong { color: var(--wrong); }
+
+    .progress-wrap {
+      grid-column: 1 / -1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: -6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Main Question Card */
+    .quiz-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-highlight);
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge.diff-basic { color: #34d399; border-color: rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.1); }
+    .badge.diff-intermediate { color: #fbbf24; border-color: rgba(251, 191, 36, 0.3); background: rgba(251, 191, 36, 0.1); }
+    .badge.diff-hard { color: #fb7185; border-color: rgba(251, 113, 133, 0.3); background: rgba(251, 113, 133, 0.1); }
+    .badge.type-badge { color: var(--accent); border-color: rgba(56, 189, 248, 0.3); background: var(--accent-soft); }
+
+    .q-counter {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .question-text {
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--correct);
+      color: #06281c;
+      border-color: var(--correct);
+    }
+
+    .option-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--wrong);
+      color: #3b0813;
+      border-color: var(--wrong);
+    }
+
+    /* Feedback / Mini Study Note */
+    .feedback-box {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(10, 14, 24, 0.65);
+      border: 1px solid var(--glass-border);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-box.visible {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .fb-status {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .fb-status.is-correct { color: var(--correct); }
+    .fb-status.is-wrong { color: var(--wrong); }
+
+    .fb-source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--glass-highlight);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .fb-section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .fb-correct-text {
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .fb-wrong-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fb-wrong-list li {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      padding-left: 12px;
+      border-left: 2px solid rgba(251, 113, 133, 0.45);
+    }
+
+    .fb-wrong-list li strong {
+      color: var(--text-primary);
+    }
+
+    .fb-takeaway {
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #e0f2fe;
+    }
+
+    .fb-takeaway strong {
+      color: var(--accent);
+    }
+
+    /* Controls */
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-highlight);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .sidebar h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .q-dot {
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .q-dot:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .q-dot.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+      color: var(--text-primary);
+    }
+
+    .q-dot.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .q-dot.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(10, 14, 24, 0.7);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    /* Results Screen */
+    .results-card {
+      display: none;
+      padding: 36px 28px;
+      text-align: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .results-card.visible {
+      display: flex;
+    }
+
+    .score-ring {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 3px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-ring .pct {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .score-ring .sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .results-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      .q-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header glass">
+      <div class="title-group">
+        <h1>Παθολογία - Νοσολογία · Κεφάλαιο 5</h1>
+        <p>COVID-19 και Θρομβοεμβολική Νόσος (Σελ. 84–86)</p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill">Απαντημένες: <strong id="stat-answered">0/0</strong></div>
+        <div class="stat-pill correct">Σωστές: <strong id="stat-correct">0</strong></div>
+        <div class="stat-pill wrong">Λάθος: <strong id="stat-wrong">0</strong></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="quiz-card glass" id="quiz-card">
+        <div class="meta-row">
+          <div class="badges" id="badges-container"></div>
+          <div class="q-counter" id="q-counter">Ερώτηση 1 από 12</div>
+        </div>
+
+        <div class="question-text" id="question-text"></div>
+
+        <div class="options-list" id="options-list"></div>
+
+        <div class="feedback-box" id="feedback-box">
+          <div class="fb-header">
+            <span class="fb-status" id="fb-status"></span>
+            <span class="fb-source" id="fb-source"></span>
+          </div>
+          <div>
+            <div class="fb-section-title">Τεκμηρίωση</div>
+            <p class="fb-correct-text" id="fb-correct-text"></p>
+          </div>
+          <div>
+            <div class="fb-section-title">Ανάλυση Λανθασμένων Επιλογών</div>
+            <ul class="fb-wrong-list" id="fb-wrong-list"></ul>
+          </div>
+          <div class="fb-takeaway">
+            <strong>High-Yield Takeaway:</strong> <span id="fb-takeaway"></span>
+          </div>
+        </div>
+
+        <div class="nav-controls">
+          <button class="btn" id="btn-prev">← Προηγούμενη</button>
+          <button class="btn btn-primary" id="btn-next">Επόμενη →</button>
+        </div>
+      </section>
+
+      <section class="results-card glass" id="results-card">
+        <div class="score-ring">
+          <span class="pct" id="res-pct">0%</span>
+          <span class="sub" id="res-fraction">0 / 0</span>
+        </div>
+        <h2>Ολοκλήρωση Ενότητας</h2>
+        <p style="color: var(--text-secondary); max-width: 480px;" id="res-message"></p>
+        <div class="results-actions">
+          <button class="btn btn-primary" id="btn-retry-wrong" style="display:none;">Επανάληψη Λανθασμένων</button>
+          <button class="btn" id="btn-restart-all">Νέα Προσπάθεια (Ανακάτεμα)</button>
+        </div>
+      </section>
+    </main>
+
+    <aside class="sidebar glass">
+      <h2>Πλοήγηση Ερωτήσεων</h2>
+      <div class="q-grid" id="q-grid"></div>
+
+      <div class="sidebar-actions">
+        <select class="filter-select" id="difficulty-filter">
+          <option value="all">Δυσκολία: Όλες</option>
+          <option value="basic">Μόνο Basic</option>
+          <option value="intermediate">Μόνο Intermediate</option>
+          <option value="hard">Μόνο Hard</option>
+        </select>
+        <button class="btn" id="btn-finish">Ολοκλήρωση & Αποτέλεσμα</button>
+        <button class="btn" id="btn-reset">Επαναφορά Κουίζ</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const CHAPTER_TITLE = "Κεφάλαιο 5: COVID-19 και Θρομβοεμβολική Νόσος";
+
+    const mcqData = [
+      {
+        id: 1,
+        question: "Πώς ορίζεται ο όρος «ανοσοθρόμβωση» στο πλαίσιο της λοίμωξης COVID-19;",
+        type: "definition",
+        difficulty: "basic",
+        topic: "COVID-19 & Θρομβοεμβολική Νόσος",
+        pages: [84],
+        sourceRef: "Σελ. 84 — Ενότητα: Ανοσοθρόμβωση",
+        options: [
+          { id: "opt1", text: "Θρομβωτικά φαινόμενα ως κορύφωση ανοσιακών αντιδράσεων της έμφυτης και κυτταρικής ανοσίας" },
+          { id: "opt2", text: "Αιμορραγικά φαινόμενα ως αποτέλεσμα καταστολής της χυμικής και κυτταρικής ανοσίας" },
+          { id: "opt3", text: "Θρομβωτικά φαινόμενα που προκαλούνται αποκλειστικά από φαρμακευτική ανοσοκαταστολή" },
+          { id: "opt4", text: "Αγγειακές ρήξεις που οφείλονται σε αυτοάνοση καταστροφή των αιμοπεταλίων του αίματος" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Η ανοσοθρόμβωση περιγράφει τα θρομβωτικά φαινόμενα που αποτελούν την κορύφωση πολλαπλών ανοσιακών αντιδράσεων της έμφυτης και κυτταρικής ανοσίας ύστερα από προσβολή από παθογόνο μικρόβιο ή ιό.",
+          wrong: {
+            opt2: "Η ανοσοθρόμβωση αφορά θρομβωτικά (προθρομβωτικά) και όχι αιμορραγικά φαινόμενα, και οφείλεται σε έντονη ενεργοποίηση, όχι καταστολή, της ανοσίας.",
+            opt3: "Δεν προκαλείται από φαρμακευτική ανοσοκαταστολή, αλλά από την ίδια την ανοσιακή αντίδραση του οργανισμού έναντι του παθογόνου.",
+            opt4: "Δεν αφορά αγγειακές ρήξεις ή καταστροφή αιμοπεταλίων, αλλά ενεργοποίηση της αιμόστασης επί εδάφους οξείας εκτεταμένης φλεγμονής."
+          },
+          takeaway: "Ανοσοθρόμβωση = θρόμβωση ως κορύφωση αντιδράσεων της έμφυτης και κυτταρικής ανοσίας."
+        },
+        coverage: ["S84-K001", "S84-K003"]
+      },
+      {
+        id: 2,
+        question: "Ποιο από τα παρακάτω φαινόμενα συμβάλλει στη δημιουργία προθρομβωτικής κατάστασης κατά την ανοσοθρόμβωση;",
+        type: "integrative",
+        difficulty: "basic",
+        topic: "COVID-19 & Θρομβοεμβολική Νόσος",
+        pages: [84],
+        sourceRef: "Σελ. 84 — Ενότητα: Ανοσοθρόμβωση",
+        options: [
+          { id: "opt1", text: "Η αναστολή παραγωγής κυτοκινών και η μείωση των ουδετεροφίλων" },
+          { id: "opt2", text: "Η έκλυση κυτοκινών και εξωκυττάριων ουδετεροφιλικών παγίδων (NETs)" },
+          { id: "opt3", text: "Η ελάττωση της φλεγμονής και η ενεργοποίηση της ινωδόλυσης" },
+          { id: "opt4", text: "Η παρεμπόδιση της αιμόστασης και η καταστροφή του ινωδογόνου" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Οι ανοσιακές αντιδράσεις προκαλούν έκλυση κυτοκινών, έντονη φλεγμονή και έκλυση εξωκυττάριων ουδετεροφιλικών παγίδων (NETs), επηρεάζοντας πολύπλευρα την αιμόσταση και δημιουργώντας προθρομβωτική κατάσταση.",
+          wrong: {
+            opt1: "Στην ανοσοθρόμβωση παρατηρείται έκλυση (όχι αναστολή) κυτοκινών και ενεργοποίηση των ουδετεροφίλων.",
+            opt3: "Αντί για ελάττωση, υπάρχει έντονη φλεγμονή που ευνοεί τη θρόμβωση και όχι την ινωδόλυση.",
+            opt4: "Η αιμόσταση ενεργοποιείται έντονα (δεν παρεμποδίζεται) και το ινωδογόνο αυξάνεται τοπικά."
+          },
+          takeaway: "Έκλυση κυτοκινών + έντονη φλεγμονή + NETs → προθρομβωτική κατάσταση (φλεβικές ή αρτηριακές θρομβώσεις)."
+        },
+        coverage: ["S84-K004"]
+      },
+      {
+        id: 3,
+        question: "Περίπου ποιο ποσοστό των ασθενών με COVID-19 που νοσηλεύονταν σε μονάδα εντατικής θεραπείας παρουσίαζαν εν τω βάθει φλεβική θρόμβωση;",
+        type: "numerical",
+        difficulty: "basic",
+        topic: "COVID-19 & Θρομβοεμβολική Νόσος",
+        pages: [84],
+        sourceRef: "Σελ. 84 — Ενότητα: Πνευμονική εμβολή",
+        options: [
+          { id: "opt1", text: "Περίπου 10% των νοσηλευόμενων" },
+          { id: "opt2", text: "Περίπου 20% των νοσηλευόμενων" },
+          { id: "opt3", text: "Περίπου 30% των νοσηλευόμενων" },
+          { id: "opt4", text: "Περίπου 50% των νοσηλευόμενων" }
+        ],
+        correctId: "opt3",
+        rationale: {
+          correct: "Σύμφωνα με το κείμενο, περίπου 30% των νοσηλευόμενων σε εντατική μονάδα παρουσίαζαν εν τω βάθει φλεβική θρόμβωση με τη μορφή είτε πνευμονικής εμβολής είτε άλλης φλεβοθρόμβωσης.",
+          wrong: {
+            opt1: "Το 10% υποεκτιμά σημαντικά τη συχνότητα που αναφέρεται για τους νοσηλευόμενους σε ΜΕΘ.",
+            opt2: "Το ποσοστό που καταγράφεται στην πηγή είναι υψηλότερο από 20%.",
+            opt4: "Το 50% υπερεκτιμά το αναφερόμενο ποσοστό του 30%."
+          },
+          takeaway: "~30% των ασθενών με COVID-19 σε ΜΕΘ εμφάνιζαν εν τω βάθει φλεβική θρόμβωση (πνευμονική εμβολή ή άλλη φλεβοθρόμβωση)."
+        },
+        coverage: ["S84-K005"]
+      },
+      {
+        id: 4,
+        question: "Ποιος από τους παρακάτω ΔΕΝ αναφέρεται ως προδιαθεσικός παράγοντας για δυσμενή θρομβωτική εξέλιξη στην COVID-19;",
+        type: "negative",
+        difficulty: "basic",
+        topic: "COVID-19 & Θρομβοεμβολική Νόσος",
+        pages: [84],
+        sourceRef: "Σελ. 84 — Ενότητα: Πνευμονική εμβολή",
+        options: [
+          { id: "opt1", text: "Η ηλικία άνω των 65 ετών" },
+          { id: "opt2", text: "Η παχυσαρκία και η υπέρταση" },
+          { id: "opt3", text: "Ο σακχαρώδης διαβήτης" },
+          { id: "opt4", text: "Η σιδηροπενική αναιμία" }
+        ],
+        correctId: "opt4",
+        rationale: {
+          correct: "Η σιδηροπενική αναιμία δεν αναφέρεται στους προδιαθεσικούς παράγοντες για τη δυσμενή θρομβωτική εξέλιξη της COVID-19.",
+          wrong: {
+            opt1: "Η ηλικία άνω των 65 ετών αναφέρεται ρητά ως προδιαθεσικός παράγοντας.",
+            opt2: "Τόσο η παχυσαρκία όσο και η υπέρταση αναφέρονται ρητά ως προδιαθεσικοί παράγοντες.",
+            opt3: "Ο σακχαρώδης διαβήτης αναφέρεται ρητά ως προδιαθεσικός παράγοντας."
+          },
+          takeaway: "Προδιαθεσικοί παράγοντες δυσμενούς εξέλιξης: ηλικία >65, παχυσαρκία, σακχαρώδης διαβήτης, υπέρταση."
+        },
+        coverage: ["S84-K006"]
+      },
+      {
+        id: 5,
+        question: "Ποια είναι η αλληλουχία γεγονότων που οδηγεί σε θρόμβωση πνευμονικών αρτηριών μετά την προσβολή του αναπνευστικού επιθηλίου από τον SARS-CoV-2;",
+        type: "integrative",
+        difficulty: "intermediate",
+        topic: "COVID-19 & Θρομβοεμβολική Νόσος",
+        pages: [84],
+        sourceRef: "Σελ. 84 — Ενότητα: Πνευμονική εμβολή",
+        options: [
+          { id: "opt1", text: "Κυτταρική βλάβη και φλεγμονή → τοπική αύξηση ινωδογόνου, ενεργοποίηση αιμοπεταλίων και παραγόντων πήξης → παραγωγή θρομβίνης" },
+          { id: "opt2", text: "Κυτταρική βλάβη και φλεγμονή → τοπική μείωση ινωδογόνου, αναστολή αιμοπεταλίων και παραγόντων πήξης → παραγωγή θρομβίνης" },
+          { id: "opt3", text: "Απευθείας λύση ερυθροκυττάρων → αύξηση χολερυθρίνης και ενεργοποίηση συμπληρώματος → αναστολή παραγωγής θρομβίνης" },
+          { id: "opt4", text: "Αγγειοσύσπαση στεφανιαίων → μείωση πνευμονικής φλεγμονής και αύξηση ινωδόλυσης → δημιουργία εμβόλων" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Η επικάθηση του ιού σε υποδοχείς του αναπνευστικού επιθηλίου προκαλεί κυτταρική βλάβη και έντονη φλεγμονή, η οποία οδηγεί σε τοπική αύξηση ινωδογόνου, ενεργοποίηση αιμοπεταλίων και παραγόντων πήξης και τελικά παραγωγή θρομβίνης.",
+          wrong: {
+            opt2: "Η φλεγμονή προκαλεί αύξηση (όχι μείωση) του ινωδογόνου και ενεργοποίηση (όχι αναστολή) των αιμοπεταλίων.",
+            opt3: "Ο μηχανισμός δεν αφορά λύση ερυθροκυττάρων ή αύξηση χολερυθρίνης, ούτε αναστολή της θρομβίνης.",
+            opt4: "Δεν υπάρχει μείωση της πνευμονικής φλεγμονής ούτε αύξηση της ινωδόλυσης, αλλά έντονη φλεγμονή και πήξη."
+          },
+          takeaway: "Βλάβη αναπνευστικού επιθηλίου → φλεγμονή → ↑ινωδογόνου + ενεργοποίηση αιμοπεταλίων & πήξης → θρομβίνη → θρόμβωση."
+        },
+        coverage: ["S84-K007", "S84-K008"]
+      },
+      {
+        id: 6,
+        question: "Ποιο εργαστηριακό εύρημα αποτελεί χαρακτηριστικό επακόλουθο των πνευμονικών θρομβώσεων στην COVID-19 και αρνητικό προγνωστικό παράγοντα;",
+        type: "integrative",
+        difficulty: "basic",
+        topic: "COVID-19 & Θρομβοεμβολική Νόσος",
+        pages: [84],
+        sourceRef: "Σελ. 84 — Ενότητα: Πνευμονική εμβολή",
+        options: [
+          { id: "opt1", text: "Η σημαντική ελάττωση των επιπέδων του ινωδογόνου" },
+          { id: "opt2", text: "Η δυσανάλογη αύξηση των προϊόντων αποδόμησης ινικής (δ-διμερή)" },
+          { id: "opt3", text: "Η αύξηση της χολερυθρίνης του αίματος άνω των 3 mg/dl" },
+          { id: "opt4", text: "Η απότομη πτώση των επιπέδων των φλεγμονωδών κυτοκινών" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Χαρακτηριστικό επακόλουθο των θρομβώσεων και της έντονης τοπικής φλεγμονής στο πνευμονικό παρέγχυμα ήταν η δυσανάλογη αύξηση των προϊόντων αποδόμησης ινικής (δ-διμερή), η οποία αποτελούσε αρνητικό προγνωστικό παράγοντα.",
+          wrong: {
+            opt1: "Το ινωδογόνο αυξάνεται τοπικά λόγω της φλεγμονής, δεν ελαττώνεται ως κύριος προγνωστικός δείκτης.",
+            opt3: "Η αύξηση της χολερυθρίνης αφορά τον ίκτερο και δεν αναφέρεται ως εύρημα της πνευμονικής εμβολής στην COVID-19.",
+            opt4: "Στη νόσο παρατηρείται έκλυση/καταιγίδα κυτοκινών και όχι πτώση τους."
+          },
+          takeaway: "Δυσανάλογη αύξηση δ-διμερών (προϊόντων αποδόμησης ινικής) = αρνητικός προγνωστικός παράγοντας στην COVID-19."
+        },
+        coverage: ["S84-K009"]
+      },
+      {
+        id: 7,
+        question: "Σύμφωνα με τον Πίνακα 1, ποια μεταβολή εντάσσεται στην «Ανάπτυξη τοπικής φλεγμονής» στην COVID-19;",
+        type: "classification",
+        difficulty: "intermediate",
+        topic: "COVID-19 & Θρομβοεμβολική Νόσος",
+        pages: [85],
+        sourceRef: "Σελ. 85 — Πίνακας 1",
+        options: [
+          { id: "opt1", text: "Η ιαιμία και η μεταφορά του ιού σε άλλα όργανα" },
+          { id: "opt2", text: "Η καταιγίδα κυτοκινών και η ενεργοποίηση του συμπληρώματος" },
+          { id: "opt3", text: "Η βλάβη/πυρόπτωση του αναπνευστικού επιθηλίου και η εναπόθεση ινικής στις κυψελίδες" },
+          { id: "opt4", text: "Η απόπτωση ενδοθηλιακών κυττάρων και η εμφάνιση ιϊκών εγκλείστων" }
+        ],
+        correctId: "opt3",
+        rationale: {
+          correct: "Στον Πίνακα 1, η ανάπτυξη τοπικής φλεγμονής περιλαμβάνει: βλάβη/πυρόπτωση αναπνευστικού επιθηλίου, εναπόθεση ινικής στο ζωτικό χώρο των κυψελίδων και διέγερση ενδοθηλιακών κυττάρων των αγγείων.",
+          wrong: {
+            opt1: "Η ιαιμία και η μεταφορά του ιού σε άλλα όργανα ανήκουν στην «Ανάπτυξη και επέκταση συστηματικής φλεγμονής».",
+            opt2: "Η καταιγίδα κυτοκινών και η ενεργοποίηση πήξης/συμπληρώματος ανήκουν στη «Συστηματική φλεγμονή».",
+            opt4: "Η απόπτωση ενδοθηλιακών κυττάρων και τα ιϊκά έγκλειστα κατατάσσονται στην «Ενδοθηλιοπάθεια»."
+          },
+          takeaway: "Τοπική φλεγμονή: βλάβη/πυρόπτωση αναπνευστικού επιθηλίου, εναπόθεση ινικής στις κυψελίδες, διέγερση ενδοθηλίου."
+        },
+        coverage: ["S85-K001", "S85-K002", "S85-K003"]
+      },
+      {
+        id: 8,
+        question: "Ποιο από τα παρακάτω αποτελεί χαρακτηριστικό της «Ενδοθηλιοπάθειας» στην COVID-19 σύμφωνα με τον Πίνακα 1;",
+        type: "classification",
+        difficulty: "intermediate",
+        topic: "COVID-19 & Θρομβοεμβολική Νόσος",
+        pages: [85],
+        sourceRef: "Σελ. 85 — Πίνακας 1",
+        options: [
+          { id: "opt1", text: "Εναπόθεση ινικής στο ζωτικό χώρο των κυψελίδων" },
+          { id: "opt2", text: "Πυρόπτωση των κυττάρων του αναπνευστικού επιθηλίου" },
+          { id: "opt3", text: "Μεταφορά του ιού μέσω ιαιμίας σε απομακρυσμένα όργανα" },
+          { id: "opt4", text: "Τοξική βλάβη και απόπτωση ενδοθηλιακών κυττάρων με μικρο-/μακρο-θρομβώσεις" }
+        ],
+        correctId: "opt4",
+        rationale: {
+          correct: "Στον Πίνακα 1, η ενδοθηλιοπάθεια χαρακτηρίζεται από τοξική βλάβη ενδοθηλιακών κυττάρων και ιϊκά έγκλειστα, τοπική διήθηση από μακροφάγα/ουδετερόφιλα, τοπική ενεργοποίηση πήξης/συμπληρώματος και απόπτωση ενδοθηλιακών κυττάρων με μικρο-/μακρο-θρομβώσεις.",
+          wrong: {
+            opt1: "Ανήκει στην «Ανάπτυξη τοπικής φλεγμονής».",
+            opt2: "Ανήκει στην «Ανάπτυξη τοπικής φλεγμονής».",
+            opt3: "Ανήκει στην «Ανάπτυξη και επέκταση συστηματικής φλεγμονής»."
+          },
+          takeaway: "Ενδοθηλιοπάθεια: τοξική βλάβη, ιϊκά έγκλειστα, διήθηση από μακροφάγα/ουδετερόφιλα, απόπτωση και μικρο-/μακρο-θρομβώσεις."
+        },
+        coverage: ["S85-K003"]
+      },
+      {
+        id: 9,
+        question: "Σύμφωνα με την Εικόνα 1, ποιες μεταβολές στους μηχανισμούς πήξης και ινωδόλυσης συμβάλλουν στις θρομβωτικές επιπλοκές της COVID-19;",
+        type: "integrative",
+        difficulty: "hard",
+        topic: "COVID-19 & Θρομβοεμβολική Νόσος",
+        pages: [85],
+        sourceRef: "Σελ. 85 — Εικόνα 1",
+        options: [
+          { id: "opt1", text: "Αύξηση έκφρασης ιστικού παράγοντα (TF), ενεργοποίηση FXIIa και αύξηση PAI-1" },
+          { id: "opt2", text: "Μείωση έκφρασης ιστικού παράγοντα (TF), αναστολή FXIIa και μείωση PAI-1" },
+          { id: "opt3", text: "Αύξηση έκφρασης ιστικού παράγοντα (TF) και πλήρης καταστολή του συμπληρώματος" },
+          { id: "opt4", text: "Μείωση του PAI-1 με ταυτόχρονη αναστολή της δράσης των αιμοπεταλίων" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Στην Εικόνα 1 απεικονίζονται στην πήξη (Coagulation) η αύξηση έκφρασης του ιστικού παράγοντα (↑TF expression) και ο παράγοντας FXIIa, ενώ στην ινωδόλυση (Fibrinolysis) η αύξηση του ↑PAI-1, μαζί με το συμπλήρωμα (Complement), τις NETs και την καταιγίδα κυτοκινών.",
+          wrong: {
+            opt2: "Η έκφραση του TF και του PAI-1 αυξάνεται (↑), δεν μειώνεται.",
+            opt3: "Το συμπλήρωμα (Complement) ενεργοποιείται και συμβάλλει στη θρόμβωση, δεν καταστέλλεται.",
+            opt4: "Ο PAI-1 αυξάνεται (↑PAI-1) και τα αιμοπετάλια (Platelet) ενεργοποιούνται."
+          },
+          takeaway: "Εικόνα 1: ↑TF expression + FXIIa (πήξη) + ↑PAI-1 (ινωδόλυση) + Complement + Cytokine storm + NETs → θρομβοεμβολισμός."
+        },
+        coverage: ["S85-K005"]
+      },
+      {
+        id: 10,
+        question: "Πώς προκαλείται το Αγγειακό Εγκεφαλικό Επεισόδιο (ΑΕΕ) στην COVID-19 και πότε μπορεί να εμφανιστεί χρονικά;",
+        type: "integrative",
+        difficulty: "intermediate",
+        topic: "COVID-19 & Θρομβοεμβολική Νόσος",
+        pages: [84, 85, 86],
+        sourceRef: "Σελ. 84–86 — Ενότητα: Αγγειακό Εγκεφαλικό Επεισόδιο ΑΕΕ",
+        options: [
+          { id: "opt1", text: "Μέσω τοπικής φλεγμονής των κυψελίδων και εμφανίζεται μόνο κατά το πρώτο 24ωρο" },
+          { id: "opt2", text: "Μέσω ενδοθηλιοπάθειας από ιαιμία και αρτηριακής θρόμβωσης, ακόμη και εβδομάδες μετά την οξεία φάση" },
+          { id: "opt3", text: "Μέσω φλεβικής στάσης στα κάτω άκρα και εμφανίζεται αποκλειστικά κατά την οξεία φάση" },
+          { id: "opt4", text: "Μέσω ρήξης ανευρυσμάτων και εμφανίζεται μόνο σε ασθενείς χωρίς φάση ιαιμίας" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Στη φάση της ιαιμίας ο ιός προσβάλλει απομακρυσμένα ευάλωτα σημεία του ενδοθηλίου προκαλώντας ενδοθηλιοπάθεια και αρτηριακή θρόμβωση (με ενεργοποίηση αιμοπεταλίων, NETs, ιστικό παράγοντα). Το ΑΕΕ μπορούσε να εξελιχθεί και εβδομάδες μετά την οξεία φάση.",
+          wrong: {
+            opt1: "Οφείλεται στη φάση της ιαιμίας (όχι μόνο τοπικά στις κυψελίδες) και δεν περιορίζεται στο πρώτο 24ωρο.",
+            opt3: "Πρόκειται για αρτηριακή θρόμβωση λόγω ενδοθηλιοπάθειας και μπορεί να εμφανιστεί και μετά την οξεία φάση.",
+            opt4: "Η φάση της ιαιμίας είναι καθοριστική για την προσβολή απομακρυσμένου ενδοθηλίου και δεν αναφέρεται ρήξη ανευρυσμάτων."
+          },
+          takeaway: "ΑΕΕ στην COVID-19: ιαιμία → απομακρυσμένη ενδοθηλιοπάθεια → αρτηριακή θρόμβωση (ακόμη και εβδομάδες μετά την οξεία φάση)."
+        },
+        coverage: ["S84-K002", "S85-K004", "S86-K001"]
+      },
+      {
+        id: 11,
+        question: "Ποια από τις παρακάτω προτάσεις περιγράφει σωστά τη βλάβη του μυοκαρδίου και το έμφραγμα μυοκαρδίου στο πλαίσιο της COVID-19;",
+        type: "integrative",
+        difficulty: "intermediate",
+        topic: "COVID-19 & Θρομβοεμβολική Νόσος",
+        pages: [86],
+        sourceRef: "Σελ. 86 — Ενότητα: Έμφραγμα Μυοκαρδίου",
+        options: [
+          { id: "opt1", text: "Το οξύ έμφραγμα μυοκαρδίου ήταν η συχνότερη επιπλοκή και συνέβαινε μόνο στην οξεία φάση" },
+          { id: "opt2", text: "Οφείλονταν σε μικροαγγειακές αποφράξεις στεφανιαίων λόγω ενδοθηλιοπάθειας, με πιθανή μακροπρόθεσμη καρδιακή ανεπάρκεια" },
+          { id: "opt3", text: "Οι αρχικά σιωπηλές βλάβες των στεφανιαίων υποχωρούσαν πλήρως χωρίς κλινικές συνέπειες" },
+          { id: "opt4", text: "Προκαλούνταν αποκλειστικά από μακροαγγειακή φλεβική θρόμβωση των στεφανιαίων κόλπων" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Η βλάβη του μυοκαρδίου οφειλόταν σε μικροαγγειακές αποφράξεις των στεφανιαίων αγγείων λόγω ενδοθηλιοπάθειας από ιαιμία (τόσο στην οξεία όσο και στη χρόνια φάση). Οι αρχικά σιωπηλές βλάβες οδηγούσαν μακροπρόθεσμα σε ανεπάρκεια αιμάτωσης και κλινικά σε καρδιακή ανεπάρκεια.",
+          wrong: {
+            opt1: "Το οξύ έμφραγμα μυοκαρδίου ήταν λιγότερο συνηθισμένο στην COVID-19, και οι βλάβες επήρχοντο και στη χρόνια φάση.",
+            opt3: "Οι αρχικά σιωπηλές βλάβες δεν υποχωρούσαν αβλαβώς, αλλά οδηγούσαν μακροπρόθεσμα σε καρδιακή ανεπάρκεια.",
+            opt4: "Οφείλονταν σε μικροαγγειακές αποφράξεις των στεφανιαίων αγγείων λόγω ενδοθηλιοπάθειας, όχι σε φλεβική θρόμβωση."
+          },
+          takeaway: "COVID-19 & μυοκάρδιο: μικροαγγειακές αποφράξεις στεφανιαίων (οξεία & χρόνια φάση) → σιωπηλές βλάβες → καρδιακή ανεπάρκεια (οξύ έμφραγμα λιγότερο συνηθισμένο)."
+        },
+        coverage: ["S86-K002", "S86-K003"]
+      },
+      {
+        id: 12,
+        question: "Ποια είναι η διαφορά των επικρατούντων ιϊκών στελεχών της COVID-19 (κατά το 2023) σε σύγκριση με τα αρχικά στελέχη σύμφωνα με τον Επίλογο;",
+        type: "comparison",
+        difficulty: "basic",
+        topic: "COVID-19 & Θρομβοεμβολική Νόσος",
+        pages: [86],
+        sourceRef: "Σελ. 86 — Ενότητα: Επίλογος",
+        options: [
+          { id: "opt1", text: "Προκαλούν συχνότερα θανατηφόρα πνευμονική εμβολή και πολυοργανική βλάβη" },
+          { id: "opt2", text: "Υπερνικούν ευκολότερα την ανοσιακή άμυνα προκαλώντας βαριά ενδοθηλιοπάθεια" },
+          { id: "opt3", text: "Προκαλούν συμπτωματολογία κοινού κρυολογήματος και δεν επεκτείνονται σε θρομβωτικές επιπλοκές" },
+          { id: "opt4", text: "Οδηγούν αποκλειστικά σε αρτηριακές θρομβώσεις χωρίς προσβολή του αναπνευστικού" }
+        ],
+        correctId: "opt3",
+        rationale: {
+          correct: "Στον Επίλογο αναφέρεται ότι ενώ τα αρχικά στελέχη ήταν ασυνήθιστα επιθετικά και συχνά θανατηφόρα, το 2023 τα επικρατούντα στελέχη προκαλούν συμπτωματολογία κοινού κρυολογήματος και δεν επεκτείνονται σε θρομβωτικές επιπλοκές.",
+          wrong: {
+            opt1: "Αυτό χαρακτήριζε τα αρχικά επιθετικά στελέχη, όχι τα επικρατούντα του 2023.",
+            opt2: "Η υπερνίκηση της ανοσιακής άμυνας με θανατηφόρο αποτέλεσμα αφορούσε τα αρχικά στελέχη.",
+            opt4: "Τα επικρατούντα στελέχη δεν προκαλούν θρομβωτικές επιπλοκές."
+          },
+          takeaway: "Επικρατούντα στελέχη (2023): εικόνα κοινού κρυολογήματος, χωρίς επέκταση σε θρομβωτικές επιπλοκές."
+        },
+        coverage: ["S86-K004"]
+      }
+    ];
+
+    const typeLabels = {
+      definition: "Ορισμός",
+      integrative: "Συνδυαστική",
+      classification: "Ταξινόμηση",
+      comparison: "Σύγκριση",
+      negative: "Αρνητική",
+      exception: "Εξαίρεση",
+      numerical: "Αριθμητική"
+    };
+
+    const letters = ["Α", "Β", "Γ", "Δ"];
+
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {}; // { qId: selectedOptionId }
+    let shuffledOptionsMap = {}; // { qId: [options] }
+
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initQuiz(questionList = mcqData) {
+      activeQuestions = [...questionList];
+      currentIndex = 0;
+      userAnswers = {};
+      shuffledOptionsMap = {};
+
+      activeQuestions.forEach(q => {
+        shuffledOptionsMap[q.id] = fisherYatesShuffle(q.options);
+      });
+
+      document.getElementById("results-card").classList.remove("visible");
+      document.getElementById("quiz-card").style.display = "flex";
+      renderAll();
+    }
+
+    function renderAll() {
+      updateStats();
+      renderGrid();
+      renderQuestion();
+    }
+
+    function updateStats() {
+      const total = activeQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      activeQuestions.forEach(q => {
+        if (userAnswers[q.id]) {
+          answered++;
+          if (userAnswers[q.id] === q.correctId) correct++;
+          else wrong++;
+        }
+      });
+
+      document.getElementById("stat-answered").textContent = `${answered}/${total}`;
+      document.getElementById("stat-correct").textContent = correct;
+      document.getElementById("stat-wrong").textContent = wrong;
+      document.getElementById("progress-fill").style.width = total ? `${(answered / total) * 100}%` : "0%";
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("q-grid");
+      grid.innerHTML = "";
+
+      activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "q-dot";
+        btn.textContent = idx + 1;
+
+        if (idx === currentIndex) btn.classList.add("active");
+        if (userAnswers[q.id]) {
+          btn.classList.add(userAnswers[q.id] === q.correctId ? "correct" : "wrong");
+        }
+
+        btn.addEventListener("click", () => {
+          currentIndex = idx;
+          document.getElementById("results-card").classList.remove("visible");
+          document.getElementById("quiz-card").style.display = "flex";
+          renderAll();
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!activeQuestions.length) return;
+      const q = activeQuestions[currentIndex];
+      const selectedId = userAnswers[q.id];
+      const opts = shuffledOptionsMap[q.id];
+
+      document.getElementById("q-counter").textContent = `Ερώτηση ${currentIndex + 1} από ${activeQuestions.length}`;
+      document.getElementById("question-text").textContent = q.question;
+
+      const badgesEl = document.getElementById("badges-container");
+      badgesEl.innerHTML = `
+        <span class="badge type-badge">${typeLabels[q.type] || q.type}</span>
+        <span class="badge diff-${q.difficulty}">${q.difficulty}</span>
+        <span class="badge">Σελ. ${q.pages.join(", ")}</span>
+      `;
+
+      const optionsEl = document.getElementById("options-list");
+      optionsEl.innerHTML = "";
+
+      opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt.text}</span>`;
+
+        if (selectedId) {
+          btn.disabled = true;
+          if (opt.id === q.correctId) btn.classList.add("correct");
+          else if (opt.id === selectedId) btn.classList.add("wrong");
+        } else {
+          btn.addEventListener("click", () => handleSelect(q.id, opt.id));
+        }
+
+        optionsEl.appendChild(btn);
+      });
+
+      const fbBox = document.getElementById("feedback-box");
+      if (selectedId) {
+        const isCorrect = selectedId === q.correctId;
+        const statusEl = document.getElementById("fb-status");
+        statusEl.textContent = isCorrect ? "✓ Σωστή Απάντηση" : "✕ Λανθασμένη Απάντηση";
+        statusEl.className = `fb-status ${isCorrect ? "is-correct" : "is-wrong"}`;
+
+        document.getElementById("fb-source").textContent = q.sourceRef;
+        document.getElementById("fb-correct-text").textContent = q.rationale.correct;
+        document.getElementById("fb-takeaway").textContent = q.rationale.takeaway;
+
+        const wrongList = document.getElementById("fb-wrong-list");
+        wrongList.innerHTML = "";
+        opts.forEach((opt, i) => {
+          if (opt.id !== q.correctId && q.rationale.wrong[opt.id]) {
+            const li = document.createElement("li");
+            li.innerHTML = `<strong>Επιλογή ${letters[i]}:</strong> ${q.rationale.wrong[opt.id]}`;
+            wrongList.appendChild(li);
+          }
+        });
+
+        fbBox.classList.add("visible");
+      } else {
+        fbBox.classList.remove("visible");
+      }
+
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      const nextBtn = document.getElementById("btn-next");
+      nextBtn.textContent = currentIndex === activeQuestions.length - 1 ? "Αποτέλεσμα →" : "Επόμενη →";
+    }
+
+    function handleSelect(qId, optId) {
+      userAnswers[qId] = optId;
+      renderAll();
+    }
+
+    function showResults() {
+      const total = activeQuestions.length;
+      let correct = 0;
+      const wrongQs = [];
+
+      activeQuestions.forEach(q => {
+        if (userAnswers[q.id] === q.correctId) correct++;
+        else wrongQs.push(q);
+      });
+
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById("quiz-card").style.display = "none";
+      document.getElementById("results-card").classList.add("visible");
+      document.getElementById("res-pct").textContent = `${pct}%`;
+      document.getElementById("res-fraction").textContent = `${correct} / ${total}`;
+
+      const msg = pct >= 85
+        ? "Εξαιρετική επίδοση! Έχεις εμπεδώσει πλήρως τη θρομβοεμβολική παθοφυσιολογία της COVID-19."
+        : pct >= 60
+        ? "Καλή βάση. Επανεξέτασε τις λανθασμένες ερωτήσεις για να κλείσεις τα κενά."
+        : "Χρειάζεται στοχευμένη επανάληψη στους μηχανισμούς ανοσοθρόμβωσης και ενδοθηλιοπάθειας.";
+      document.getElementById("res-message").textContent = msg;
+
+      const retryBtn = document.getElementById("btn-retry-wrong");
+      if (wrongQs.length > 0) {
+        retryBtn.style.display = "inline-block";
+        retryBtn.onclick = () => initQuiz(wrongQs);
+      } else {
+        retryBtn.style.display = "none";
+      }
+
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: "QUIZ_SCORE",
+          chapter: CHAPTER_TITLE,
+          score: correct,
+          total: total,
+          percentage: pct
+        }, "*");
+      }
+    }
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; renderAll(); }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (currentIndex < activeQuestions.length - 1) { currentIndex++; renderAll(); }
+      else showResults();
+    });
+
+    document.getElementById("btn-finish").addEventListener("click", showResults);
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      document.getElementById("difficulty-filter").value = "all";
+      initQuiz(mcqData);
+    });
+    document.getElementById("btn-restart-all").addEventListener("click", () => {
+      document.getElementById("difficulty-filter").value = "all";
+      initQuiz(mcqData);
+    });
+
+    document.getElementById("difficulty-filter").addEventListener("change", (e) => {
+      const val = e.target.value;
+      const filtered = val === "all" ? mcqData : mcqData.filter(q => q.difficulty === val);
+      initQuiz(filtered.length ? filtered : mcqData);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("results-card").classList.contains("visible")) return;
+      if (e.key === "ArrowLeft" && currentIndex > 0) { currentIndex--; renderAll(); }
+      if (e.key === "ArrowRight") {
+        if (currentIndex < activeQuestions.length - 1) { currentIndex++; renderAll(); }
+      }
+      const num = parseInt(e.key, 10);
+      if (num >= 1 && num <= 4) {
+        const q = activeQuestions[currentIndex];
+        if (q && !userAnswers[q.id]) {
+          const opt = shuffledOptionsMap[q.id][num - 1];
+          if (opt) handleSelect(q.id, opt.id);
+        }
+      }
+    });
+
+    initQuiz(mcqData);
+  </script>
+</body>
+</html>
