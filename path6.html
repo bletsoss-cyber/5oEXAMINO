@@ -1,0 +1,2746 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Παθολογία - Νοσολογία | Κεφάλαιο 6: Πεπτικό Σύστημα</title>
+  <style>
+    :root {
+      --bg-base: #07090f;
+      --bg-radial-1: rgba(56, 189, 248, 0.14);
+      --bg-radial-2: rgba(99, 102, 241, 0.14);
+      --glass-bg: rgba(20, 24, 38, 0.62);
+      --glass-bg-strong: rgba(26, 32, 50, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-highlight: rgba(255, 255, 255, 0.06);
+      --text-primary: #f5f7ff;
+      --text-secondary: #a8b3cf;
+      --text-muted: #7c87a6;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --correct: #34d399;
+      --correct-bg: rgba(52, 211, 153, 0.14);
+      --correct-border: rgba(52, 211, 153, 0.45);
+      --wrong: #fb7185;
+      --wrong-bg: rgba(251, 113, 133, 0.14);
+      --wrong-border: rgba(251, 113, 133, 0.45);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 15%, var(--bg-radial-1), transparent 42%),
+        radial-gradient(circle at 85% 20%, var(--bg-radial-2), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 45%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 16px 48px;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-glass);
+    }
+
+    /* Header */
+    .header {
+      grid-column: 1 / -1;
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .title-group h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .title-group p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--glass-highlight);
+      border: 1px solid var(--glass-border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill strong {
+      color: var(--text-primary);
+    }
+
+    .stat-pill.correct strong { color: var(--correct); }
+    .stat-pill.wrong strong { color: var(--wrong); }
+
+    .progress-wrap {
+      grid-column: 1 / -1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: -6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Main Question Card */
+    .quiz-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-highlight);
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge.diff-basic { color: #34d399; border-color: rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.1); }
+    .badge.diff-intermediate { color: #fbbf24; border-color: rgba(251, 191, 36, 0.3); background: rgba(251, 191, 36, 0.1); }
+    .badge.diff-hard { color: #fb7185; border-color: rgba(251, 113, 133, 0.3); background: rgba(251, 113, 133, 0.1); }
+    .badge.type-badge { color: var(--accent); border-color: rgba(56, 189, 248, 0.3); background: var(--accent-soft); }
+
+    .q-counter {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .question-text {
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--correct);
+      color: #06281c;
+      border-color: var(--correct);
+    }
+
+    .option-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--wrong);
+      color: #3b0813;
+      border-color: var(--wrong);
+    }
+
+    /* Feedback / Mini Study Note */
+    .feedback-box {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(10, 14, 24, 0.65);
+      border: 1px solid var(--glass-border);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-box.visible {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .fb-status {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .fb-status.is-correct { color: var(--correct); }
+    .fb-status.is-wrong { color: var(--wrong); }
+
+    .fb-source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--glass-highlight);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .fb-section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .fb-correct-text {
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .fb-wrong-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fb-wrong-list li {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      padding-left: 12px;
+      border-left: 2px solid rgba(251, 113, 133, 0.45);
+    }
+
+    .fb-wrong-list li strong {
+      color: var(--text-primary);
+    }
+
+    .fb-takeaway {
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #e0f2fe;
+    }
+
+    .fb-takeaway strong {
+      color: var(--accent);
+    }
+
+    /* Controls */
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-highlight);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .sidebar h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .q-dot {
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .q-dot:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .q-dot.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+      color: var(--text-primary);
+    }
+
+    .q-dot.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .q-dot.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(10, 14, 24, 0.7);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    /* Results Screen */
+    .results-card {
+      display: none;
+      padding: 36px 28px;
+      text-align: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .results-card.visible {
+      display: flex;
+    }
+
+    .score-ring {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 3px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-ring .pct {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .score-ring .sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .results-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      .q-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header glass">
+      <div class="title-group">
+        <h1>Παθολογία - Νοσολογία · Κεφάλαιο 6</h1>
+        <p>Πεπτικό Σύστημα: Συμπτωματολογία, Εξέταση &amp; Νόσοι (Σελ. 91–106)</p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill">Απαντημένες: <strong id="stat-answered">0/0</strong></div>
+        <div class="stat-pill correct">Σωστές: <strong id="stat-correct">0</strong></div>
+        <div class="stat-pill wrong">Λάθος: <strong id="stat-wrong">0</strong></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="quiz-card glass" id="quiz-card">
+        <div class="meta-row">
+          <div class="badges" id="badges-container"></div>
+          <div class="q-counter" id="q-counter">Ερώτηση 1 από 15</div>
+        </div>
+
+        <div class="question-text" id="question-text"></div>
+
+        <div class="options-list" id="options-list"></div>
+
+        <div class="feedback-box" id="feedback-box">
+          <div class="fb-header">
+            <span class="fb-status" id="fb-status"></span>
+            <span class="fb-source" id="fb-source"></span>
+          </div>
+          <div>
+            <div class="fb-section-title">Τεκμηρίωση</div>
+            <p class="fb-correct-text" id="fb-correct-text"></p>
+          </div>
+          <div>
+            <div class="fb-section-title">Ανάλυση Λανθασμένων Επιλογών</div>
+            <ul class="fb-wrong-list" id="fb-wrong-list"></ul>
+          </div>
+          <div class="fb-takeaway">
+            <strong>High-Yield Takeaway:</strong> <span id="fb-takeaway"></span>
+          </div>
+        </div>
+
+        <div class="nav-controls">
+          <button class="btn" id="btn-prev">← Προηγούμενη</button>
+          <button class="btn btn-primary" id="btn-next">Επόμενη →</button>
+        </div>
+      </section>
+
+      <section class="results-card glass" id="results-card">
+        <div class="score-ring">
+          <span class="pct" id="res-pct">0%</span>
+          <span class="sub" id="res-fraction">0 / 0</span>
+        </div>
+        <h2>Ολοκλήρωση Ενότητας</h2>
+        <p style="color: var(--text-secondary); max-width: 480px;" id="res-message"></p>
+        <div class="results-actions">
+          <button class="btn btn-primary" id="btn-retry-wrong" style="display:none;">Επανάληψη Λανθασμένων</button>
+          <button class="btn" id="btn-restart-all">Νέα Προσπάθεια (Ανακάτεμα)</button>
+        </div>
+      </section>
+    </main>
+
+    <aside class="sidebar glass">
+      <h2>Πλοήγηση Ερωτήσεων</h2>
+      <div class="q-grid" id="q-grid"></div>
+
+      <div class="sidebar-actions">
+        <select class="filter-select" id="difficulty-filter">
+          <option value="all">Δυσκολία: Όλες</option>
+          <option value="basic">Μόνο Basic</option>
+          <option value="intermediate">Μόνο Intermediate</option>
+          <option value="hard">Μόνο Hard</option>
+        </select>
+        <button class="btn" id="btn-finish">Ολοκλήρωση &amp; Αποτέλεσμα</button>
+        <button class="btn" id="btn-reset">Επαναφορά Κουίζ</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const CHAPTER_TITLE = "Κεφάλαιο 6: Πεπτικό Σύστημα";
+
+    const mcqData = [
+      {
+        id: 1,
+        question: "Ποιο από τα παρακάτω αποτελεί συστηματικό (και όχι τοπικό) αίτιο κακοσμίας του στόματος;",
+        type: "classification",
+        difficulty: "basic",
+        topic: "Συμπτώματα από τη Στοματική Κοιλότητα",
+        pages: [91],
+        sourceRef: "Σελ. 91 — Ενότητα: Κακοσμία",
+        options: [
+          { id: "opt1", text: "Η ουλίτιδα και η περιοδοντίτιδα" },
+          { id: "opt2", text: "Τα τερηδονισθέντα δόντια και τα υπολείμματα τροφών" },
+          { id: "opt3", text: "Η διαφραγματοκήλη, η ηπατική νόσος και η αζωθαιμία" },
+          { id: "opt4", text: "Η γενικώς πτωχή στοματική υγιεινή" }
+        ],
+        correctId: "opt3",
+        rationale: {
+          correct: "Στα συστηματικά αίτια κακοσμίας υπάγονται παθήσεις του πεπτικού (αναγωγή τροφών, διαφραγματοκήλη, ηπατική νόσος), η αζωθαιμία και η χρόνια νεφρική νόσος.",
+          wrong: {
+            opt1: "Η ουλίτιδα και η περιοδοντίτιδα ανήκουν στα τοπικά αίτια κακοσμίας.",
+            opt2: "Τα τερηδονισθέντα δόντια και η παραμονή υπολειμμάτων τροφών είναι τοπικά αίτια.",
+            opt4: "Η πτωχή στοματική υγιεινή κατατάσσεται στα τοπικά αίτια κακοσμίας."
+          },
+          takeaway: "Συστηματικά αίτια κακοσμίας: παθήσεις πεπτικού (αναγωγή, διαφραγματοκήλη, ηπατική νόσος), αζωθαιμία, ΧΝΝ."
+        },
+        coverage: ["S91-K001"]
+      },
+      {
+        id: 2,
+        question: "Όταν ένας ασθενής αναφέρει αίσθηση καύσου στη γλώσσα και στον στοματικό βλεννογόνο, αλλά ο ενδοστοματικός έλεγχος ΔΕΝ αποδεικνύει την ύπαρξη βλαβών, πώς χαρακτηρίζεται η κατάσταση αυτή;",
+        type: "definition",
+        difficulty: "basic",
+        topic: "Συμπτώματα από τη Στοματική Κοιλότητα",
+        pages: [91],
+        sourceRef: "Σελ. 91 — Ενότητα: Καύσος στη γλώσσα και στον στοματικό βλεννογόνο",
+        options: [
+          { id: "opt1", text: "Στοματοδυνία, ως δυσαισθησία μετατροπής ψυχικού στρες σε σωματική ενόχληση" },
+          { id: "opt2", text: "Σιαλόρροια, ως αποτέλεσμα αυξημένης έκκρισης σιάλου από τον βλεννογόνο" },
+          { id: "opt3", text: "Κακογευσία, ως εκδήλωση παθήσεων του οισοφάγου και των πνευμόνων" },
+          { id: "opt4", text: "Αγευσία, ως συνέπεια βλάβης της 7ης ή της 9ης εγκεφαλικής συζυγίας" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Εφόσον ο ενδοστοματικός έλεγχος δεν αποδείξει τοπικές ή συστηματικές βλάβες (π.χ. σιδηροπενική αναιμία, αρρύθμιστος διαβήτης, φυσαλιδοεξελκωτικά νοσήματα), ο καύσος οφείλεται σε στοματοδυνία — μια δυσαισθησία όπου το ψυχικό στρες μετατρέπεται σε σωματική ενόχληση.",
+          wrong: {
+            opt2: "Η σιαλόρροια είναι η αυξημένη έκκριση σιάλου και δεν αφορά το αίσθημα καύσου χωρίς βλάβες.",
+            opt3: "Η κακογευσία είναι διαταραχή της γεύσης και όχι αίσθημα καυσαλγίας.",
+            opt4: "Η αγευσία αφορά την απώλεια γεύσης, όχι την αίσθηση καύσου."
+          },
+          takeaway: "Καύσος στόματος χωρίς ενδοστοματικές βλάβες = στοματοδυνία (δυσαισθησία από ψυχικό στρες)."
+        },
+        coverage: ["S91-K002", "S91-K003"]
+      },
+      {
+        id: 3,
+        question: "Πώς ορίζεται η σιαλόρροια και σε ποιες καταστάσεις παρατηρείται κυρίως;",
+        type: "integrative",
+        difficulty: "basic",
+        topic: "Συμπτώματα από τη Στοματική Κοιλότητα",
+        pages: [91],
+        sourceRef: "Σελ. 91 — Ενότητα: Σιαλόρροια",
+        options: [
+          { id: "opt1", text: "Ελαττωμένη έκκριση σιάλου σε αφυδάτωση, πυρετό και σύνδρομο Sjögren" },
+          { id: "opt2", text: "Αυξημένη έκκριση σιάλου σε ερεθιστικές βλάβες βλεννογόνου, παρκινσονισμό, ναυτία και οισοφαγική απόφραξη" },
+          { id: "opt3", text: "Αυξημένη έκκριση σιάλου αποκλειστικά σε σιδηροπενική αναιμία και αρρύθμιστο διαβήτη" },
+          { id: "opt4", text: "Παλινδρόμηση γαστρικού υγρού στο στόμα σε γαστροοισοφαγική παλινδρόμηση" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Η σιαλόρροια ορίζεται ως η αυξημένη έκκριση σιάλου και παρατηρείται κυρίως σε ερεθιστικές βλάβες του στοματικού βλεννογόνου, στον παρκινσονισμό, σε ναυτία και σε οισοφαγική απόφραξη.",
+          wrong: {
+            opt1: "Η ελαττωμένη έκκριση σιάλου αφορά την ξηροστομία, όχι τη σιαλόρροια.",
+            opt3: "Η σιδηροπενική αναιμία και ο αρρύθμιστος διαβήτης αναφέρονται ως συστηματικά αίτια καύσου στη γλώσσα.",
+            opt4: "Η αυτόματη εμφάνιση γαστροοισοφαγικού περιεχομένου στο στόμα ονομάζεται αναγωγή."
+          },
+          takeaway: "Σιαλόρροια = ↑έκκριση σιάλου (ερεθιστικές βλάβες βλεννογόνου, παρκινσονισμός, ναυτία, οισοφαγική απόφραξη)."
+        },
+        coverage: ["S91-K004"]
+      },
+      {
+        id: 4,
+        question: "Ποιος συνδυασμός διαταραχής γεύσης και αιτιολογίας είναι ΣΩΣΤΟΣ σύμφωνα με το κείμενο;",
+        type: "integrative",
+        difficulty: "intermediate",
+        topic: "Συμπτώματα από τη Στοματική Κοιλότητα",
+        pages: [91],
+        sourceRef: "Σελ. 91 — Ενότητα: Διαταραχές γεύσης",
+        options: [
+          { id: "opt1", text: "Πικρή γεύση — βλάβη της 7ης ή της 9ης εγκεφαλικής συζυγίας" },
+          { id: "opt2", text: "Αγευσία — συχνά αποτέλεσμα αγχώδους διαταραχής" },
+          { id: "opt3", text: "Κακογευσία — παθήσεις πνευμόνων, οισοφάγου, χρόνια νεφρική νόσος και σακχαρώδης διαβήτης" },
+          { id: "opt4", text: "Μόνιμη αγευσία — αναφέρεται συχνά ύστερα από λοίμωξη Covid-19" }
+        ],
+        correctId: "opt3",
+        rationale: {
+          correct: "Η κακογευσία παρατηρείται σε παθήσεις των πνευμόνων, του οισοφάγου, σε χρόνια νεφρική νόσο και σε σακχαρώδη διαβήτη.",
+          wrong: {
+            opt1: "Η βλάβη της 7ης ή 9ης εγκεφαλικής συζυγίας (και η ρινική συμφόρηση) προκαλούν αγευσία, όχι πικρή γεύση.",
+            opt2: "Η αγχώδης διαταραχή σχετίζεται συχνά με πικρή γεύση, όχι με αγευσία.",
+            opt4: "Μετά από λοίμωξη Covid-19 αναφέρεται προσωρινή (όχι μόνιμη) υπογευσία ή αγευσία."
+          },
+          takeaway: "Κακογευσία: πνεύμονες, οισοφάγος, ΧΝΝ, ΣΔ | Πικρή: άγχος | Αγευσία: ρινική συμφόρηση, 7η/9η συζυγία | Covid-19: προσωρινή υπογευσία/αγευσία."
+        },
+        coverage: ["S91-K005", "S91-K006"]
+      },
+      {
+        id: 5,
+        question: "Ποια είναι η διαφορά μεταξύ στοματοφαρυγγικής και οισοφαγικής δυσφαγίας ως προς την αιτιολογία τους;",
+        type: "comparison",
+        difficulty: "intermediate",
+        topic: "Δυσφαγία",
+        pages: [91, 92],
+        sourceRef: "Σελ. 91–92 — Ενότητα: Δυσφαγία",
+        options: [
+          { id: "opt1", text: "Η στοματοφαρυγγική οφείλεται σε αχαλασία και σκληρόδερμα, ενώ η οισοφαγική σε νόσο του Parkinson" },
+          { id: "opt2", text: "Η στοματοφαρυγγική οφείλεται σε φλεγμονές, εξωφαρυγγική πίεση ή νευρομυϊκές διαταραχές, ενώ η οισοφαγική σε μηχανική στένωση ή κινητικές διαταραχές" },
+          { id: "opt3", text: "Η στοματοφαρυγγική οφείλεται αποκλειστικά σε όγκους του οισοφάγου, ενώ η οισοφαγική σε αμυγδαλίτιδα" },
+          { id: "opt4", text: "Η στοματοφαρυγγική οφείλεται σε οισοφαγίτιδα, ενώ η οισοφαγική σε νόσο του θυρεοειδούς και όγκους λάρυγγα" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Η στοματοφαρυγγική δυσφαγία (δυσκαταποσία) οφείλεται σε φλεγμονώδεις παθήσεις (λοίμωξη στόματος, απόστημα, αμυγδαλίτιδα), εξωφαρυγγική πίεση (θυρεοειδής, όγκοι λάρυγγα) και νευρομυϊκές διαταραχές (ΑΕΕ, Parkinson). Η οισοφαγική οφείλεται σε μηχανική στένωση (οισοφαγίτιδα, όγκοι οισοφάγου) ή κινητικές διαταραχές (αχαλασία, σκληρόδερμα).",
+          wrong: {
+            opt1: "Αντιστρέφει τα αίτια: η αχαλασία και το σκληρόδερμα προκαλούν οισοφαγική δυσφαγία, ενώ η νόσος Parkinson στοματοφαρυγγική.",
+            opt3: "Οι όγκοι οισοφάγου προκαλούν οισοφαγική δυσφαγία και η αμυγδαλίτιδα στοματοφαρυγγική.",
+            opt4: "Η οισοφαγίτιδα είναι αίτιο οισοφαγικής δυσφαγίας, ενώ η νόσος θυρεοειδούς και οι όγκοι λάρυγγα προκαλούν στοματοφαρυγγική."
+          },
+          takeaway: "Στοματοφαρυγγική (δυσκαταποσία): φλεγμονές, εξωφαρυγγική πίεση, ΑΕΕ/Parkinson | Οισοφαγική: στένωση (οισοφαγίτιδα, όγκοι) ή κινητικότητα (αχαλασία, σκληρόδερμα)."
+        },
+        coverage: ["S91-K007", "S92-K001", "S92-K002"]
+      },
+      {
+        id: 6,
+        question: "Πώς εκδηλώνεται η οδυνοφαγία ανάλογα με την υποκείμενη παθολογία του οισοφάγου;",
+        type: "integrative",
+        difficulty: "intermediate",
+        topic: "Οδυνοφαγία",
+        pages: [92],
+        sourceRef: "Σελ. 92 — Ενότητα: Οδυνοφαγία",
+        options: [
+          { id: "opt1", text: "Με καυστικό πόνο σε λοιμώδη φλεγμονή του βλεννογόνου και με συσφιγκτικό πόνο σε παθήσεις που προκαλούν σπασμό" },
+          { id: "opt2", text: "Με συσφιγκτικό πόνο σε λοιμώδη φλεγμονή του βλεννογόνου και με καυστικό πόνο στον διάχυτο οισοφαγικό σπασμό" },
+          { id: "opt3", text: "Αποκλειστικά με διαξιφιστικό πόνο που αντανακλά στην οσφύ μετά τη λήψη γεύματος" },
+          { id: "opt4", text: "Με ανώδυνη δυσχέρεια προώθησης της τροφής χωρίς συνοδό πόνο κατά την κατάποση" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Η οδυνοφαγία (πόνος κατά την κατάποση) εκδηλώνεται με καυστικό πόνο σε φλεγμονή του βλεννογόνου του οισοφάγου (λοιμώδης) και με συσφιγκτικό πόνο σε παθήσεις που προκαλούν σπασμό (διάχυτος οισοφαγικός σπασμός, χρόνια οισοφαγίτιδα).",
+          wrong: {
+            opt2: "Αντιστρέφει τους χαρακτήρες του πόνου μεταξύ φλεγμονής βλεννογόνου και σπασμού.",
+            opt3: "Δεν περιγράφεται διαξιφιστικός πόνος με αντανάκλαση στην οσφύ για την οδυνοφαγία.",
+            opt4: "Η ανώδυνη δυσχέρεια προώθησης τροφής είναι η δυσφαγία, ενώ η οδυνοφαγία εξ ορισμού αφορά πόνο κατά την κατάποση."
+          },
+          takeaway: "Οδυνοφαγία = πόνος στην κατάποση: καυστικός (λοιμώδης φλεγμονή βλεννογόνου) vs συσφιγκτικός (διάχυτος σπασμός, χρόνια οισοφαγίτιδα)."
+        },
+        coverage: ["S92-K003"]
+      },
+      {
+        id: 7,
+        question: "Ποιο από τα παρακάτω ΔΕΝ ανήκει στις κύριες κατηγορίες αιτίων ναυτίας και εμέτου που αναφέρονται στο κείμενο;",
+        type: "negative",
+        difficulty: "basic",
+        topic: "Ναυτία - Έμετος",
+        pages: [92],
+        sourceRef: "Σελ. 92 — Ενότητα: Ναυτία - Έμετος",
+        options: [
+          { id: "opt1", text: "Παθήσεις του κεντρικού νευρικού συστήματος (όγκοι, αύξηση ενδοκράνιας πίεσης, λαβυρινθίτιδα)" },
+          { id: "opt2", text: "Μεταβολικές διαταραχές (ουραιμία, διαβητική κετοξέωση)" },
+          { id: "opt3", text: "Γαστρεντερικά αίτια (ενδοκοιλιακή φλεγμονή, έλκος στομάχου, πυλωρική στένωση, ειλεός)" },
+          { id: "opt4", text: "Μηχανική απόφραξη των εξωηπατικών χοληφόρων από σκληρόδερμα" }
+        ],
+        correctId: "opt4",
+        rationale: {
+          correct: "Η μηχανική απόφραξη εξωηπατικών χοληφόρων από σκληρόδερμα δεν αναφέρεται ως αίτιο ναυτίας και εμέτου (το σκληρόδερμα αναφέρεται στην οισοφαγική δυσφαγία και τα χοληφόρα στον αποφρακτικό ίκτερο).",
+          wrong: {
+            opt1: "Οι παθήσεις του ΚΝΣ (όγκοι, αυξημένη ενδοκράνια πίεση, λαβυρινθίτιδα) αναφέρονται ρητά.",
+            opt2: "Οι μεταβολικές διαταραχές (ουραιμία, διαβητική κετοξέωση) αναφέρονται ρητά.",
+            opt3: "Τα γαστρεντερικά αίτια (ενδοκοιλιακή φλεγμονή, έλκος στομάχου, πυλωρική στένωση, ειλεός) αναφέρονται ρητά."
+          },
+          takeaway: "Αίτια ναυτίας/εμέτου: γαστρεντερικά, ΚΝΣ, φάρμακα, μεταβολικά (ουραιμία, ΔΚΟ), ψυχογενή."
+        },
+        coverage: ["S92-K004", "S92-K005"]
+      },
+      {
+        id: 8,
+        question: "Πώς ορίζεται η «αναγωγή» και σε ποιες καταστάσεις παρατηρείται κυρίως;",
+        type: "definition",
+        difficulty: "basic",
+        topic: "Αναγωγή",
+        pages: [92],
+        sourceRef: "Σελ. 92 — Ενότητα: Αναγωγή",
+        options: [
+          { id: "opt1", text: "Βίαιη αποβολή γαστρικού περιεχομένου από το στόμα σε πυλωρική στένωση" },
+          { id: "opt2", text: "Αυτόματη εμφάνιση γαστροοισοφαγικού περιεχομένου στο στόμα σε ΓΟΠ και στένωση οισοφάγου-στομάχου" },
+          { id: "opt3", text: "Αίσθημα επιθυμίας προς έμετο σε λαβυρινθίτιδα και διαβητική κετοξέωση" },
+          { id: "opt4", text: "Αποβολή αίματος από το στόμα με έμετο σε αιμορραγία του ανώτερου πεπτικού" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Αναγωγή καλείται η αυτόματη εμφάνιση γαστροοισοφαγικού περιεχομένου στο στόμα και παρατηρείται κυρίως σε γαστροοισοφαγική παλινδρόμηση (ΓΟΠ) και σε στένωση οισοφάγου-στομάχου.",
+          wrong: {
+            opt1: "Αυτός είναι ο ορισμός του εμέτου.",
+            opt3: "Αυτός είναι ο ορισμός της ναυτίας.",
+            opt4: "Αυτός είναι ο ορισμός της αιματέμεσης."
+          },
+          takeaway: "Αναγωγή = αυτόματη εμφάνιση γαστροοισοφαγικού περιεχομένου στο στόμα (ΓΟΠ, στένωση οισοφάγου-στομάχου)."
+        },
+        coverage: ["S92-K006"]
+      },
+      {
+        id: 9,
+        question: "Σε ποιους τρεις τύπους διακρίνεται ο κοιλιακός πόνος σύμφωνα με το κείμενο;",
+        type: "classification",
+        difficulty: "basic",
+        topic: "Κοιλιακός Πόνος",
+        pages: [92],
+        sourceRef: "Σελ. 92 — Ενότητα: Κοιλιακός πόνος",
+        options: [
+          { id: "opt1", text: "Σε σπλαχνικό, τοιχωματικό και αντανακλαστικό πόνο" },
+          { id: "opt2", text: "Σε οξύ, υποξύ και χρόνιο κωλικοειδή πόνο" },
+          { id: "opt3", text: "Σε επιγάστριο, περιομφαλικό και υπερηβικό πόνο" },
+          { id: "opt4", text: "Σε διαξιφιστικό, καυστικό και συσφικτικό πόνο" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Ο κοιλιακός πόνος, το πιο συχνό και πιθανότατα πιο σημαντικό σύμπτωμα των παθήσεων της κοιλίας, διακρίνεται σε σπλαχνικό, τοιχωματικό και αντανακλαστικό πόνο.",
+          wrong: {
+            opt2: "Αυτή η χρονική ταξινόμηση δεν αποτελεί τη διάκριση που αναφέρει το κείμενο.",
+            opt3: "Αφορούν ανατομικές εντοπίσεις, όχι τους τρεις τύπους του κοιλιακού πόνου.",
+            opt4: "Αυτά αναφέρονται ως παραδείγματα του «χαρακτήρα» του πόνου κατά τη διερεύνησή του, όχι ως οι τρεις τύποι του."
+          },
+          takeaway: "Τρεις τύποι κοιλιακού πόνου: σπλαχνικός, τοιχωματικός, αντανακλαστικός."
+        },
+        coverage: ["S92-K007"]
+      },
+      {
+        id: 10,
+        question: "Πώς ορίζεται η δυσκοιλιότητα σύμφωνα με το κείμενο;",
+        type: "numerical",
+        difficulty: "basic",
+        topic: "Διάρροια & Δυσκοιλιότητα",
+        pages: [93],
+        sourceRef: "Σελ. 93 — Ενότητα: Δυσκοιλιότητα",
+        options: [
+          { id: "opt1", text: "Ελάττωση της συχνότητας αποβολής κοπράνων κάτω από 5 φορές εβδομαδιαίως" },
+          { id: "opt2", text: "Ελάττωση της συχνότητας αποβολής κοπράνων κάτω από 3 φορές εβδομαδιαίως ή δυσχεσία" },
+          { id: "opt3", text: "Απουσία κενώσεων για περισσότερες από 7 συνεχόμενες ημέρες" },
+          { id: "opt4", text: "Μείωση του όγκου και της συγκέντρωσης σε νερό των κοπράνων κάτω από 1 φορά ημερησίως" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Ως δυσκοιλιότητα ορίζεται η ελάττωση της συχνότητας αποβολής των κοπράνων κάτω από 3 φορές εβδομαδιαίως ή η δυσχερής αποβολή κοπράνων (δυσχεσία).",
+          wrong: {
+            opt1: "Το όριο που αναφέρεται είναι κάτω από 3 (όχι 5) φορές εβδομαδιαίως.",
+            opt3: "Δεν ορίζεται με βάση 7 συνεχόμενες ημέρες απουσίας κενώσεων.",
+            opt4: "Η αύξηση όγκου, συχνότητας και νερού ορίζει τη διάρροια, ενώ η δυσκοιλιότητα έχει ως όριο τις <3 φορές/εβδομάδα."
+          },
+          takeaway: "Δυσκοιλιότητα = <3 κενώσεις/εβδομάδα ή δυσχερής αποβολή (δυσχεσία)."
+        },
+        coverage: ["S93-K001", "S93-K002"]
+      },
+      {
+        id: 11,
+        question: "Τι υποδηλώνει η μέλαινα κένωση και σε τι οφείλεται το χαρακτηριστικό μαύρο χρώμα των κοπράνων;",
+        type: "integrative",
+        difficulty: "intermediate",
+        topic: "Αιμορραγία Γαστρεντερικού Σωλήνα",
+        pages: [93],
+        sourceRef: "Σελ. 93 — Ενότητα: Αιμορραγία από το γαστρεντερικό σωλήνα",
+        options: [
+          { id: "opt1", text: "Αιμορραγία κατώτερου πεπτικού, λόγω οξείδωσης της αιμοσφαιρίνης από βακτήρια του ορθού" },
+          { id: "opt2", text: "Αιμορραγία ανώτερου πεπτικού, λόγω αποδόμησης του αίματος από υδροχλωρικό οξύ και πεψίνη" },
+          { id: "opt3", text: "Αιμορραγία παχέος εντέρου, λόγω πρόσμιξης βλέννης και χολερυθρίνης στον αυλό" },
+          { id: "opt4", text: "Αιμορραγία οισοφάγου, λόγω πήξης του αίματος από τα παγκρεατικά ένζυμα" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Η μέλαινα κένωση (μαύρα κόπρανα σαν πίσσα, συνήθως υδαρή με δυσάρεστη οσμή) οφείλεται σε αιμορραγία από το ανώτερο πεπτικό. Το μαύρο χρώμα οφείλεται στην αποδόμηση του αίματος στον αυλό του εντέρου από το υδροχλωρικό οξύ και την πεψίνη.",
+          wrong: {
+            opt1: "Η αιμορραγία κατώτερου πεπτικού (κυρίως παχέος εντέρου) προκαλεί αιμορραγία ορθού με ερυθρό ή βυσσινόχρου αίμα.",
+            opt3: "Δεν προέρχεται από το παχύ έντερο ούτε οφείλεται σε πρόσμιξη βλέννης και χολερυθρίνης.",
+            opt4: "Η αποδόμηση του αίματος που δίνει το μαύρο χρώμα οφείλεται στο υδροχλωρικό οξύ και την πεψίνη, όχι σε παγκρεατικά ένζυμα."
+          },
+          takeaway: "Μέλαινα κένωση (σαν πίσσα) = ανώτερο πεπτικό (αποδόμηση αίματος από HCl + πεψίνη) | Ερυθρό/βυσσινόχρου από ορθό = κατώτερο πεπτικό."
+        },
+        coverage: ["S93-K003", "S93-K004", "S93-K005"]
+      },
+      {
+        id: 12,
+        question: "Ποια από τις παρακάτω αντιστοιχίσεις μεταξύ συμπτώματος αιμορραγίας ΓΕΣ και ανατομικής προέλευσης είναι ΛΑΝΘΑΣΜΕΝΗ;",
+        type: "negative",
+        difficulty: "basic",
+        topic: "Αιμορραγία Γαστρεντερικού Σωλήνα",
+        pages: [93],
+        sourceRef: "Σελ. 93 — Ενότητα: Αιμορραγία από το γαστρεντερικό σωλήνα",
+        options: [
+          { id: "opt1", text: "Αιματέμεση — ανώτερο πεπτικό (οισοφάγος, στόμαχος, δωδεκαδάκτυλο)" },
+          { id: "opt2", text: "Μέλαινα κένωση — ανώτερο πεπτικό" },
+          { id: "opt3", text: "Αιμορραγία ορθού (ερυθρό ή βυσσινόχρου αίμα) — κατώτερο πεπτικό, κυρίως παχύ έντερο" },
+          { id: "opt4", text: "Αιματέμεση — κατώτερο πεπτικό, κυρίως παχύ έντερο" }
+        ],
+        correctId: "opt4",
+        rationale: {
+          correct: "Η πρόταση είναι λανθασμένη διότι η αιματέμεση (αποβολή αίματος από το στόμα με έμετο) υποδηλώνει αιμορραγία από το ανώτερο πεπτικό, όχι από το κατώτερο.",
+          wrong: {
+            opt1: "Σωστή αντιστοίχιση: η αιματέμεση προέρχεται από το ανώτερο πεπτικό (οισοφάγος, στόμαχος, δωδεκαδάκτυλο).",
+            opt2: "Σωστή αντιστοίχιση: η μέλαινα κένωση οφείλεται σε αιμορραγία του ανώτερου πεπτικού.",
+            opt3: "Σωστή αντιστοίχιση: η αιμορραγία ορθού προέρχεται από το κατώτερο πεπτικό, κυρίως το παχύ έντερο."
+          },
+          takeaway: "Ανώτερο πεπτικό → αιματέμεση & μέλαινα κένωση | Κατώτερο πεπτικό → αιμορραγία ορθού."
+        },
+        coverage: ["S93-K003", "S93-K004", "S93-K005"]
+      },
+      {
+        id: 13,
+        question: "Ποιες είναι οι συχνότερες αιτίες του ασκίτη και πώς διακρίνεται από τον μετεωρισμό;",
+        type: "comparison",
+        difficulty: "basic",
+        topic: "Διάταση της Κοιλίας",
+        pages: [93],
+        sourceRef: "Σελ. 93 — Ενότητα: Διάταση της κοιλίας",
+        options: [
+          { id: "opt1", text: "Ο ασκίτης είναι διάταση από αέρα (συχνότερα σε ειλεό), ενώ ο μετεωρισμός είναι ελεύθερο υγρό" },
+          { id: "opt2", text: "Ο ασκίτης είναι ελεύθερο υγρό στην περιτοναϊκή κοιλότητα (συχνότερα πυλαία υπέρταση και κακοήθειες), ενώ ο μετεωρισμός είναι διάταση από αέρα" },
+          { id: "opt3", text: "Ο ασκίτης είναι ελεύθερο υγρό λόγω γαστροοισοφαγικής παλινδρόμησης, ενώ ο μετεωρισμός είναι απόφραξη εντέρου" },
+          { id: "opt4", text: "Τόσο ο ασκίτης όσο και ο μετεωρισμός οφείλονται σε αυξημένη ποσότητα αερίων στον πεπτικό σωλήνα" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Ασκίτης ονομάζεται η ύπαρξη ελεύθερου υγρού στην περιτοναϊκή κοιλότητα με συχνότερες αιτίες την πυλαία υπέρταση και τις κακοήθειες, ενώ μετεωρισμός είναι η διάταση του στομάχου ή του εντέρου από αέρα.",
+          wrong: {
+            opt1: "Αντιστρέφει τους ορισμούς ασκίτη και μετεωρισμού.",
+            opt3: "Οι συχνότερες αιτίες ασκίτη είναι η πυλαία υπέρταση και οι κακοήθειες, όχι η ΓΟΠ.",
+            opt4: "Μόνο ο μετεωρισμός οφείλεται σε αέρια· ο ασκίτης αφορά ελεύθερο υγρό."
+          },
+          takeaway: "Μετεωρισμός = αέρας στο στομάχι/έντερο | Ασκίτης = ελεύθερο υγρό στην περιτοναϊκή κοιλότητα (πυλαία υπέρταση, κακοήθειες)."
+        },
+        coverage: ["S93-K006", "S93-K007"]
+      },
+      {
+        id: 14,
+        question: "Πώς ορίζεται ο ειλεός και σε ποιους δύο τύπους διακρίνεται;",
+        type: "definition",
+        difficulty: "basic",
+        topic: "Διάταση της Κοιλίας",
+        pages: [93],
+        sourceRef: "Σελ. 93 — Ενότητα: Διάταση της κοιλίας (Ειλεός)",
+        options: [
+          { id: "opt1", text: "Μη προώθηση εντερικού περιεχομένου· διακρίνεται σε αποφρακτικό (απόφραξη) και παραλυτικό (στάση)" },
+          { id: "opt2", text: "Υπερβολική προώθηση εντερικού περιεχομένου· διακρίνεται σε εκκριτικό και ωσμωτικό" },
+          { id: "opt3", text: "Συσσώρευση ελεύθερου υγρού στην περιτοναϊκή κοιλότητα· διακρίνεται σε εξιδρωματικό και διιδρωματικό" },
+          { id: "opt4", text: "Αιμορραγία του κατώτερου πεπτικού· διακρίνεται σε αρτηριακό και φλεβικό" }
+        ],
+        correctId: "opt1",
+        rationale: {
+          correct: "Ειλεός καλείται η κατάσταση κατά την οποία δεν γίνεται προώθηση του εντερικού περιεχομένου είτε λόγω απόφραξης (αποφρακτικός ειλεός) είτε λόγω στάσης (παραλυτικός ειλεός).",
+          wrong: {
+            opt2: "Ο ειλεός αφορά αδυναμία προώθησης, όχι υπερβολική προώθηση.",
+            opt3: "Η συσσώρευση υγρού στην περιτοναϊκή κοιλότητα είναι ο ασκίτης.",
+            opt4: "Δεν αφορά αιμορραγία του κατώτερου πεπτικού."
+          },
+          takeaway: "Ειλεός = μη προώθηση εντερικού περιεχομένου → αποφρακτικός (απόφραξη) ή παραλυτικός (στάση)."
+        },
+        coverage: ["S93-K008"]
+      },
+      {
+        id: 15,
+        question: "Πάνω από ποια τιμή χολερυθρίνης αίματος εμφανίζεται ο ίκτερος και πώς διακρίνεται ανάλογα με τον μηχανισμό αύξησής της;",
+        type: "numerical",
+        difficulty: "intermediate",
+        topic: "Ίκτερος",
+        pages: [93],
+        sourceRef: "Σελ. 93 — Ενότητα: Ίκτερος",
+        options: [
+          { id: "opt1", text: "Χολερυθρίνη >1 mg/dl· διακρίνεται σε οξύ, υποξύ και χρόνιο" },
+          { id: "opt2", text: "Χολερυθρίνη >2–3 mg/dl· διακρίνεται σε αιμολυτικό, ηπατοκυτταρικό και αποφρακτικό" },
+          { id: "opt3", text: "Χολερυθρίνη >5–6 mg/dl· διακρίνεται σε ηπατοκυτταρικό και παγκρεατικό" },
+          { id: "opt4", text: "Χολερυθρίνη >2–3 mg/dl· διακρίνεται σε αποφρακτικό και παραλυτικό" }
+        ],
+        correctId: "opt2",
+        rationale: {
+          correct: "Ίκτερος ονομάζεται η κίτρινη χροιά του δέρματος, του σκληρού χιτώνα των οφθαλμών και των βλεννογόνων, λόγω αύξησης της χολερυθρίνης αίματος >2–3 mg/dl. Διακρίνεται σε αιμολυτικό, ηπατοκυτταρικό (παθήσεις ήπατος) και αποφρακτικό (παθήσεις ενδο- και εξωηπατικών χοληφόρων και παγκρέατος).",
+          wrong: {
+            opt1: "Το όριο είναι >2–3 mg/dl (όχι >1 mg/dl) και η διάκριση βασίζεται στον μηχανισμό αύξησης.",
+            opt3: "Το όριο >5–6 mg/dl είναι εσφαλμένο και παραλείπει τον αιμολυτικό ίκτερο.",
+            opt4: "Ο διαχωρισμός «αποφρακτικός και παραλυτικός» αφορά τον ειλεό, όχι τον ίκτερο."
+          },
+          takeaway: "Ίκτερος = χολερυθρίνη >2–3 mg/dl → αιμολυτικός, ηπατοκυτταρικός (ήπαρ), αποφρακτικός (χοληφόρα, πάγκρεας)."
+        },
+        coverage: ["S93-K009", "S93-K010"]
+      },
+      {
+    id: 16,
+    question: "Ποια αντιστοίχιση παθολογικού χρώματος των χειλέων με την υποκείμενη κατάσταση είναι ΣΩΣΤΗ;",
+    type: "integrative",
+    difficulty: "basic",
+    topic: "Επισκόπηση Στοματικής Κοιλότητας",
+    pages: [94],
+    sourceRef: "Σελ. 94 — Ενότητα: Επισκόπηση στοματικής κοιλότητας (Χείλη)",
+    options: [
+      { id: "opt1", text: "Κερασόχροο χρώμα — οξέωση και δηλητηρίαση με μονοξείδιο του άνθρακα" },
+      { id: "opt2", text: "Κυανέρυθρο χρώμα — σιδηροπενική και μεγαλοβλαστική αναιμία" },
+      { id: "opt3", text: "Ωχρό χρώμα — παθήσεις του αναπνευστικού και κυκλοφορικού συστήματος" },
+      { id: "opt4", text: "Κυανό χρώμα — ερυθραιμία και σύνδρομο Peutz-Jegher" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Κατά την επισκόπηση των χειλέων, το κερασόχροο χρώμα παρατηρείται σε οξέωση και δηλητηρίαση με μονοξείδιο του άνθρακα.",
+      wrong: {
+        opt2: "Το κυανέρυθρο χρώμα παρατηρείται στην ερυθραιμία, ενώ οι αναιμίες προκαλούν ωχρό χρώμα.",
+        opt3: "Οι παθήσεις του αναπνευστικού και κυκλοφορικού προκαλούν κυανό χρώμα, όχι ωχρό.",
+        opt4: "Η ερυθραιμία δίνει κυανέρυθρο χρώμα, ενώ το σύνδρομο Peutz-Jegher χαρακτηρίζεται από μελαγχρωματικές κηλίδες."
+      },
+      takeaway: "Χείλη: ωχρά (αναιμίες), κερασόχροα (οξέωση, CO), κυανά (αναπνευστικό/κυκλοφορικό), κυανέρυθρα (ερυθραιμία)."
+    },
+    coverage: ["S94-K001"]
+  },
+  {
+    id: 17,
+    question: "Σε ποιο σύνδρομο παρατηρούνται τηλαγγειεκτασίες στα χείλη και σε ποιο μελαγχρωματικές κηλίδες;",
+    type: "comparison",
+    difficulty: "intermediate",
+    topic: "Επισκόπηση Στοματικής Κοιλότητας",
+    pages: [94],
+    sourceRef: "Σελ. 94 — Ενότητα: Επισκόπηση στοματικής κοιλότητας (Χείλη)",
+    options: [
+      { id: "opt1", text: "Τηλαγγειεκτασίες στο σύνδρομο Peutz-Jegher και μελαγχρωματικές κηλίδες στο σύνδρομο Osler-Weber-Rendu" },
+      { id: "opt2", text: "Τηλαγγειεκτασίες στο σύνδρομο Osler-Weber-Rendu και μελαγχρωματικές κηλίδες στο σύνδρομο Peutz-Jegher" },
+      { id: "opt3", text: "Τηλαγγειεκτασίες στο σύνδρομο Sjögren και μελαγχρωματικές κηλίδες στο σύνδρομο Down" },
+      { id: "opt4", text: "Τόσο οι τηλαγγειεκτασίες όσο και οι μελαγχρωματικές κηλίδες στο σύνδρομο Osler-Weber-Rendu" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Μελαγχρωματικές κηλίδες στα χείλη παρατηρούνται στο σύνδρομο Peutz-Jegher, ενώ τηλαγγειεκτασίες εμφανίζονται στο σύνδρομο αιμορραγικής κληρονομικής τηλαγγειεκτασίας (σύνδρομο Osler-Weber-Rendu).",
+      wrong: {
+        opt1: "Αντιστρέφει τα δύο σύνδρομα.",
+        opt3: "Το σύνδρομο Sjögren σχετίζεται με ξηροστομία και το σύνδρομο Down με μεγαλογλωσσία.",
+        opt4: "Κάθε εύρημα αντιστοιχεί σε διαφορετικό σύνδρομο σύμφωνα με το κείμενο."
+      },
+      takeaway: "Χείλη: Μελαγχρωματικές κηλίδες → Peutz-Jegher | Τηλαγγειεκτασίες → Osler-Weber-Rendu."
+    },
+    coverage: ["S94-K002"]
+  },
+  {
+    id: 18,
+    question: "Τι είναι η γωνιακή χειλίτιδα (συγχειλίτιδα) και ποια από τις παρακάτω καταστάσεις ΔΕΝ αναφέρεται ως αίτιό της;",
+    type: "negative",
+    difficulty: "basic",
+    topic: "Επισκόπηση Στοματικής Κοιλότητας",
+    pages: [94],
+    sourceRef: "Σελ. 94 — Ενότητα: Επισκόπηση στοματικής κοιλότητας (Χείλη)",
+    options: [
+      { id: "opt1", text: "Έλλειψη θειαμίνης, βιταμίνης Β12 και σιδήρου" },
+      { id: "opt2", text: "Λοίμωξη από τον μύκητα Candida Albicans" },
+      { id: "opt3", text: "Ακτινοβλεννογονίτιδα λόγω ακτινοθεραπείας" },
+      { id: "opt4", text: "Λήψη φαινυτοΐνης και αναστολέων διαύλων ασβεστίου" }
+    ],
+    correctId: "opt4",
+    rationale: {
+      correct: "Η φαινυτοΐνη και οι αναστολείς διαύλων ασβεστίου (όπως και η κυκλοσπορίνη) προκαλούν υπερπλασία των ούλων και δεν αναφέρονται ως αίτια γωνιακής χειλίτιδας.",
+      wrong: {
+        opt1: "Η έλλειψη θειαμίνης, βιταμίνης Β12 και σιδήρου αναφέρεται ρητά ως ένδειξη γωνιακής χειλίτιδας.",
+        opt2: "Η λοίμωξη από Candida Albicans αναφέρεται ρητά ως αίτιο γωνιακής χειλίτιδας.",
+        opt3: "Η ακτινοβλεννογονίτιδα (βλάβη βλεννογόνου λόγω ακτινοθεραπείας) αναφέρεται ρητά."
+      },
+      takeaway: "Γωνιακή χειλίτιδα (διαβρώσεις στις συγχειλίες): έλλειψη θειαμίνης/Β12/σιδήρου, Candida Albicans, ακτινοβλεννογονίτιδα."
+    },
+    coverage: ["S94-K003"]
+  },
+  {
+    id: 19,
+    question: "Ποιο από τα παρακάτω σύνολα αιτίων σχετίζεται ειδικά με την υπερπλασία των ούλων;",
+    type: "classification",
+    difficulty: "basic",
+    topic: "Επισκόπηση Στοματικής Κοιλότητας",
+    pages: [94],
+    sourceRef: "Σελ. 94 — Ενότητα: Ούλα",
+    options: [
+      { id: "opt1", text: "Ακοκκιοκυτταραιμία, ελκώδης κολίτιδα, HIV λοίμωξη και έλλειψη βιταμίνης C" },
+      { id: "opt2", text: "Οξεία λευχαιμία, εγκυμοσύνη και λήψη φαινυτοΐνης, αναστολέων διαύλων ασβεστίου ή κυκλοσπορίνης" },
+      { id: "opt3", text: "Αιμορροφιλίες, κίρρωση του ήπατος, αντιπηκτική αγωγή και τοπικός τραυματισμός" },
+      { id: "opt4", text: "Σύνδρομο Sjögren, αφυδάτωση, σακχαρώδης διαβήτης και γήρας" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Η υπερπλασία των ούλων παρατηρείται στην οξεία λευχαιμία, στην εγκυμοσύνη και στη λήψη φαρμάκων (φαινυτοΐνης, αναστολέων διαύλων ασβεστίου, κυκλοσπορίνης).",
+      wrong: {
+        opt1: "Αυτά αποτελούν αίτια εξελκώσεων των ούλων, όχι υπερπλασίας.",
+        opt3: "Αυτά αποτελούν αίτια ουλίτιδας και αιμορραγίας των ούλων (ουλορραγίας).",
+        opt4: "Αυτά αποτελούν αίτια ξηροστομίας / ξηρής γλώσσας."
+      },
+      takeaway: "Υπερπλασία ούλων: οξεία λευχαιμία, εγκυμοσύνη, φαινυτοΐνη, αναστολείς διαύλων ασβεστίου, κυκλοσπορίνη."
+    },
+    coverage: ["S94-K004", "S94-K005", "S94-K006"]
+  },
+  {
+    id: 20,
+    question: "Πώς διακρίνεται η οξεία ψευδομεμβρανώδης καντιντίαση του στόματος από την επίχριστη γλώσσα κατά την επισκόπηση;",
+    type: "comparison",
+    difficulty: "intermediate",
+    topic: "Επισκόπηση Στοματικής Κοιλότητας",
+    pages: [94, 95],
+    sourceRef: "Σελ. 94–95 — Ενότητα: Γλώσσα",
+    options: [
+      { id: "opt1", text: "Στην καντιντίαση υπάρχουν λευκές ψευδομεμβράνες αποσπώμενες κατά την απόξεση, ενώ στην επίχριστη γλώσσα υπερτροφία τριχοειδών θηλών" },
+      { id: "opt2", text: "Στην καντιντίαση υπάρχει γενικευμένη απόπτωση τριχοειδών θηλών, ενώ στην επίχριστη γλώσσα εναπόθεση χρωστικών" },
+      { id: "opt3", text: "Στην καντιντίαση η γλώσσα έχει εξέρυθρο λείο χρώμα, ενώ στην επίχριστη γλώσσα κυανό χρώμα" },
+      { id: "opt4", text: "Στην καντιντίαση οι αλλοιώσεις δεν αποσπώνται, ενώ στην επίχριστη γλώσσα αποσπώνται εύκολα με απόξεση" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Το λευκωπό χρώμα της ραχιαίας επιφάνειας της γλώσσας στην επίχριστη γλώσσα οφείλεται σε υπερτροφία των τριχοειδών θηλών με συγκράτηση επιχρίσματος (ξηροστομία, βαρείς καπνιστές, παθήσεις πεπτικού), ενώ στην οξεία ψευδομεμβρανώδη καντιντίαση (Candida Albicans) οφείλεται σε λευκές ψευδομεμβράνες αποσπώμενες κατά την απόξεση.",
+      wrong: {
+        opt2: "Η γενικευμένη απόπτωση τριχοειδών θηλών δίνει ατροφική γλωσσίτιδα (λεία γλώσσα), όχι ψευδομεμβρανώδη καντιντίαση.",
+        opt3: "Το εξέρυθρο χρώμα αφορά την ατροφική γλωσσίτιδα και το κυανό την κεντρική κυάνωση.",
+        opt4: "Αντιστρέφει το κριτήριο της απόξεσης: στην καντιντίαση οι ψευδομεμβράνες είναι αποσπώμενες."
+      },
+      takeaway: "Επίχριστη γλώσσα = υπερτροφία τριχοειδών θηλών | Καντιντίαση = λευκές ψευδομεμβράνες αποσπώμενες στην απόξεση."
+    },
+    coverage: ["S94-K007", "S94-K008", "S95-K001"]
+  },
+  {
+    id: 21,
+    question: "Σε ποιες καταστάσεις εμφανίζεται η ατροφική γλωσσίτιδα (λεία γλώσσα) και ποιο είναι το μορφολογικό της χαρακτηριστικό;",
+    type: "integrative",
+    difficulty: "intermediate",
+    topic: "Επισκόπηση Στοματικής Κοιλότητας",
+    pages: [95],
+    sourceRef: "Σελ. 95 — Ενότητα: Γλώσσα",
+    options: [
+      { id: "opt1", text: "Υπερτροφία τριχοειδών θηλών με μελανό χρώμα — σε νόσο Addison και νόσο Peutz-Jeghers" },
+      { id: "opt2", text: "Γενικευμένη απόπτωση τριχοειδών θηλών με εξέρυθρο χρώμα — σε σιδηροπενική/μεγαλοβλαστική αναιμία, κίρρωση ήπατος και γεροντική ηλικία" },
+      { id: "opt3", text: "Εντοπισμένες ερυθρές επιφάνειες (γεωγραφική γλώσσα) — αποκλειστικά σε κεντρική κυάνωση" },
+      { id: "opt4", text: "Αύξηση του μεγέθους της γλώσσας — σε υποθυρεοειδισμό, μεγαλακρία και αμυλοείδωση" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Η γενικευμένη απόπτωση των τριχοειδών θηλών δίνει εξέρυθρο χρώμα και ονομάζεται ατροφική γλωσσίτιδα ή λεία γλώσσα. Εμφανίζεται σε αναιμίες (σιδηροπενική, μεγαλοβλαστική), σε αναιμία οφειλόμενη σε κίρρωση ήπατος ή σε γεροντική ηλικία.",
+      wrong: {
+        opt1: "Περιγράφει τη μέλαινα γλώσσα (καπνιστές, νόσος Addison, νόσος Peutz-Jeghers, ορισμένα αντιβιοτικά).",
+        opt3: "Η κεντρική κυάνωση δίνει κυανό χρώμα, όχι γεωγραφική γλώσσα.",
+        opt4: "Περιγράφει τη μεγαλογλωσσία (σύνδρομο Down, υποθυρεοειδισμός/μυξοίδημα, μεγαλακρία, αμυλοείδωση)."
+      },
+      takeaway: "Ατροφική γλωσσίτιδα (λεία, εξέρυθρη) = γενικευμένη απόπτωση τριχοειδών θηλών (σιδηροπενική/μεγαλοβλαστική αναιμία, κίρρωση, γήρας)."
+    },
+    coverage: ["S95-K002", "S95-K003", "S95-K004"]
+  },
+  {
+    id: 22,
+    question: "Ποια από τις παρακάτω παθήσεις ΔΕΝ αναφέρεται ως αίτιο μεγαλογλωσσίας (αύξησης του μεγέθους της γλώσσας);",
+    type: "negative",
+    difficulty: "basic",
+    topic: "Επισκόπηση Στοματικής Κοιλότητας",
+    pages: [95],
+    sourceRef: "Σελ. 95 — Ενότητα: Γλώσσα (Μεγαλογλωσσία)",
+    options: [
+      { id: "opt1", text: "Το σύνδρομο Down" },
+      { id: "opt2", text: "Ο υποθυρεοειδισμός (μυξοίδημα)" },
+      { id: "opt3", text: "Η μεγαλακρία και η αμυλοείδωση" },
+      { id: "opt4", text: "Η φλοιοεπινεφριδική ανεπάρκεια (νόσος του Addison)" }
+    ],
+    correctId: "opt4",
+    rationale: {
+      correct: "Η νόσος του Addison αναφέρεται ως αίτιο δυσχρωμικής/μελανής γλώσσας, όχι μεγαλογλωσσίας.",
+      wrong: {
+        opt1: "Το σύνδρομο Down αναφέρεται ρητά ως αίτιο μεγαλογλωσσίας.",
+        opt2: "Ο υποθυρεοειδισμός (μυξοίδημα) αναφέρεται ρητά ως αίτιο μεγαλογλωσσίας.",
+        opt3: "Τόσο η μεγαλακρία όσο και η αμυλοείδωση αναφέρονται ρητά ως αίτια μεγαλογλωσσίας."
+      },
+      takeaway: "Μεγαλογλωσσία: σύνδρομο Down, υποθυρεοειδισμός (μυξοίδημα), μεγαλακρία, αμυλοείδωση."
+    },
+    coverage: ["S95-K005"]
+  },
+  {
+    id: 23,
+    question: "Κατά την επισκόπηση της κοιλίας, ποιο από τα παρακάτω αποτελεί αίτιο γενικευμένης (και όχι εντοπισμένης) διόγκωσης;",
+    type: "classification",
+    difficulty: "basic",
+    topic: "Επισκόπηση & Ακρόαση Κοιλίας",
+    pages: [95],
+    sourceRef: "Σελ. 95 — Ενότητα: Επισκόπηση της κοιλίας",
+    options: [
+      { id: "opt1", text: "Η ομφαλοκήλη και οι μετεγχειρητικές κήλες" },
+      { id: "opt2", text: "Η παχυσαρκία, ο μετεωρισμός και ο ασκίτης" },
+      { id: "opt3", text: "Οι όγκοι του πρόσθιου κοιλιακού τοιχώματος" },
+      { id: "opt4", text: "Οι διογκώσεις μεμονωμένων ενδοκοιλιακών οργάνων" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Γενικευμένη διόγκωση της κοιλίας παρατηρείται σε παχυσαρκία, μετεωρισμό και ασκίτη.",
+      wrong: {
+        opt1: "Η ομφαλοκήλη και οι μετεγχειρητικές κήλες προκαλούν εντοπισμένη διόγκωση.",
+        opt3: "Οι όγκοι του πρόσθιου κοιλιακού τοιχώματος προκαλούν εντοπισμένη διόγκωση.",
+        opt4: "Οι διογκώσεις ενδοκοιλιακών οργάνων προκαλούν εντοπισμένη διόγκωση."
+      },
+      takeaway: "Γενικευμένη διόγκωση κοιλίας: παχυσαρκία, μετεωρισμός, ασκίτης | Εντοπισμένη: όργανα, κήλες, όγκοι τοιχώματος."
+    },
+    coverage: ["S95-K006"]
+  },
+  {
+    id: 24,
+    question: "Γιατί η ακρόαση της κοιλίας πρέπει να προηγείται της επίκρουσης και της ψηλάφησης, και ποιος είναι ο φυσιολογικός ρυθμός περισταλτικών ήχων;",
+    type: "numerical",
+    difficulty: "basic",
+    topic: "Επισκόπηση & Ακρόαση Κοιλίας",
+    pages: [95],
+    sourceRef: "Σελ. 95 — Ενότητα: Ακρόαση",
+    options: [
+      { id: "opt1", text: "Για να μη μεταβληθεί η κινητικότητα του εντέρου· φυσιολογικά 5–10 ήχοι ανά λεπτό" },
+      { id: "opt2", text: "Για να αποφευχθεί ο πόνος στον ασθενή· φυσιολογικά 20–30 ήχοι ανά λεπτό" },
+      { id: "opt3", text: "Για να μην εξαλειφθεί ο ήχος τριβής· φυσιολογικά 1–2 ήχοι ανά λεπτό" },
+      { id: "opt4", text: "Για να μη μετακινηθεί το ασκιτικό υγρό· φυσιολογικά 15–20 ήχοι ανά λεπτό" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Η ακρόαση της κοιλίας πρέπει να προηγείται της επίκρουσης και της ψηλάφησης ώστε να μη μεταβληθεί η κινητικότητα του εντέρου. Οι φυσιολογικοί περισταλτικοί ήχοι είναι 5–10 ανά λεπτό (εξετάζονται επίσης παθολογικοί ήχοι όπως ήχος τριβής και φυσήματα αγγείων).",
+      wrong: {
+        opt2: "Ο λόγος είναι η αποφυγή μεταβολής της εντερικής κινητικότητας και οι φυσιολογικοί ήχοι είναι 5–10/λεπτό.",
+        opt3: "Οι 1–2 ήχοι/λεπτό είναι κάτω από το φυσιολογικό εύρος των 5–10 ήχων/λεπτό.",
+        opt4: "Δεν γίνεται για το ασκιτικό υγρό και το φυσιολογικό εύρος είναι 5–10 ήχοι/λεπτό."
+      },
+      takeaway: "Ακρόαση ΠΡΙΝ την επίκρουση/ψηλάφηση (μη μεταβολή κινητικότητας εντέρου) | Φυσιολογικοί περισταλτικοί ήχοι: 5–10/λεπτό."
+    },
+    coverage: ["S95-K007", "S95-K008"]
+  },
+  {
+    id: 25,
+    question: "Ποιος είναι ο φυσιολογικός ήχος κατά την επίκρουση της κοιλίας και σε ποιες παθολογικές καταστάσεις μετατρέπεται σε αμβλύ;",
+    type: "integrative",
+    difficulty: "basic",
+    topic: "Επίκρουση & Ψηλάφηση Κοιλίας",
+    pages: [96],
+    sourceRef: "Σελ. 96 — Ενότητα: Επίκρουση",
+    options: [
+      { id: "opt1", text: "Φυσιολογικά αμβλύς ήχος· μετατρέπεται σε τυμπανικό σε ασκίτη και διόγκωση οργάνου" },
+      { id: "opt2", text: "Φυσιολογικά τυμπανικός ήχος· μετατρέπεται σε αμβλύ σε υγρό στην περιτοναϊκή κοιλότητα, συμπαγή μάζα ή διόγκωση οργάνου" },
+      { id: "opt3", text: "Φυσιολογικά τυμπανικός ήχος· μετατρέπεται σε αμβλύ αποκλειστικά σε μετεωρισμό και ειλεό" },
+      { id: "opt4", text: "Φυσιολογικά ήχος τριβής· μετατρέπεται σε αμβλύ σε φλεγμονή του κοιλιακού τοιχώματος" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Κατά την επίκρουση της κοιλίας (έμμεση δακτυλοδακτυλική επίκρουση) φυσιολογικά παράγεται τυμπανικός ήχος. Μετατρέπεται σε αμβλύ σε ελεύθερο ή εγκυστωμένο υγρό στην περιτοναϊκή κοιλότητα, σε συμπαγή μάζα ή σε διόγκωση ενδοκοιλιακού οργάνου.",
+      wrong: {
+        opt1: "Αντιστρέφει τον φυσιολογικό με τον παθολογικό ήχο.",
+        opt3: "Ο μετεωρισμός αφορά αέρα (τυμπανικός ήχος), όχι αμβλύτητα.",
+        opt4: "Ο ήχος τριβής είναι παθολογικό εύρημα ακρόασης, όχι φυσιολογικός ήχος επίκρουσης."
+      },
+      takeaway: "Επίκρουση κοιλίας: φυσιολογικά τυμπανικός → αμβλύς σε υγρό (ελεύθερο/εγκυστωμένο), συμπαγή μάζα ή διόγκωση οργάνου."
+    },
+    coverage: ["S96-K001", "S96-K002"]
+  },
+  {
+    id: 26,
+    question: "Ποια από τις παρακάτω προτάσεις για την ψηλάφηση της κοιλίας είναι ΛΑΝΘΑΣΜΕΝΗ;",
+    type: "negative",
+    difficulty: "intermediate",
+    topic: "Επίκρουση & Ψηλάφηση Κοιλίας",
+    pages: [96],
+    sourceRef: "Σελ. 96 — Ενότητα: Ψηλάφηση",
+    options: [
+      { id: "opt1", text: "Η ψηλάφηση πρέπει να αρχίζει από την περιοχή στη μεγαλύτερη δυνατή απόσταση από το σημείο του πόνου" },
+      { id: "opt2", text: "Η επιπολής ψηλάφηση χρησιμοποιείται για την ανίχνευση ευαισθησίας ή σύσπασης των κοιλιακών τοιχωμάτων" },
+      { id: "opt3", text: "Φυσιολογικά το ήπαρ, ο σπλήνας και οι νεφροί δεν ψηλαφούνται" },
+      { id: "opt4", text: "Η επιπολής ψηλάφηση χρησιμοποιείται κυρίως για τον προσδιορισμό του μεγέθους των ενδοκοιλιακών οργάνων" }
+    ],
+    correctId: "opt4",
+    rationale: {
+      correct: "Η πρόταση είναι λανθασμένη διότι ο προσδιορισμός του μεγέθους των ενδοκοιλιακών οργάνων, η ανεύρεση κοιλιακών όγκων και η αναζήτηση επώδυνων σημείων γίνονται με την εν τω βάθει (και όχι την επιπολής) ψηλάφηση.",
+      wrong: {
+        opt1: "Σωστή πρόταση: η ψηλάφηση ξεκινά όσο πιο μακριά γίνεται από το σημείο εντοπισμού του πόνου.",
+        opt2: "Σωστή πρόταση: η επιπολής ψηλάφηση ανιχνεύει ευαισθησία ή σύσπαση (π.χ. περιτονίτιδα, φλεγμονή).",
+        opt3: "Σωστή πρόταση: φυσιολογικά το ήπαρ, ο σπλήνας και οι νεφροί δεν ψηλαφούνται."
+      },
+      takeaway: "Επιπολής ψηλάφηση: ευαισθησία/σύσπαση τοιχωμάτων | Εν τω βάθει: μέγεθος οργάνων, όγκοι, επώδυνα σημεία."
+    },
+    coverage: ["S96-K003", "S96-K004", "S96-K005"]
+  },
+  {
+    id: 27,
+    question: "Τι είναι το σημείο Murphy και σε ποια πάθηση είναι θετικό;",
+    type: "definition",
+    difficulty: "basic",
+    topic: "Επώδυνα Σημεία της Κοιλίας",
+    pages: [96],
+    sourceRef: "Σελ. 96 — Ενότητα: Επώδυνα σημεία της κοιλίας (Χολοκυστικό σημείο)",
+    options: [
+      { id: "opt1", text: "Έντονος πόνος που διακόπτει την εισπνοή κατά την πίεση στο χολοκυστικό σημείο — θετικό σε οξεία χολοκυστίτιδα" },
+      { id: "opt2", text: "Έντονος πόνος με την απότομη άρση της πίεσης στο σημείο Mac Burney — θετικό σε οξεία σκωληκοειδίτιδα" },
+      { id: "opt3", text: "Πόνος στον δεξιό λαγόνιο βόθρο κατά την πίεση στον αριστερό λαγόνιο βόθρο — θετικό σε οξεία σκωληκοειδίτιδα" },
+      { id: "opt4", text: "Πόνος κατά την πίεση στο σημείο τομής αριστερού πλευρικού τόξου και ορθού κοιλιακού — θετικό σε παγκρεατίτιδα" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Το σημείο Murphy αναφέρεται στην πρόκληση έντονου πόνου που οδηγεί σε διακοπή της εισπνοής κατά την πίεση στο ύψος του χολοκυστικού σημείου (τομή δεξιού πλευρικού τόξου με έξω χείλος ορθού κοιλιακού μυός) και είναι θετικό στην οξεία χολοκυστίτιδα.",
+      wrong: {
+        opt2: "Περιγράφει το σημείο Blumberg (παλίνδρομη ευαισθησία).",
+        opt3: "Περιγράφει το σημείο Rovsing.",
+        opt4: "Το χολοκυστικό σημείο βρίσκεται στο δεξιό (όχι αριστερό) πλευρικό τόξο και αφορά την οξεία χολοκυστίτιδα."
+      },
+      takeaway: "Σημείο Murphy: διακοπή εισπνοής από πόνο στην πίεση του χολοκυστικού σημείου → οξεία χολοκυστίτιδα."
+    },
+    coverage: ["S96-K006"]
+  },
+  {
+    id: 28,
+    question: "Πώς προκαλείται το σημείο Rovsing και σε ποιο παθοφυσιολογικό μηχανισμό οφείλεται;",
+    type: "integrative",
+    difficulty: "intermediate",
+    topic: "Επώδυνα Σημεία της Κοιλίας",
+    pages: [97],
+    sourceRef: "Σελ. 97 — Ενότητα: Επώδυνα σημεία της κοιλίας (Σημείο Rovsing)",
+    options: [
+      { id: "opt1", text: "Απότομη άρση της πίεσης στο σημείο Mac Burney, λόγω ερεθισμού του τοιχωματικού περιτοναίου" },
+      { id: "opt2", text: "Αιφνίδια και βαθιά πίεση στον αριστερό λαγόνιο βόθρο που προκαλεί πόνο στον δεξιό, λόγω παλίνδρομης μετακίνησης περιεχομένου στο τυφλό" },
+      { id: "opt3", text: "Πίεση στα όρια μέσου και έξω τριτημορίου της γραμμής μεταξύ των δύο πρόσθιων άνω λαγόνιων ακανθών" },
+      { id: "opt4", text: "Πίεση στο δεξιό υποχόνδριο κατά τη βαθιά εισπνοή, λόγω επαφής της χοληδόχου κύστης με τα δάκτυλα" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Το σημείο Rovsing είναι η δοκιμασία κατά την οποία η αιφνίδια και βαθιά πίεση στον αριστερό λαγόνιο βόθρο οδηγεί σε πόνο στον δεξιό λαγόνιο βόθρο, λόγω της παλίνδρομης μετακίνησης του περιεχομένου στο τυφλό (θετικό σε οξεία σκωληκοειδίτιδα).",
+      wrong: {
+        opt1: "Αυτό είναι το σημείο Blumberg (παλίνδρομη ευαισθησία).",
+        opt3: "Αυτό περιγράφει τον εντοπισμό του σημείου Lanz.",
+        opt4: "Αυτό περιγράφει το σημείο Murphy."
+      },
+      takeaway: "Σημείο Rovsing: πίεση αριστερού λαγόνιου βόθρου → πόνος δεξιού λαγόνιου βόθρου (παλίνδρομη μετακίνηση στο τυφλό)."
+    },
+    coverage: ["S97-K001", "S97-K002", "S97-K003"]
+  },
+  {
+    id: 29,
+    question: "Ποια είναι η ανατομική διαφορά μεταξύ του σημείου Mac Burney και του σημείου Lanz;",
+    type: "comparison",
+    difficulty: "hard",
+    topic: "Επώδυνα Σημεία της Κοιλίας",
+    pages: [96, 97],
+    sourceRef: "Σελ. 96–97 — Ενότητα: Επώδυνα σημεία της κοιλίας",
+    options: [
+      { id: "opt1", text: "Το Mac Burney βρίσκεται στη γραμμή ομφαλού–δεξιάς πρόσθιας άνω λαγόνιας άκανθας, ενώ το Lanz στη γραμμή που ενώνει τις δύο πρόσθιες άνω λαγόνιες άκανθες" },
+      { id: "opt2", text: "Το Mac Burney βρίσκεται στη γραμμή μεταξύ των δύο πρόσθιων άνω λαγόνιων ακανθών, ενώ το Lanz στη γραμμή ομφαλού–αριστερής λαγόνιας άκανθας" },
+      { id: "opt3", text: "Το Mac Burney είναι θετικό στην οξεία χολοκυστίτιδα, ενώ το Lanz είναι θετικό αποκλειστικά στην οξεία σκωληκοειδίτιδα" },
+      { id: "opt4", text: "Το Mac Burney προκαλεί πόνο με την άρση της πίεσης, ενώ το Lanz προκαλεί πόνο με πίεση στον αριστερό λαγόνιο βόθρο" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Και τα δύο βρίσκονται στα όρια μέσου και έξω τριτημορίου, αλλά το Mac Burney στη νοητή γραμμή ομφαλού – δεξιάς πρόσθιας άνω λαγόνιας άκανθας, ενώ το Lanz στη νοητή γραμμή που ενώνει τις δύο πρόσθιες άνω λαγόνιες άκανθες. Και τα δύο (μαζί με Blumberg, Rovsing) είναι θετικά σε οξεία σκωληκοειδίτιδα.",
+      wrong: {
+        opt2: "Αντιστρέφει τις δύο νοητές γραμμές και αναφέρει εσφαλμένα την αριστερή λαγόνια άκανθα.",
+        opt3: "Και τα δύο είναι θετικά στην οξεία σκωληκοειδίτιδα.",
+        opt4: "Περιγράφει τα σημεία Blumberg και Rovsing αντίστοιχα."
+      },
+      takeaway: "Οξεία σκωληκοειδίτιδα (4 σημεία): Mac Burney (ομφαλός–δεξιά ΠΑΛΑ), Lanz (μεταξύ των 2 ΠΑΛΑ), Blumberg (άρση πίεσης), Rovsing (πίεση αριστερά)."
+    },
+    coverage: ["S96-K007", "S96-K008", "S97-K001", "S97-K003"]
+  },
+  {
+    id: 30,
+    question: "Ποιος συνδυασμός κλινικών σημείων του ασκίτη κατά την επισκόπηση, την επίκρουση και την ψηλάφηση είναι ΣΩΣΤΟΣ;",
+    type: "integrative",
+    difficulty: "intermediate",
+    topic: "Κλινικά Σημεία του Ασκίτη",
+    pages: [97],
+    sourceRef: "Σελ. 97 — Ενότητα: Κλινικά σημεία του ασκίτη",
+    options: [
+      { id: "opt1", text: "Επισκόπηση: βατραχοειδής σε μεγάλη ποσότητα · Επίκρουση: σημείο επιπλέοντος πάγου · Ψηλάφηση: μετακινούμενη αμβλύτητα" },
+      { id: "opt2", text: "Επισκόπηση: βατραχοειδής σε μικρή / σφαιρική σε μεγάλη ποσότητα (και επίφλεβο σε κίρρωση) · Επίκρουση: μετακινούμενη αμβλύτητα & αντιτυπία · Ψηλάφηση: επιπλέων πάγος" },
+      { id: "opt3", text: "Επισκόπηση: επίφλεβο μόνο σε μικρή ποσότητα · Επίκρουση: αύξηση τυμπανικότητας · Ψηλάφηση: σημείο της αντιτυπίας" },
+      { id: "opt4", text: "Επισκόπηση: σφαιρική σε μικρή ποσότητα · Επίκρουση: σημείο Rovsing · Ψηλάφηση: μετακινούμενη αμβλύτητα" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Στον ασκίτη: στην επισκόπηση η κοιλία είναι βατραχοειδής σε μικρή ποσότητα και σφαιρική σε μεγάλη (σε κίρρωση μπορεί να υπάρχει και επίφλεβο λόγω παράπλευρης κυκλοφορίας)· στην επίκρουση εξαλείφεται η τυμπανικότητα με αμβλύτητα (μετακινούμενη αμβλύτητα & σημείο αντιτυπίας)· στην ψηλάφηση χαρακτηριστικό είναι το σημείο του επιπλέοντος πάγου.",
+      wrong: {
+        opt1: "Αντιστρέφει το βατραχοειδές σχήμα (μικρή ποσότητα) και μπερδεύει τα ευρήματα επίκρουσης και ψηλάφησης.",
+        opt3: "Στην επίκρουση υπάρχει εξάλειψη (όχι αύξηση) της τυμπανικότητας και το σημείο αντιτυπίας είναι επικρουστική δοκιμασία.",
+        opt4: "Το σφαιρικό σχήμα αφορά μεγάλη ποσότητα και το σημείο Rovsing αφορά την οξεία σκωληκοειδίτιδα."
+      },
+      takeaway: "Ασκίτης: Επισκόπηση (βατραχοειδής/σφαιρική, επίφλεβο) | Επίκρουση (μετακινούμενη αμβλύτητα, αντιτυπία) | Ψηλάφηση (επιπλέων πάγος)."
+    },
+    coverage: ["S97-K004", "S97-K005", "S97-K006"]
+  },
+      {
+    id: 31,
+    question: "Πώς ορίζεται η αχαλασία του οισοφάγου και ποια είναι τα κύρια συμπτώματά της;",
+    type: "definition",
+    difficulty: "basic",
+    topic: "Νόσοι Οισοφάγου",
+    pages: [98],
+    sourceRef: "Σελ. 98 — Ενότητα: Νόσοι Οισοφάγου (Αχαλασία οισοφάγου)",
+    options: [
+      { id: "opt1", text: "Απώλεια οισοφαγικής περίσταλσης και αδυναμία πλήρους χάλασης ΚΟΣ· δυσφαγία σε στερεά και υγρά, οπισθοστερνικός πόνος, αναγωγή" },
+      { id: "opt2", text: "Εναλλαγή φυσιολογικού περισταλτισμού με ατελείς συσπάσεις· διαλείπων οπισθοστερνικός πόνος κυρίως με ψυχρές και θερμές τροφές" },
+      { id: "opt3", text: "Ανεπάρκεια αντιπαλινδρομικών μηχανισμών· οπισθοστερνικός καύσος, όξινες ερυγές και ανάπτυξη οισοφάγου Barrett" },
+      { id: "opt4", text: "Μηχανική απόφραξη από μονήρες έλκος· πόνος στο επιγάστριο που εκλύεται σε νηστεία και υποχωρεί με τη λήψη τροφής" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Η αχαλασία οισοφάγου είναι κινητική νόσος που χαρακτηρίζεται από απώλεια της οισοφαγικής περίσταλσης και αδυναμία πλήρους χάλασης του κατώτερου οισοφαγικού σφιγκτήρα (ΚΟΣ). Εκδηλώνεται με προοδευτικά επιδεινούμενη δυσφαγία σε στερεά και υγρά, οπισθοστερνικό πόνο και αναγωγή τροφής.",
+      wrong: {
+        opt2: "Περιγράφει τον διάχυτο οισοφαγικό σπασμό.",
+        opt3: "Περιγράφει τη γαστροοισοφαγική παλινδρόμηση (ΓΟΠ).",
+        opt4: "Περιγράφει το πεπτικό έλκος (έλκος βολβού)."
+      },
+      takeaway: "Αχαλασία = απώλεια περίσταλσης + αδυναμία χάλασης ΚΟΣ → δυσφαγία σε στερεά & υγρά + οπισθοστερνικός πόνος + αναγωγή."
+    },
+    coverage: ["S98-K001"]
+  },
+  {
+    id: 32,
+    question: "Ποιο χαρακτηριστικό διακρίνει κλινικά τον διάχυτο οισοφαγικό σπασμό από την αχαλασία οισοφάγου;",
+    type: "comparison",
+    difficulty: "intermediate",
+    topic: "Νόσοι Οισοφάγου",
+    pages: [98],
+    sourceRef: "Σελ. 98 — Ενότητα: Νόσοι Οισοφάγου (Διάχυτος οισοφαγικός σπασμός)",
+    options: [
+      { id: "opt1", text: "Στον διάχυτο σπασμό τα συμπτώματα είναι διαλείποντα και εκλύονται κυρίως μετά τη λήψη ψυχρών και θερμών τροφών" },
+      { id: "opt2", text: "Στον διάχυτο σπασμό η δυσφαγία επιδεινώνεται προοδευτικά και συνοδεύεται πάντα από απώλεια περίσταλσης" },
+      { id: "opt3", text: "Στον διάχυτο σπασμό παρατηρείται ανεπάρκεια της γωνίας His και όξινες ερυγές" },
+      { id: "opt4", text: "Στον διάχυτο σπασμό δεν εμφανίζεται ποτέ οπισθοστερνικός πόνος ούτε δυσφαγία" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Στον διάχυτο οισοφαγικό σπασμό (εναλλαγή φυσιολογικού περισταλτισμού με ατελείς συσπάσεις) τα συμπτώματα είναι διαλείποντα και περιλαμβάνουν οπισθοστερνικό πόνο και δυσφαγία κυρίως μετά τη λήψη ψυχρών και θερμών τροφών.",
+      wrong: {
+        opt2: "Η προοδευτικά επιδεινούμενη δυσφαγία και η απώλεια περίσταλσης χαρακτηρίζουν την αχαλασία.",
+        opt3: "Η ανεπάρκεια της γωνίας His και οι όξινες ερυγές αφορούν τη γαστροοισοφαγική παλινδρόμηση.",
+        opt4: "Τόσο ο οπισθοστερνικός πόνος όσο και η δυσφαγία αποτελούν τα κύρια συμπτώματα του διάχυτου οισοφαγικού σπασμού."
+      },
+      takeaway: "Διάχυτος οισοφαγικός σπασμός: διαλείποντα συμπτώματα (πόνος, δυσφαγία) κυρίως με ψυχρές & θερμές τροφές."
+    },
+    coverage: ["S98-K002"]
+  },
+  {
+    id: 33,
+    question: "Ποιοι είναι οι φυσιολογικοί αντιπαλινδρομικοί μηχανισμοί των οποίων η ανεπάρκεια προκαλεί γαστροοισοφαγική παλινδρόμηση (ΓΟΠ) και ποιες οι επιπλοκές της νόσου;",
+    type: "integrative",
+    difficulty: "intermediate",
+    topic: "Νόσοι Οισοφάγου",
+    pages: [98],
+    sourceRef: "Σελ. 98 — Ενότητα: Γαστροοισοφαγική παλινδρόμηση",
+    options: [
+      { id: "opt1", text: "Γωνία His, δακτυλιοειδής μυς διαφράγματος, τόνος ΚΟΣ · Επιπλοκές: οισοφαγίτιδα, στένωση οισοφάγου, οισοφάγος Barrett" },
+      { id: "opt2", text: "Γαστρικό οξύ, πεψίνη και διττανθρακικά · Επιπλοκές: αχαλασία, εκκολπωματίτιδα, διάτρηση" },
+      { id: "opt3", text: "Γωνία His και βλέννα στομάχου · Επιπλοκές: διάχυτος οισοφαγικός σπασμός και κιρσοί οισοφάγου" },
+      { id: "opt4", text: "Τόνος ΚΟΣ και αιμάτωση βλεννογόνου · Επιπλοκές: πεπτικό έλκος και λειτουργική δυσπεψία" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Η ΓΟΠ οφείλεται σε ανεπάρκεια των φυσιολογικών αντιπαλινδρομικών μηχανισμών (γωνία His, δακτυλιοειδής μυς διαφράγματος, τόνος ΚΟΣ), εκδηλώνεται με οπισθοστερνικό καύσο, όξινες ερυγές και αναγωγή, και έχει ως επιπλοκές την οισοφαγίτιδα, τη στένωση οισοφάγου και τον οισοφάγο Barrett.",
+      wrong: {
+        opt2: "Το γαστρικό οξύ, η πεψίνη και τα διττανθρακικά αφορούν την παθογένεια του πεπτικού έλκους.",
+        opt3: "Οι κιρσοί οισοφάγου είναι επιπλοκή της πυλαίας υπέρτασης/κίρρωσης, όχι της ΓΟΠ.",
+        opt4: "Το πεπτικό έλκος και η δυσπεψία είναι διακριτές νόσοι του στομάχου, όχι επιπλοκές της ΓΟΠ."
+      },
+      takeaway: "ΓΟΠ: ανεπάρκεια γωνίας His / δακτυλιοειδούς μυός διαφράγματος / τόνου ΚΟΣ → επιπλοκές: οισοφαγίτιδα, στένωση, Barrett."
+    },
+    coverage: ["S98-K003"]
+  },
+  {
+    id: 34,
+    question: "Πώς διαφοροποιείται χρονικά ο επιγάστριος πόνος του έλκους βολβού από εκείνον του γαστρικού έλκους;",
+    type: "comparison",
+    difficulty: "basic",
+    topic: "Νόσοι Στομάχου",
+    pages: [98],
+    sourceRef: "Σελ. 98 — Ενότητα: Νόσοι Στομάχου (Πεπτικό έλκος)",
+    options: [
+      { id: "opt1", text: "Στο έλκος βολβού εκλύεται μετά τη λήψη τροφής, ενώ στο γαστρικό έλκος εκλύεται σε νηστεία" },
+      { id: "opt2", text: "Στο έλκος βολβού εκλύεται σε νηστεία, ενώ στο γαστρικό έλκος εκλύεται μετά τη λήψη τροφής" },
+      { id: "opt3", text: "Και στους δύο τύπους εκλύεται αποκλειστικά κατά τη νύχτα χωρίς σχέση με τα γεύματα" },
+      { id: "opt4", text: "Στο έλκος βολβού εντοπίζεται στο δεξιό υποχόνδριο, ενώ στο γαστρικό στον αριστερό λαγόνιο βόθρο" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Στο πεπτικό έλκος (διαταραχή ισορροπίας επιθετικών παραγόντων: γαστρικό οξύ, πεψίνη και αμυντικών: διττανθρακικά, βλέννα, αιμάτωση), κύριο σύμπτωμα είναι ο πόνος στο επιγάστριο που εκλύεται σε νηστεία (έλκος βολβού) ή μετά τη λήψη τροφής (γαστρικό έλκος).",
+      wrong: {
+        opt1: "Αντιστρέφει τη σχέση του πόνου με τα γεύματα μεταξύ έλκους βολβού και γαστρικού έλκους.",
+        opt3: "Ο πόνος έχει σαφή σχέση με τη νηστεία ή τη λήψη τροφής.",
+        opt4: "Και στις δύο περιπτώσεις ο πόνος εντοπίζεται στο επιγάστριο."
+      },
+      takeaway: "Πεπτικό έλκος (επιγάστριο): έλκος βολβού → πόνος σε νηστεία | γαστρικό έλκος → πόνος μετά το φαγητό."
+    },
+    coverage: ["S98-K004", "S98-K005"]
+  },
+  {
+    id: 35,
+    question: "Πώς ορίζεται η δυσπεψία και σε ποιες δύο κατηγορίες διακρίνεται;",
+    type: "definition",
+    difficulty: "basic",
+    topic: "Νόσοι Στομάχου",
+    pages: [98],
+    sourceRef: "Σελ. 98 — Ενότητα: Νόσοι Στομάχου (Δυσπεψία)",
+    options: [
+      { id: "opt1", text: "Επίμονος ή υποτροπιάζων πόνος/δυσφορία κυρίως στο επιγάστριο· διακρίνεται σε οργανική και λειτουργική" },
+      { id: "opt2", text: "Αυτόματη εμφάνιση γαστρικού υγρού στο στόμα· διακρίνεται σε όξινη και αλκαλική" },
+      { id: "opt3", text: "Οξύς πόνος στην κατάποση· διακρίνεται σε καυστική και συσφιγκτική" },
+      { id: "opt4", text: "Δυσχέρεια προώθησης της τροφής στον οισοφάγο· διακρίνεται σε μηχανική και κινητική" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Δυσπεψία ονομάζεται η παρουσία επίμονου ή υποτροπιάζοντος πόνου ή αισθήματος δυσφορίας κυρίως στο επιγάστριο. Διακρίνεται σε οργανική (οφείλεται σε οργανική, μεταβολική ή συστηματική νόσο) και λειτουργική (όταν δεν υπάρχει υποκείμενη νόσος).",
+      wrong: {
+        opt2: "Περιγράφει την αναγωγή.",
+        opt3: "Περιγράφει την οδυνοφαγία.",
+        opt4: "Περιγράφει την οισοφαγική δυσφαγία."
+      },
+      takeaway: "Δυσπεψία = επίμονος/υποτροπιάζων πόνος ή δυσφορία στο επιγάστριο → οργανική (υπάρχει νόσος) vs λειτουργική (χωρίς υποκείμενη νόσο)."
+    },
+    coverage: ["S98-K006"]
+  },
+  {
+    id: 36,
+    question: "Σε ποιο ποσοστό των ασθενών ο καρκίνος του στομάχου παραμένει ασυμπτωματικός στα αρχικά στάδια και πότε εκδηλώνεται με δυσφαγία;",
+    type: "numerical",
+    difficulty: "intermediate",
+    topic: "Νόσοι Στομάχου",
+    pages: [99],
+    sourceRef: "Σελ. 99 — Ενότητα: Καρκίνος στομάχου",
+    options: [
+      { id: "opt1", text: "Στο 30% των ασθενών· δυσφαγία όταν εντοπίζεται στον πυλωρό" },
+      { id: "opt2", text: "Στο 50% των ασθενών· δυσφαγία όταν εντοπίζεται στο δωδεκαδάκτυλο" },
+      { id: "opt3", text: "Στο 80% των ασθενών· δυσφαγία όταν εντοπίζεται στο ύψος της γαστροοισοφαγικής συμβολής" },
+      { id: "opt4", text: "Στο 95% των ασθενών· δυσφαγία όταν προκαλεί αναιμία και αιμορραγία" }
+    ],
+    correctId: "opt3",
+    rationale: {
+      correct: "Στο 80% των ασθενών ο καρκίνος στομάχου παραμένει ασυμπτωματικός στα αρχικά στάδια. Σε προχωρημένη νόσο εκδηλώνεται με απώλεια βάρους, επιγάστριο πόνο, εμέτους, αναιμία, αιμορραγία και δυσφαγία (όταν εντοπίζεται στο ύψος της γαστροοισοφαγικής συμβολής).",
+      wrong: {
+        opt1: "Το ποσοστό είναι 80% (όχι 30%) και η δυσφαγία σχετίζεται με τη γαστροοισοφαγική συμβολή.",
+        opt2: "Το ποσοστό είναι 80% και η εντόπιση που προκαλεί δυσφαγία είναι η γαστροοισοφαγική συμβολή.",
+        opt4: "Το αναφερόμενο ποσοστό είναι 80% και η δυσφαγία οφείλεται στην ανατομική εντόπιση."
+      },
+      takeaway: "Καρκίνος στομάχου: 80% ασυμπτωματικός αρχικά · δυσφαγία όταν εντοπίζεται στη γαστροοισοφαγική συμβολή."
+    },
+    coverage: ["S99-K001"]
+  },
+  {
+    id: 37,
+    question: "Ποιο από τα παρακάτω αποτελεί στοματολογική ή εξωεντερική εκδήλωση της κοιλιοκάκης σύμφωνα με το κείμενο;",
+    type: "integrative",
+    difficulty: "basic",
+    topic: "Νόσοι Εντέρου",
+    pages: [99],
+    sourceRef: "Σελ. 99 — Ενότητα: Νόσοι Εντέρου (Κοιλιοκάκη)",
+    options: [
+      { id: "opt1", text: "Ελκώσεις σαν άφθες στο στόμα, δυσπλασίες δοντιών (στα παιδιά) και ερπητοειδής δερματίτιδα" },
+      { id: "opt2", text: "Περιπρωκτικά συρίγγια, γαγγραινώδες πυόδερμα και πρωτοπαθής σκληρυντική χολαγγειίτιδα" },
+      { id: "opt3", text: "Υπερπλασία των ούλων, μεγαλογλωσσία και μελαγχρωματικές κηλίδες στα χείλη" },
+      { id: "opt4", text: "Αιμορραγία από το ορθό, τεινεσμός και αγκυλοποιητική σπονδυλαρθροπάθεια" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Η κοιλιοκάκη (αυτοάνοση αντίδραση στη γλουτένη, κυρίως στο λεπτό έντερο) εκδηλώνεται εξωεντερικά με ελκώσεις σαν άφθες στη στοματική κοιλότητα, δυσπλασίες δοντιών (στα παιδιά), αρθραλγίες, οστεοπενία/οστεοπόρωση, διαταραχές εμμήνου ρύσης, αναιμία και ερπητοειδή δερματίτιδα.",
+      wrong: {
+        opt2: "Τα περιπρωκτικά συρίγγια, το γαγγραινώδες πυόδερμα και η ΠΣΧ αφορούν τις ΙΦΝΕ (Crohn/ελκώδη κολίτιδα).",
+        opt3: "Αυτά δεν αναφέρονται ως εκδηλώσεις της κοιλιοκάκης.",
+        opt4: "Ο τεινεσμός και η αγκυλοποιητική σπονδυλαρθροπάθεια αναφέρονται στις ΙΦΝΕ."
+      },
+      takeaway: "Κοιλιοκάκη (γλουτένη, λεπτό έντερο): εξωεντερικά → άφθες, δυσπλασίες δοντιών (παιδιά), ερπητοειδής δερματίτιδα, οστεοπενία, αναιμία."
+    },
+    coverage: ["S99-K002", "S99-K003"]
+  },
+  {
+    id: 38,
+    question: "Ποια είναι η βασική διαφορά στην ανατομική εντόπιση και το βάθος της φλεγμονής μεταξύ νόσου του Crohn και ελκώδους κολίτιδας;",
+    type: "comparison",
+    difficulty: "basic",
+    topic: "Ιδιοπαθείς Φλεγμονώδεις Νόσοι Εντέρου",
+    pages: [99],
+    sourceRef: "Σελ. 99 — Ενότητα: Ιδιοπαθείς φλεγμονώδεις νόσοι του εντέρου",
+    options: [
+      { id: "opt1", text: "Η νόσος Crohn προσβάλλει μόνο το παχύ έντερο (βλεννογόνο), ενώ η ελκώδης κολίτιδα όλο τον ΓΕΣ διατοιχωματικά" },
+      { id: "opt2", text: "Η νόσος Crohn είναι διατοιχωματική φλεγμονή σε όλο τον ΓΕΣ (από το στόμα έως την περιπρωκτική περιοχή), ενώ η ελκώδης κολίτιδα προσβάλλει μόνο το παχύ έντερο (κυρίως βλεννογόνο)" },
+      { id: "opt3", text: "Και οι δύο νόσοι περιορίζονται αποκλειστικά στον βλεννογόνο του λεπτού εντέρου" },
+      { id: "opt4", text: "Και οι δύο νόσοι αποτελούν διατοιχωματική φλεγμονή που προσβάλλει μόνο το παχύ έντερο" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Η νόσος του Crohn αποτελεί διατοιχωματική φλεγμονή που μπορεί να προσβάλει το σύνολο του γαστρεντερικού σωλήνα (από το στόμα έως την περιπρωκτική περιοχή), ενώ η ελκώδης κολίτιδα προσβάλλει μόνο το παχύ έντερο και η φλεγμονή περιορίζεται κυρίως στον βλεννογόνο.",
+      wrong: {
+        opt1: "Αντιστρέφει πλήρως τα χαρακτηριστικά των δύο νόσων.",
+        opt3: "Η ελκώδης κολίτιδα αφορά το παχύ έντερο και η Crohn είναι διατοιχωματική σε όλο τον ΓΕΣ.",
+        opt4: "Η ελκώδης κολίτιδα περιορίζεται στον βλεννογόνο και η Crohn δεν περιορίζεται στο παχύ έντερο."
+      },
+      takeaway: "Crohn = διατοιχωματική, από στόμα έως περιπρωκτική περιοχή | Ελκώδης κολίτιδα = μόνο παχύ έντερο, κυρίως βλεννογόνος."
+    },
+    coverage: ["S99-K004", "S99-K005"]
+  },
+  {
+    id: 39,
+    question: "Ποια από τις παρακάτω εξωεντερικές εκδηλώσεις ΔΕΝ αναφέρεται στις κοινές εξωεντερικές εκδηλώσεις των ΙΦΝΕ (Crohn και ελκώδης κολίτιδα);",
+    type: "negative",
+    difficulty: "intermediate",
+    topic: "Ιδιοπαθείς Φλεγμονώδεις Νόσοι Εντέρου",
+    pages: [99],
+    sourceRef: "Σελ. 99 — Ενότητα: Ιδιοπαθείς φλεγμονώδεις νόσοι του εντέρου",
+    options: [
+      { id: "opt1", text: "Δερματικές εκδηλώσεις (γαγγραινώδες πυόδερμα, οζώδες ερύθημα)" },
+      { id: "opt2", text: "Οφθαλμικές εκδηλώσεις (ιριδοκυκλίτιδα, ραγοειδίτιδα, επισκληρίτιδα)" },
+      { id: "opt3", text: "Ηπατικές εκδηλώσεις (λιπώδης διήθηση, πρωτοπαθής σκληρυντική χολαγγειίτιδα)" },
+      { id: "opt4", text: "Ερπητοειδής δερματίτιδα και δυσπλασίες των δοντιών" }
+    ],
+    correctId: "opt4",
+    rationale: {
+      correct: "Η ερπητοειδής δερματίτιδα και οι δυσπλασίες των δοντιών αναφέρονται ως εξωεντερικές εκδηλώσεις της κοιλιοκάκης, όχι των ΙΦΝΕ.",
+      wrong: {
+        opt1: "Το γαγγραινώδες πυόδερμα και το οζώδες ερύθημα αναφέρονται ρητά στις ΙΦΝΕ.",
+        opt2: "Η ιριδοκυκλίτιδα, η ραγοειδίτιδα και η επισκληρίτιδα αναφέρονται ρητά στις ΙΦΝΕ.",
+        opt3: "Η λιπώδης διήθηση και η πρωτοπαθής σκληρυντική χολαγγειίτιδα αναφέρονται ρητά στις ΙΦΝΕ."
+      },
+      takeaway: "Εξωεντερικές ΙΦΝΕ: άφθες, αρθραλγίες, οστεοπενία, γαγγραινώδες πυόδερμα/οζώδες ερύθημα, αναιμία/θρομβοκυττάρωση/υπερπηκτικότητα, ιριδοκυκλίτιδα/ραγοειδίτιδα/επισκληρίτιδα, ΠΣΧ, αγκυλοποιητική σπονδυλαρθροπάθεια."
+    },
+    coverage: ["S99-K006"]
+  },
+  {
+    id: 40,
+    question: "Πώς εκδηλώνεται συνήθως η εκκολπωμάτωση και ποιες είναι οι δύο κύριες επιπλοκές της;",
+    type: "definition",
+    difficulty: "basic",
+    topic: "Νόσοι Εντέρου",
+    pages: [99],
+    sourceRef: "Σελ. 99 — Ενότητα: Εκκολπώματα",
+    options: [
+      { id: "opt1", text: "Είναι συνήθως ασυμπτωματική· επιπλοκές αποτελούν η αιμορραγία των εκκολπωμάτων και η εκκολπωματίτιδα" },
+      { id: "opt2", text: "Εκδηλώνεται πάντα με υψηλό πυρετό και ίκτερο· επιπλοκές αποτελούν η στένωση και ο οισοφάγος Barrett" },
+      { id: "opt3", text: "Εκδηλώνεται συνήθως με διάρροια με αίμα και βλέννα· επιπλοκή αποτελεί η πρωτοπαθής σκληρυντική χολαγγειίτιδα" },
+      { id: "opt4", text: "Είναι συνήθως επώδυνη στο επιγάστριο· επιπλοκές αποτελούν η αχαλασία και η δυσπεψία" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Η εκκολπωμάτωση είναι συνήθως ασυμπτωματική (σπανιότερα ήπιος κοιλιακός πόνος, μετεωρισμός, διαταραχές κενώσεων). Επιπλοκές αποτελούν η αιμορραγία των εκκολπωμάτων και η εκκολπωματίτιδα.",
+      wrong: {
+        opt2: "Δεν εκδηλώνεται με ίκτερο και οι επιπλοκές αυτές αφορούν τη ΓΟΠ.",
+        opt3: "Η διάρροια με αίμα και βλέννα και η ΠΣΧ αφορούν την ελκώδη κολίτιδα.",
+        opt4: "Δεν αφορά το επιγάστριο ούτε έχει επιπλοκές από τον οισοφάγο."
+      },
+      takeaway: "Εκκολπωμάτωση: συνήθως ασυμπτωματική | Επιπλοκές: αιμορραγία εκκολπωμάτων, εκκολπωματίτιδα."
+    },
+    coverage: ["S99-K007"]
+  },
+  {
+    id: 41,
+    question: "Πώς διαφοροποιείται η κλινική εκδήλωση του καρκίνου του παχέος εντέρου ανάλογα με το αν εντοπίζεται στο τυφλό ή στο αριστερό κόλον;",
+    type: "comparison",
+    difficulty: "basic",
+    topic: "Νόσοι Εντέρου",
+    pages: [99],
+    sourceRef: "Σελ. 99 — Ενότητα: Καρκίνος του παχέος εντέρου",
+    options: [
+      { id: "opt1", text: "Στο τυφλό εκδηλώνεται με τεινεσμό και αιμορραγία από το ορθό, ενώ στο αριστερό κόλον συνήθως με αναιμία" },
+      { id: "opt2", text: "Στο τυφλό εκδηλώνεται συνήθως με αναιμία, ενώ στο αριστερό κόλον με αιμορραγία από το ορθό, αλλαγή συνηθειών εντέρου και τεινεσμό" },
+      { id: "opt3", text: "Στο τυφλό εκδηλώνεται με ίκτερο και στεατόρροια, ενώ στο αριστερό κόλον με δυσφαγία" },
+      { id: "opt4", text: "Και στις δύο εντοπίσεις εκδηλώνεται αποκλειστικά με μέλαινα κένωση και αιματέμεση" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Στον καρκίνο του παχέος εντέρου, όταν εντοπίζεται στο τυφλό εκδηλώνεται συνήθως με αναιμία, ενώ όταν εντοπίζεται στο αριστερό κόλον εκδηλώνεται με αιμορραγία από το ορθό, αλλαγή των συνηθειών του εντέρου και τεινεσμό.",
+      wrong: {
+        opt1: "Αντιστρέφει τις κλινικές εκδηλώσεις τυφλού και αριστερού κόλου.",
+        opt3: "Ο ίκτερος και η στεατόρροια αφορούν τον καρκίνο παγκρέατος, όχι του παχέος εντέρου.",
+        opt4: "Η μέλαινα και η αιματέμεση προέρχονται από το ανώτερο πεπτικό."
+      },
+      takeaway: "Καρκίνος παχέος εντέρου: Τυφλό → αναιμία | Αριστερό κόλον → αιμορραγία ορθού, αλλαγή συνηθειών εντέρου, τεινεσμός."
+    },
+    coverage: ["S99-K008"]
+  },
+  {
+    id: 42,
+    question: "Ποια είναι η χαρακτηριστική κλινική και εργαστηριακή εικόνα της οξείας παγκρεατίτιδας;",
+    type: "integrative",
+    difficulty: "intermediate",
+    topic: "Νόσοι Παγκρέατος",
+    pages: [99, 100],
+    sourceRef: "Σελ. 99–100 — Ενότητα: Οξεία παγκρεατίτιδα",
+    options: [
+      { id: "opt1", text: "Αύξηση αμυλάσης/λιπάσης, ζωστηροειδής επιγάστριος πόνος με αντανάκλαση στην οσφύ, διάχυτη ευαισθησία και μείωση/εξάλειψη εντερικών ήχων" },
+      { id: "opt2", text: "Μείωση αμυλάσης/λιπάσης, πόνος στον δεξιό λαγόνιο βόθρο και αύξηση των περισταλτικών ήχων" },
+      { id: "opt3", text: "Αύξηση χολερυθρίνης χωρίς πόνο, στεατόρροια και ασυμπτωματική πορεία μέχρι προχωρημένο στάδιο" },
+      { id: "opt4", text: "Πόνος στο επιγάστριο που υποχωρεί με το γεύμα, χωρίς ναυτία, εμέτους ή πυρετό" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Η οξεία παγκρεατίτιδα χαρακτηρίζεται από αύξηση παγκρεατικών ενζύμων (αμυλάση, λιπάση), επιγάστριο πόνο με ζωστηροειδή κατανομή και αντανάκλαση στην οσφύ (που επεκτείνεται σε όλη την κοιλία), συνοδά ναυτία, εμέτους, πυρετό και συχνά ίκτερο (σε χοληδοχολιθίαση). Κλινικά: διάχυτη ευαισθησία και μείωση έως εξάλειψη εντερικών ήχων.",
+      wrong: {
+        opt2: "Τα παγκρεατικά ένζυμα αυξάνονται και οι εντερικοί ήχοι μειώνονται έως εξαλείφονται.",
+        opt3: "Αυτή η εικόνα αντιστοιχεί περισσότερο στον καρκίνο του παγκρέατος.",
+        opt4: "Η ναυτία, οι έμετοι και ο πυρετός είναι βασικά συνοδά συμπτώματα της οξείας παγκρεατίτιδας."
+      },
+      takeaway: "Οξεία παγκρεατίτιδα: ↑αμυλάση/λιπάση + ζωστηροειδής επιγάστριος πόνος προς οσφύ + ↓/εξάλειψη εντερικών ήχων."
+    },
+    coverage: ["S99-K009", "S100-K001"]
+  },
+  {
+    id: 43,
+    question: "Πώς ορίζεται η χρόνια παγκρεατίτιδα και ποιο είναι το συνηθέστερο σύμπτωμά της (σε ποσοστό 80% των ασθενών);",
+    type: "numerical",
+    difficulty: "basic",
+    topic: "Νόσοι Παγκρέατος",
+    pages: [100],
+    sourceRef: "Σελ. 100 — Ενότητα: Χρόνια παγκρεατίτιδα",
+    options: [
+      { id: "opt1", text: "Αναστρέψιμη φλεγμονή του παγκρέατος· συνηθέστερο σύμπτωμα (80%) ο ίκτερος" },
+      { id: "opt2", text: "Συνεχής, μη αναστρέψιμη φλεγμονώδης και ινώδης διεργασία με μειωμένη εξωκρινή/ενδοκρινή λειτουργία· συνηθέστερο σύμπτωμα (80%) ο κοιλιακός πόνος" },
+      { id: "opt3", text: "Οξεία φλεγμονή με αύξηση αμυλάσης· συνηθέστερο σύμπτωμα (80%) η στεατόρροια" },
+      { id: "opt4", text: "Αυτοάνοση αντίδραση στη γλουτένη· συνηθέστερο σύμπτωμα (80%) η διάρροια" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Η χρόνια παγκρεατίτιδα είναι συνεχής, μη αναστρέψιμη, φλεγμονώδης και ινώδης διεργασία που οδηγεί σε μειωμένη λειτουργία της εξωκρινούς και ενδοκρινούς μοίρας. Συνηθέστερα συμπτώματα είναι ο κοιλιακός πόνος (80% των ασθενών), η απώλεια βάρους, η διάρροια και ο ίκτερος.",
+      wrong: {
+        opt1: "Είναι μη αναστρέψιμη διεργασία και το συνηθέστερο σύμπτωμα (80%) είναι ο κοιλιακός πόνος, όχι ο ίκτερος.",
+        opt3: "Η οξεία φλεγμονή με αύξηση αμυλάσης αφορά την οξεία παγκρεατίτιδα.",
+        opt4: "Η αυτοάνοση αντίδραση στη γλουτένη είναι η κοιλιοκάκη."
+      },
+      takeaway: "Χρόνια παγκρεατίτιδα = συνεχής, μη αναστρέψιμη ινώδης φλεγμονή (↓εξωκρινής & ενδοκρινής) · κοιλιακός πόνος στο 80%."
+    },
+    coverage: ["S100-K002"]
+  },
+  {
+    id: 44,
+    question: "Ποια είναι η χαρακτηριστική κλινική εκδήλωση του καρκίνου του παγκρέατος;",
+    type: "integrative",
+    difficulty: "basic",
+    topic: "Νόσοι Παγκρέατος",
+    pages: [100],
+    sourceRef: "Σελ. 100 — Ενότητα: Καρκίνος του παγκρέατος",
+    options: [
+      { id: "opt1", text: "Εμφανίζει συμπτώματα από πολύ αρχικό στάδιο με αιματέμεση και μέλαινα κένωση" },
+      { id: "opt2", text: "Παραμένει ασυμπτωματικός αρχικά και σε προχωρημένη νόσο εκδηλώνεται με ίκτερο, επιγάστριο πόνο με αντανάκλαση στη ράχη, στεατόρροια, απώλεια βάρους και εμέτους" },
+      { id: "opt3", text: "Εκδηλώνεται κυρίως με διάρροια με αίμα και βλέννα, τεινεσμό και περιπρωκτικά συρίγγια" },
+      { id: "opt4", text: "Εκδηλώνεται κυρίως με οπισθοστερνικό καύσο, όξινες ερυγές και δυσφαγία στα υγρά" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Ο καρκίνος του παγκρέατος παραμένει ασυμπτωματικός και εμφανίζει συμπτώματα σε προχωρημένη νόσο: ίκτερο, πόνο στο επιγάστριο με αντανάκλαση στη ράχη, στεατόρροια, απώλεια βάρους και εμέτους.",
+      wrong: {
+        opt1: "Παραμένει ασυμπτωματικός στα αρχικά στάδια και δεν εκδηλώνεται χαρακτηριστικά με αιματέμεση/μέλαινα.",
+        opt3: "Αυτά είναι συμπτώματα των ιδιοπαθών φλεγμονωδών νόσων του εντέρου.",
+        opt4: "Αυτά είναι συμπτώματα νόσων του οισοφάγου (ΓΟΠ, αχαλασία)."
+      },
+      takeaway: "Καρκίνος παγκρέατος: ασυμπτωματικός αρχικά → προχωρημένα: ίκτερος, επιγάστριος πόνος προς ράχη, στεατόρροια, απώλεια βάρους, έμετοι."
+    },
+    coverage: ["S100-K003"]
+  },
+  {
+    id: 45,
+    question: "Ποιο από τα παρακάτω νοσήματα συνδέεται τόσο με ελκώσεις σαν άφθες στη στοματική κοιλότητα όσο και με αρθραλγίες και οστεοπενία/οστεοπόρωση;",
+    type: "integrative",
+    difficulty: "hard",
+    topic: "Νόσοι Εντέρου",
+    pages: [99],
+    sourceRef: "Σελ. 99 — Ενότητα: Νόσοι Εντέρου (Κοιλιοκάκη & ΙΦΝΕ)",
+    options: [
+      { id: "opt1", text: "Τόσο η κοιλιοκάκη όσο και οι ιδιοπαθείς φλεγμονώδεις νόσοι του εντέρου (Crohn και ελκώδης κολίτιδα)" },
+      { id: "opt2", text: "Μόνο η εκκολπωμάτωση και ο καρκίνος του παχέος εντέρου" },
+      { id: "opt3", text: "Μόνο η αχαλασία του οισοφάγου και η γαστροοισοφαγική παλινδρόμηση" },
+      { id: "opt4", text: "Μόνο η οξεία και η χρόνια παγκρεατίτιδα" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Στη σελίδα 99 αναφέρεται ρητά ότι τόσο η κοιλιοκάκη όσο και οι ΙΦΝΕ (νόσος Crohn, ελκώδης κολίτιδα) μπορούν να παρουσιάσουν εξωεντερικά ελκώσεις σαν άφθες στη στοματική κοιλότητα, αρθραλγίες και οστεοπενία/οστεοπόρωση.",
+      wrong: {
+        opt2: "Δεν αναφέρονται τέτοιες εξωεντερικές εκδηλώσεις για τα εκκολπώματα ή τον καρκίνο παχέος εντέρου.",
+        opt3: "Οι νόσοι οισοφάγου δεν έχουν αυτές τις εξωεντερικές εκδηλώσεις.",
+        opt4: "Οι παγκρεατίτιδες δεν αναφέρονται με άφθες, αρθραλγίες και οστεοπενία."
+      },
+      takeaway: "Κοινές εξωεντερικές εκδηλώσεις Κοιλιοκάκης & ΙΦΝΕ: άφθες στόματος, αρθραλγίες, οστεοπενία/οστεοπόρωση, αναιμία."
+    },
+    coverage: ["S99-K003", "S99-K006"]
+  },
+      {
+    id: 46,
+    question: "Ποιος συνδυασμός ορολογικών δεικτών αποκαλύπτει παρελθούσα (υποκλινική) λοίμωξη από τον ιό της ηπατίτιδας Β (HBV);",
+    type: "integrative",
+    difficulty: "basic",
+    topic: "Οξεία Ηπατίτιδα B",
+    pages: [100],
+    sourceRef: "Σελ. 100 — Ενότητα: Οξεία ηπατίτιδα Β (Διάγνωση)",
+    options: [
+      { id: "opt1", text: "Αρνητικό HBsAg, θετικό anti-HBc και θετικό anti-HBs" },
+      { id: "opt2", text: "Θετικό HBsAg, θετικό IgM anti-HBc και αρνητικό anti-HBs" },
+      { id: "opt3", text: "Θετικό HBsAg για 6 μήνες και αρνητικό IgM anti-HBc" },
+      { id: "opt4", text: "Αρνητικό HBsAg, αρνητικό anti-HBc και αρνητικό anti-HBs" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Οι υποκλινικές περιπτώσεις οξείας ηπατίτιδας Β αποκαλύπτονται χρόνια αργότερα από τους ορολογικούς δείκτες παρελθούσας HBV λοίμωξης: αρνητικό HBsAg, θετικό anti-HBc και θετικό anti-HBs.",
+      wrong: {
+        opt2: "Αυτό το προφίλ (με θετικό IgM anti-HBc) αντιστοιχεί σε οξεία ηπατίτιδα Β, όχι σε παρελθούσα λοίμωξη.",
+        opt3: "Αυτός είναι ο ορισμός της χρόνιας ηπατίτιδας Β.",
+        opt4: "Η αρνητικότητα όλων των δεικτών υποδηλώνει απουσία λοίμωξης και ανοσίας, όχι παρελθούσα λοίμωξη."
+      },
+      takeaway: "Παρελθούσα HBV λοίμωξη = HBsAg (-), anti-HBc (+), anti-HBs (+)."
+    },
+    coverage: ["S100-K004"]
+  },
+  {
+    id: 47,
+    question: "Ποια εργαστηριακά κριτήρια θέτουν τη διάγνωση της οξείας ηπατίτιδας Β;",
+    type: "numerical",
+    difficulty: "basic",
+    topic: "Οξεία Ηπατίτιδα B",
+    pages: [100],
+    sourceRef: "Σελ. 100 — Ενότητα: Οξεία ηπατίτιδα Β (Διάγνωση)",
+    options: [
+      { id: "opt1", text: "Επίπεδα ALT > 2–3x Α.Φ.Τ. και θετικό anti-HBs χωρίς HBsAg" },
+      { id: "opt2", text: "Επίπεδα ALT > 8–10x Α.Φ.Τ. και θετικό IgM anti-HBc (με ή χωρίς θετικό HBsAg)" },
+      { id: "opt3", text: "Επίπεδα HBV-DNA > 2.000 IU/ml και αρνητικό IgM anti-HBc" },
+      { id: "opt4", text: "Επίπεδα ALT φυσιολογικά και θετικό HBsAg για τουλάχιστον 6 μήνες" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Η διάγνωση της οξείας ηπατίτιδας Β τίθεται σε ασθενείς με επίπεδα αλανινικής αμινοτρανσφεράσης (ALT) > 8–10πλάσιο της ανώτερης φυσιολογικής τιμής (ALT > 8–10x Α.Φ.Τ.) και θετικό IgM anti-HBc, με ή χωρίς θετικό HBsAg.",
+      wrong: {
+        opt1: "Το όριο της ALT είναι >8–10x Α.Φ.Τ. και ο καθοριστικός δείκτης οξείας λοίμωξης είναι το IgM anti-HBc.",
+        opt3: "Αυτά τα κριτήρια αφορούν τη χρόνια ηπατίτιδα Β.",
+        opt4: "Θετικό HBsAg για ≥6 μήνες ορίζει τη χρόνια ηπατίτιδα Β."
+      },
+      takeaway: "Οξεία ηπατίτιδα Β: ALT > 8–10x Α.Φ.Τ. + θετικό IgM anti-HBc (με ή χωρίς HBsAg)."
+    },
+    coverage: ["S100-K005"]
+  },
+  {
+    id: 48,
+    question: "Ποιο από τα παρακάτω ΔΕΝ αποτελεί στοιχείο σοβαρής κλινικής εικόνας οξείας ηπατίτιδας Β που απαιτεί ιδιαίτερη προσοχή κατά τη νοσηλεία;",
+    type: "negative",
+    difficulty: "intermediate",
+    topic: "Οξεία Ηπατίτιδα B",
+    pages: [100],
+    sourceRef: "Σελ. 100 — Ενότητα: Οξεία ηπατίτιδα Β (Θεραπεία)",
+    options: [
+      { id: "opt1", text: "Παρατεινόμενος πυρετός >38°C, ανορεξία-έμετοι και διαταραχές ύπνου" },
+      { id: "opt2", text: "Παράταση του χρόνου προθρομβίνης >4 sec ή INR >1,4" },
+      { id: "opt3", text: "Πιθανόν βαθύς ίκτερος και παρουσία άλλων νοσημάτων" },
+      { id: "opt4", text: "Αρνητικοποίηση του HBsAg με ταυτόχρονη θετικοποίηση του anti-HBs" }
+    ],
+    correctId: "opt4",
+    rationale: {
+      correct: "Η αρνητικοποίηση του HBsAg με θετικοποίηση του anti-HBs αποτελεί ένδειξη αποδρομής/ανοσίας και όχι στοιχείο σοβαρής κλινικής εικόνας οξείας ηπατίτιδας Β.",
+      wrong: {
+        opt1: "Ο παρατεινόμενος πυρετός >38°C, η ανορεξία-έμετοι και οι διαταραχές ύπνου αναφέρονται ρητά ως στοιχεία σοβαρής εικόνας.",
+        opt2: "Η παράταση χρόνου προθρομβίνης >4 sec ή INR >1,4 αναφέρεται ρητά.",
+        opt3: "Ο βαθύς ίκτερος και η παρουσία συνοδών νοσημάτων αναφέρονται ρητά."
+      },
+      takeaway: "Σοβαρή οξεία ηπατίτιδα Β: πυρετός >38°C, έμετοι, διαταραχές ύπνου, PT >4 sec ή INR >1,4, βαθύς ίκτερος."
+    },
+    coverage: ["S100-K006"]
+  },
+  {
+    id: 49,
+    question: "Πώς τίθεται η διάγνωση της χρόνιας ηπατίτιδας Β και ποια τιμή HBV-DNA ορού έχει καθιερωθεί ως διαγνωστικό κριτήριο;",
+    type: "numerical",
+    difficulty: "basic",
+    topic: "Χρόνια Ηπατίτιδα B",
+    pages: [101],
+    sourceRef: "Σελ. 101 — Ενότητα: Χρόνια ηπατίτιδα Β (Διάγνωση)",
+    options: [
+      { id: "opt1", text: "Θετικό HBsAg για ≥3 μήνες · HBV-DNA > 10 IU/ml" },
+      { id: "opt2", text: "Θετικό HBsAg για ≥6 μήνες (ή θετικό HBsAg + αρνητικό IgM anti-HBc) · HBV-DNA > 2.000 IU/ml" },
+      { id: "opt3", text: "Θετικό IgM anti-HBc για ≥6 μήνες · HBV-DNA > 20.000 IU/ml" },
+      { id: "opt4", text: "Θετικό anti-HBs για ≥6 μήνες · HBV-DNA > 200 IU/ml" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Η χρόνια ηπατίτιδα Β διαγιγνώσκεται με θετικό HBsAg για τουλάχιστον 6 μήνες ή με θετικό HBsAg και αρνητικό IgM anti-HBc. Η τιμή HBV-DNA > 2.000 IU/ml έχει καθιερωθεί ως διαγνωστικό κριτήριο.",
+      wrong: {
+        opt1: "Το χρονικό όριο είναι 6 μήνες (όχι 3) και τα 10 IU/ml αφορούν τον ουδό ανίχνευσης του HCV RNA.",
+        opt3: "Το IgM anti-HBc είναι αρνητικό στη χρόνια ηπατίτιδα Β και το όριο HBV-DNA είναι >2.000 IU/ml.",
+        opt4: "Το anti-HBs υποδηλώνει ανοσία, όχι χρόνια λοίμωξη."
+      },
+      takeaway: "Χρόνια HBV: HBsAg (+) ≥6 μήνες (ή HBsAg+ & IgM anti-HBc-) · διαγνωστικό κριτήριο HBV-DNA > 2.000 IU/ml."
+    },
+    coverage: ["S101-K001", "S101-K002"]
+  },
+  {
+    id: 50,
+    question: "Ποια δύο φάρμακα αποτελούν σήμερα τα φάρμακα εκλογής για τη μακροχρόνια θεραπεία της χρόνιας ηπατίτιδας Β;",
+    type: "definition",
+    difficulty: "basic",
+    topic: "Χρόνια Ηπατίτιδα B",
+    pages: [101],
+    sourceRef: "Σελ. 101 — Ενότητα: Χρόνια ηπατίτιδα Β (Θεραπεία)",
+    options: [
+      { id: "opt1", text: "Η εντεκαβίρη (ETV) και η τενοφοβίρη (TDF)" },
+      { id: "opt2", text: "Η κυκλοσπορίνη και η φαινυτοΐνη" },
+      { id: "opt3", text: "Η δοξυκυκλίνη και η κλινδαμυκίνη" },
+      { id: "opt4", text: "Η μετρονιδαζόλη και οι πενικιλλίνες" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Η εντεκαβίρη (ETV) και η τενοφοβίρη (TDF) αποτελούν σήμερα τα φάρμακα εκλογής για τη μακροχρόνια θεραπεία ασθενών με χρόνια ηπατίτιδα Β.",
+      wrong: {
+        opt2: "Είναι ανοσοκατασταλτικό/αντιεπιληπτικό που σχετίζονται με υπερπλασία ούλων.",
+        opt3: "Είναι αντιβιοτικά που αποφεύγονται σε ηπατική ανεπάρκεια λόγω ηπατοτοξικότητας.",
+        opt4: "Είναι αντιβιοτικά και όχι αντιιικά φάρμακα για τη χρόνια ηπατίτιδα Β."
+      },
+      takeaway: "Φάρμακα εκλογής χρόνιας HBV: εντεκαβίρη (ETV) & τενοφοβίρη (TDF)."
+    },
+    coverage: ["S101-K004"]
+  },
+  {
+    id: 51,
+    question: "Σύμφωνα με τον Πίνακα 1 (σελ. 101), πότε πρέπει να θεραπεύονται οι ασθενείς με αντιρροπούμενη ή μη αντιρροπούμενη HBV κίρρωση;",
+    type: "integrative",
+    difficulty: "intermediate",
+    topic: "Χρόνια Ηπατίτιδα B",
+    pages: [101],
+    sourceRef: "Σελ. 101 — Πίνακας 1: Ενδείξεις θεραπευτικής παρέμβασης για την ΧΗΒ",
+    options: [
+      { id: "opt1", text: "Μόνο εφόσον η ALT υπερβαίνει το 10πλάσιο της ανώτερης φυσιολογικής τιμής" },
+      { id: "opt2", text: "Εφόσον έχουν απλώς ανιχνεύσιμο HBV DNA ορού" },
+      { id: "opt3", text: "Μόνο εφόσον το σκορ ίνωσης στη βιοψία είναι ≥6 κατά Ishak" },
+      { id: "opt4", text: "Αποκλειστικά εφόσον είναι αρνητικοί για anti-HAV αντισώματα" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Σύμφωνα με τον Πίνακα 1, ενώ οι γενικές ενδείξεις θεραπείας περιλαμβάνουν HBV DNA >2.000 IU/ml, ALT > Α.Φ.Τ. και μέτρια/σοβαρή νεκροφλεγμονή ή ίνωση στη βιοψία, οι ασθενείς με αντιρροπούμενη ή μη αντιρροπούμενη κίρρωση πρέπει να θεραπεύονται εφόσον έχουν απλώς ανιχνεύσιμο HBV DNA ορού.",
+      wrong: {
+        opt1: "Δεν απαιτείται δεκαπλάσια αύξηση της ALT σε κιρρωτικούς ασθενείς.",
+        opt3: "Το σκορ ≥6 κατά Ishak αφορά τη νεκροφλεγμονώδη ενεργότητα, και σε κίρρωση αρκεί ανιχνεύσιμο HBV DNA.",
+        opt4: "Οι αρνητικοί για anti-HAV πρέπει να εμβολιάζονται έναντι ηπατίτιδας Α, δεν αποτελεί κριτήριο αντιιικής θεραπείας."
+      },
+      takeaway: "HBV κίρρωση (αντιρροπούμενη ή μη) → θεραπεία με απλώς ανιχνεύσιμο HBV DNA ορού."
+    },
+    coverage: ["S101-K003", "S101-K005"]
+  },
+  {
+    id: 52,
+    question: "Πώς πρέπει να παρακολουθούνται ανά εξάμηνο οι ασθενείς με HBV κίρρωση ή χρόνια HBV και οικογενειακό ιστορικό ηπατοκυτταρικού καρκίνου (ΗΚΚ);",
+    type: "integrative",
+    difficulty: "basic",
+    topic: "Χρόνια Ηπατίτιδα B",
+    pages: [102],
+    sourceRef: "Σελ. 102 — Ενότητα: Χρόνια ηπατίτιδα Β (Παρακολούθηση)",
+    options: [
+      { id: "opt1", text: "Με α-εμβρυϊκή σφαιρίνη (αFP) και υπερηχογράφημα άνω κοιλίας" },
+      { id: "opt2", text: "Με βιοψία ήπατος και μέτρηση χολερυθρίνης ορού" },
+      { id: "opt3", text: "Με προσδιορισμό IgM anti-HBc και χρόνο προθρομβίνης" },
+      { id: "opt4", text: "Με έλεγχο αντισωμάτων έναντι ηπατίτιδας Α και Ε" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Οι ασθενείς με HBV κίρρωση (αντιρροπούμενη και μη), καθώς και οι ασθενείς με χρόνια ηπατίτιδα Β και οικογενειακό ιστορικό ΗΚΚ, πρέπει να ελέγχονται ανά 6μηνο με α-εμβρυϊκή σφαιρίνη (αFP) και υπερηχογράφημα άνω κοιλίας για έγκαιρη διάγνωση πιθανού ΗΚΚ.",
+      wrong: {
+        opt2: "Η βιοψία ήπατος δεν αποτελεί εξέταση ρουτίνας ανά 6μηνο για screening ΗΚΚ.",
+        opt3: "Αυτοί οι δείκτες δεν χρησιμοποιούνται για την έγκαιρη ανίχνευση ΗΚΚ.",
+        opt4: "Ο έλεγχος anti-HAV γίνεται αρχικά για εμβολιασμό, όχι ανά 6μηνο για ΗΚΚ."
+      },
+      takeaway: "Screening ΗΚΚ σε HBV κίρρωση ή χρόνια HBV + οικογενειακό ιστορικό: αFP + υπερηχογράφημα άνω κοιλίας ανά 6μηνο."
+    },
+    coverage: ["S102-K001", "S102-K002"]
+  },
+  {
+    id: 53,
+    question: "Τι υποδηλώνει η ανίχνευση του HCV RNA στον ορό ΧΩΡΙΣ την παρουσία αντισωμάτων anti-HCV;",
+    type: "integrative",
+    difficulty: "intermediate",
+    topic: "Οξεία Ηπατίτιδα C",
+    pages: [102],
+    sourceRef: "Σελ. 102 — Ενότητα: Οξεία ηπατίτιδα C (Διάγνωση)",
+    options: [
+      { id: "opt1", text: "Παρελθούσα HCV λοίμωξη η οποία απέδραμε αυτόματα" },
+      { id: "opt2", text: "Ισχυρή ένδειξη οξείας ηπατίτιδας C (επιβεβαιώνεται με ορομετατροπή anti-HCV τις επόμενες εβδομάδες)" },
+      { id: "opt3", text: "Χρόνια ηπατίτιδα C διάρκειας τουλάχιστον 6 μηνών" },
+      { id: "opt4", text: "Μόνιμη ανοσία μετά από εμβολιασμό έναντι του ιού HCV" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Η ανίχνευση HCV RNA (ουδός ανίχνευσης ≤10 IU/mL) χωρίς την παρουσία anti-HCV είναι ισχυρά ενδεικτική οξείας ηπατίτιδας C, γεγονός που επιβεβαιώνεται από τη θετικοποίηση των anti-HCV (ορομετατροπή) τις επόμενες εβδομάδες.",
+      wrong: {
+        opt1: "Η παρελθούσα HCV λοίμωξη που απέδραμε αυτόματα έχει θετικά anti-HCV και αρνητικό HCV RNA.",
+        opt3: "Η χρόνια ηπατίτιδα C έχει τόσο θετικά anti-HCV όσο και ανιχνεύσιμο HCV RNA για ≥6 μήνες.",
+        opt4: "Δεν περιγράφεται εμβολιασμός έναντι HCV στο κείμενο και το θετικό HCV RNA δείχνει ενεργό ιαιμία."
+      },
+      takeaway: "HCV RNA (+) & anti-HCV (-) → ισχυρά ενδεικτικό οξείας ηπατίτιδας C (ακολουθεί ορομετατροπή anti-HCV)."
+    },
+    coverage: ["S102-K003"]
+  },
+  {
+    id: 54,
+    question: "Πώς ερμηνεύεται το εύρημα θετικών anti-HCV με αρνητικό HCV RNA σε ασθενή με αυξημένα ηπατικά ένζυμα;",
+    type: "integrative",
+    difficulty: "intermediate",
+    topic: "Οξεία Ηπατίτιδα C",
+    pages: [102, 103],
+    sourceRef: "Σελ. 102–103 — Ενότητα: Οξεία ηπατίτιδα C (Διάγνωση)",
+    options: [
+      { id: "opt1", text: "Υποδηλώνει χρόνια ηπατίτιδα C με άμεση ανάγκη αντιιικής θεραπείας" },
+      { id: "opt2", text: "Υποδηλώνει παρελθούσα HCV λοίμωξη που απέδραμε αυτόματα (με σύσταση επανελέγχου HCV RNA εντός 6μήνου)" },
+      { id: "opt3", text: "Υποδηλώνει οξεία ηπατίτιδα C που βρίσκεται πριν από την ορομετατροπή" },
+      { id: "opt4", text: "Αποκλείει οριστικά οποιαδήποτε πιθανότητα παροδικής αρνητικοποίησης του HCV RNA" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Θετικά anti-HCV με αρνητικό HCV RNA υποδηλώνουν άτομα με παρελθούσα HCV λοίμωξη που απέδραμε αυτόματα (οπότε η αύξηση των ηπατικών ενζύμων έχει άλλη αιτιολογία). Ωστόσο, πρέπει να επανελεγχθούν εντός εξαμήνου για HCV RNA λόγω πιθανότητας παροδικής αρνητικοποίησης.",
+      wrong: {
+        opt1: "Η χρόνια ηπατίτιδα C απαιτεί ανιχνεύσιμο HCV RNA για ≥6 μήνες.",
+        opt3: "Πριν την ορομετατροπή τα anti-HCV είναι αρνητικά και το HCV RNA θετικό.",
+        opt4: "Αντίθετα, το κείμενο επισημαίνει ρητά την πιθανότητα παροδικής αρνητικοποίησης-εξάλειψης του HCV RNA."
+      },
+      takeaway: "anti-HCV (+) & HCV RNA (-) → παρελθούσα λοίμωξη που απέδραμε αυτόματα (επανέλεγχος HCV RNA εντός 6μήνου)."
+    },
+    coverage: ["S102-K004"]
+  },
+  {
+    id: 55,
+    question: "Πότε συνιστάται σήμερα η έναρξη αντιιικής θεραπείας στην οξεία ηπατίτιδα C, ποια είναι η αποτελεσματικότητά της και ποια η συνήθης διάρκειά της;",
+    type: "numerical",
+    difficulty: "hard",
+    topic: "Οξεία Ηπατίτιδα C",
+    pages: [103],
+    sourceRef: "Σελ. 103 — Ενότητα: Οξεία ηπατίτιδα C (Θεραπεία)",
+    options: [
+      { id: "opt1", text: "Αν το HCV RNA παραμένει θετικό μετά τις πρώτες 12 εβδομάδες · αποτελεσματικότητα >95% · συνήθης διάρκεια 8 εβδομάδες" },
+      { id: "opt2", text: "Αμέσως την 1η εβδομάδα από τη διάγνωση · αποτελεσματικότητα ~50% · συνήθης διάρκεια 24 εβδομάδες" },
+      { id: "opt3", text: "Αν το HCV RNA παραμένει θετικό μετά από 6 μήνες · αποτελεσματικότητα >95% · συνήθης διάρκεια 4 εβδομάδες" },
+      { id: "opt4", text: "Μόνο αν εμφανιστεί κίρρωση ήπατος · αποτελεσματικότητα ~70% · συνήθης διάρκεια 12 εβδομάδες" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Στην οξεία ηπατίτιδα C συνιστάται έναρξη αντιιικής θεραπείας εφόσον το HCV RNA ορού παραμένει θετικό μετά τις πρώτες 12 εβδομάδες από τη διάγνωση (οπότε μειώνεται σημαντικά η πιθανότητα αυτόματης κάθαρσης). Η αποτελεσματικότητα είναι >95% και η συνήθης διάρκεια 8 εβδομάδες.",
+      wrong: {
+        opt2: "Δεν ξεκινά την 1η εβδομάδα (αναμένεται 12 εβδομάδες για πιθανή αυτόματη κάθαρση) και η αποτελεσματικότητα είναι >95%.",
+        opt3: "Η έναρξη στην οξεία HCV γίνεται μετά τις 12 εβδομάδες (όχι στους 6 μήνες) και η συνήθης διάρκεια είναι 8 εβδομάδες.",
+        opt4: "Στόχος της θεραπείας στην οξεία HCV είναι ακριβώς η πρόληψη της μετάπτωσης σε χρόνια νόσο."
+      },
+      takeaway: "Θεραπεία οξείας HCV: έναρξη αν HCV RNA (+) μετά από 12 εβδομάδες → αποτελεσματικότητα >95%, συνήθης διάρκεια 8 εβδομάδες."
+    },
+    coverage: ["S103-K001", "S103-K002"]
+  },
+  {
+    id: 56,
+    question: "Πώς τίθεται η διάγνωση της χρόνιας ηπατίτιδας C (χρόνιας λοίμωξης HCV);",
+    type: "definition",
+    difficulty: "basic",
+    topic: "Χρόνια Ηπατίτιδα C",
+    pages: [103],
+    sourceRef: "Σελ. 103 — Ενότητα: Χρόνια ηπατίτιδα C (Διάγνωση)",
+    options: [
+      { id: "opt1", text: "Θετικά αντισώματα anti-HCV και ανιχνεύσιμο HCV RNA ορού (ουδός ≤10 IU/mL) τουλάχιστον από 6μήνου" },
+      { id: "opt2", text: "Θετικά αντισώματα anti-HCV με αρνητικό HCV RNA ορού τουλάχιστον από 6μήνου" },
+      { id: "opt3", text: "Αρνητικά αντισώματα anti-HCV με HCV RNA > 2.000 IU/mL για 12 εβδομάδες" },
+      { id: "opt4", text: "Αύξηση της ALT > 8–10x Α.Φ.Τ. με θετικό IgM anti-HBc για 6 μήνες" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Η διάγνωση της χρόνιας ηπατίτιδας C τίθεται με την παρουσία θετικών αντισωμάτων έναντι του HCV (anti-HCV) και ανιχνεύσιμου HCV RNA ορού (ουδός ανίχνευσης 10 IU/mL ή λιγότερο), τουλάχιστον από 6μήνου.",
+      wrong: {
+        opt2: "Αρνητικό HCV RNA με θετικό anti-HCV υποδηλώνει παρελθούσα λοίμωξη που απέδραμε αυτόματα.",
+        opt3: "Αρνητικά anti-HCV με θετικό HCV RNA υποδηλώνουν οξεία (όχι χρόνια) ηπατίτιδα C.",
+        opt4: "Περιγράφει δείκτες ηπατίτιδας Β, όχι ηπατίτιδας C."
+      },
+      takeaway: "Χρόνια HCV = anti-HCV (+) + ανιχνεύσιμο HCV RNA (≤10 IU/mL) για ≥6 μήνες."
+    },
+    coverage: ["S103-K003"]
+  },
+  {
+    id: 57,
+    question: "Σύμφωνα με τους Πίνακες 2 και 3 (σελ. 102–103), ποια είναι τα ποσοστά αυτόματης κάθαρσης έναντι εξέλιξης σε χρόνια λοίμωξη στην ηπατίτιδα C;",
+    type: "numerical",
+    difficulty: "intermediate",
+    topic: "Χρόνια Ηπατίτιδα C",
+    pages: [102, 103],
+    sourceRef: "Σελ. 102–103 — Πίνακες 2 & 3",
+    options: [
+      { id: "opt1", text: "Αυτόματη κάθαρση >60–80% · Χρόνια λοίμωξη <20–40%" },
+      { id: "opt2", text: "Αυτόματη κάθαρση <20–40% · Χρόνια λοίμωξη >60–80%" },
+      { id: "opt3", text: "Αυτόματη κάθαρση 50% · Χρόνια λοίμωξη 50%" },
+      { id: "opt4", text: "Αυτόματη κάθαρση <5% · Χρόνια λοίμωξη >95%" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Στον Πίνακα 2 η αυτόματη κάθαρση της HCV λοίμωξης αναφέρεται σε ποσοστό <20–40%, ενώ στον Πίνακα 3 η εξέλιξη σε χρόνια λοίμωξη αναφέρεται σε ποσοστό >60–80%.",
+      wrong: {
+        opt1: "Αντιστρέφει τα ποσοστά αυτόματης κάθαρσης και χρόνιας λοίμωξης.",
+        opt3: "Η πλειονότητα των περιπτώσεων (60–80%+) μεταπίπτει σε χρονιότητα, όχι 50%.",
+        opt4: "Το >95% αφορά την αποτελεσματικότητα της αντιιικής θεραπείας, όχι το ποσοστό χρονιότητας."
+      },
+      takeaway: "Έκβαση HCV λοίμωξης: Αυτόματη κάθαρση <20–40% | Χρόνια λοίμωξη >60–80%."
+    },
+    coverage: ["S102-K005", "S103-K004"]
+  },
+      {
+    id: 58,
+    question: "Ποια ηλικιακή ομάδα του γενικού πληθυσμού στην Ελλάδα πρέπει να υποβάλλεται σε έλεγχο για anti-HCV και ποιο ποσοστό των anti-HCV θετικών ασθενών περιλαμβάνει;",
+    type: "numerical",
+    difficulty: "basic",
+    topic: "Χρόνια Ηπατίτιδα C",
+    pages: [104],
+    sourceRef: "Σελ. 104 — Ενότητα: Έλεγχος για anti-HCV",
+    options: [
+      { id: "opt1", text: "Όσοι γεννήθηκαν μεταξύ 1945 και 1980 (περίπου 80% των anti-HCV θετικών ασθενών)" },
+      { id: "opt2", text: "Όσοι γεννήθηκαν μεταξύ 1960 και 1992 (περίπου 50% των anti-HCV θετικών ασθενών)" },
+      { id: "opt3", text: "Όσοι γεννήθηκαν μετά το 1992 (περίπου 80% των anti-HCV θετικών ασθενών)" },
+      { id: "opt4", text: "Όσοι γεννήθηκαν πριν από το 1945 (περίπου 60% των anti-HCV θετικών ασθενών)" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Σύμφωνα με το Εθνικό Σχέδιο για την Εξάλειψη της Ηπατίτιδας C, σε έλεγχο για anti-HCV πρέπει να υποβάλλονται όλα τα άτομα του γενικού πληθυσμού που έχουν γεννηθεί μεταξύ 1945 και 1980, καθώς εκεί βρίσκεται το 80% των anti-HCV θετικών ασθενών στην Ελλάδα.",
+      wrong: {
+        opt2: "Το 1992 αφορά το όριο για μεταγγίσεις αίματος/μεταμοσχεύσεις οργάνου, όχι το εύρος γεννήσεων του γενικού πληθυσμού.",
+        opt3: "Τα άτομα που γεννήθηκαν μεταξύ 1945 και 1980 αποτελούν την ομάδα-στόχο, όχι όσοι γεννήθηκαν μετά το 1992.",
+        opt4: "Το εύρος που αναφέρεται είναι 1945–1980 και το ποσοστό 80%."
+      },
+      takeaway: "Έλεγχος anti-HCV γενικού πληθυσμού: γεννημένοι 1945–1980 (80% των θετικών στην Ελλάδα) + μεταγγίσεις/μεταμοσχεύσεις πριν το 1992."
+    },
+    coverage: ["S104-K001", "S104-K002"]
+  },
+  {
+    id: 59,
+    question: "Ποιος είναι ο κύριος στόχος της θεραπευτικής παρέμβασης σε ασθενείς με χρόνια HCV λοίμωξη;",
+    type: "definition",
+    difficulty: "basic",
+    topic: "Χρόνια Ηπατίτιδα C",
+    pages: [104],
+    sourceRef: "Σελ. 104 — Ενότητα: Θεραπεία χρόνιας HCV λοίμωξης",
+    options: [
+      { id: "opt1", text: "Η επίτευξη μακροχρόνιας ιολογικής ανταπόκρισης (SVR), με αναστολή εξέλιξης της νόσου, μείωση κινδύνου ΗΚΚ και βελτίωση επιβίωσης" },
+      { id: "opt2", text: "Η αρνητικοποίηση του HBsAg και η εμφάνιση προστατευτικών αντισωμάτων anti-HBs" },
+      { id: "opt3", text: "Η προσωρινή μείωση των τρανσαμινασών χωρίς επίδραση στον κίνδυνο ηπατοκυτταρικού καρκίνου" },
+      { id: "opt4", text: "Η πρόκληση ορομετατροπής των anti-HCV αντισωμάτων εντός των πρώτων 8 εβδομάδων" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Κύριος στόχος της θεραπείας στη χρόνια HCV λοίμωξη είναι η επίτευξη μακροχρόνιας ιολογικής ανταπόκρισης (Sustained Virological Response, SVR), η οποία αναστέλλει την εξέλιξη της ηπατικής νόσου, ελαττώνει τον κίνδυνο ανάπτυξης ΗΚΚ και βελτιώνει την επιβίωση.",
+      wrong: {
+        opt2: "Οι δείκτες HBsAg και anti-HBs αφορούν την ηπατίτιδα Β, όχι την ηπατίτιδα C.",
+        opt3: "Η SVR μειώνει αποδεδειγμένα τον κίνδυνο ανάπτυξης ΗΚΚ και βελτιώνει την επιβίωση.",
+        opt4: "Η ορομετατροπή anti-HCV αφορά τη φυσική πορεία της οξείας λοίμωξης και όχι τον θεραπευτικό στόχο της χρόνιας."
+      },
+      takeaway: "Στόχος θεραπείας χρόνιας HCV = SVR (Sustained Virological Response) → ↓εξέλιξης νόσου, ↓κινδύνου ΗΚΚ, ↑επιβίωσης."
+    },
+    coverage: ["S104-K003"]
+  },
+  {
+    id: 60,
+    question: "Πώς ορίζονται οι «ηπατομιμητιδικοί ιοί» και ποιοι είναι οι πιο συχνοί εκπρόσωποί τους;",
+    type: "definition",
+    difficulty: "basic",
+    topic: "Ηπατομιμητιδικοί Ιοί",
+    pages: [104],
+    sourceRef: "Σελ. 104 — Ενότητα: Ηπατομιμητιδικοί ιοί και ήπαρ",
+    options: [
+      { id: "opt1", text: "Κλασικοί ηπατοτρόποι ιοί που προκαλούν βαριά ηπατική ανεπάρκεια (HAV, HBV, HCV, HDV)" },
+      { id: "opt2", text: "Ιοί εκτός των κλασικών ηπατοτρόπων που προκαλούν κατά κανόνα ήπια ηπατική βλάβη (CMV, EBV, HSV 1+2, SARS-CoV-2)" },
+      { id: "opt3", text: "Ιοί που προσβάλλουν αποκλειστικά το πάγκρεας και τα εξωηπατικά χοληφόρα χωρίς ηπατική συμμετοχή" },
+      { id: "opt4", text: "Μύκητες και βακτήρια που προκαλούν αυτόματη βακτηριακή περιτονίτιδα σε κιρρωτικούς ασθενείς" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Ηπατομιμητιδικοί ορίζονται οι ιοί που δεν ανήκουν στους κλασικούς ηπατοτρόπους. Η ηπατική βλάβη είναι κατά κανόνα ήπια και διαγιγνώσκεται στον εργαστηριακό έλεγχο συστηματικής ιογενούς λοίμωξης. Συχνότεροι είναι οι ερπητοϊοί CMV (τύπου 5), EBV (τύπου 4), HSV (τύπου 1+2) και πρόσφατα ο SARS-CoV-2.",
+      wrong: {
+        opt1: "Οι HAV, HBV, HCV και HDV είναι οι κλασικοί ηπατοτρόποι ιοί, όχι ηπατομιμητιδικοί.",
+        opt3: "Προκαλούν ήπια ηπατική βλάβη στο πλαίσιο συστηματικής λοίμωξης.",
+        opt4: "Πρόκειται για ιούς (CMV, EBV, HSV, SARS-CoV-2), όχι για βακτήρια ή μύκητες."
+      },
+      takeaway: "Ηπατομιμητιδικοί ιοί (μη κλασικοί ηπατοτρόποι, συνήθως ήπια βλάβη): CMV, EBV, HSV (1+2), SARS-CoV-2."
+    },
+    coverage: ["S104-K004", "S104-K005"]
+  },
+  {
+    id: 61,
+    question: "Πώς χαρακτηρίζεται ιστολογικά η κίρρωση του ήπατος και ποια είναι η μόνη θεραπευτική επιλογή στα προχωρημένα στάδιά της;",
+    type: "definition",
+    difficulty: "basic",
+    topic: "Κίρρωση του Ήπατος",
+    pages: [104],
+    sourceRef: "Σελ. 104 — Ενότητα: Κίρρωση του ήπατος",
+    options: [
+      { id: "opt1", text: "Διαταραχές ηπατικής αρχιτεκτονικής και σχηματισμός αναγεννητικών όζων · μόνη επιλογή η μεταμόσχευση ήπατος" },
+      { id: "opt2", text: "Αναστρέψιμη λιπώδης διήθηση χωρίς ίνωση · μόνη επιλογή η χορήγηση εντεκαβίρης" },
+      { id: "opt3", text: "Οξεία φλεγμονή των χοληφόρων · μόνη επιλογή η χειρουργική χολοκυστεκτομή" },
+      { id: "opt4", text: "Συσσώρευση ασκιτικού υγρού χωρίς δομική αλλοίωση · μόνη επιλογή η αντιβιοτική αγωγή" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Η κίρρωση αντιπροσωπεύει προχωρημένο στάδιο προοδευτικής ηπατικής ίνωσης, χαρακτηρίζεται από διαταραχές της ηπατικής αρχιτεκτονικής και σχηματισμό αναγεννητικών όζων, θεωρείται γενικά μη αναστρέψιμη στα προχωρημένα στάδια και μόνη θεραπευτική επιλογή είναι η μεταμόσχευση ήπατος.",
+      wrong: {
+        opt2: "Είναι μη αναστρέψιμη στα προχωρημένα στάδια και χαρακτηρίζεται από ίνωση και αναγεννητικούς όζους.",
+        opt3: "Δεν αφορά οξεία φλεγμονή χοληφόρων ούτε αντιμετωπίζεται με χολοκυστεκτομή.",
+        opt4: "Υπάρχει σοβαρή διαταραχή της ηπατικής αρχιτεκτονικής."
+      },
+      takeaway: "Κίρρωση = προχωρημένη ίνωση + διαταραχή αρχιτεκτονικής + αναγεννητικοί όζοι → προχωρημένα στάδια: μόνη επιλογή η μεταμόσχευση ήπατος."
+    },
+    coverage: ["S104-K006"]
+  },
+  {
+    id: 62,
+    question: "Πάνω από ποια τιμή πυλαίας υπέρτασης (ΠΥΠ) εμφανίζεται κατακράτηση υγρών (ασκίτης) στην κίρρωση και ποιος μηχανισμός ενισχύεται από τα νεότερα δεδομένα;",
+    type: "numerical",
+    difficulty: "intermediate",
+    topic: "Επιπλοκές Κίρρωσης",
+    pages: [105],
+    sourceRef: "Σελ. 105 — Ενότητα: Επιπλοκές (Ασκίτης & Πυλαία υπέρταση)",
+    options: [
+      { id: "opt1", text: "ΠΥΠ > 5 mmHg · οφείλεται αποκλειστικά σε μηχανική απόφραξη της πυλαίας φλέβας" },
+      { id: "opt2", text: "ΠΥΠ > 12 mmHg · νεότερα δεδομένα ενισχύουν αυξημένη εισροή αίματος στην πυλαία λόγω σπλαχνικής αγγειοδιαστολής" },
+      { id: "opt3", text: "ΠΥΠ > 25 mmHg · οφείλεται αποκλειστικά σε σπλαχνική αγγειοσύσπαση" },
+      { id: "opt4", text: "ΠΥΠ > 12 mmHg · ο ασκίτης παραμένει ακόμη και αν η ΠΥΠ μειωθεί κάτω από 12 mmHg" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Ο ασκίτης είναι η συχνότερη επιπλοκή της κίρρωσης και η κατακράτηση υγρών εμφανίζεται όταν η πυλαία υπέρταση είναι >12 mmHg (ενώ εξαφανίζεται όταν πέσει <12 mmHg). Νεότερα δεδομένα ενισχύουν την αυξημένη εισροή αίματος στην πυλαία φλέβα ως συνέπεια της σπλαχνικής αγγειοδιαστολής.",
+      wrong: {
+        opt1: "Το όριο είναι >12 mmHg (όχι >5) και δεν οφείλεται αποκλειστικά σε μηχανική απόφραξη.",
+        opt3: "Το όριο είναι >12 mmHg και ο μηχανισμός περιλαμβάνει σπλαχνική αγγειοδιαστολή (όχι αγγειοσύσπαση).",
+        opt4: "Όταν η ΠΥΠ μειωθεί <12 mmHg (π.χ. μετά από πυλαιοσυστηματική παράκαμψη), ο ασκίτης συνήθως εξαφανίζεται."
+      },
+      takeaway: "Ασκίτης (συχνότερη επιπλοκή κίρρωσης): απαιτεί ΠΥΠ > 12 mmHg · συμβάλλει η σπλαχνική αγγειοδιαστολή."
+    },
+    coverage: ["S105-K001", "S105-K002"]
+  },
+  {
+    id: 63,
+    question: "Πώς ορίζεται η αυτόματη βακτηριακή περιτονίτιδα (ΑΒΠ) και ποια είναι τα δύο διαγνωστικά της κριτήρια;",
+    type: "numerical",
+    difficulty: "intermediate",
+    topic: "Επιπλοκές Κίρρωσης",
+    pages: [105],
+    sourceRef: "Σελ. 105 — Ενότητα: Αυτόματη βακτηριακή περιτονίτιδα",
+    options: [
+      { id: "opt1", text: "Πρωτογενής λοίμωξη ασκιτικού υγρού χωρίς εμφανή ενδοκοιλιακή αιτία · θετική καλλιέργεια και πολυμορφοπύρηνα ≥250 κύτταρα/mm³" },
+      { id: "opt2", text: "Δευτερογενής λοίμωξη λόγω διάτρησης εντέρου · αρνητική καλλιέργεια και πολυμορφοπύρηνα ≥50 κύτταρα/mm³" },
+      { id: "opt3", text: "Πρωτογενής λοίμωξη ασκιτικού υγρού · θετική καλλιέργεια και πολυμορφοπύρηνα ≥1.000 κύτταρα/mm³" },
+      { id: "opt4", text: "Φλεγμονή περιτοναίου χωρίς ασκίτη · αύξηση αμυλάσης και λιπάσης στον ορό" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "ΑΒΠ ορίζεται η πρωτογενής λοίμωξη του ασκιτικού υγρού χωρίς εμφανή ενδοκοιλιακή αιτία (κυρίως σε προχωρημένη κίρρωση). Η διάγνωση τεκμηριώνεται με θετική βακτηριδιακή καλλιέργεια ασκιτικού υγρού και αυξημένο απόλυτο αριθμό πολυμορφοπύρηνων λευκοκυττάρων (≥250 κύτταρα/mm³).",
+      wrong: {
+        opt2: "Είναι πρωτογενής (χωρίς εμφανή ενδοκοιλιακή αιτία), με θετική καλλιέργεια και όριο ≥250/mm³.",
+        opt3: "Το διαγνωστικό όριο είναι ≥250 κύτταρα/mm³, όχι ≥1.000.",
+        opt4: "Αφορά ασθενείς με ασκίτη και δεν διαγιγνώσκεται με αμυλάση/λιπάση."
+      },
+      takeaway: "ΑΒΠ = πρωτογενής λοίμωξη ασκιτικού υγρού χωρίς ενδοκοιλιακή αιτία · διάγνωση: θετική καλλιέργεια + πολυμορφοπύρηνα ≥250/mm³."
+    },
+    coverage: ["S105-K004"]
+  },
+  {
+    id: 64,
+    question: "Ποιο είναι το βασικό χαρακτηριστικό της ηπατικής εγκεφαλοπάθειας και τι το αποδεικνύει κλινικά;",
+    type: "definition",
+    difficulty: "basic",
+    topic: "Επιπλοκές Κίρρωσης",
+    pages: [105],
+    sourceRef: "Σελ. 105 — Ενότητα: Η ηπατική εγκεφαλοπάθεια",
+    options: [
+      { id: "opt1", text: "Μόνιμη, μη αναστρέψιμη δομική βλάβη του εγκεφάλου που δεν βελτιώνεται με τη θεραπεία" },
+      { id: "opt2", text: "Φάσμα δυνητικά αναστρέψιμων εγκεφαλικών διαταραχών λόγω μεταβολικών διαταραχών, που αποδεικνύεται από την πλήρη υποχώρηση μετά τη βελτίωση της ηπατικής λειτουργίας" },
+      { id: "opt3", text: "Οξεία νεφρική ανεπάρκεια σε έδαφος προχωρημένης ηπατικής νόσου" },
+      { id: "opt4", text: "Πρωτογενής βακτηριακή λοίμωξη του κεντρικού νευρικού συστήματος σε κιρρωτικούς ασθενείς" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Η ηπατική εγκεφαλοπάθεια περιγράφει το φάσμα των δυνητικά αναστρέψιμων εγκεφαλικών διαταραχών σε ασθενείς με ηπατική ανεπάρκεια, ως αποτέλεσμα μεταβολικών διαταραχών. Η πλήρης υποχώρηση των συμπτωμάτων μετά τη βελτίωση της λειτουργίας του ήπατος αποδεικνύει τον αναστρέψιμο μεταβολικό της χαρακτήρα.",
+      wrong: {
+        opt1: "Είναι δυνητικά αναστρέψιμη και μεταβολικής (όχι μόνιμης δομικής) αιτιολογίας.",
+        opt3: "Αυτός είναι ο ορισμός του ηπατονεφρικού συνδρόμου.",
+        opt4: "Δεν πρόκειται για βακτηριακή λοίμωξη του ΚΝΣ."
+      },
+      takeaway: "Ηπατική εγκεφαλοπάθεια = δυνητικά αναστρέψιμες μεταβολικές εγκεφαλικές διαταραχές (υποχωρούν με βελτίωση της ηπατικής λειτουργίας)."
+    },
+    coverage: ["S105-K003", "S105-K005"]
+  },
+  {
+    id: 65,
+    question: "Ποιο ποσοστό των ασθενών με κιρσούς οισοφάγου θα αναπτύξει επεισόδιο αιμορραγίας και γιατί αναπτύσσονται οι κιρσοί;",
+    type: "integrative",
+    difficulty: "basic",
+    topic: "Επιπλοκές Κίρρωσης",
+    pages: [105],
+    sourceRef: "Σελ. 105 — Ενότητα: Αιμορραγία κιρσών οισοφάγου σε ασθενείς με κίρρωση",
+    options: [
+      { id: "opt1", text: "Περίπου το 1/3 · αναπτύσσονται ως απάντηση στην πυλαία υπέρταση για αποσυμπίεση της πυλαίας φλέβας προς τη συστηματική κυκλοφορία" },
+      { id: "opt2", text: "Περίπου το 80% · αναπτύσσονται λόγω γαστροοισοφαγικής παλινδρόμησης και οισοφάγου Barrett" },
+      { id: "opt3", text: "Περίπου το 10% · αναπτύσσονται λόγω ανεπάρκειας του κατώτερου οισοφαγικού σφιγκτήρα" },
+      { id: "opt4", text: "Περίπου το 50% · αναπτύσσονται λόγω αυτόματης βακτηριακής περιτονίτιδας" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Περίπου το ένα τρίτο (1/3) των ασθενών με κιρσούς οισοφάγου θα αναπτύξει επεισόδιο αιμορραγίας (σημαντική αιτία θνησιμότητας στην κίρρωση). Οι κιρσοί αναπτύσσονται ως απάντηση στην πυλαία υπέρταση, για να αποσυμπιεσθεί η πυλαία φλέβα και να κατευθυνθεί το αίμα προς τη συστηματική κυκλοφορία.",
+      wrong: {
+        opt2: "Το ποσοστό είναι ~1/3 και η αιτία είναι η πυλαία υπέρταση, όχι η ΓΟΠ.",
+        opt3: "Η ανεπάρκεια του ΚΟΣ δεν προκαλεί κιρσούς οισοφάγου.",
+        opt4: "Η ΑΒΠ είναι διαφορετική επιπλοκή της κίρρωσης και δεν προκαλεί κιρσούς."
+      },
+      takeaway: "Κιρσοί οισοφάγου: αποσυμπίεση πυλαίας φλέβας προς συστηματική κυκλοφορία · ~1/3 των ασθενών αιμορραγεί."
+    },
+    coverage: ["S105-K006"]
+  },
+  {
+    id: 66,
+    question: "Σε ποιους ασθενείς αναπτύσσεται κυρίως το ηπατοκυτταρικό καρκίνωμα (ΗΚΚ) και ποια είναι η πρόγνωση για το μη εξαιρέσιμο χειρουργικά ΗΚΚ;",
+    type: "numerical",
+    difficulty: "basic",
+    topic: "Ηπατοκυτταρικό Καρκίνωμα",
+    pages: [106],
+    sourceRef: "Σελ. 106 — Ενότητα: Ηπατοκυτταρικό Καρκίνωμα (ΗΚΚ)",
+    options: [
+      { id: "opt1", text: "Σε άτομα με κίρρωση λόγω χρόνιας ηπατίτιδας (Β ή C) ή κατανάλωσης αλκοόλ · επιβίωση 1 έτους <50%" },
+      { id: "opt2", text: "Σε άτομα με οξεία ηπατίτιδα Α χωρίς κίρρωση · επιβίωση 1 έτους >80%" },
+      { id: "opt3", text: "Αποκλειστικά σε άτομα με κοιλιοκάκη και ΙΦΝΕ · επιβίωση 1 έτους ~75%" },
+      { id: "opt4", text: "Σε άτομα με ηπατομιμητιδικούς ιούς (CMV/EBV) · επιβίωση 1 έτους >90%" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Το ΗΚΚ αναπτύσσεται κυρίως σε άτομα με κίρρωση λόγω χρόνιας ηπατίτιδας (Β ή C) ή κατανάλωσης αλκοόλ και συνήθως εμφανίζεται σε προχωρημένο στάδιο. Για το μη εξαιρέσιμο χειρουργικά ΗΚΚ η πρόγνωση είναι κακή, με ποσοστό επιβίωσης 1 έτους μικρότερο από 50%.",
+      wrong: {
+        opt2: "Δεν σχετίζεται με οξεία ηπατίτιδα Α και η επιβίωση 1 έτους στο μη εξαιρέσιμο ΗΚΚ είναι <50%.",
+        opt3: "Δεν αναπτύσσεται αποκλειστικά σε κοιλιοκάκη/ΙΦΝΕ.",
+        opt4: "Οι ηπατομιμητιδικοί ιοί προκαλούν συνήθως ήπια ηπατική βλάβη, όχι ΗΚΚ."
+      },
+      takeaway: "ΗΚΚ: κυρίως σε κίρρωση (χρόνια HBV/HCV ή αλκοόλ) · μη εξαιρέσιμο ΗΚΚ → επιβίωση 1 έτους <50%."
+    },
+    coverage: ["S106-K001"]
+  },
+  {
+    id: 67,
+    question: "Ποιες χαρακτηριστικές στοματολογικές εκδηλώσεις της νόσου του Crohn μπορούν με βιοψία να συμβάλουν καθοριστικά στη διάγνωσή της;",
+    type: "integrative",
+    difficulty: "basic",
+    topic: "Σημασία για τον Οδοντίατρο",
+    pages: [106],
+    sourceRef: "Σελ. 106 — Ενότητα: Σημασία για τον οδοντίατρο",
+    options: [
+      { id: "opt1", text: "Ελκώσεις σαν άφθες, προσεκβολές βλεννογόνου παρειών σαν «πλακόστρωτο» (cobblestone), κοκκιωματώδης χειλίτιδα και κοκκιωματώδης ουλίτιδα" },
+      { id: "opt2", text: "Μέλαινα γλώσσα, μελαγχρωματικές κηλίδες στα χείλη και τηλαγγειεκτασίες" },
+      { id: "opt3", text: "Ατροφική γλωσσίτιδα, μεγαλογλωσσία και γωνιακή χειλίτιδα" },
+      { id: "opt4", text: "Λευκές ψευδομεμβράνες αποσπώμενες κατά την απόξεση και σιαλόρροια" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Οι στοματολογικές εκδηλώσεις της νόσου του Crohn περιλαμβάνουν ελκώσεις που μιμούνται άφθες, προσεκβολές του βλεννογόνου των παρειών με μορφή «πλακόστρωτου» (cobblestone), κοκκιωματώδη διόγκωση χειλέων (κοκκιωματώδης χειλίτιδα) και ούλων (κοκκιωματώδης ουλίτιδα). Η βιοψία τους συμβάλλει καθοριστικά στη διάγνωση.",
+      wrong: {
+        opt2: "Αφορούν σύνδρομα Peutz-Jeghers, Osler-Weber-Rendu και νόσο Addison.",
+        opt3: "Αφορούν αναιμίες, υποθυρεοειδισμό/Down και ελλείψεις βιταμινών.",
+        opt4: "Περιγράφουν την οξεία ψευδομεμβρανώδη καντιντίαση."
+      },
+      takeaway: "Νόσος Crohn στο στόμα: άφθες, «πλακόστρωτο» (cobblestone) παρειών, κοκκιωματώδης χειλίτιδα & ουλίτιδα (βιοψία → διάγνωση)."
+    },
+    coverage: ["S106-K002", "S106-K003"]
+  },
+  {
+    id: 68,
+    question: "Τι είναι η βλαστική πυοστοματίτιδα, πού εντοπίζεται κυρίως και με ποια νοσήματα συνδέεται;",
+    type: "definition",
+    difficulty: "intermediate",
+    topic: "Σημασία για τον Οδοντίατρο",
+    pages: [106],
+    sourceRef: "Σελ. 106 — Ενότητα: Σημασία για τον οδοντίατρο",
+    options: [
+      { id: "opt1", text: "Γραμμοειδείς φλύκταινες με εικόνα «ιχνών σαλιγκαριού» (snail track), κυρίως στις άνω φατνιοπαρειακές και φατνιοχειλικές αύλακες — εύρημα των ΙΦΝΕ" },
+      { id: "opt2", text: "Κοκκιωματώδης διόγκωση των κάτω χειλέων με εικόνα «πλακόστρωτου» — εύρημα της κίρρωσης του ήπατος" },
+      { id: "opt3", text: "Αποσπώμενες λευκές πλάκες στη ραχιαία επιφάνεια της γλώσσας — εύρημα της χρόνιας ηπατίτιδας C" },
+      { id: "opt4", text: "Εντοπισμένες διαβρώσεις στις συγχειλίες — εύρημα της οξείας παγκρεατίτιδας" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Η βλαστική πυοστοματίτιδα χαρακτηρίζεται από γραμμοειδείς φλύκταινες που δίνουν την εικόνα «ιχνών σαλιγκαριού» (snail track), εμφανίζεται κυρίως στις άνω φατνιοπαρειακές και φατνιοχειλικές αύλακες και αποτελεί εύρημα των ιδιοπαθών φλεγμονωδών παθήσεων του εντέρου (ΙΦΝΕ).",
+      wrong: {
+        opt2: "Το «πλακόστρωτο» αφορά τις παρειές στη νόσο του Crohn, όχι την κίρρωση.",
+        opt3: "Περιγράφει την οξεία ψευδομεμβρανώδη καντιντίαση.",
+        opt4: "Περιγράφει τη γωνιακή χειλίτιδα (συγχειλίτιδα)."
+      },
+      takeaway: "Βλαστική πυοστοματίτιδα = γραμμοειδείς φλύκταινες («ίχνη σαλιγκαριού» / snail track) στις άνω φατνιοπαρειακές/φατνιοχειλικές αύλακες → ΙΦΝΕ."
+    },
+    coverage: ["S106-K004"]
+  },
+  {
+    id: 69,
+    question: "Ποιους κινδύνους και ανεπιθύμητες ενέργειες πρέπει να λαμβάνει υπόψη ο οδοντίατρος σε ασθενή με ΙΦΝΕ που λαμβάνει ανοσοκατασταλτική αγωγή (π.χ. κορτικοστεροειδή, κυκλοσπορίνη);",
+    type: "integrative",
+    difficulty: "basic",
+    topic: "Σημασία για τον Οδοντίατρο",
+    pages: [106],
+    sourceRef: "Σελ. 106 — Ενότητα: Σημασία για τον οδοντίατρο",
+    options: [
+      { id: "opt1", text: "Επιρρέπεια σε λοιμώξεις, υπερπλασία ούλων (από κυκλοσπορίνη) και μυελοκαταστολή (αναιμία, λευκοπενία, θρομβοπενία)" },
+      { id: "opt2", text: "Μειωμένος κίνδυνος λοιμώξεων, ατροφία ούλων και ερυθραιμία" },
+      { id: "opt3", text: "Μόνιμη αγευσία, σιαλόρροια και υπερπηκτικότητα του αίματος" },
+      { id: "opt4", text: "Αποκλειστικά ηπατοτοξικότητα χωρίς αιματολογικές ή στοματικές επιπτώσεις" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Ο οδοντιατρικός ασθενής με ΙΦΝΕ υπό ανοσοκατασταλτική αγωγή (κορτικοστεροειδή, κυκλοσπορίνη κ.ά.) είναι επιρρεπής σε λοιμώξεις, μπορεί να εμφανίσει υπερπλασία των ούλων (από κυκλοσπορίνη) και μυελοκαταστολή με αναιμία, λευκοπενία και θρομβοπενία.",
+      wrong: {
+        opt2: "Αντιστρέφει τους κινδύνους: υπάρχει αυξημένη επιρρέπεια σε λοιμώξεις, υπερπλασία ούλων και αναιμία/λευκοπενία/θρομβοπενία.",
+        opt3: "Δεν αναφέρονται ως επιπτώσεις της ανοσοκατασταλτικής αγωγής.",
+        opt4: "Υπάρχουν σαφείς στοματικές (υπερπλασία ούλων) και αιματολογικές (μυελοκαταστολή) επιπτώσεις."
+      },
+      takeaway: "Ασθενής ΙΦΝΕ υπό ανοσοκαταστολή: ↑κίνδυνος λοιμώξεων, υπερπλασία ούλων (κυκλοσπορίνη), μυελοκαταστολή (αναιμία, λευκοπενία, θρομβοπενία)."
+    },
+    coverage: ["S106-K005", "S106-K006", "S106-K007"]
+  },
+  {
+    id: 70,
+    question: "Για ποιους δύο λόγους ο οδοντιατρικός ασθενής με ηπατική ανεπάρκεια θεωρείται εν δυνάμει αιμορραγικός ασθενής;",
+    type: "integrative",
+    difficulty: "basic",
+    topic: "Σημασία για τον Οδοντίατρο",
+    pages: [106],
+    sourceRef: "Σελ. 106 — Ενότητα: Σημασία για τον οδοντίατρο",
+    options: [
+      { id: "opt1", text: "Λόγω ανεπαρκούς παραγωγής παραγόντων πήξης και λόγω θρομβοπενίας εξαιτίας υπερσπληνισμού σε έδαφος πυλαίας υπερτάσεως" },
+      { id: "opt2", text: "Λόγω υπερπαραγωγής ινωδογόνου και λόγω θρομβοκυττάρωσης από την κίρρωση" },
+      { id: "opt3", text: "Λόγω έλλειψης βιταμίνης C και λόγω λήψης φαινυτοΐνης" },
+      { id: "opt4", text: "Λόγω ανοσοθρόμβωσης και λόγω αύξησης των δ-διμερών στο πλάσμα" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Ο ασθενής με ηπατική ανεπάρκεια είναι εν δυνάμει αιμορραγικός τόσο λόγω ανεπαρκούς παραγωγής παραγόντων πήξης από το ήπαρ, όσο και λόγω θρομβοπενίας εξαιτίας υπερσπληνισμού σε έδαφος πυλαίας υπερτάσεως.",
+      wrong: {
+        opt2: "Υπάρχει ανεπάρκεια παραγόντων πήξης και θρομβοπενία (όχι θρομβοκυττάρωση).",
+        opt3: "Δεν αποτελούν τους μηχανισμούς της αιμορραγικής διάθεσης στην ηπατική ανεπάρκεια.",
+        opt4: "Η ανοσοθρόμβωση και τα δ-διμερή αφορούν θρομβωτικές καταστάσεις (π.χ. COVID-19)."
+      },
+      takeaway: "Αιμορραγικός κίνδυνος σε ηπατική ανεπάρκεια = ↓παραγόντων πήξης + θρομβοπενία (υπερσπληνισμός από πυλαία υπέρταση)."
+    },
+    coverage: ["S106-K008"]
+  },
+  {
+    id: 71,
+    question: "Ποια αντιβιοτική αγωγή είναι ασφαλής και ποια πρέπει να αποφεύγεται κατά την οδοντιατρική θεραπεία ασθενούς με ηπατική ανεπάρκεια;",
+    type: "classification",
+    difficulty: "intermediate",
+    topic: "Σημασία για τον Οδοντίατρο",
+    pages: [106],
+    sourceRef: "Σελ. 106 — Ενότητα: Σημασία για τον οδοντίατρο",
+    options: [
+      { id: "opt1", text: "Ασφαλείς οι πενικιλλίνες · αποφυγή δοξυκυκλίνης και κλινδαμυκίνης (ηπατοτοξικότητα) · μετρονιδαζόλη μόνο μετά από αυστηρή εκτίμηση ηπατικής λειτουργίας" },
+      { id: "opt2", text: "Ασφαλής η δοξυκυκλίνη · αποφυγή πενικιλλινών και μετρονιδαζόλης λόγω νεφροτοξικότητας" },
+      { id: "opt3", text: "Ασφαλής η κλινδαμυκίνη · αποφυγή πενικιλλινών λόγω ηπατοτοξικότητας" },
+      { id: "opt4", text: "Ασφαλής η μετρονιδαζόλη χωρίς περιορισμούς · αποφυγή όλων των πενικιλλινών" }
+    ],
+    correctId: "opt1",
+    rationale: {
+      correct: "Στον ασθενή με ηπατική ανεπάρκεια είναι ασφαλής η χορήγηση πενικιλλινών, πρέπει να αποφεύγεται η δοξυκυκλίνη και η κλινδαμυκίνη λόγω ηπατοτοξικότητας, ενώ η μετρονιδαζόλη χορηγείται μόνο ύστερα από αυστηρή εκτίμηση της ηπατικής λειτουργίας.",
+      wrong: {
+        opt2: "Αντιστρέφει την ασφάλεια πενικιλλινών και δοξυκυκλίνης.",
+        opt3: "Η κλινδαμυκίνη πρέπει να αποφεύγεται λόγω ηπατοτοξικότητας, ενώ οι πενικιλλίνες είναι ασφαλείς.",
+        opt4: "Η μετρονιδαζόλη απαιτεί αυστηρή εκτίμηση ηπατικής λειτουργίας και οι πενικιλλίνες είναι ασφαλείς."
+      },
+      takeaway: "Αντιβιοτικά σε ηπατική ανεπάρκεια: Πενικιλλίνες (ασφαλείς) | Δοξυκυκλίνη & Κλινδαμυκίνη (ΑΠΟΦΥΓΗ) | Μετρονιδαζόλη (αυστηρή εκτίμηση)."
+    },
+    coverage: ["S106-K009"]
+  },
+  {
+    id: 72,
+    question: "Ποια αντιφλεγμονώδη/αναλγητικά πρέπει να αποφεύγονται και ποια προτιμώνται για την αντιφλεγμονώδη κάλυψη του οδοντιατρικού ασθενούς με ηπατική ανεπάρκεια;",
+    type: "classification",
+    difficulty: "basic",
+    topic: "Σημασία για τον Οδοντίατρο",
+    pages: [106],
+    sourceRef: "Σελ. 106 — Ενότητα: Σημασία για τον οδοντίατρο",
+    options: [
+      { id: "opt1", text: "Αποφυγή εκλεκτικών αναστολέων COX-2 · προτιμώνται παρακεταμόλη και κλασικά ΜΣΑΦ" },
+      { id: "opt2", text: "Αποφυγή παρακεταμόλης και ΜΣΑΦ · χορηγούνται εκλεκτικοί αναστολείς της κυκλοοξυγενάσης-2 (COX-2)" },
+      { id: "opt3", text: "Αποφυγή ΜΣΑΦ · χορηγείται ελεύθερα παρακεταμόλη σε υψηλές δόσεις" },
+      { id: "opt4", text: "Αποφυγή παρακεταμόλης · χορηγούνται ελεύθερα όλα τα μη εκλεκτικά ΜΣΑΦ" }
+    ],
+    correctId: "opt2",
+    rationale: {
+      correct: "Στον οδοντιατρικό ασθενή με ηπατική ανεπάρκεια πρέπει να αποφεύγεται η χορήγηση παρακεταμόλης καθώς και ΜΣΑΦ. Για αντιφλεγμονώδη κάλυψη, αντ' αυτών, χορηγούνται εκλεκτικοί αναστολείς της κυκλοοξυγενάσης-2 (COX-2), με επιβεβλημένη τη συνεργασία με τον γαστρεντερολόγο.",
+      wrong: {
+        opt1: "Αντιστρέφει πλήρως τη σύσταση του κειμένου.",
+        opt3: "Η παρακεταμόλη πρέπει να αποφεύγεται στην ηπατική ανεπάρκεια.",
+        opt4: "Και τα ΜΣΑΦ πρέπει να αποφεύγονται."
+      },
+      takeaway: "Ηπατική ανεπάρκεια: ΑΠΟΦΥΓΗ παρακεταμόλης & ΜΣΑΦ → εκλεκτικοί αναστολείς COX-2 (+ συνεργασία με γαστρεντερολόγο)."
+    },
+    coverage: ["S106-K010", "S106-K011"]
+  }
+    ];
+
+    const typeLabels = {
+      definition: "Ορισμός",
+      integrative: "Συνδυαστική",
+      classification: "Ταξινόμηση",
+      comparison: "Σύγκριση",
+      negative: "Αρνητική",
+      exception: "Εξαίρεση",
+      numerical: "Αριθμητική"
+    };
+
+    const letters = ["Α", "Β", "Γ", "Δ"];
+
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let shuffledOptionsMap = {};
+
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initQuiz(questionList = mcqData) {
+      activeQuestions = [...questionList];
+      currentIndex = 0;
+      userAnswers = {};
+      shuffledOptionsMap = {};
+
+      activeQuestions.forEach(q => {
+        shuffledOptionsMap[q.id] = fisherYatesShuffle(q.options);
+      });
+
+      document.getElementById("results-card").classList.remove("visible");
+      document.getElementById("quiz-card").style.display = "flex";
+      renderAll();
+    }
+
+    function renderAll() {
+      updateStats();
+      renderGrid();
+      renderQuestion();
+    }
+
+    function updateStats() {
+      const total = activeQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      activeQuestions.forEach(q => {
+        if (userAnswers[q.id]) {
+          answered++;
+          if (userAnswers[q.id] === q.correctId) correct++;
+          else wrong++;
+        }
+      });
+
+      document.getElementById("stat-answered").textContent = `${answered}/${total}`;
+      document.getElementById("stat-correct").textContent = correct;
+      document.getElementById("stat-wrong").textContent = wrong;
+      document.getElementById("progress-fill").style.width = total ? `${(answered / total) * 100}%` : "0%";
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("q-grid");
+      grid.innerHTML = "";
+
+      activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "q-dot";
+        btn.textContent = idx + 1;
+
+        if (idx === currentIndex) btn.classList.add("active");
+        if (userAnswers[q.id]) {
+          btn.classList.add(userAnswers[q.id] === q.correctId ? "correct" : "wrong");
+        }
+
+        btn.addEventListener("click", () => {
+          currentIndex = idx;
+          document.getElementById("results-card").classList.remove("visible");
+          document.getElementById("quiz-card").style.display = "flex";
+          renderAll();
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (!activeQuestions.length) return;
+      const q = activeQuestions[currentIndex];
+      const selectedId = userAnswers[q.id];
+      const opts = shuffledOptionsMap[q.id];
+
+      document.getElementById("q-counter").textContent = `Ερώτηση ${currentIndex + 1} από ${activeQuestions.length}`;
+      document.getElementById("question-text").textContent = q.question;
+
+      const badgesEl = document.getElementById("badges-container");
+      badgesEl.innerHTML = `
+        <span class="badge type-badge">${typeLabels[q.type] || q.type}</span>
+        <span class="badge diff-${q.difficulty}">${q.difficulty}</span>
+        <span class="badge">Σελ. ${q.pages.join(", ")}</span>
+      `;
+
+      const optionsEl = document.getElementById("options-list");
+      optionsEl.innerHTML = "";
+
+      opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt.text}</span>`;
+
+        if (selectedId) {
+          btn.disabled = true;
+          if (opt.id === q.correctId) btn.classList.add("correct");
+          else if (opt.id === selectedId) btn.classList.add("wrong");
+        } else {
+          btn.addEventListener("click", () => handleSelect(q.id, opt.id));
+        }
+
+        optionsEl.appendChild(btn);
+      });
+
+      const fbBox = document.getElementById("feedback-box");
+      if (selectedId) {
+        const isCorrect = selectedId === q.correctId;
+        const statusEl = document.getElementById("fb-status");
+        statusEl.textContent = isCorrect ? "✓ Σωστή Απάντηση" : "✕ Λανθασμένη Απάντηση";
+        statusEl.className = `fb-status ${isCorrect ? "is-correct" : "is-wrong"}`;
+
+        document.getElementById("fb-source").textContent = q.sourceRef;
+        document.getElementById("fb-correct-text").textContent = q.rationale.correct;
+        document.getElementById("fb-takeaway").textContent = q.rationale.takeaway;
+
+        const wrongList = document.getElementById("fb-wrong-list");
+        wrongList.innerHTML = "";
+        opts.forEach((opt, i) => {
+          if (opt.id !== q.correctId && q.rationale.wrong[opt.id]) {
+            const li = document.createElement("li");
+            li.innerHTML = `<strong>Επιλογή ${letters[i]}:</strong> ${q.rationale.wrong[opt.id]}`;
+            wrongList.appendChild(li);
+          }
+        });
+
+        fbBox.classList.add("visible");
+      } else {
+        fbBox.classList.remove("visible");
+      }
+
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      const nextBtn = document.getElementById("btn-next");
+      nextBtn.textContent = currentIndex === activeQuestions.length - 1 ? "Αποτέλεσμα →" : "Επόμενη →";
+    }
+
+    function handleSelect(qId, optId) {
+      userAnswers[qId] = optId;
+      renderAll();
+    }
+
+    function showResults() {
+      const total = activeQuestions.length;
+      let correct = 0;
+      const wrongQs = [];
+
+      activeQuestions.forEach(q => {
+        if (userAnswers[q.id] === q.correctId) correct++;
+        else wrongQs.push(q);
+      });
+
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById("quiz-card").style.display = "none";
+      document.getElementById("results-card").classList.add("visible");
+      document.getElementById("res-pct").textContent = `${pct}%`;
+      document.getElementById("res-fraction").textContent = `${correct} / ${total}`;
+
+      const msg = pct >= 85
+        ? "Εξαιρετική επίδοση! Έχεις εμπεδώσει πλήρως την ύλη της ενότητας."
+        : pct >= 60
+        ? "Καλή βάση. Επανεξέτασε τις λανθασμένες ερωτήσεις για να κλείσεις τα κενά."
+        : "Χρειάζεται στοχευμένη επανάληψη στους βασικούς ορισμούς και διακρίσεις.";
+      document.getElementById("res-message").textContent = msg;
+
+      const retryBtn = document.getElementById("btn-retry-wrong");
+      if (wrongQs.length > 0) {
+        retryBtn.style.display = "inline-block";
+        retryBtn.onclick = () => initQuiz(wrongQs);
+      } else {
+        retryBtn.style.display = "none";
+      }
+
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: "QUIZ_SCORE",
+          chapter: CHAPTER_TITLE,
+          score: correct,
+          total: total,
+          percentage: pct
+        }, "*");
+      }
+    }
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; renderAll(); }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (currentIndex < activeQuestions.length - 1) { currentIndex++; renderAll(); }
+      else showResults();
+    });
+
+    document.getElementById("btn-finish").addEventListener("click", showResults);
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      document.getElementById("difficulty-filter").value = "all";
+      initQuiz(mcqData);
+    });
+    document.getElementById("btn-restart-all").addEventListener("click", () => {
+      document.getElementById("difficulty-filter").value = "all";
+      initQuiz(mcqData);
+    });
+
+    document.getElementById("difficulty-filter").addEventListener("change", (e) => {
+      const val = e.target.value;
+      const filtered = val === "all" ? mcqData : mcqData.filter(q => q.difficulty === val);
+      initQuiz(filtered.length ? filtered : mcqData);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("results-card").classList.contains("visible")) return;
+      if (e.key === "ArrowLeft" && currentIndex > 0) { currentIndex--; renderAll(); }
+      if (e.key === "ArrowRight") {
+        if (currentIndex < activeQuestions.length - 1) { currentIndex++; renderAll(); }
+      }
+      const num = parseInt(e.key, 10);
+      if (num >= 1 && num <= 4) {
+        const q = activeQuestions[currentIndex];
+        if (q && !userAnswers[q.id]) {
+          const opt = shuffledOptionsMap[q.id][num - 1];
+          if (opt) handleSelect(q.id, opt.id);
+        }
+      }
+    });
+
+    initQuiz(mcqData);
+  </script>
+</body>
+</html>
