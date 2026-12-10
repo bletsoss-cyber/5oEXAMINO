@@ -1,0 +1,3988 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Παθολογική Ανατομική Λοιμωδών Νοσημάτων — Active Recall</title>
+  <style>
+    :root {
+      --bg-base: #07090f;
+      --bg-elevated: rgba(22, 27, 42, 0.62);
+      --bg-glass: rgba(255, 255, 255, 0.055);
+      --bg-glass-hover: rgba(255, 255, 255, 0.095);
+      --bg-glass-strong: rgba(18, 22, 36, 0.84);
+      --border-glass: rgba(255, 255, 255, 0.12);
+      --border-highlight: rgba(255, 255, 255, 0.22);
+      --text-primary: #f4f7fb;
+      --text-secondary: #a8b3c7;
+      --text-muted: #7c889e;
+      --accent: #5ac8fa;
+      --accent-soft: rgba(90, 200, 250, 0.16);
+      --accent-border: rgba(90, 200, 250, 0.42);
+      --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.14);
+      --success-border: rgba(52, 211, 153, 0.48);
+      --danger: #fb7185;
+      --danger-bg: rgba(251, 113, 133, 0.14);
+      --danger-border: rgba(251, 113, 133, 0.48);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.14);
+      --warning-border: rgba(251, 191, 36, 0.42);
+      --purple: #c084fc;
+      --purple-bg: rgba(192, 132, 252, 0.14);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
+      --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(36px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      background-image:
+        radial-gradient(ellipse 70% 50% at 15% -10%, rgba(90, 200, 250, 0.16), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 88% 8%, rgba(168, 85, 247, 0.14), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 50% 105%, rgba(52, 211, 153, 0.10), transparent 65%);
+      background-attachment: fixed;
+    }
+
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .glass-panel {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-glass);
+    }
+
+    /* Header */
+    .app-header {
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 220px;
+      flex: 1;
+    }
+
+    .course-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-size: clamp(1.22rem, 2.5vw, 1.58rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      color: var(--text-primary);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-glass);
+      background: var(--bg-glass);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-glass-hover);
+      border-color: var(--border-highlight);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #dcf4ff;
+    }
+
+    .btn-accent:hover {
+      background: rgba(90, 200, 250, 0.25);
+    }
+
+    .btn-danger-ghost {
+      color: #fda4af;
+      border-color: rgba(251, 113, 133, 0.28);
+    }
+
+    .btn-danger-ghost:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .btn-active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #e0f6ff;
+    }
+
+    /* Dashboard / Stats & Filters */
+    .controls-panel {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-tile {
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .stat-value {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #5ac8fa, #34d399);
+      transition: width 0.28s ease;
+    }
+
+    .modes-and-filters {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .filter-field label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      padding-left: 2px;
+    }
+
+    .glass-select {
+      min-height: 44px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-glass);
+      background: rgba(12, 16, 28, 0.85);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .glass-select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Question Nav Grid */
+    .nav-grid-wrap {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nav-grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .q-pill {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+
+    .q-pill:hover {
+      background: var(--bg-glass-hover);
+      color: var(--text-primary);
+    }
+
+    .q-pill.is-current {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(90, 200, 250, 0.28);
+      color: var(--text-primary);
+    }
+
+    .q-pill.is-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #a7f3d0;
+    }
+
+    .q-pill.is-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #fecdd3;
+    }
+
+    .q-pill.is-flagged::after {
+      content: "★";
+      position: absolute;
+      top: 2px;
+      right: 4px;
+      font-size: 0.62rem;
+      color: var(--warning);
+    }
+
+    /* Quiz Card */
+    .quiz-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+    }
+
+    .badge-slide {
+      color: #bae6fd;
+      background: rgba(90, 200, 250, 0.13);
+      border-color: rgba(90, 200, 250, 0.34);
+    }
+
+    .badge-diff-basic {
+      color: #a7f3d0;
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.32);
+    }
+
+    .badge-diff-intermediate {
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.32);
+    }
+
+    .badge-diff-hard {
+      color: #fda4af;
+      background: rgba(251, 113, 133, 0.14);
+      border-color: rgba(251, 113, 133, 0.36);
+    }
+
+    .badge-diff-very-hard {
+      color: #e9d5ff;
+      background: rgba(192, 132, 252, 0.16);
+      border-color: rgba(192, 132, 252, 0.42);
+    }
+
+    .flag-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-glass);
+      background: var(--bg-glass);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flag-btn.is-flagged {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: #fde68a;
+    }
+
+    .question-text {
+      margin: 0;
+      font-size: clamp(1.06rem, 2vw, 1.24rem);
+      font-weight: 650;
+      line-height: 1.48;
+      letter-spacing: -0.01em;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-primary);
+      text-align: left;
+      font-size: 0.97rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--border-highlight);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .option-btn.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #ecfdf5;
+    }
+
+    .option-btn.opt-correct .option-key {
+      background: rgba(52, 211, 153, 0.28);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.opt-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #fff1f2;
+    }
+
+    .option-btn.opt-wrong .option-key {
+      background: rgba(251, 113, 133, 0.28);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .option-btn.opt-muted {
+      opacity: 0.56;
+    }
+
+    /* Feedback Area */
+    .feedback-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .feedback-banner {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .feedback-banner.is-correct {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: #a7f3d0;
+    }
+
+    .feedback-banner.is-wrong {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #fecdd3;
+    }
+
+    .note-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .note-box.note-wrong {
+      background: rgba(251, 113, 133, 0.08);
+      border-color: rgba(251, 113, 133, 0.30);
+    }
+
+    .note-box.note-correct {
+      background: rgba(52, 211, 153, 0.08);
+      border-color: rgba(52, 211, 153, 0.30);
+    }
+
+    .note-box.note-takeaway {
+      background: rgba(90, 200, 250, 0.09);
+      border-color: rgba(90, 200, 250, 0.30);
+    }
+
+    .note-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .note-wrong .note-title { color: #fda4af; }
+    .note-correct .note-title { color: #6ee7b7; }
+    .note-takeaway .note-title { color: #7dd3fc; }
+
+    .note-body {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .source-line {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      padding: 4px 2px;
+    }
+
+    .all-wrong-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 4px;
+    }
+
+    .wrong-item-card {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wrong-item-opt {
+      font-size: 0.88rem;
+      font-weight: 650;
+      color: #fda4af;
+    }
+
+    .wrong-item-exp {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Post-answer Glossary Terms Box */
+    .question-terms-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(192, 132, 252, 0.08);
+      border: 1px solid rgba(192, 132, 252, 0.30);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .terms-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .terms-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #d8b4fe;
+    }
+
+    .terms-disclaimer {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .terms-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .term-mini-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(10, 14, 24, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .term-mini-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f3e8ff;
+    }
+
+    .term-mini-slides {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .term-mini-def {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.46;
+    }
+
+    /* Footer Navigation */
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .footer-left, .footer-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .kbd-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 4px 0 8px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Glossary Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(14px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(14px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
+      z-index: 1000;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 760px;
+      max-height: 86vh;
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--border-highlight);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border-glass);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .glossary-banner {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(251, 191, 36, 0.11);
+      border: 1px solid rgba(251, 191, 36, 0.30);
+      color: #fde68a;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .modal-body {
+      padding: 14px 20px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .glossary-card {
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .glossary-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .glossary-term {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #e0f2fe;
+    }
+
+    .glossary-slides {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(90, 200, 250, 0.14);
+      color: #bae6fd;
+      white-space: nowrap;
+    }
+
+    .glossary-def {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 720px) {
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .quiz-card {
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .filter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="glass-panel app-header">
+      <div class="brand-block">
+        <div class="course-kicker" id="courseName"></div>
+        <h1 class="chapter-title" id="chapterName"></h1>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-accent" id="openGlossaryBtn"></button>
+        <button type="button" class="btn" id="shuffleToggleBtn" aria-pressed="false">🔀 Ανακάτεμα ερωτήσεων</button>
+        <button type="button" class="btn btn-danger-ghost" id="resetBtn">↺ Επαναφορά</button>
+      </div>
+    </header>
+
+    <section class="glass-panel controls-panel" aria-label="Πρόοδος και φίλτρα">
+      <div class="stats-row">
+        <div class="stat-tile">
+          <span class="stat-label">Απαντημένες</span>
+          <span class="stat-value" id="statAnswered">0 / 0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Σκορ</span>
+          <span class="stat-value" id="statCorrect">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Ποσοστό επιτυχίας</span>
+          <span class="stat-value" id="statAccuracy">0%</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Σημειωμένες ★</span>
+          <span class="stat-value" id="statFlagged">0</span>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="modes-and-filters">
+        <div class="mode-bar">
+          <div class="mode-group" id="modeGroup">
+            <button type="button" class="btn btn-active" data-mode="all">Όλες</button>
+            <button type="button" class="btn" data-mode="unanswered">Αναπάντητες</button>
+            <button type="button" class="btn" data-mode="wrong">Επανάληψη λαθών</button>
+            <button type="button" class="btn" data-mode="flagged">★ Σημειωμένες</button>
+          </div>
+          <span class="stat-label" id="filterSummary"></span>
+        </div>
+
+        <div class="filter-grid">
+          <div class="filter-field">
+            <label for="topicFilter">Θεματική ενότητα</label>
+            <select class="glass-select" id="topicFilter"></select>
+          </div>
+          <div class="filter-field">
+            <label for="difficultyFilter">Δυσκολία</label>
+            <select class="glass-select" id="difficultyFilter"></select>
+          </div>
+          <div class="filter-field">
+            <label for="typeFilter">Τύπος ερώτησης</label>
+            <select class="glass-select" id="typeFilter"></select>
+          </div>
+          <div class="filter-field">
+            <label for="slideFilter">Μονάδα / Διαφάνεια</label>
+            <select class="glass-select" id="slideFilter"></select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass-panel nav-grid-wrap" aria-label="Πλοήγηση ερωτήσεων">
+      <div class="nav-grid-header">
+        <span>Χάρτης ερωτήσεων</span>
+        <span id="positionIndicator"></span>
+      </div>
+      <div class="nav-grid" id="navGrid"></div>
+    </section>
+
+    <main class="glass-panel quiz-card" id="quizMain"></main>
+
+    <div class="kbd-hint">Συντομεύσεις πληκτρολογίου: 1–4 επιλογή απάντησης · Enter ή → επόμενη · ← προηγούμενη</div>
+  </div>
+
+  <!-- Glossary Modal -->
+  <div class="modal-backdrop" id="glossaryModal" role="dialog" aria-modal="true" aria-labelledby="glossaryModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-top-row">
+          <h2 class="modal-title" id="glossaryModalTitle">📖 Γλωσσάρι όρων</h2>
+          <button type="button" class="btn" id="closeGlossaryBtn" aria-label="Κλείσιμο γλωσσαρίου">✕ Κλείσιμο</button>
+        </div>
+        <div class="glossary-banner">Συμπληρωματικές επεξηγήσεις — δεν είναι κείμενο της πηγής</div>
+        <input type="search" class="search-input" id="glossarySearch" placeholder="Αναζήτηση όρου ή ορισμού (χωρίς τόνους)..." autocomplete="off">
+      </div>
+      <div class="modal-body" id="glossaryList"></div>
+    </div>
+  </div>
+
+  <script>
+// === DATA START ===
+const quizConfig = {
+  "course": "Γενική Παθολογία & Παθολογική Ανατομική",
+  "chapter": "Παθολογική Ανατομική Λοιμωδών Νοσημάτων",
+  "storageKey": "patho-loimodi-nosimata-v1"
+};
+
+const mcqData = [
+{
+  "id": 1,
+  "slide": [
+    2,
+    3
+  ],
+  "topic": "Βιολογικοί Παράγοντες & Ταξινόμηση",
+  "type": "comparison",
+  "difficulty": "basic",
+  "question": "Σύμφωνα με την εισαγωγική κατάταξη των βιολογικών παραγόντων και τη μεθοδολογία ταξινόμησης των μικροβίων, ποια πρόταση είναι ΟΡΘΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Η παραδοσιακή ταξινόμηση μικροβίων στηρίζεται στον γονότυπο και στη χρήση μοριακών μεθόδων."
+    },
+    {
+      "id": "b",
+      "text": "Η ανάπτυξη σε καλλιέργειες και οι ορολογικές αντιδράσεις ανήκουν στη σύγχρονη μεθοδολογία."
+    },
+    {
+      "id": "c",
+      "text": "Τα prions κατατάσσονται στους βιολογικούς παράγοντες μαζί με μικρόβια, ιούς, μύκητες, παράσιτα."
+    },
+    {
+      "id": "d",
+      "text": "Οι μοριακές μέθοδοι και η μικροσκοπική μορφολογία απαρτίζουν την παραδοσιακή φαινοτυπική μεθοδολογία."
+    }
+  ],
+  "correctId": "c",
+  "rationale": {
+    "correct": "Οι πέντε κατηγορίες βιολογικών παραγόντων ως αιτίων νόσων είναι τα μικρόβια, οι ιοί, οι μύκητες, τα παράσιτα και τα prions. Επεξήγηση όρου: Τα prions είναι παθολογικά αναδιπλωμένες πρωτεΐνες χωρίς νουκλεϊκό οξύ που μεταδίδουν εκφυλιστικές νόσους του κεντρικού νευρικού συστήματος.",
+    "wrong": {
+      "a": "Αντιστρέφει τις δύο μεθοδολογίες: η παραδοσιακή ταξινόμηση βασίζεται στον φαινότυπο, ενώ ο γονότυπος με μοριακές μεθόδους αποτελεί τη σύγχρονη μεθοδολογία.",
+      "b": "Τόσο η ανάπτυξη σε καλλιέργειες όσο και οι ορολογικές αντιδράσεις ανήκουν στην παραδοσιακή (φαινοτυπική) μεθοδολογία, όχι στη σύγχρονη.",
+      "d": "Αναμειγνύει τις δύο κατηγορίες: η μικροσκοπική μορφολογία ανήκει στην παραδοσιακή φαινοτυπική μεθοδολογία, ενώ οι μοριακές μέθοδοι ανήκουν στη σύγχρονη γονοτυπική."
+    },
+    "takeaway": "Βιολογικοί παράγοντες = μικρόβια, ιοί, μύκητες, παράσιτα, prions · Ταξινόμηση μικροβίων: Παραδοσιακή (φαινότυπος: μορφολογία, καλλιέργειες, ορολογικές) vs Σύγχρονη (γονότυπος: μοριακές).",
+    "source": "Διαφάνειες 2–3 — Βιολογικοί παράγοντες & Ταξινόμηση μικροβίων"
+  },
+  "coverage": [
+    "S002-K001",
+    "S003-K001",
+    "S003-K002"
+  ]
+},
+{
+  "id": 2,
+  "slide": [
+    5
+  ],
+  "topic": "Μικρόβια — Δομή & Χρώση Gram",
+  "type": "comparison",
+  "difficulty": "intermediate",
+  "question": "Ποιο δομικό χαρακτηριστικό αφορά τα Gram-θετικά μικρόβια και τα διακρίνει από τα Gram-αρνητικά;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Παχύ εξωτερικό τοίχωμα πεπτιδογλυκάνης με τειχοϊκό οξύ που προκαλεί οξεία φλεγμονή."
+    },
+    {
+      "id": "b",
+      "text": "Επιπλέον εξωτερικό περίβλημα διπλής στιβάδας με λιποπολυσακχαρίτες και την πρωτεΐνη πορίνη."
+    },
+    {
+      "id": "c",
+      "text": "Λεπτότερο περίβλημα πεπτιδογλυκάνης και εξωμεμβρανικός χώρος με ένζυμα μέσα σε πηκτή."
+    },
+    {
+      "id": "d",
+      "text": "Απουσία φωσφολιπιδικής διπλής στιβάδας μεμβράνης γύρω από το κυκλικό δίκλωνο DNA."
+    }
+  ],
+  "correctId": "a",
+  "rationale": {
+    "correct": "Τα Gram-θετικά μικρόβια διαθέτουν παχύ εξωτερικό τοίχωμα από πεπτιδογλυκάνη, το οποίο περιέχει τειχοϊκό οξύ και μπορεί να προκαλέσει οξεία φλεγμονώδη αντίδραση. Επεξήγηση όρου: Η πεπτιδογλυκάνη είναι δίκτυο πολυσακχαριτών και πεπτιδίων που δίνει μηχανική αντοχή στο βακτηριακό τοίχωμα.",
+    "wrong": {
+      "b": "Πρόκειται για δομές των Gram-αρνητικών μικροβίων: αυτά διαθέτουν το επιπλέον εξωτερικό περίβλημα διπλής στιβάδας με LPS και την πρωτεΐνη πορίνη.",
+      "c": "Περιγράφει επίσης χαρακτηριστικά των Gram-αρνητικών μικροβίων, τα οποία έχουν λεπτότερο περίβλημα πεπτιδογλυκάνης και χώρο γύρω από την κυτταρική μεμβράνη με ένζυμα και πρωτεΐνη σε πηκτή.",
+      "d": "Είναι ψευδές για τα Gram-θετικά, καθώς στο εσωτερικό τους υπάρχει διπλή στιβάδα μεμβράνης από φωσφολιπίδια (με μεμβρανικές πρωτεΐνες) που περιβάλλει κυτταρόπλασμα, οργανύλια και κυκλικό DNA διπλής έλικας."
+    },
+    "takeaway": "Gram(+) = παχύ τοίχωμα πεπτιδογλυκάνης + τειχοϊκό οξύ (οξεία φλεγμονή) · Gram(-) = λεπτή πεπτιδογλυκάνη + εξωτερικό περίβλημα με LPS & πορίνη + πηκτώδης χώρος με ένζυμα.",
+    "source": "Διαφάνεια 5 — Δομή Gram-θετικών και Gram-αρνητικών μικροβίων"
+  },
+  "coverage": [
+    "S005-K002",
+    "S005-K003",
+    "S005-K005",
+    "S005-K006",
+    "S005-K007"
+  ]
+},
+{
+  "id": 3,
+  "slide": [
+    5
+  ],
+  "topic": "Μικρόβια — Δομή & Χρώση Gram",
+  "type": "mechanism",
+  "difficulty": "hard",
+  "question": "Γιατί τα Gram-αρνητικά μικρόβια αναγνωρίζονται τελικά με ερυθρή αντίχρωση κατά τη διαδικασία της χρώσης Gram;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Το παχύ εξωτερικό τοίχωμα πεπτιδογλυκάνης τους απωθεί εξαρχής την πρόσδεση του κρυσταλλικού ιώδους."
+    },
+    {
+      "id": "b",
+      "text": "Η πρωτεΐνη πορίνη του εξωτερικού περιβλήματος διασπά ενζυμικά το κρυσταλλικό ιώδες πριν το οινόπνευμα."
+    },
+    {
+      "id": "c",
+      "text": "Το τειχοϊκό οξύ του περιβλήματος τους δεσμεύει εκλεκτικά την ερυθρή αντίχρωση μετά την αποχρώση."
+    },
+    {
+      "id": "d",
+      "text": "Το επιπλέον εξωτερικό περίβλημα παγιδεύει το κρυσταλλικό ιώδες, το οποίο κατόπιν ξεπλένεται από οινόπνευμα."
+    }
+  ],
+  "correctId": "d",
+  "rationale": {
+    "correct": "Στα Gram-αρνητικά μικρόβια, το επιπλέον εξωτερικό περίβλημα διπλής στιβάδας παγιδεύει το κρυσταλλικό ιώδες προτού φθάσει στο λεπτότερο περίβλημα πεπτιδογλυκάνης· έτσι, οι ιώδεις κρύσταλλοι ξεπλένονται από το οινόπνευμα και το μικρόβιο αναγνωρίζεται με ερυθρή αντίχρωση.",
+    "wrong": {
+      "a": "Αντιστρέφει τόσο τη δομή όσο και τη συμπεριφορά: παχύ τοίχωμα πεπτιδογλυκάνης έχουν τα Gram-θετικά, στα οποία το κρυσταλλικό ιώδες επικάθεται και τα χρωματίζει μπλε.",
+      "b": "Αποδίδει λάθος λειτουργία στην πορίνη: η πρωτεΐνη πορίνη στο εξωτερικό περίβλημα των Gram-αρνητικών επιτρέπει τη μεταφορά θρεπτικών ουσιών, δεν διασπά τη χρωστική.",
+      "c": "Μεταφέρει δομικό στοιχείο από άλλη κατηγορία: το τειχοϊκό οξύ περιέχεται στο τοίχωμα πεπτιδογλυκάνης των Gram-θετικών μικροβίων, όχι των Gram-αρνητικών."
+    },
+    "takeaway": "Gram(+) → κρυσταλλικό ιώδες επικάθεται στην παχιά πεπτιδογλυκάνη → μπλε · Gram(-) → επιπλέον περίβλημα παγιδεύει το ιώδες → ξέπλυμα με οινόπνευμα → ερυθρή αντίχρωση.",
+    "source": "Διαφάνεια 5 — Μηχανισμός χρώσης κατά Gram"
+  },
+  "coverage": [
+    "S005-K001",
+    "S005-K005",
+    "S005-K008"
+  ]
+},
+{
+  "id": 4,
+  "slide": [
+    5,
+    6
+  ],
+  "topic": "Μικροβιακές Ενδοτοξίνες (LPS)",
+  "type": "mechanism",
+  "difficulty": "hard",
+  "question": "Κατά τη συστηματική απελευθέρωση λιποπολυσακχαριτών (LPS) από το κυτταρικό τοίχωμα Gram-αρνητικών μικροβίων, ποια παθογενετική ακολουθία αντιστοιχεί ορθά στη δράση της ενδοτοξίνης;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Ενεργοποίηση του συμπληρώματος με άμεση διέγερση του υποθαλάμου και πρόκληση έντονης υπεργλυκαιμίας."
+    },
+    {
+      "id": "b",
+      "text": "Επαγωγή των κυτταροκινών TNF και IL-1 με επίδραση στον υποθάλαμο που προκαλεί πυρετό."
+    },
+    {
+      "id": "c",
+      "text": "Αναστολή του πηκτικού μηχανισμού και καταστολή της ηπατικής παραγωγής πρωτεϊνών οξείας φάσης."
+    },
+    {
+      "id": "d",
+      "text": "Απελευθέρωση τειχοϊκού οξέος στο αίμα που οδηγεί σε διάχυτη ενδαγγειακή πήξη και υπεργλυκαιμία."
+    }
+  ],
+  "correctId": "b",
+  "rationale": {
+    "correct": "Οι μικροβιακές ενδοτοξίνες (LPS των Gram-αρνητικών μικροβίων) επάγουν τις κυτταροκίνες TNF και IL-1, οι οποίες επιδρούν στον υποθάλαμο προκαλώντας πυρετό· επιπλέον, ένα συστατικό του LPS προκαλεί ενδοτοξικό σοκ, πυρετό και διάρροια. Επεξήγηση όρου: Οι TNF και IL-1 είναι προφλεγμονώδεις κυτταροκίνες που λειτουργούν ως ενδογενή πυρετογόνα.",
+    "wrong": {
+      "a": "Περιέχει διπλή παγίδα: παρότι το LPS όντως ενεργοποιεί το συμπλήρωμα, η επίδραση στον υποθάλαμο διαμεσολαβείται από TNF και IL-1, ενώ μεταβολικά το LPS προκαλεί υπογλυκαιμία και όχι υπεργλυκαιμία.",
+      "c": "Αντιστρέφει πλήρως τις δύο δράσεις: το LPS προκαλεί ενεργοποίηση (όχι αναστολή) του πηκτικού μηχανισμού προς διάχυτη ενδαγγειακή πήξη, καθώς και παραγωγή (όχι καταστολή) πρωτεϊνών οξείας φάσης από το ήπαρ.",
+      "d": "Συγχέει το LPS με συστατικό των Gram-θετικών (τειχοϊκό οξύ) και αντιστρέφει τη γλυκαιμική διαταραχή σε υπεργλυκαιμία αντί υπογλυκαιμίας."
+    },
+    "takeaway": "LPS (Gram-) → ενεργοποίηση συμπληρώματος, πήξης (→ ΔΕΠ), ηπατικών πρωτεϊνών οξείας φάσης, υπογλυκαιμία, ενδοτοξικό σοκ/διάρροια και TNF/IL-1 → υποθάλαμος → πυρετός.",
+    "source": "Διαφάνειες 5–6 — Εξωτερικό περίβλημα Gram(-) & Μικροβιακές ενδοτοξίνες (LPS)"
+  },
+  "coverage": [
+    "S005-K004",
+    "S006-K001",
+    "S006-K002",
+    "S006-K003",
+    "S006-K004"
+  ]
+},
+{
+  "id": 5,
+  "slide": [
+    7
+  ],
+  "topic": "Μικροβιακές Τοξίνες — Ενδοτοξίνες & Εξωτοξίνες",
+  "type": "comparison",
+  "difficulty": "intermediate",
+  "question": "Με βάση τον πίνακα μικροβιακών εξωτοξινών, ποιος μικροοργανισμός παράγει εντεροτοξίνες που συνδέονται τόσο με τη λοιμώδη διάρροια όσο και με την τροφική δηλητηρίαση (διάρροια και έμετο);",
+  "options": [
+    {
+      "id": "a",
+      "text": "Vibrio cholerae"
+    },
+    {
+      "id": "b",
+      "text": "Staphylococcus aureus"
+    },
+    {
+      "id": "c",
+      "text": "Clostridium botulinum"
+    },
+    {
+      "id": "d",
+      "text": "Bacillus cereus"
+    }
+  ],
+  "correctId": "d",
+  "rationale": {
+    "correct": "Στον πίνακα των κύριων μικροβιακών τοξινών, ο Bacillus cereus είναι ο μοναδικός μικροοργανισμός που κατατάσσεται και στις δύο υποκατηγορίες εντεροτοξινών: τόσο στη λοιμώδη διάρροια όσο και στην τροφική δηλητηρίαση (διάρροια και έμετος).",
+    "wrong": {
+      "a": "Το Vibrio cholerae (μαζί με την E. coli) αναφέρεται μόνο στην κατηγορία των εντεροτοξινών λοιμώδους διάρροιας, όχι στην τροφική δηλητηρίαση με έμετο.",
+      "b": "Ο Staphylococcus aureus περιλαμβάνεται στις εντεροτοξίνες τροφικής δηλητηρίασης (διάρροια και έμετος), όχι όμως στη λοιμώδη διάρροια (παράγει επίσης διηθητικές και πυρετογόνες τοξίνες).",
+      "c": "Το Clostridium botulinum παράγει νευροτοξίνη που διαταράσσει τη νευρομυϊκή μετάδοση (αλλαντίαση), όχι εντεροτοξίνη."
+    },
+    "takeaway": "Εντεροτοξίνες: Λοιμώδης διάρροια = V. cholerae, E. coli, B. cereus · Τροφική δηλητηρίαση (διάρροια + έμετος) = S. aureus, B. cereus (κοινός παρονομαστής: B. cereus).",
+    "source": "Διαφάνεια 7 — Πίνακας: Κύριες πηγές και δράσεις μικροβιακών τοξινών"
+  },
+  "coverage": [
+    "S007-K002",
+    "S007-K003",
+    "S007-K004"
+  ]
+},
+{
+  "id": 6,
+  "slide": [
+    7
+  ],
+  "topic": "Μικροβιακές Τοξίνες — Ενδοτοξίνες & Εξωτοξίνες",
+  "type": "comparison",
+  "difficulty": "intermediate",
+  "question": "Ποια αντιστοίχιση μεταξύ μικροοργανισμού, κατηγορίας εξωτοξίνης και κλινικής εκδήλωσης ή δράσης είναι ΟΡΘΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Staphylococcus aureus — πυρετογόνος τοξίνη που προκαλεί την εκδήλωση της οστρακιάς."
+    },
+    {
+      "id": "b",
+      "text": "Streptococcus pyogenes — πυρετογόνος τοξίνη που προκαλεί την εκδήλωση της οστρακιάς."
+    },
+    {
+      "id": "c",
+      "text": "Clostridium perfringens — νευροτοξίνη που προκαλεί διαταραγμένη νευρομυϊκή μετάδοση στον τέτανο."
+    },
+    {
+      "id": "d",
+      "text": "Clostridium tetani — τοξίνη διηθητική ιστών που προκαλεί εκτεταμένη καταστροφή ιστών."
+    }
+  ],
+  "correctId": "b",
+  "rationale": {
+    "correct": "Ο Streptococcus pyogenes παράγει πυρετογόνο εξωτοξίνη υπεύθυνη για την οστρακιά (καθώς και τοξίνες διηθητικές ιστών που προκαλούν καταστροφή ιστών). Επεξήγηση όρου: Η οστρακιά είναι στρεπτοκοκκική λοίμωξη με πυρετό και χαρακτηριστικό ερυθρό εξάνθημα λόγω ερυθρογόνου/πυρετογόνου εξωτοξίνης.",
+    "wrong": {
+      "a": "Αντιμεταθέτει την κλινική εκδήλωση των δύο πυρετογόνων τοξινών: η πυρετογόνος τοξίνη του Staphylococcus aureus προκαλεί σύνδρομο τοξικού σοκ, όχι οστρακιά.",
+      "c": "Μεταφέρει ιδιότητα άλλου κλωστηριδίου: το Clostridium perfringens παράγει τοξίνες διηθητικές ιστών (καταστροφή ιστών), ενώ τον τέτανο μέσω νευροτοξίνης προκαλεί το Clostridium tetani.",
+      "d": "Αντιστρέφει τον ρόλο των δύο κλωστηριδίων: το Clostridium tetani παράγει νευροτοξίνη (διαταραγμένη νευρομυϊκή μετάδοση/τέτανος), όχι τοξίνη διηθητική ιστών."
+    },
+    "takeaway": "Πυρετογόνες: S. aureus → σύνδρομο τοξικού σοκ, S. pyogenes → οστρακιά · Διηθητικές ιστών (καταστροφή): S. aureus, S. pyogenes, C. perfringens · Νευροτοξίνες: C. tetani, C. botulinum.",
+    "source": "Διαφάνεια 7 — Πίνακας: Κύριες πηγές και δράσεις μικροβιακών τοξινών"
+  },
+  "coverage": [
+    "S007-K002",
+    "S007-K005",
+    "S007-K006"
+  ]
+},
+{
+  "id": 7,
+  "slide": [
+    7
+  ],
+  "topic": "Μικροβιακές Τοξίνες — Ενδοτοξίνες & Εξωτοξίνες",
+  "type": "negative",
+  "difficulty": "hard",
+  "question": "Ποια από τις παρακάτω προτάσεις σχετικά με τις κύριες πηγές και δράσεις των μικροβιακών τοξινών είναι ΛΑΝΘΑΣΜΕΝΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Η ενδοτοξίνη αποτελεί Gram-αρνητικό λιποπολυσακχαρίτη που προκαλεί πυρετό και φλεγμονώδη διέγερση."
+    },
+    {
+      "id": "b",
+      "text": "Τόσο ο Staphylococcus aureus όσο και ο Streptococcus pyogenes προκαλούν καταστροφή ιστών."
+    },
+    {
+      "id": "c",
+      "text": "Η Escherichia coli παράγει εντεροτοξίνη τροφικής δηλητηρίασης που προκαλεί διάρροια και έμετο."
+    },
+    {
+      "id": "d",
+      "text": "Το σύνδρομο τοξικού σοκ οφείλεται σε πυρετογόνο εξωτοξίνη του Staphylococcus aureus."
+    }
+  ],
+  "correctId": "c",
+  "rationale": {
+    "correct": "Η πρόταση αυτή είναι ΛΑΝΘΑΣΜΕΝΗ διότι, σύμφωνα με τον πίνακα των τοξινών, η Escherichia coli ανήκει στις εντεροτοξίνες λοιμώδους διάρροιας (με δράση «διάρροια»), ενώ οι εντεροτοξίνες τροφικής δηλητηρίασης («διάρροια και έμετος») αποδίδονται στους Staphylococcus aureus και Bacillus cereus.",
+    "wrong": {
+      "a": "Είναι ΣΩΣΤΗ: η ενδοτοξίνη είναι ο Gram(-) λιποπολυσακχαρίτης και προκαλεί πυρετό και διέγερση φλεγμονωδών κυττάρων.",
+      "b": "Είναι ΣΩΣΤΗ: τόσο ο S. aureus όσο και ο S. pyogenes (μαζί με το C. perfringens) παράγουν τοξίνες διηθητικές ιστών με αποτέλεσμα την καταστροφή ιστών.",
+      "d": "Είναι ΣΩΣΤΗ: η πυρετογόνος εξωτοξίνη του Staphylococcus aureus προκαλεί το σύνδρομο τοξικού σοκ."
+    },
+    "takeaway": "Διάκριση εντεροτοξινών: η E. coli και το V. cholerae προκαλούν λοιμώδη διάρροια, ενώ ο συνδυασμός διάρροια + έμετος (τροφική δηλητηρίαση) ανήκει σε S. aureus και B. cereus.",
+    "source": "Διαφάνεια 7 — Πίνακας: Κύριες πηγές και δράσεις μικροβιακών τοξινών"
+  },
+  "coverage": [
+    "S007-K001",
+    "S007-K003",
+    "S007-K004",
+    "S007-K005",
+    "S007-K006"
+  ]
+},
+{
+  "id": 8,
+  "slide": [
+    8
+  ],
+  "topic": "Μηχανισμοί Εξωτοξινών — Χολέρα & Αλλαντίαση",
+  "type": "molecular",
+  "difficulty": "very-hard",
+  "question": "Κατά τη δράση της τοξίνης της χολέρας στο εντερικό επιθηλιακό κύτταρο, ποιος μοριακός μηχανισμός οδηγεί στη μόνιμη ενεργοποίηση της αδενυλικής κυκλάσης;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Μετά την πρόσδεση σε υποδοχείς GM1, η υπομονάδα A1 προκαλεί ριβοζυλίωση της Gs."
+    },
+    {
+      "id": "b",
+      "text": "Μετά την πρόσδεση σε υποδοχείς GM1, η υπομονάδα A2 προκαλεί ριβοζυλίωση της Gs."
+    },
+    {
+      "id": "c",
+      "text": "Η υπομονάδα B εισέρχεται στο κυτταρόπλασμα και προσδένεται απευθείας στην αδενυλική κυκλάση."
+    },
+    {
+      "id": "d",
+      "text": "Η υπομονάδα A1 σταθεροποιεί την πρωτεΐνη Gs στην ανενεργό μορφή της με GDP."
+    }
+  ],
+  "correctId": "a",
+  "rationale": {
+    "correct": "Η τοξίνη της χολέρας προσδένεται μέσω των υπομονάδων B στους μεμβρανικούς υποδοχείς GM1· η υπομονάδα A εισέρχεται στο κύτταρο, διασπάται σε A1 και A2, και η A1 προκαλεί ριβοζυλίωση (προσθήκη ADPr) στην α-υπομονάδα της πρωτεΐνης Gs, δεσμεύοντάς την μόνιμα σε ενεργό μορφή ώστε να διεγείρει συνεχώς την αδενυλική κυκλάση. Επεξήγηση όρου: Οι υποδοχείς GM1 είναι γαγγλιοσίδες της κυτταρικής μεμβράνης των εντεροκυττάρων.",
+    "wrong": {
+      "b": "Συγχέει τα δύο τμήματα της υπομονάδας A: αν και η υπομονάδα A διασπάται σε A1 και A2, τη ριβοζυλίωση (ADPr) της Gs καταλύει η A1 και όχι η A2.",
+      "c": "Αντιστρέφει τον ρόλο των υπομονάδων: οι υπομονάδες B εξασφαλίζουν την πρόσδεση στον υποδοχέα GM1 στην επιφάνεια, ενώ στο εσωτερικό εισέρχεται η υπομονάδα A και η δράση ασκείται μέσω της Gs, όχι άμεσα στην αδενυλική κυκλάση.",
+      "d": "Αντιστρέφει την κατάσταση ενεργοποίησης: φυσιολογικά η Gs με GDP είναι ανενεργός (ενεργοποιείται με GTP), ενώ η ριβοζυλίωση από την A1 δεσμεύει την Gs στην ενεργό της μορφή."
+    },
+    "takeaway": "Τοξίνη χολέρας: υπομονάδες B → υποδοχέας GM1 → είσοδος A → διάσπαση σε A1+A2 → A1 προκαλεί ADPr-ριβοζυλίωση της α-Gs → μόνιμα ενεργός Gs → συνεχής δράση αδενυλικής κυκλάσης.",
+    "source": "Διαφάνεια 8 — Το παράδειγμα της χολέρας"
+  },
+  "coverage": [
+    "S008-K001",
+    "S008-K002",
+    "S008-K003"
+  ]
+},
+{
+  "id": 9,
+  "slide": [
+    8
+  ],
+  "topic": "Μηχανισμοί Εξωτοξινών — Χολέρα & Αλλαντίαση",
+  "type": "mechanism",
+  "difficulty": "hard",
+  "question": "Ποια είναι η τελική επίδραση της υπερπαραγωγής cAMP και της ενεργοποίησης των κινασών A και G από την τοξίνη της χολέρας στο εντερικό επιθήλιο;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Αναστολή απορρόφησης Na+, Cl- και H2O στη λάχνη και έξοδος Cl- και H2O στην κρύπτη."
+    },
+    {
+      "id": "b",
+      "text": "Αυξημένη απορρόφηση Na+, Cl- και H2O στη λάχνη και αναστολή εξόδου Cl- στην κρύπτη."
+    },
+    {
+      "id": "c",
+      "text": "Αναστολή εξόδου Cl- και H2O στην κρύπτη με ταυτόχρονη ενεργοποίηση απορρόφησης Na+ στη λάχνη."
+    },
+    {
+      "id": "d",
+      "text": "Αναστολή των κινασών CAM και Ca2+ με παράλληλη διατήρηση φυσιολογικής απορρόφησης στα κύτταρα λάχνης."
+    }
+  ],
+  "correctId": "a",
+  "rationale": {
+    "correct": "Η συνεχής αύξηση του cAMP (και η ενεργοποίηση των κινασών A και G, καθώς και του άξονα CAM/Ca2+/άλλων κινασών) προκαλεί διπλή διαταραχή: αναστολή της απορρόφησης Na+, Cl- και H2O στο κύτταρο της εντερικής λάχνης και αυξημένη έξοδο Cl- και H2O στον αυλό του εντέρου από το κύτταρο της κρύπτης.",
+    "wrong": {
+      "b": "Αντιστρέφει την κατεύθυνση και στα δύο κύτταρα: η τοξίνη αναστέλλει (δεν αυξάνει) την απορρόφηση στη λάχνη και ενισχύει (δεν αναστέλλει) την έξοδο Cl- στην κρύπτη.",
+      "c": "Παρουσιάζει το αντίθετο της παθοφυσιολογίας της χολέρας: αντί για αναστολή της εξόδου στην κρύπτη, προκαλείται μαζική έξοδος Cl- και H2O, ενώ στη λάχνη η απορρόφηση Na+ αναστέλλεται.",
+      "d": "Είναι λάθος και στα δύο σκέλη: το cAMP διεγείρει θετικά (+) τον άξονα CAM/Ca2+/άλλων κινασών, ενώ η απορρόφηση στα κύτταρα λάχνης υφίσταται αναστολή."
+    },
+    "takeaway": "Χολέρα → ↑↑ cAMP → A/G κινάσες & CAM/Ca2+ → αναστολή απορρόφησης (Na+, Cl-, H2O) στη λάχνη + μαζική έξοδος (Cl-, H2O) από την κρύπτη στον αυλό.",
+    "source": "Διαφάνεια 8 — Το παράδειγμα της χολέρας (κύτταρο λάχνης vs κύτταρο κρύπτης)"
+  },
+  "coverage": [
+    "S008-K001",
+    "S008-K004"
+  ]
+},
+{
+  "id": 10,
+  "slide": [
+    9
+  ],
+  "topic": "Μηχανισμοί Εξωτοξινών — Χολέρα & Αλλαντίαση",
+  "type": "mechanism",
+  "difficulty": "intermediate",
+  "question": "Με ποιον παθογενετικό μηχανισμό εμποδίζει η τοξίνη της αλλαντίασης τη μυϊκή σύσπαση στη νευρομυϊκή σύναψη;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Δεσμεύει απευθείας τους υποδοχείς ακετυλοχολίνης (ACH) στην επιφάνεια του μυϊκού κυττάρου."
+    },
+    {
+      "id": "b",
+      "text": "Προκαλεί υπερβολική απελευθέρωση ακετυλοχολίνης (ACH) που απορυθμίζει τους υποδοχείς του μυός."
+    },
+    {
+      "id": "c",
+      "text": "Δεσμεύει τον υποδοχέα γαγγλιοσίδης και εμποδίζει την απελευθέρωση ακετυλοχολίνης (ACH) στη σύναψη."
+    },
+    {
+      "id": "d",
+      "text": "Ενεργοποιεί τον υποδοχέα γαγγλιοσίδης και προκαλεί συνεχή διέγερση των υποδοχέων ακετυλοχολίνης (ACH)."
+    }
+  ],
+  "correctId": "c",
+  "rationale": {
+    "correct": "Η τοξίνη της αλλαντίασης δεσμεύεται στον υποδοχέα γαγγλιοσίδης της νευρικής απόληξης, με αποτέλεσμα να μην απελευθερώνεται ακετυλοχολίνη (ACH) στη νευρομυϊκή σύναψη· έτσι οι υποδοχείς ACH δεν διεγείρονται και ο μυς δεν συσπάται. Επεξήγηση όρου: Η ακετυλοχολίνη (ACH) είναι ο κύριος νευροδιαβιβαστής που μεταφέρει το ερέθισμα από το νεύρο στον σκελετικό μυ.",
+    "wrong": {
+      "a": "Τοποθετεί τη δράση της τοξίνης σε λάθος στόχο: η τοξίνη δεν δεσμεύει τους υποδοχείς ACH του μυός, αλλά τον υποδοχέα γαγγλιοσίδης στη νευρική απόληξη.",
+      "b": "Αντιστρέφει την κατεύθυνση της διαταραχής: η τοξίνη της αλλαντίασης εμποδίζει πλήρως την απελευθέρωση ACH, δεν προκαλεί υπερβολική απελευθέρωση.",
+      "d": "Αντιστρέφει το τελικό αποτέλεσμα: η δέσμευση του υποδοχέα γαγγλιοσίδης εμποδίζει τη διέγερση του μυός (χαλαρή παράλυση) αντί να προκαλεί συνεχή διέγερση."
+    },
+    "takeaway": "Τοξίνη αλλαντίασης → δέσμευση υποδοχέα γαγγλιοσίδης → αναστολή απελευθέρωσης ACH → μη διέγερση υποδοχέων ACH → αδυναμία μυϊκής σύσπασης.",
+    "source": "Διαφάνεια 9 — Το παράδειγμα της αλλαντίασης"
+  },
+  "coverage": [
+    "S009-K001",
+    "S009-K002"
+  ]
+},
+{
+  "id": 11,
+  "slide": [
+    10,
+    12,
+    13
+  ],
+  "topic": "Ιστοχημική Ανάδειξη Μικροβίων",
+  "type": "histology",
+  "difficulty": "intermediate",
+  "question": "Ποιος συνδυασμός μικροοργανισμού, κλινικοπαθολογικής συσχέτισης και ειδικής ιστοχημικής χρώσης σε ιστολογικές τομές είναι ΟΡΘΟΣ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Helicobacter pylori — συχνότερο αίτιο χρόνιας γαστρίτιδας (>70% πεπτικών ελκών), χρώση αργύρου."
+    },
+    {
+      "id": "b",
+      "text": "Helicobacter pylori — συχνότερο αίτιο χρόνιας γαστρίτιδας (<50% πεπτικών ελκών), χρώση αργύρου."
+    },
+    {
+      "id": "c",
+      "text": "Μυκοβακτηρίδια — ανίχνευση σε ιστολογικές τομές με χρώση αργύρου και συχνή χρόνια γαστρίτιδα."
+    },
+    {
+      "id": "d",
+      "text": "Helicobacter pylori — ανάδειξη σε ιστολογικές τομές στομάχου αποκλειστικά με χρώση Ziehl-Neelsen."
+    }
+  ],
+  "correctId": "a",
+  "rationale": {
+    "correct": "Πολλά είδη μικροβίων αναδεικνύονται σε ιστολογικές τομές με ιστοχημικές χρώσεις· το Helicobacter pylori αποτελεί το συχνότερο αίτιο χρόνιας γαστρίτιδας, ανευρίσκεται σε >70% των ασθενών με έλκος στομάχου ή δωδεκαδακτύλου και αναδεικνύεται με χρώση αργύρου.",
+    "wrong": {
+      "b": "Αλλοιώνει το ποσοστό της πηγής: το Helicobacter pylori ανευρίσκεται σε >70% (και όχι <50%) των ασθενών με έλκος στομάχου ή δωδεκαδακτύλου.",
+      "c": "Αντιμεταθέτει χρώση και κλινική συσχέτιση: τα μυκοβακτηρίδια αναδεικνύονται με χρώση Ziehl-Neelsen (όχι αργύρου), ενώ το συχνότερο αίτιο χρόνιας γαστρίτιδας είναι το H. pylori.",
+      "d": "Μεταφέρει τη χρώση άλλου μικροοργανισμού: η χρώση Ziehl-Neelsen χρησιμοποιείται για τα μυκοβακτηρίδια, ενώ για το Helicobacter pylori εφαρμόζεται χρώση αργύρου."
+    },
+    "takeaway": "Ιστοχημικές χρώσεις μικροβίων: H. pylori (συχνότερο αίτιο χρόνιας γαστρίτιδας, >70% ελκών στομάχου/δωδεκαδακτύλου) → χρώση αργύρου · Μυκοβακτηρίδια → χρώση Ziehl-Neelsen.",
+    "source": "Διαφάνειες 10, 12–13 — Ιστοχημικές χρώσεις, Helicobacter pylori & Μυκοβακτηρίδια"
+  },
+  "coverage": [
+    "S010-K001",
+    "S012-K001",
+    "S012-K002",
+    "S012-K003",
+    "S013-K001"
+  ]
+},
+{
+  "id": 12,
+  "slide": [
+    14,
+    15,
+    16
+  ],
+  "topic": "Ιστολογική Διάγνωση Λοιμώξεων & Μικροσκοπία Ιών",
+  "type": "comparison",
+  "difficulty": "intermediate",
+  "question": "Πώς προσεγγίζεται ιστοπαθολογικά η διάγνωση της ψευδομεμβρανώδους κολίτιδας και των ιογενών λοιμώξεων με το οπτικό μικροσκόπιο;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Το C. difficile αναδεικνύεται εύκολα με χρώση αργύρου, ενώ οι ιοί με χρώση Ziehl-Neelsen."
+    },
+    {
+      "id": "b",
+      "text": "Τόσο το C. difficile όσο και ο ιός ηπατίτιδας Β φαίνονται άμεσα στο οπτικό μικροσκόπιο."
+    },
+    {
+      "id": "c",
+      "text": "Δεν φαίνεται το C. difficile αλλά η ιστολογία είναι τυπική, ενώ ιοί προκαλούν κυτταρικές αλλοιώσεις."
+    },
+    {
+      "id": "d",
+      "text": "Ούτε το C. difficile ούτε οι ιοί προκαλούν αναγνωρίσιμες ιστικές ή κυτταρικές αλλοιώσεις."
+    }
+  ],
+  "correctId": "c",
+  "rationale": {
+    "correct": "Στην ψευδομεμβρανώδη κολίτιδα δεν βλέπουμε τους ίδιους τους μικροοργανισμούς (C. difficile), αλλά η ιστολογική εικόνα είναι τυπική· αντίστοιχα, οι ιοί δεν είναι ορατοί με το οπτικό μικροσκόπιο (π.χ. ο ιός ηπατίτιδας Β απεικονίζεται με ηλεκτρονικό μικροσκόπιο), αλλά ορισμένοι προκαλούν χαρακτηριστικές κυτταρικές αλλοιώσεις.",
+    "wrong": {
+      "a": "Αποδίδει εσφαλμένα ειδικές βακτηριακές χρώσεις σε λάθος παράγοντες: η χρώση αργύρου αφορά το H. pylori, η Ziehl-Neelsen τα μυκοβακτηρίδια, ενώ το C. difficile και οι ιοί δεν ορατοποιούνται έτσι στο οπτικό μικροσκόπιο.",
+      "b": "Αναιρεί ευθέως δύο αρχές της πηγής: το C. difficile δεν φαίνεται στις ιστολογικές τομές της ψευδομεμβρανώδους κολίτιδας και οι ιοί (όπως ο HBV) δεν είναι ορατοί με το οπτικό αλλά με το ηλεκτρονικό μικροσκόπιο.",
+      "d": "Είναι ψευδές και για τις δύο κατηγορίες, καθώς τόσο η ψευδομεμβρανώδης κολίτιδα έχει τυπική ιστολογική εικόνα όσο και ορισμένοι ιοί προκαλούν χαρακτηριστικές κυτταρικές αλλοιώσεις."
+    },
+    "takeaway": "Ψευδομεμβρανώδης κολίτιδα (C. difficile): δεν φαίνεται ο μικροοργανισμός, αλλά η ιστολογική εικόνα είναι τυπική · Ιοί: αόρατοι στο οπτικό μικροσκόπιο (ορατοί στο ηλεκτρονικό, π.χ. HBV), διάγνωση από χαρακτηριστικές κυτταρικές αλλοιώσεις.",
+    "source": "Διαφάνειες 14–16 — Ψευδομεμβρανώδης κολίτιδα & Μικροσκοπία ιών"
+  },
+  "coverage": [
+    "S014-K001",
+    "S015-K001",
+    "S016-K001"
+  ]
+},
+{
+  "id": 13,
+  "slide": [
+    17
+  ],
+  "topic": "Ιοί — Μηχανισμοί Εισόδου & Πολλαπλασιασμού",
+  "type": "mechanism",
+  "difficulty": "hard",
+  "question": "Κατά τη σύγκριση των δύο κύριων μηχανισμών εισόδου ιών μετά από προσκόλληση σε υποδοχέα της κυτταρικής μεμβράνης, ποια περιγραφή είναι ΟΡΘΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Στη συγχώνευση, το περίβλημα ενώνεται στη μεμβράνη, εισέρχεται το νουκλεοκαψίδιο και το καψίδιο χάνεται."
+    },
+    {
+      "id": "b",
+      "text": "Στην ενδοκύτωση, το περίβλημα συγχωνεύεται εξωτερικά στη μεμβράνη και το καψίδιο παραμένει ακέραιο."
+    },
+    {
+      "id": "c",
+      "text": "Στη συγχώνευση, σχηματίζεται κυστίδιο ενδοκύτωσης όπου το νουκλεϊκό οξύ αποδομείται μαζί με το καψίδιο."
+    },
+    {
+      "id": "d",
+      "text": "Κανένας ιός δεν μπορεί να μετακινηθεί απευθείας μέσω της κυτταρικής μεμβράνης χωρίς ειδικό υποδοχέα."
+    }
+  ],
+  "correctId": "a",
+  "rationale": {
+    "correct": "Κατά την είσοδο μέσω συγχώνευσης, το περίβλημα του ιού συγχωνεύεται με την κυτταρική μεμβράνη του ξενιστή, το νουκλεοκαψίδιο εισέρχεται στο κύτταρο και στη συνέχεια το καψίδιο χάνεται, αφήνοντας ελεύθερο το ιικό νουκλεϊκό οξύ.",
+    "wrong": {
+      "b": "Αναμειγνύει τις δύο οδούς και αλλοιώνει την έκβαση: στην ενδοκύτωση που διαμεσολαβείται από υποδοχέα η μεμβράνη συγκλείεται πάνω από το κυστίδιο και τόσο το περίβλημα (αν υπάρχει) όσο και το καψίδιο χάνονται.",
+      "c": "Μεταφέρει το κυστίδιο ενδοκύτωσης στη συγχώνευση και αντιστρέφει την τύχη του γενετικού υλικού: το νουκλεϊκό οξύ παραμένει (δεν αποδομείται) ώστε να ακολουθήσουν τα στάδια πολλαπλασιασμού.",
+      "d": "Διαψεύδεται ρητά από το διάγραμμα, το οποίο αναφέρει ότι ορισμένοι ιοί μπορούν να μετακινηθούν απευθείας μέσω της κυτταρικής μεμβράνης του ξενιστή."
+    },
+    "takeaway": "Είσοδος ιών: απευθείας δίοδος · ή προσκόλληση σε υποδοχέα → (1) συγχώνευση περιβλήματος με μεμβράνη → είσοδος νουκλεοκαψιδίου → απώλεια καψιδίου, (2) ενδοκύτωση σε κυστίδιο → απώλεια περιβλήματος (αν υπάρχει) + καψιδίου → παραμονή νουκλεϊκού οξέος.",
+    "source": "Διαφάνεια 17 — Μηχανισμοί εισόδου ιών στο κύτταρο του ξενιστή"
+  },
+  "coverage": [
+    "S017-K001",
+    "S017-K002",
+    "S017-K003"
+  ]
+},
+{
+  "id": 14,
+  "slide": [
+    17
+  ],
+  "topic": "Ιοί — Μηχανισμοί Εισόδου & Πολλαπλασιασμού",
+  "type": "comparison",
+  "difficulty": "hard",
+  "question": "Μετά την απελευθέρωση του ιικού νουκλεϊκού οξέος στο εσωτερικό του κυττάρου του ξενιστή, ποια αντιστοίχιση κατηγορίας ιού και ενδοκυττάριας πορείας είναι ΟΡΘΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Οι «αρνητικοί» ιοί RNA δρουν άμεσα στα κυτταροπλασματικά οργανύλια χωρίς ενσωματωμένα ιικά ένζυμα."
+    },
+    {
+      "id": "b",
+      "text": "Οι «θετικοί» ιοί RNA κινούνται υποχρεωτικά προς τον πυρήνα για να ενσωματωθούν στο dsDNA."
+    },
+    {
+      "id": "c",
+      "text": "Οι ιοί DNA δρουν αποκλειστικά στα κυτταροπλασματικά οργανύλια χωρίς καμία μετακίνηση προς τον πυρήνα."
+    },
+    {
+      "id": "d",
+      "text": "Οι «θετικοί» RNA δρουν άμεσα στα οργανύλια, ενώ «αρνητικοί» και ρετροϊοί απαιτούν ιικά ένζυμα."
+    }
+  ],
+  "correctId": "d",
+  "rationale": {
+    "correct": "Μετά την απώλεια του καψιδίου, τα επόμενα στάδια εξαρτώνται από τον τύπο του νουκλεϊκού οξέος: οι «θετικοί» ιοί RNA δρουν άμεσα στα κυτταροπλασματικά οργανύλια, οι ιοί DNA κινούνται προς τον πυρήνα (όπου βρίσκεται το dsDNA του ξενιστή), ενώ οι «αρνητικοί» ιοί RNA, οι ρετροϊοί και ορισμένοι ιοί DNA απαιτούν επεξεργασία/μετάφραση από ενσωματωμένα ιικά ένζυμα.",
+    "wrong": {
+      "a": "Αντιστρέφει «θετικούς» και «αρνητικούς» ιούς RNA: άμεσα στα κυτταροπλασματικά οργανύλια δρουν οι «θετικοί» ιοί RNA, ενώ οι «αρνητικοί» απαιτούν ενσωματωμένα ιικά ένζυμα.",
+      "b": "Μεταφέρει τη συμπεριφορά των ιών DNA στους «θετικούς» ιούς RNA: προς τον πυρήνα κινούνται οι ιοί DNA, ενώ οι «θετικοί» RNA δρουν άμεσα στο κυτταρόπλασμα.",
+      "c": "Αντιστρέφει την ενδοκυττάρια κατεύθυνση των ιών DNA, οι οποίοι κινούνται προς τον πυρήνα του ξενιστή (και ορισμένοι απαιτούν επιπλέον ενσωματωμένα ιικά ένζυμα)."
+    },
+    "takeaway": "«Θετικοί» RNA → άμεση δράση στα κυτταροπλασματικά οργανύλια · Ιοί DNA → κίνηση στον πυρήνα · «Αρνητικοί» RNA, ρετροϊοί & ορισμένοι ιοί DNA → απαιτούν ενσωματωμένα ιικά ένζυμα.",
+    "source": "Διαφάνεια 17 — Ενδοκυττάρια στάδια ανά τύπο ιικού νουκλεϊκού οξέος"
+  },
+  "coverage": [
+    "S017-K001",
+    "S017-K004"
+  ]
+},
+{
+  "id": 15,
+  "slide": [
+    18
+  ],
+  "topic": "Ρετροϊοί — Γονιδίωμα & Κύκλος Ζωής (HIV)",
+  "type": "molecular",
+  "difficulty": "very-hard",
+  "question": "Στο γονιδίωμα RNA ενός ρετροϊού (με πρότυπο τον HIV), ποια αντιστοίχιση γονιδίου και κωδικοποιούμενων προϊόντων είναι ΟΡΘΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Το γονίδιο gag κωδικοποιεί την ανάστροφη τρανσκριπτάση και την ιντεγκράση του ιού."
+    },
+    {
+      "id": "b",
+      "text": "Το γονίδιο pol κωδικοποιεί την ανάστροφη τρανσκριπτάση και την ιντεγκράση του ιού."
+    },
+    {
+      "id": "c",
+      "text": "Το γονίδιο env κωδικοποιεί τα ρυθμιστικά γονίδια tat και rev του ρετροϊού."
+    },
+    {
+      "id": "d",
+      "text": "Το γονίδιο reg κωδικοποιεί τις πρωτεΐνες περιβλήματος συμπεριλαμβανομένου του αντιγόνου gp120."
+    }
+  ],
+  "correctId": "b",
+  "rationale": {
+    "correct": "Στο RNA του ρετροϊού, το γονίδιο pol κωδικοποιεί τα ένζυμα ανάστροφη τρανσκριπτάση και ιντεγκράση· το gag κωδικοποιεί δομικές πρωτεΐνες του ιού, το env κωδικοποιεί πρωτεΐνες του περιβλήματος (συμπεριλαμβανομένης της gp120) και το reg κωδικοποιεί γονίδια ρύθμισης (π.χ. tat, rev).",
+    "wrong": {
+      "a": "Αντιμεταθέτει τα γονίδια gag και pol: το gag κωδικοποιεί τις δομικές πρωτεΐνες του ιού, ενώ την ανάστροφη τρανσκριπτάση και την ιντεγκράση κωδικοποιεί το pol.",
+      "c": "Μεταφέρει τη λειτουργία του reg στο env: το env κωδικοποιεί πρωτεΐνες περιβλήματος (όπως την gp120), ενώ τα ρυθμιστικά γονίδια tat και rev κωδικοποιούνται από το reg.",
+      "d": "Αντιστρέφει reg και env: το reg αφορά ρυθμιστικά γονίδια (tat, rev), ενώ οι πρωτεΐνες του περιβλήματος (και η gp120) κωδικοποιούνται από το γονίδιο env."
+    },
+    "takeaway": "Γονίδια ρετροϊού: pol = ανάστροφη τρανσκριπτάση + ιντεγκράση · gag = δομικές πρωτεΐνες · env = πρωτεΐνες περιβλήματος (gp120) · reg = ρυθμιστικά (tat, rev).",
+    "source": "Διαφάνεια 18 — Γονιδίωμα και δομή ρετροϊού"
+  },
+  "coverage": [
+    "S018-K002"
+  ]
+},
+{
+  "id": 16,
+  "slide": [
+    18
+  ],
+  "topic": "Ρετροϊοί — Γονιδίωμα & Κύκλος Ζωής (HIV)",
+  "type": "sequence",
+  "difficulty": "hard",
+  "question": "Ποια αλληλουχία αποδίδει ΟΡΘΑ τα διαδοχικά στάδια του κύκλου ζωής του ιού HIV στο Τ-λεμφοκύτταρο του ξενιστή;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Πρόσδεση gp120 στο CD4 → ιντεγκράση παράγει δίκλωνο DNA → ανάστροφη τρανσκριπτάση ενσωματώνει → έξοδος."
+    },
+    {
+      "id": "b",
+      "text": "Πρόσδεση gp120 στο CD4 → είσοδος αμετάβλητου RNA στον πυρήνα → ενσωμάτωση → έξοδος χωρίς περίβλημα."
+    },
+    {
+      "id": "c",
+      "text": "Πρόσδεση gp120 στο CD4 → ανάστροφη τρανσκριπτάση δίνει dsDNA → ιντεγκράση ενσωματώνει → έξοδος με μεμβράνη."
+    },
+    {
+      "id": "d",
+      "text": "Συγχώνευση χωρίς υποδοχέα → διάσπαση DNA ξενιστή → συναρμολόγηση χωρίς LTR, tat και rev → έξοδος."
+    }
+  ],
+  "correctId": "c",
+  "rationale": {
+    "correct": "Ο HIV προσδένεται στον υποδοχέα CD4 των Τ-λεμφοκυττάρων μέσω του αντιγόνου του gp120· μετά τη συγχώνευση μεμβρανών και την αποδόμηση του καψιδίου, η ανάστροφη τρανσκριπτάση συνθέτει ιικό DNA διπλής έλικας, το οποίο εισέρχεται στον πυρήνα και ενσωματώνεται στο DNA του ξενιστή με τη βοήθεια της ιντεγκράσης. Στη συνέχεια συναρμολογούνται νέα ιικά σωμάτια (με μακρές τελικές επαναλαμβανόμενες αλληλουχίες LTR, tat και rev), τα οποία κατά την έξοδό τους αποσπούν ένα περίβλημα από την κυτταρική μεμβράνη του ξενιστή.",
+    "wrong": {
+      "a": "Αντιστρέφει τον ρόλο των δύο ενζύμων του pol: η ανάστροφη τρανσκριπτάση καταλύει τη σύνθεση του δίκλωνου ιικού DNA, ενώ η ιντεγκράση εκτελεί την ενσωμάτωσή του στον πυρήνα.",
+      "b": "Είναι λάθος σε δύο στάδια: στον πυρήνα εισέρχεται το νεοσυντεθέν δίκλωνο ιικό DNA (όχι αμετάβλητο RNA) και κατά την έξοδο τα σωμάτια αποσπούν περίβλημα από την κυτταρική μεμβράνη.",
+      "d": "Διαψεύδεται από όλα τα βήματα: απαιτείται σύνδεση σε επιφανειακό υποδοχέα (CD4) και η κατασκευή/συναρμολόγηση των νέων ιικών σωματίων γίνεται με τη συμβολή των LTR και των γονιδίων tat και rev."
+    },
+    "takeaway": "Κύκλος HIV: gp120→CD4 (Τ-λεμφοκύτταρα) → συγχώνευση & απώλεια καψιδίου → ανάστροφη τρανσκριπτάση (dsDNA) → ιντεγκράση (ενσωμάτωση στο πυρηνικό DNA) → LTR + tat/rev → έξοδος με απόσπαση μεμβρανικού περιβλήματος.",
+    "source": "Διαφάνεια 18 — Κύκλος ζωής ρετροϊού (HIV)"
+  },
+  "coverage": [
+    "S018-K001",
+    "S018-K003",
+    "S018-K004"
+  ]
+},
+{
+  "id": 17,
+  "slide": [
+    19,
+    20
+  ],
+  "topic": "Μηχανισμοί Ιικής Κυτταρικής Βλάβης",
+  "type": "negative",
+  "difficulty": "intermediate",
+  "question": "Ποιος από τους παρακάτω ΔΕΝ κατατάσσεται στους μηχανισμούς ΑΜΕΣΗΣ βλάβης των κυττάρων του ξενιστή από τους ιούς;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Παρεμβολή του ιού στη σύνθεση των νουκλεϊνικών οξέων ή των πρωτεϊνών του κυττάρου."
+    },
+    {
+      "id": "b",
+      "text": "Εισαγωγή ιικών πρωτεϊνών στις κυτταρικές μεμβράνες που προκαλούν επίθεση από κυτταροτοξικά λεμφοκύτταρα."
+    },
+    {
+      "id": "c",
+      "text": "Εισαγωγή πρωτεϊνών στις κυτταρικές μεμβράνες που προκαλούν βλάβη ή προάγουν κυτταρική σύντηξη."
+    },
+    {
+      "id": "d",
+      "text": "Δευτεροπαθής ατροφία σκελετικών μυϊκών ινών μετά από καταστροφή των κινητικών νευρώνων."
+    }
+  ],
+  "correctId": "d",
+  "rationale": {
+    "correct": "Η επιλογή αυτή ΔΕΝ ανήκει στους άμεσους μηχανισμούς, αλλά αποτελεί τυπικό παράδειγμα ΕΜΜΕΣΗΣ βλάβης: θάνατος ή ατροφία κυττάρων που εξαρτώνται από άλλα κύτταρα κατεστραμμένα από ιούς (όπως ατροφία σκελετικών μυϊκών ινών μετά από καταστροφή κινητικών νευρώνων από τον ιό της πολιομυελίτιδας).",
+    "wrong": {
+      "a": "Είναι ΣΩΣΤΟΣ μηχανισμός άμεσης βλάβης: οι ιοί προκαλούν άμεση κυτταρική βλάβη παρεμβαίνοντας στη σύνθεση νουκλεϊνικών οξέων ή πρωτεϊνών.",
+      "b": "Είναι ΣΩΣΤΟΣ μηχανισμός άμεσης βλάβης κατά την κατάταξη της πηγής: η εισαγωγή πρωτεϊνών στις κυτταρικές μεμβράνες προκαλεί ανοσολογική επίθεση από κυτταροτοξικά λεμφοκύτταρα.",
+      "c": "Είναι ΣΩΣΤΟΣ μηχανισμός άμεσης βλάβης: η εισαγωγή ιικών πρωτεϊνών στις κυτταρικές μεμβράνες προκαλεί μεμβρανική βλάβη ή προάγει κυτταρική σύντηξη (μαζί με τη λύση κυττάρων και την καρκινογένεση)."
+    },
+    "takeaway": "Άμεση ιική βλάβη (5): λύση, παρεμβολή σε σύνθεση DNA/RNA/πρωτεϊνών, μεμβρανικές πρωτεΐνες → κυτταροτοξικά λεμφοκύτταρα, μεμβρανικές πρωτεΐνες → βλάβη/σύντηξη, καρκινογένεση · Έμμεση (2): ευαισθησία σε λοιμώξεις & ατροφία εξαρτώμενων κυττάρων.",
+    "source": "Διαφάνειες 19–20 — Μηχανισμοί άμεσης και έμμεσης βλάβης από ιούς"
+  },
+  "coverage": [
+    "S019-K001",
+    "S020-K002"
+  ]
+},
+{
+  "id": 18,
+  "slide": [
+    19,
+    20
+  ],
+  "topic": "Μηχανισμοί Ιικής Κυτταρικής Βλάβης",
+  "type": "clinical",
+  "difficulty": "basic",
+  "question": "Ένας ασθενής με λοίμωξη από ιό της γρίπης αναπτύσσει βακτηριακή πνευμονία. Σε ποιον μηχανισμό ιικής βλάβης εντάσσεται αυτό το κλινικό φαινόμενο;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Έμμεση βλάβη μέσω αυξημένης ευαισθησίας σε λοιμώξεις λόγω βλάβης αναπνευστικού επιθηλίου."
+    },
+    {
+      "id": "b",
+      "text": "Έμμεση βλάβη μέσω ατροφίας κυττάρων που εξαρτώνται από κατεστραμμένους κινητικούς νευρώνες."
+    },
+    {
+      "id": "c",
+      "text": "Άμεση βλάβη μέσω πρόκλησης κακοήθους νεοπλάσματος στο αναπνευστικό επιθήλιο του ξενιστή."
+    },
+    {
+      "id": "d",
+      "text": "Άμεση βλάβη μέσω λύσης βακτηριακών κυττάρων από τα ιικά σωματίδια της γρίπης."
+    }
+  ],
+  "correctId": "a",
+  "rationale": {
+    "correct": "Η διευκόλυνση ανάπτυξης μικροβιακής πνευμονίας μετά από βλάβη του αναπνευστικού επιθηλίου από ιούς γρίπης αποτελεί το χαρακτηριστικό παράδειγμα έμμεσης βλάβης μέσω αυξημένης ευαισθησίας σε λοιμώξεις λόγω βλάβης της άμυνας του ξενιστή.",
+    "wrong": {
+      "b": "Περιγράφει τον δεύτερο μηχανισμό έμμεσης βλάβης, ο οποίος αφορά την ατροφία σκελετικών μυϊκών ινών μετά από καταστροφή κινητικών νευρώνων από τον ιό της πολιομυελίτιδας, όχι τη γρίπη.",
+      "c": "Η καρκινογένεση (πρόκληση κακοήθους νεοπλάσματος) είναι μηχανισμός άμεσης ιικής βλάβης και δεν εξηγεί τη δευτεροπαθή μικροβιακή πνευμονία στη γρίπη.",
+      "d": "Παραποιεί τον μηχανισμό: η λύση κυττάρων ως άμεση ιική βλάβη αφορά τα κύτταρα του ξενιστή και όχι καταστροφή βακτηρίων."
+    },
+    "takeaway": "Τα 2 παραδείγματα έμμεσης ιικής βλάβης: (1) Ιοί γρίπης → βλάβη αναπνευστικού επιθηλίου → μικροβιακή πνευμονία · (2) Ιός πολιομυελίτιδας → καταστροφή κινητικών νευρώνων → ατροφία σκελετικών μυϊκών ινών.",
+    "source": "Διαφάνειες 19–20 — Μηχανισμοί άμεσης και έμμεσης βλάβης από ιούς"
+  },
+  "coverage": [
+    "S019-K001",
+    "S020-K001",
+    "S020-K002"
+  ]
+},
+{
+  "id": 19,
+  "slide": [
+    21
+  ],
+  "topic": "Εκβάσεις Ιογενών Λοιμώξεων",
+  "type": "comparison",
+  "difficulty": "hard",
+  "question": "Όταν το ανοσολογικό σύστημα δεν εξουδετερώνει έναν ιό, ποια αντιστοίχιση μεταξύ τύπου έκβασης της λοίμωξης και κυτταρικού ή κλινικού αποτελέσματος είναι ΟΡΘΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Συνεχής παραγωγή ιών με παραμονή του κυττάρου ανέπαφου → υποχρεωτική ρήξη κυτταρικής μεμβράνης."
+    },
+    {
+      "id": "b",
+      "text": "Ρήξη κυττάρων με συνεχή ιικό πολλαπλασιασμό και φλεγμονή → κίρρωση σε ηπατίτιδα Β/C."
+    },
+    {
+      "id": "c",
+      "text": "Ενσωμάτωση ιικού DNA στο πυρηνικό DNA του ξενιστή → άμεση ρήξη χωρίς λανθάνουσα φάση."
+    },
+    {
+      "id": "d",
+      "text": "Επαναδραστηριοποίηση λανθάνουσας λοίμωξης → εμφανίζεται κυρίως σε ανοσοεπαρκείς ασθενείς με χρόνια ηπατίτιδα C."
+    }
+  ],
+  "correctId": "b",
+  "rationale": {
+    "correct": "Στην κυτταρολυτική έκβαση, τα μολυσμένα κύτταρα κατασκευάζουν νέα ιικά σωματίδια που απελευθερώνονται με ρήξη και καταστροφή του κυττάρου του ξενιστή· αν ο ιός δεν εξουδετερωθεί από τους ανοσολογικούς μηχανισμούς, ο ιικός πολλαπλασιασμός και η φλεγμονή συνεχίζονται, οδηγώντας π.χ. σε κίρρωση στη λοίμωξη από ηπατίτιδα Β ή C.",
+    "wrong": {
+      "a": "Περιέχει εσωτερική αντίφαση: όταν τα ιικά σωμάτια κατασκευάζονται συνεχώς με το κύτταρο ανέπαφο, εξέρχονται χωρίς ρήξη (ορισμένα παίρνοντας τμήμα της κυτταρικής μεμβράνης ως περίβλημα).",
+      "c": "Αντιστρέφει την έκβαση της λανθάνουσας λοίμωξης: μετά από παροδική ασθένεια, το DNA του ιού ενσωματώνεται στο πυρηνικό DNA του ξενιστή και παραμένει σε λανθάνουσα κατάσταση.",
+      "d": "Αλλοιώνει τόσο το προφίλ του ασθενούς όσο και τον ιό: η επαναδραστηριοποίηση λανθάνουσας λοίμωξης συμβαίνει σε εξασθενημένο ή ανοσοκατασταλμένο ασθενή (π.χ. ιός απλού έρπητα, ιός έρπητα ζωστήρα/ανεμοβλογιάς)."
+    },
+    "takeaway": "Εκβάσεις χωρίς εξουδετέρωση: (Α) συνεχής έξοδος από ανέπαφο κύτταρο · (Β) λανθάνουσα ενσωμάτωση · (Γ) ρήξη κυττάρου + χρόνια φλεγμονή (π.χ. HBV/HCV → κίρρωση) · (Δ) ογκογένεση · (Ε) επαναδραστηριοποίηση σε ανοσοκαταστολή.",
+    "source": "Διαφάνεια 21 — Έκβαση ιογενών λοιμώξεων"
+  },
+  "coverage": [
+    "S021-K001",
+    "S021-K002",
+    "S021-K003",
+    "S021-K005"
+  ]
+},
+{
+  "id": 20,
+  "slide": [
+    21
+  ],
+  "topic": "Εκβάσεις Ιογενών Λοιμώξεων",
+  "type": "comparison",
+  "difficulty": "intermediate",
+  "question": "Ποια συσχέτιση μεταξύ ιού και κακοήθους όγκου ή επαναδραστηριοποίησης λανθάνουσας λοίμωξης αποδίδεται ΟΡΘΑ στις εκβάσεις ιογενών λοιμώξεων;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Ιός ηπατίτιδας Β → ρινοφαρυγγικό καρκίνωμα και λέμφωμα Hodgkin σε χρόνιους φορείς."
+    },
+    {
+      "id": "b",
+      "text": "Ιός Epstein-Barr → ηπατοκυτταρικό καρκίνωμα και έλκος γεννητικών οργάνων σε ανοσοκαταστολή."
+    },
+    {
+      "id": "c",
+      "text": "Ιός έρπητα ζωστήρα/ανεμοβλογιάς → λέμφωμα Burkitt μετά από επαναδραστηριοποίηση σε ανοσοκαταστολή."
+    },
+    {
+      "id": "d",
+      "text": "Ιός Epstein-Barr → λέμφωμα Burkitt, ρινοφαρυγγικό καρκίνωμα και λέμφωμα Hodgkin."
+    }
+  ],
+  "correctId": "d",
+  "rationale": {
+    "correct": "Στον σχηματισμό όγκων από ιούς, ο ιός Epstein-Barr (EBV) συσχετίζεται με τρία νεοπλάσματα: λέμφωμα Burkitt, ρινοφαρυγγικό καρκίνωμα και λέμφωμα Hodgkin (ενώ ο ιός ηπατίτιδας Β συσχετίζεται με ηπατοκυτταρικό καρκίνωμα). Επεξήγηση όρου: Ο ιός Epstein-Barr είναι ανθρώπινος ερπητοϊός με τροπισμό για Β-λεμφοκύτταρα και ρινοφαρυγγικό επιθήλιο.",
+    "wrong": {
+      "a": "Αντιμεταθέτει τα νεοπλάσματα του EBV στον HBV: ο ιός ηπατίτιδας Β συνδέεται με το ηπατοκυτταρικό καρκίνωμα (και την κίρρωση), όχι με το ρινοφαρυγγικό καρκίνωμα ή το λέμφωμα Hodgkin.",
+      "b": "Συνδυάζει λάθος όγκο και λάθος κλινική εκδήλωση: το ηπατοκυτταρικό καρκίνωμα ανήκει στον ιό ηπατίτιδας Β, ενώ το έλκος γεννητικών οργάνων αποτελεί επαναδραστηριοποίηση του ιού απλού έρπητα (HSV).",
+      "c": "Αποδίδει ογκογόνο συσχέτιση του EBV στον ιό έρπητα ζωστήρα/ανεμοβλογιάς: η επαναδραστηριοποίηση του τελευταίου σε εξασθενημένο/ανοσοκατασταλμένο ασθενή προκαλεί έρπητα ζωστήρα, όχι λέμφωμα Burkitt."
+    },
+    "takeaway": "Ιοί & όγκοι: HBV → ηπατοκυτταρικό καρκίνωμα · EBV → λέμφωμα Burkitt, ρινοφαρυγγικό καρκίνωμα, λέμφωμα Hodgkin · Επαναδραστηριοποίηση λανθάνουσας: HSV (έλκος γεννητικών οργάνων, επιχείλιες βλάβες), VZV (έρπης ζωστήρας).",
+    "source": "Διαφάνεια 21 — Έκβαση ιογενών λοιμώξεων (Δ: Σχηματισμός όγκου & Ε: Επαναδραστηριοποίηση)"
+  },
+  "coverage": [
+    "S021-K004",
+    "S021-K005"
+  ]
+},
+{
+  "id": 21,
+  "slide": [
+    22,
+    23,
+    24,
+    25
+  ],
+  "topic": "Ιογενείς Κυτταρικές Αλλοιώσεις (HSV, CMV, HPV, HBV)",
+  "type": "histology",
+  "difficulty": "intermediate",
+  "question": "Ποια ιστοπαθολογική σύγκριση διακρίνει ορθά τη λοίμωξη δέρματος από HSV από την κολίτιδα από CMV;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Ο HSV προκαλεί φυσαλίδα και πολυπύρηνα συγκύτια με υαλοειδή πυρηνικά έγκλειστα, ενώ ο CMV «μάτι κουκουβάγιας»."
+    },
+    {
+      "id": "b",
+      "text": "Ο HSV προκαλεί διογκωμένα κύτταρα «μάτι κουκουβάγιας», ενώ ο CMV πολυπύρηνα συγκύτια με υαλοειδή έγκλειστα."
+    },
+    {
+      "id": "c",
+      "text": "Ο CMV σχηματίζει μόνο πυρηνικά έγκλειστα χωρίς κυτταροπλασματικά, ενώ ο HSV δίνει αποκλειστικά κοιλοκύτταρα."
+    },
+    {
+      "id": "d",
+      "text": "Τόσο ο HSV όσο και ο CMV αναδεικνύονται στο οπτικό μικροσκόπιο άμεσα ως ελεύθερα ιικά σωμάτια."
+    }
+  ],
+  "correctId": "a",
+  "rationale": {
+    "correct": "Η λοίμωξη δέρματος από HSV χαρακτηρίζεται από φυσαλίδα και πολυπύρηνα κύτταρα (συγκύτια) με υαλοειδή πυρηνικά έγκλειστα, ενώ η κολίτιδα από CMV χαρακτηρίζεται από διογκωμένο κύτταρο με χαρακτηριστικά κυτταροπλασματικά και πυρηνικά έγκλειστα («μάτι κουκουβάγιας»).",
+    "wrong": {
+      "b": "Αντιστρέφει πλήρως τα ιστολογικά ευρήματα των δύο ερπητοϊών: τα πολυπύρηνα συγκύτια με υαλοειδή πυρηνικά έγκλειστα ανήκουν στον HSV, ενώ το διογκωμένο κύτταρο («μάτι κουκουβάγιας») ανήκει στον CMV.",
+      "c": "Περιέχει διπλή ανακρίβεια: στον CMV υπάρχουν τόσο κυτταροπλασματικά όσο και πυρηνικά έγκλειστα, ενώ τα κοιλοκύτταρα χαρακτηρίζουν τη λοίμωξη από HPV στον τράχηλο μήτρας και όχι τον HSV.",
+      "d": "Αντίκειται στη βασική αρχή της μικροσκοπίας ιών: οι ιοί δεν είναι ορατοί με το οπτικό μικροσκόπιο, αλλά αναγνωρίζονται έμμεσα από τις χαρακτηριστικές κυτταρικές αλλοιώσεις που προκαλούν."
+    },
+    "takeaway": "HSV δέρματος → φυσαλίδα + πολυπύρηνα κύτταρα (συγκύτια) με υαλοειδή πυρηνικά έγκλειστα · CMV κολίτιδα → διογκωμένο κύτταρο με κυτταροπλασματικά & πυρηνικά έγκλειστα («μάτι κουκουβάγιας»).",
+    "source": "Διαφάνειες 22–25 — HSV λοίμωξη δέρματος & CMV κολίτιδα"
+  },
+  "coverage": [
+    "S022-K001",
+    "S023-K001",
+    "S024-K001",
+    "S025-K001"
+  ]
+},
+{
+  "id": 22,
+  "slide": [
+    26,
+    27,
+    28,
+    29
+  ],
+  "topic": "Ιογενείς Κυτταρικές Αλλοιώσεις (HSV, CMV, HPV, HBV)",
+  "type": "histology",
+  "difficulty": "intermediate",
+  "question": "Ποια αντιστοίχιση ιογενούς λοίμωξης, προσβαλλόμενου ιστού και χαρακτηριστικού ευρήματος ή διαγνωστικής χρώσης είναι ΟΡΘΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Χρόνια ηπατίτιδα Β → κοιλοκύτταρα στο ηπατικό παρέγχυμα με ανοσοϊστοχημική χρώση CMV-EA."
+    },
+    {
+      "id": "b",
+      "text": "HPV λοίμωξη τραχήλου μήτρας → κύτταρα με «υαλοκοκκώδες κυτταρόπλασμα» (ground-glass cells) στο επιθήλιο."
+    },
+    {
+      "id": "c",
+      "text": "Χρόνια ηπατίτιδα Β → κύτταρα με «υαλοκοκκώδες κυτταρόπλασμα» (ground-glass cells) στο ήπαρ."
+    },
+    {
+      "id": "d",
+      "text": "CMV κολίτιδα → επιβεβαίωση με απλή ιστοχημική χρώση PAS για το αντιγόνο CMV-EA."
+    }
+  ],
+  "correctId": "c",
+  "rationale": {
+    "correct": "Η χρόνια ηπατίτιδα Β χαρακτηρίζεται ιστολογικά από ηπατοκύτταρα με «υαλοκοκκώδες κυτταρόπλασμα» (ground-glass cells), ενώ η λοίμωξη τραχήλου μήτρας από HPV δίνει κοιλοκύτταρα και η λοίμωξη από CMV επιβεβαιώνεται με ανοσοϊστοχημική χρώση για CMV-EA.",
+    "wrong": {
+      "a": "Αναμειγνύει τρεις διαφορετικούς ιούς: τα κοιλοκύτταρα αφορούν τη λοίμωξη από HPV στον τράχηλο μήτρας και το CMV-EA είναι ανοσοϊστοχημικός δείκτης του CMV, όχι της ηπατίτιδας Β.",
+      "b": "Αντιστρέφει τα ευρήματα HPV και HBV: στον τράχηλο μήτρας με HPV ανευρίσκονται κοιλοκύτταρα, ενώ τα κύτταρα με «υαλοκοκκώδες κυτταρόπλασμα» (ground-glass cells) ανήκουν στη χρόνια ηπατίτιδα Β.",
+      "d": "Συγχέει την τεχνική ανίχνευσης: το CMV-EA αναδεικνύεται με ανοσοϊστοχημική χρώση (αντιγόνο-αντίσωμα), ενώ η PAS είναι ιστοχημική χρώση για μύκητες (δερματόφυτα) και αμοιβάδες."
+    },
+    "takeaway": "CMV-EA → ανοσοϊστοχημική χρώση · HPV τραχήλου μήτρας → κοιλοκύτταρα · Χρόνια ηπατίτιδα Β → κύτταρα με «υαλοκοκκώδες κυτταρόπλασμα» (ground-glass cells).",
+    "source": "Διαφάνειες 26–29 — CMV-EA, HPV κοιλοκύτταρα & Χρόνια ηπατίτιδα Β"
+  },
+  "coverage": [
+    "S026-K001",
+    "S027-K001",
+    "S029-K001"
+  ]
+},
+{
+  "id": 23,
+  "slide": [
+    30,
+    31,
+    32,
+    33,
+    35
+  ],
+  "topic": "Μύκητες — Ιστοχημική Ανάδειξη",
+  "type": "histology",
+  "difficulty": "basic",
+  "question": "Ποια αντιστοίχιση μύκητα και ιστολογικής ή ιστοχημικής χρώσης ανάδειξής του σε ιστικές τομές είναι ΟΡΘΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Δερματόφυτα → χρώση αργύρου GMS · Pneumocystis jirovecii → χρώση H&E · Ασπέργιλλος → χρώση PAS."
+    },
+    {
+      "id": "b",
+      "text": "Ασπέργιλλος → χρώση H&E · Δερματόφυτα → χρώση PAS · Pneumocystis jirovecii → χρώση αργύρου GMS."
+    },
+    {
+      "id": "c",
+      "text": "Ασπέργιλλος → χρώση Ziehl-Neelsen · Δερματόφυτα → χρώση αργύρου GMS · Pneumocystis jirovecii → χρώση PAS."
+    },
+    {
+      "id": "d",
+      "text": "Pneumocystis jirovecii → ανοσοϊστοχημεία CMV-EA · Ασπέργιλλος → χρώση PAS · Δερματόφυτα → χρώση Ziehl-Neelsen."
+    }
+  ],
+  "correctId": "b",
+  "rationale": {
+    "correct": "Οι μύκητες αναδεικνύονται σε ιστολογικές τομές με ιστοχημικές χρώσεις (ή και στη ρουτίνα): ο ασπέργιλλος απεικονίζεται με χρώση H&E, τα δερματόφυτα με χρώση PAS και ο Pneumocystis jirovecii με χρώση αργύρου GMS.",
+    "wrong": {
+      "a": "Κάνει κυκλική αντιμετάθεση των τριών χρώσεων: η GMS χρησιμοποιείται για τον Pneumocystis jirovecii, η PAS για τα δερματόφυτα και η H&E για τον ασπέργιλλο.",
+      "c": "Εισάγει λανθασμένα βακτηριακή χρώση (Ziehl-Neelsen για μυκοβακτηρίδια) στον ασπέργιλλο και αντιμεταθέτει τις GMS και PAS μεταξύ δερματοφύτων και Pneumocystis jirovecii.",
+      "d": "Αποδίδει ιική ανοσοϊστοχημική χρώση (CMV-EA) και χρώση μυκοβακτηριδίων (Ziehl-Neelsen) σε μύκητες, αντί για GMS στον P. jirovecii και PAS στα δερματόφυτα."
+    },
+    "takeaway": "Μύκητες σε ιστολογικές τομές: Ασπέργιλλος → H&E · Δερματόφυτα → PAS · Pneumocystis jirovecii → χρώση αργύρου GMS.",
+    "source": "Διαφάνειες 30–35 — Μύκητες: Ασπέργιλλος, Δερματόφυτα & Pneumocystis jirovecii"
+  },
+  "coverage": [
+    "S030-K001",
+    "S031-K001",
+    "S032-K001",
+    "S033-K001",
+    "S035-K001"
+  ]
+},
+{
+  "id": 24,
+  "slide": [
+    38,
+    39,
+    40,
+    41,
+    42
+  ],
+  "topic": "Παράσιτα — Ελονοσία",
+  "type": "histology",
+  "difficulty": "hard",
+  "question": "Σε ασθενή με ελονοσία (π.χ. από Plasmodium falciparum), ποιος συνδυασμός ιστοπαθολογικών και αιματολογικών ευρημάτων είναι ΟΡΘΟΣ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Εναποθέσεις αιμοζωίνης στα ηπατοκύτταρα με «υαλοκοκκώδες κυτταρόπλασμα» και απουσία πλασμωδίων από τον πνεύμονα."
+    },
+    {
+      "id": "b",
+      "text": "Πλασμώδια αποκλειστικά ελεύθερα στον ορό και εναποθέσεις αιμοζωίνης μόνο σε επιθηλιακά κύτταρα πνεύμονα."
+    },
+    {
+      "id": "c",
+      "text": "Φαγοκυττάρωση ερυθρών αιμοσφαιρίων από πλασμώδια στο ήπαρ και σχηματισμός «φλασκοειδών» ελκών στον βλεννογόνο."
+    },
+    {
+      "id": "d",
+      "text": "Πλασμώδια σε ερυθρά αιμοσφαίρια (αίμα, ήπαρ, πνεύμονας) και αιμοζωίνη σε κύτταρα Kupffer (ΔΕΣ)."
+    }
+  ],
+  "correctId": "d",
+  "rationale": {
+    "correct": "Στην ελονοσία (όπως από P. falciparum σε επίχρισμα αίματος) ανευρίσκονται πλασμώδια μέσα σε ερυθρά αιμοσφαίρια (τόσο στο επίχρισμα όσο και σε ιστολογικές τομές ήπατος και πνεύμονα), ενώ στο ήπαρ παρατηρούνται εναποθέσεις αιμοζωίνης που αφορούν κύτταρα του ΔΕΣ (κύτταρα Kupffer).",
+    "wrong": {
+      "a": "Περιέχει διπλή παγίδα: η αιμοζωίνη δεν εναποτίθεται στα ηπατοκύτταρα αλλά στα κύτταρα Kupffer του ΔΕΣ (το «υαλοκοκκώδες κυτταρόπλασμα» αφορά τη χρόνια ηπατίτιδα Β), ενώ πλασμώδια σε ερυθρά αιμοσφαίρια ανευρίσκονται και στον πνεύμονα.",
+      "b": "Διαψεύδεται από τα ιστολογικά ευρήματα: τα πλασμώδια εντοπίζονται εντός των ερυθρών αιμοσφαιρίων και η αιμοζωίνη εναποτίθεται στα κύτταρα Kupffer (ΔΕΣ) στο ήπαρ.",
+      "c": "Μεταφέρει παθογνωμονικά ευρήματα της αμοιβαδικής κολίτιδας (φαγοκυττάρωση ερυθρών αιμοσφαιρίων από αμοιβάδες και «φλασκοειδή» έλκη) στην ελονοσία."
+    },
+    "takeaway": "Ελονοσία (P. falciparum): επίχρισμα αίματος & ιστικές τομές (ήπαρ, πνεύμονας) → πλασμώδια εντός ερυθρών αιμοσφαιρίων · Ήπαρ → εναποθέσεις αιμοζωίνης στα κύτταρα Kupffer (ΔΕΣ).",
+    "source": "Διαφάνειες 38–42 — Ελονοσία (P. falciparum, αιμοζωίνη σε κύτταρα Kupffer, ήπαρ & πνεύμονας)"
+  },
+  "coverage": [
+    "S038-K001",
+    "S039-K001",
+    "S040-K001",
+    "S041-K001",
+    "S042-K001"
+  ]
+},
+{
+  "id": 25,
+  "slide": [
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "topic": "Παράσιτα — Αμοιβαδική Κολίτιδα",
+  "type": "histology",
+  "difficulty": "intermediate",
+  "question": "Ποιο σύνολο μορφολογικών και ιστοχημικών ευρημάτων χαρακτηρίζει την αμοιβαδική κολίτιδα από ιστολυτικές αμοιβάδες;",
+  "options": [
+    {
+      "id": "a",
+      "text": "«Φλασκοειδή» έλκη, αμοιβάδες με φαγοκυττάρωση ερυθρών αιμοσφαιρίων και ανάδειξη με χρώση PAS."
+    },
+    {
+      "id": "b",
+      "text": "«Φλασκοειδή» έλκη, απουσία ορατών παρασίτων στις τομές και επιβεβαίωση με χρώση GMS."
+    },
+    {
+      "id": "c",
+      "text": "Διογκωμένα κύτταρα «μάτι κουκουβάγιας», φαγοκυττάρωση ερυθρών αιμοσφαιρίων και ανάδειξη με χρώση Ziehl-Neelsen."
+    },
+    {
+      "id": "d",
+      "text": "Χιτινούχο περίβλημα με εικόνα «φύλλων βιβλίου» στον βλεννογόνο και ανάδειξη με χρώση PAS."
+    }
+  ],
+  "correctId": "a",
+  "rationale": {
+    "correct": "Η αμοιβαδική κολίτιδα από ιστολυτικές αμοιβάδες χαρακτηρίζεται από «φλασκοειδή» έλκη του εντέρου, παρουσία αμοιβάδων με χαρακτηριστική φαγοκυττάρωση ερυθρών αιμοσφαιρίων και ανάδειξη των αμοιβάδων σε ιστολογικές τομές με χρώση PAS.",
+    "wrong": {
+      "b": "Συγχέει δύο στοιχεία άλλων λοιμώξεων: απουσία ορατού μικροοργανισμού ισχύει στην ψευδομεμβρανώδη κολίτιδα (C. difficile), ενώ η χρώση GMS αφορά τον μύκητα Pneumocystis jirovecii, όχι τις αμοιβάδες.",
+      "c": "Αναμειγνύει ευρήματα από CMV κολίτιδα («μάτι κουκουβάγιας») και χρώση μυκοβακτηριδίων (Ziehl-Neelsen) με τη φαγοκυττάρωση ερυθρών αιμοσφαιρίων των αμοιβάδων.",
+      "d": "Μεταφέρει το χαρακτηριστικό εύρημα της εχινοκόκκου κύστης (χιτινούχο περίβλημα με εικόνα «φύλλων βιβλίου») στην αμοιβαδική κολίτιδα."
+    },
+    "takeaway": "Αμοιβαδική κολίτιδα (ιστολυτικές αμοιβάδες): «φλασκοειδή» έλκη + αμοιβάδα με φαγοκυττάρωση ερυθρών αιμοσφαιρίων + ιστοχημική ανάδειξη με χρώση PAS.",
+    "source": "Διαφάνειες 43–47 — Αμοιβαδική κολίτιδα & ιστολυτικές αμοιβάδες"
+  },
+  "coverage": [
+    "S044-K001",
+    "S045-K001",
+    "S046-K001",
+    "S047-K001"
+  ]
+},
+{
+  "id": 26,
+  "slide": [
+    48,
+    49,
+    50,
+    51,
+    52
+  ],
+  "topic": "Παράσιτα — Εχινόκοκκος & Τριχίνωση",
+  "type": "morphology",
+  "difficulty": "basic",
+  "question": "Ποια αντιστοίχιση παρασιτικής νόσου, αιτιολογικού παρασίτου και χαρακτηριστικών ιστολογικών δομών είναι ΟΡΘΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Τριχίνωση (Echinococcus granulosus) → σκωληκοκεφαλή και χιτινούχο περίβλημα με εικόνα «φύλλων βιβλίου»."
+    },
+    {
+      "id": "b",
+      "text": "Εχινόκοκκος κύστη (Trichinella) → «φλασκοειδή» έλκη και χιτινούχο περίβλημα με εικόνα «φύλλων βιβλίου»."
+    },
+    {
+      "id": "c",
+      "text": "Εχινόκοκκος κύστη (Echinococcus granulosus) → σκωληκοκεφαλή και χιτινούχο περίβλημα (εικόνα «φύλλων βιβλίου»)."
+    },
+    {
+      "id": "d",
+      "text": "Εχινόκοκκος κύστη (Echinococcus granulosus) → εναποθέσεις αιμοζωίνης σε κύτταρα Kupffer και σκωληκοκεφαλή."
+    }
+  ],
+  "correctId": "c",
+  "rationale": {
+    "correct": "Η εχινόκοκκος κύστη οφείλεται στον Echinococcus granulosus και χαρακτηρίζεται ιστολογικά από την παρουσία σκωληκοκεφαλής και χιτινούχου περιβλήματος με χαρακτηριστική εικόνα «φύλλων βιβλίου» (ενώ η τριχίνωση οφείλεται στο παράσιτο Trichinella).",
+    "wrong": {
+      "a": "Αντιμεταθέτει το όνομα της νόσου: η τριχίνωση προκαλείται από το παράσιτο Trichinella, ενώ ο Echinococcus granulosus προκαλεί την εχινόκοκκο κύστη.",
+      "b": "Συγχέει το παράσιτο (Trichinella → τριχίνωση) και εισάγει τα «φλασκοειδή» έλκη που χαρακτηρίζουν την αμοιβαδική κολίτιδα.",
+      "d": "Εισάγει εύρημα της ηπατικής ελονοσίας (εναποθέσεις αιμοζωίνης στα κύτταρα Kupffer του ΔΕΣ) στην εχινόκοκκο κύστη."
+    },
+    "takeaway": "Εχινόκοκκος κύστη (Echinococcus granulosus) → σκωληκοκεφαλή + χιτινούχο περίβλημα με εικόνα «φύλλων βιβλίου» · Τριχίνωση → παράσιτο Trichinella.",
+    "source": "Διαφάνειες 48–52 — Echinococcus granulosus (εχινόκοκκος κύστη) & Τριχίνωση (Trichinella)"
+  },
+  "coverage": [
+    "S048-K001",
+    "S049-K001",
+    "S049-K002",
+    "S051-K001"
+  ]
+},
+{
+  "id": 27,
+  "slide": [
+    23,
+    25,
+    27,
+    29,
+    44,
+    49
+  ],
+  "topic": "Παθογνωμονικοί Όροι & Ιστολογικές Εικόνες",
+  "type": "negative",
+  "difficulty": "hard",
+  "question": "Ποια από τις παρακάτω συσχετίσεις μεταξύ χαρακτηριστικού παθολογοανατομικού όρου και λοιμώδους νοσήματος είναι ΛΑΝΘΑΣΜΕΝΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Κύτταρα με «υαλοκοκκώδες κυτταρόπλασμα» (ground-glass cells) — χρόνια ηπατίτιδα Β."
+    },
+    {
+      "id": "b",
+      "text": "Χιτινούχο περίβλημα με εικόνα «φύλλων βιβλίου» — εχινόκοκκος κύστη."
+    },
+    {
+      "id": "c",
+      "text": "Χαρακτηριστικά «φλασκοειδή» έλκη του εντερικού τοιχώματος — αμοιβαδική κολίτιδα."
+    },
+    {
+      "id": "d",
+      "text": "Πολυπύρηνα κύτταρα (συγκύτια) με «μάτι κουκουβάγιας» — HSV λοίμωξη δέρματος."
+    }
+  ],
+  "correctId": "d",
+  "rationale": {
+    "correct": "Η συσχέτιση αυτή είναι ΛΑΝΘΑΣΜΕΝΗ διότι αναμειγνύει δύο διαφορετικές ιογενείς αλλοιώσεις: η HSV λοίμωξη δέρματος δίνει πολυπύρηνα κύτταρα (συγκύτια) με υαλοειδή πυρηνικά έγκλειστα, ενώ η εικόνα «μάτι κουκουβάγιας» (διογκωμένο κύτταρο με κυτταροπλασματικά και πυρηνικά έγκλειστα) ανήκει στη λοίμωξη από CMV (CMV κολίτιδα).",
+    "wrong": {
+      "a": "Είναι ΣΩΣΤΗ: στη χρόνια ηπατίτιδα Β παρατηρούνται χαρακτηριστικά ηπατοκύτταρα με «υαλοκοκκώδες κυτταρόπλασμα» (ground-glass cells).",
+      "b": "Είναι ΣΩΣΤΗ: στην εχινόκοκκο κύστη (Echinococcus granulosus) το χιτινούχο περίβλημα εμφανίζει χαρακτηριστική εικόνα «φύλλων βιβλίου».",
+      "c": "Είναι ΣΩΣΤΗ: η αμοιβαδική κολίτιδα χαρακτηρίζεται μορφολογικά από «φλασκοειδή» έλκη."
+    },
+    "takeaway": "«Χάρτης όρων σε εισαγωγικά»: «μάτι κουκουβάγιας» = CMV · υαλοειδή πυρηνικά έγκλειστα σε συγκύτια = HSV · «υαλοκοκκώδες» (ground-glass) = χρόνια HBV · «φλασκοειδή» έλκη = αμοιβάδες · «φύλλα βιβλίου» = εχινόκοκκος.",
+    "source": "Διαφάνειες 23, 25, 29, 44, 49 — Συγκριτική ιστοπαθολογία λοιμώξεων"
+  },
+  "coverage": [
+    "S023-K001",
+    "S025-K001",
+    "S029-K001",
+    "S044-K001",
+    "S049-K002"
+  ]
+},
+{
+  "id": 28,
+  "slide": [
+    12,
+    13,
+    26,
+    31,
+    32,
+    35,
+    47
+  ],
+  "topic": "Συνδυαστική — Χρώσεις & Διαγνωστικές Μέθοδοι",
+  "type": "integrative",
+  "difficulty": "hard",
+  "question": "Ποια ιστοχημική χρώση χρησιμοποιείται στην ύλη του κεφαλαίου για την ανάδειξη τόσο μιας μυκητιασικής όσο και μιας παρασιτικής λοίμωξης σε ιστολογικές τομές;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Η χρώση Ziehl-Neelsen, που αναδεικνύει τόσο τα δερματόφυτα όσο και τα μυκοβακτηρίδια."
+    },
+    {
+      "id": "b",
+      "text": "Η χρώση PAS, που αναδεικνύει τόσο τα δερματόφυτα όσο και τις αμοιβάδες."
+    },
+    {
+      "id": "c",
+      "text": "Η χρώση αργύρου GMS, που αναδεικνύει τον Pneumocystis jirovecii και το H. pylori."
+    },
+    {
+      "id": "d",
+      "text": "Η ανοσοϊστοχημική χρώση, που αναδεικνύει τόσο τον ασπέργιλλο όσο και το CMV-EA."
+    }
+  ],
+  "correctId": "b",
+  "rationale": {
+    "correct": "Η ιστοχημική χρώση PAS χρησιμοποιείται σε δύο διαφορετικές κατηγορίες βιολογικών παραγόντων του κεφαλαίου: στους μύκητες για την ανάδειξη των δερματοφύτων (Διαφ. 32) και στα παράσιτα για την ανάδειξη των αμοιβάδων (Διαφ. 47).",
+    "wrong": {
+      "a": "Η χρώση Ziehl-Neelsen αναφέρεται αποκλειστικά για τα μυκοβακτηρίδια (βακτήρια) και όχι για δερματόφυτα ή παράσιτα.",
+      "c": "Παρουσιάζει παγίδα ονομασίας: αν και τόσο το H. pylori όσο και ο P. jirovecii χρησιμοποιούν χρώση αργύρου, η GMS αναφέρεται ειδικά για τον Pneumocystis jirovecii (μύκητας), ενώ το H. pylori είναι βακτήριο και όχι παράσιτο.",
+      "d": "Ο ασπέργιλλος στην ύλη απεικονίζεται με χρώση ρουτίνας H&E (όχι ανοσοϊστοχημεία), ενώ η ανοσοϊστοχημική χρώση χρησιμοποιείται για το ιικό αντιγόνο CMV-EA."
+    },
+    "takeaway": "Διπλή χρήση PAS στο κεφάλαιο: Δερματόφυτα (μύκητες) + Αμοιβάδες (παράσιτα) · Χρώσεις αργύρου: H. pylori (απλή χρώση αργύρου) & Pneumocystis jirovecii (GMS) · Ziehl-Neelsen: μυκοβακτηρίδια · Ανοσοϊστοχημεία: CMV-EA.",
+    "source": "Διαφάνειες 12–13, 26, 31–32, 35, 47 — Ειδικές χρώσεις σε βακτήρια, ιούς, μύκητες & παράσιτα"
+  },
+  "coverage": [
+    "S012-K003",
+    "S013-K001",
+    "S026-K001",
+    "S031-K001",
+    "S032-K001",
+    "S035-K001",
+    "S047-K001"
+  ]
+},
+{
+  "id": 29,
+  "slide": [
+    5
+  ],
+  "topic": "Έξτρα Εμβάθυνση — Βακτηριακή Υπερδομή",
+  "type": "morphology",
+  "difficulty": "intermediate",
+  "question": "Σχετικά με τις εσωτερικές και περιμεμβρανικές δομές των μικροβίων στο σχήμα Gram-θετικών και Gram-αρνητικών βακτηρίων, ποια πρόταση είναι ΟΡΘΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Ο χώρος γύρω από την κυτταρική μεμβράνη των Gram(-) περιέχει κυρίως τειχοϊκό οξύ χωρίς ένζυμα."
+    },
+    {
+      "id": "b",
+      "text": "Τα Gram(+) στερούνται μεμβρανικών πρωτεϊνών στη φωσφολιπιδική διπλή στιβάδα γύρω από το κυτταρόπλασμα."
+    },
+    {
+      "id": "c",
+      "text": "Η πρωτεΐνη πορίνη των Gram(+) παγιδεύει κρυσταλλικό ιώδες μέσα στον πηκτώδη περιμεμβρανικό χώρο."
+    },
+    {
+      "id": "d",
+      "text": "Στη θέση του πυρήνα υπάρχει κυκλικό δίκλωνο DNA, ενώ η πορίνη των Gram(-) μεταφέρει θρεπτικά."
+    }
+  ],
+  "correctId": "d",
+  "rationale": {
+    "correct": "Στο εσωτερικό του βακτηρίου υπάρχει διπλή στιβάδα μεμβράνης από φωσφολιπίδια με μεμβρανικές πρωτεΐνες που περιβάλλει κυτταρόπλασμα, οργανύλια και στη θέση του πυρήνα ένα κυκλικό μόριο DNA διπλής έλικας· στα Gram-αρνητικά, η πρωτεΐνη πορίνη του εξωτερικού περιβλήματος επιτρέπει τη μεταφορά θρεπτικών ουσιών.",
+    "wrong": {
+      "a": "Είναι διπλά λανθασμένο: ο χώρος γύρω από την κυτταρική μεμβράνη των Gram-αρνητικών περιέχει ένζυμα και πρωτεΐνη μέσα σε πηκτή, ενώ το τειχοϊκό οξύ ανήκει στο τοίχωμα των Gram-θετικών.",
+      "b": "Διαψεύδεται ρητά από το κείμενο και το διάγραμμα των Gram-θετικών, τα οποία διαθέτουν διπλή στιβάδα μεμβράνης από φωσφολιπίδια με ενσωματωμένες μεμβρανικές πρωτεΐνες.",
+      "c": "Συνδυάζει δομές των Gram-αρνητικών (πορίνη, πηκτώδης χώρος) και τις αποδίδει εσφαλμένα στα Gram-θετικά, ενώ η πορίνη χρησιμεύει στη μεταφορά θρεπτικών ουσιών."
+    },
+    "takeaway": "Βακτηριακή υπερδομή: φωσφολιπιδική διπλή στιβάδα με μεμβρανικές πρωτεΐνες + κυκλικό dsDNA στη θέση του πυρήνα · Gram(-) εξειδικευμένα: πορίνη (μεταφορά θρεπτικών) + περιμεμβρανικός χώρος με ένζυμα και πρωτεΐνη σε πηκτή.",
+    "source": "Διαφάνεια 5 — Υπερδομή Gram-θετικών και Gram-αρνητικών μικροβίων"
+  },
+  "coverage": [
+    "S005-K003",
+    "S005-K005",
+    "S005-K006",
+    "S005-K007"
+  ]
+},
+{
+  "id": 30,
+  "slide": [
+    6
+  ],
+  "topic": "Έξτρα Εμβάθυνση — Συστηματικές Δράσεις LPS",
+  "type": "mechanism",
+  "difficulty": "hard",
+  "question": "Πέρα από την επίδραση των TNF και IL-1 στον υποθάλαμο για πρόκληση πυρετού, ποιο πλήρες σύνολο συστηματικών δράσεων επάγει η μικροβιακή ενδοτοξίνη (LPS);",
+  "options": [
+    {
+      "id": "a",
+      "text": "Αναστολή συμπληρώματος, ενεργοποίηση πηκτικού μηχανισμού (ΔΕΠ), μυϊκή παράλυση και έντονη υπογλυκαιμία."
+    },
+    {
+      "id": "b",
+      "text": "Ενεργοποίηση συμπληρώματος και πήξης (ΔΕΠ), ηπατική παραγωγή πρωτεϊνών οξείας φάσης και υπεργλυκαιμία."
+    },
+    {
+      "id": "c",
+      "text": "Ενεργοποίηση συμπληρώματος και πήξης (ΔΕΠ), ηπατική παραγωγή πρωτεϊνών οξείας φάσης και υπογλυκαιμία."
+    },
+    {
+      "id": "d",
+      "text": "Ενεργοποίηση συμπληρώματος, καταστολή ηπατικών πρωτεϊνών οξείας φάσης, υπεργλυκαιμία και οξεία αιμόλυση."
+    }
+  ],
+  "correctId": "c",
+  "rationale": {
+    "correct": "Σύμφωνα με το παθογενετικό διάγραμμα των μικροβιακών ενδοτοξινών (LPS των Gram-αρνητικών μικροβίων), το LPS προκαλεί: (1) ενεργοποίηση συμπληρώματος, (2) ενεργοποίηση πηκτικού μηχανισμού → διάχυτη ενδαγγειακή πήξη (ΔΕΠ), (3) παραγωγή πρωτεϊνών οξείας φάσης από το ήπαρ, (4) υπογλυκαιμία και (5) επαγωγή TNF/IL-1 → επίδραση στον υποθάλαμο → πυρετός.",
+    "wrong": {
+      "a": "Αντιστρέφει τη δράση στο συμπλήρωμα (το LPS το ενεργοποιεί, δεν το αναστέλλει) και εισάγει μυϊκή παράλυση (η οποία ανήκει στις νευροτοξίνες των κλωστηριδίων, όχι στο LPS).",
+      "b": "Εισάγει κλασική εξεταστική παγίδα κατεύθυνσης: το LPS προκαλεί υπογλυκαιμία και όχι υπεργλυκαιμία.",
+      "d": "Αντιστρέφει τόσο τις πρωτεΐνες οξείας φάσης (παράγονται από το ήπαρ, δεν καταστέλλονται) όσο και τη γλυκόζη (υπογλυκαιμία, όχι υπεργλυκαιμία)."
+    },
+    "takeaway": "Οι 5 κλάδοι του LPS (Διαφ. 6): Συμπλήρωμα ↑ · Πηκτικός μηχανισμός ↑ → ΔΕΠ · Πρωτεΐνες οξείας φάσης (ήπαρ) ↑ · Υπογλυκαιμία · TNF, IL-1 → υποθάλαμος → πυρετός.",
+    "source": "Διαφάνεια 6 — Μικροβιακές ενδοτοξίνες (LPS)"
+  },
+  "coverage": [
+    "S006-K001",
+    "S006-K002",
+    "S006-K003",
+    "S006-K004"
+  ]
+},
+{
+  "id": 31,
+  "slide": [
+    8
+  ],
+  "topic": "Έξτρα Εμβάθυνση — Μοριακός Κύκλος Gs & Χολέρα",
+  "type": "molecular",
+  "difficulty": "very-hard",
+  "question": "Στη φυσιολογική λειτουργία του εντεροκυττάρου (σε αντιδιαστολή με τη δράση της τοξίνης χολέρας), πώς μεταπίπτει η πρωτεΐνη Gs στην ενεργό μορφή της και ποια οδό ενεργοποιεί;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Με ανταλλαγή GDP από GTP, η α-υπομονάδα ενεργοποιεί την αδενυλική κυκλάση, αυξάνοντας cAMP και CAM/Ca2+."
+    },
+    {
+      "id": "b",
+      "text": "Με ανταλλαγή GTP από GDP, η γ-υπομονάδα αναστέλλει την αδενυλική κυκλάση και δεσμεύει υποδοχείς GM1."
+    },
+    {
+      "id": "c",
+      "text": "Με αυθόρμητη προσθήκη ADPr, η α-υπομονάδα παραμένει μόνιμα ανενεργός και διακόπτει τις κινάσες A και G."
+    },
+    {
+      "id": "d",
+      "text": "Με πρόσδεση υπομονάδων B της τοξίνης στο κυτταρόπλασμα, ενεργοποιούνται άμεσα οι κινάσες CAM και Ca2+."
+    }
+  ],
+  "correctId": "a",
+  "rationale": {
+    "correct": "Στο φυσιολογικό εντεροκύτταρο, η τριμερής πρωτεΐνη Gs (α, β, γ) μεταπίπτει από την ανενεργό μορφή (με GDP) στην ενεργό μορφή της α-υπομονάδας με GTP, η οποία διεγείρει την αδενυλική κυκλάση· το παραγόμενο cAMP ρυθμίζει τις A και G κινάσες καθώς και τον άξονα CAM/Ca2+/άλλες κινάσες, ελέγχοντας ισορροπημένα (+/-) τα Na+, Cl- και H2O. Επεξήγηση όρου: Τα GDP και GTP είναι νουκλεοτίδια γουανίνης που λειτουργούν ως μοριακός διακόπτης «off/on» των G-πρωτεϊνών.",
+    "wrong": {
+      "b": "Αντιστρέφει τον κύκλο GDP/GTP (ενεργός είναι η μορφή με GTP), αποδίδει τον ρόλο στη γ- αντί της α-υπομονάδας και εμπλέκει λανθασμένα τους υποδοχείς GM1 στη φυσιολογική ενεργοποίηση.",
+      "c": "Η προσθήκη ADPr (ριβοζυλίωση) δεν είναι φυσιολογική αλλά παθολογική δράση της υπομονάδας A1 της τοξίνης χολέρας, και διατηρεί την Gs μόνιμα ενεργό (όχι ανενεργό).",
+      "d": "Οι υπομονάδες B της τοξίνης χολέρας προσδένονται εξωκυττάρια στους υποδοχείς GM1 και δεν εισέρχονται στο κυτταρόπλασμα για να ενεργοποιήσουν άμεσα τις κινάσες."
+    },
+    "takeaway": "Φυσιολογικός διακόπτης Gs: ανενεργός (GDP) ↔ ενεργός α-υπομονάδα (GTP) → αδενυλική κυκλάση → cAMP → A/G κινάσες & CAM/Ca2+ → αμφίδρομη (+/-) ρύθμιση Na+, Cl-, H2O.",
+    "source": "Διαφάνεια 8 — Φυσιολογικός μηχανισμός Gs vs τοξίνη χολέρας"
+  },
+  "coverage": [
+    "S008-K001",
+    "S008-K002",
+    "S008-K004"
+  ]
+},
+{
+  "id": 32,
+  "slide": [
+    14,
+    15,
+    24,
+    25,
+    29,
+    39,
+    40,
+    44,
+    46
+  ],
+  "topic": "Έξτρα Εμβάθυνση — Διαφορική Διάγνωση Εντέρου & Ήπατος",
+  "type": "integrative",
+  "difficulty": "intermediate",
+  "question": "Κατά τη διαφορική διάγνωση κολιτίδων και ηπατικών λοιμώξεων με βάση τις ιστολογικές τομές του κεφαλαίου, ποια πρόταση είναι ΟΡΘΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Και στις τρεις κολίτιδες (C. difficile, CMV, αμοιβάδες) ο αιτιολογικός παράγοντας φαίνεται άμεσα στην H&E."
+    },
+    {
+      "id": "b",
+      "text": "Στον CMV αναζητούμε «μάτι κουκουβάγιας», στην αμοιβαδική «φλασκοειδή» έλκη και στο C. difficile τυπική εικόνα."
+    },
+    {
+      "id": "c",
+      "text": "Στο ήπαρ, η ελονοσία δίνει ground-glass ηπατοκύτταρα, ενώ η χρόνια ηπατίτιδα Β αιμοζωίνη στα κύτταρα Kupffer."
+    },
+    {
+      "id": "d",
+      "text": "Τόσο η ψευδομεμβρανώδης όσο και η αμοιβαδική κολίτιδα επιβεβαιώνονται ιστολογικά με την ανοσοϊστοχημική χρώση CMV-EA."
+    }
+  ],
+  "correctId": "b",
+  "rationale": {
+    "correct": "Οι τρεις κολίτιδες του κεφαλαίου διακρίνονται σαφώς: στην ψευδομεμβρανώδη κολίτιδα δεν φαίνεται το C. difficile αλλά η ιστολογική εικόνα είναι τυπική, στην CMV κολίτιδα παρατηρούνται διογκωμένα κύτταρα με έγκλειστα («μάτι κουκουβάγιας» και CMV-EA ανοσοϊστοχημεία), ενώ στην αμοιβαδική κολίτιδα υπάρχουν «φλασκοειδή» έλκη και PAS(+) αμοιβάδες με φαγοκυττάρωση ερυθρών.",
+    "wrong": {
+      "a": "Διαψεύδεται για δύο από τους τρεις παράγοντες: στην ψευδομεμβρανώδη κολίτιδα δεν βλέπουμε το C. difficile και στην CMV κολίτιδα δεν βλέπουμε τον ίδιο τον ιό στο οπτικό μικροσκόπιο, αλλά τις κυτταρικές του αλλοιώσεις.",
+      "c": "Αντιστρέφει πλήρως τα δύο ηπατικά ευρήματα του κεφαλαίου: τα κύτταρα με «υαλοκοκκώδες κυτταρόπλασμα» (ground-glass) αφορούν τη χρόνια ηπατίτιδα Β, ενώ η αιμοζωίνη στα κύτταρα Kupffer (ΔΕΣ) αφορά την ελονοσία.",
+      "d": "Η ανοσοϊστοχημική χρώση CMV-EA είναι ειδική για τον κυτταρομεγαλοϊό (CMV) και δεν χρησιμοποιείται για την ψευδομεμβρανώδη ή την αμοιβαδική κολίτιδα."
+    },
+    "takeaway": "Κολίτιδες: C. difficile (τυπική ιστολογία, αόρατος παράγοντας) · CMV («μάτι κουκουβάγιας» + CMV-EA) · Αμοιβάδες («φλασκοειδή» έλκη + ερυθροφαγοκυττάρωση + PAS) || Ήπαρ: Χρόνια HBV (ground-glass) vs Ελονοσία (αιμοζωίνη σε Kupffer).",
+    "source": "Διαφάνειες 14–15, 24–26, 29, 39–40, 43–47 — Συνδυαστική διαφορική διάγνωση εντέρου & ήπατος"
+  },
+  "coverage": [
+    "S015-K001",
+    "S024-K001",
+    "S025-K001",
+    "S029-K001",
+    "S039-K001",
+    "S040-K001",
+    "S044-K001",
+    "S046-K001"
+  ]
+}
+// ↑ Επικόλλησε τα νέα batches ΠΑΝΩ από αυτή τη γραμμή, με κόμμα μετά το προηγούμενο «}».
+];
+
+// === GLOSSARY START ===
+const glossary = [
+{
+  "term": "Prions (Πριόνια)",
+  "keys": [
+    "prion",
+    "prions",
+    "πριον"
+  ],
+  "slides": "2, 30, 36",
+  "def": "Λοιμογόνοι πρωτεϊνικοί παράγοντες χωρίς νουκλεϊκό οξύ (DNA ή RNA) που προκαλούν παθολογική αναδίπλωση φυσιολογικών κυτταρικών πρωτεϊνών. Προκαλούν σπογγώδεις εγκεφαλοπάθειες και κατατάσσονται στους 5 βιολογικούς παράγοντες νόσων."
+},
+{
+  "term": "Φαινότυπος",
+  "keys": [
+    "φαινοτυπ"
+  ],
+  "slides": "3",
+  "def": "Το σύνολο των παρατηρήσιμων μορφολογικών, βιοχημικών και βιολογικών χαρακτηριστικών ενός οργανισμού. Στην παραδοσιακή ταξινόμηση μικροβίων εκτιμάται με μικροσκοπική μορφολογία, καλλιέργειες και ορολογικές αντιδράσεις."
+},
+{
+  "term": "Γονότυπος",
+  "keys": [
+    "γονοτυπ"
+  ],
+  "slides": "3",
+  "def": "Η γενετική σύσταση (αλληλουχία DNA ή RNA) ενός οργανισμού. Αποτελεί τη βάση της σύγχρονης ταξινόμησης μικροβίων μέσω μοριακών μεθόδων (π.χ. PCR, αλληλούχιση)."
+},
+{
+  "term": "Ορολογικές αντιδράσεις",
+  "keys": [
+    "ορολογικ"
+  ],
+  "slides": "3",
+  "def": "Εργαστηριακές δοκιμασίες που ανιχνεύουν ειδικά αντιγόνα του μικροβίου ή αντισώματα στον ορό του ασθενούς. Χρησιμοποιούνται παραδοσιακά για τη φαινοτυπική ταυτοποίηση μικροοργανισμών."
+},
+{
+  "term": "Πεπτιδογλυκάνη",
+  "keys": [
+    "πεπτιδογλυκαν"
+  ],
+  "slides": "5",
+  "def": "Άκαμπτο πολυμερές από αλυσίδες σακχάρων και βραχέα πεπτίδια που σχηματίζει το βακτηριακό κυτταρικό τοίχωμα. Είναι παχιά στα Gram-θετικά μικρόβια και λεπτή στα Gram-αρνητικά."
+},
+{
+  "term": "Τειχοϊκό οξύ",
+  "keys": [
+    "τειχοικ"
+  ],
+  "slides": "5",
+  "def": "Αρνητικά φορτισμένο πολυμερές φωσφορικής γλυκερόλης ή ριβιτόλης που ενσωματώνεται αποκλειστικά στο παχύ τοίχωμα πεπτιδογλυκάνης των Gram-θετικών μικροβίων. Μπορεί να ενεργοποιήσει οξεία φλεγμονώδη αντίδραση στον ξενιστή."
+},
+{
+  "term": "Κρυσταλλικό ιώδες",
+  "keys": [
+    "κρυσταλλικο ιωδ",
+    "κρυσταλλικου ιωδ",
+    "ιωδεις κρυσταλλ"
+  ],
+  "slides": "5",
+  "def": "Η πρωτεύουσα κυανή/ιώδης χρωστική της χρώσης κατά Gram. Παραμένει στο παχύ τοίχωμα των Gram-θετικών (βάφοντάς τα μπλε), ενώ ξεπλένεται με οινόπνευμα από τα Gram-αρνητικά."
+},
+{
+  "term": "Λιποπολυσακχαρίτης (LPS)",
+  "keys": [
+    "λιποπολυσακχαριτ",
+    "lps"
+  ],
+  "slides": "5–7",
+  "def": "Βασικό δομικό συστατικό του εξωτερικού περιβλήματος των Gram-αρνητικών μικροβίων που δρα ως ενδοτοξίνη. Απελευθερώνεται κατά τη λύση τους και πυροδοτεί ισχυρή φλεγμονώδη αντίδραση, πυρετό, ΔΕΠ και ενδοτοξικό σοκ."
+},
+{
+  "term": "Πορίνη",
+  "keys": [
+    "ποριν"
+  ],
+  "slides": "5",
+  "def": "Διαμεμβρανική πρωτεΐνη-δίαυλος στην εξωτερική μεμβράνη των Gram-αρνητικών μικροβίων. Σχηματίζει υδατικούς πόρους που επιτρέπουν την παθητική μεταφορά θρεπτικών ουσιών και μικρών μορίων."
+},
+{
+  "term": "Ενδοτοξικό σοκ",
+  "keys": [
+    "ενδοτοξικο σοκ",
+    "ενδοτοξικου σοκ"
+  ],
+  "slides": "5",
+  "def": "Βαριά μορφή σηπτικής κυκλοφορικής καταπληξίας που προκαλείται από μαζική απελευθέρωση ενδοτοξίνης (LPS) Gram-αρνητικών βακτηρίων στην κυκλοφορία, οδηγώντας σε υπόταση, αγγειοδιαστολή και υποάρδευση ιστών."
+},
+{
+  "term": "Συμπλήρωμα",
+  "keys": [
+    "συμπληρωματος",
+    "το συμπληρωμα"
+  ],
+  "slides": "6",
+  "def": "Σύστημα πρωτεϊνών του πλάσματος της φυσικής ανοσίας που ενεργοποιείται καταρρακτωδώς (π.χ. από LPS) προκαλώντας οψωνινοποίηση, χημειοταξία φλεγμονωδών κυττάρων και λύση μικροβίων."
+},
+{
+  "term": "Πρωτεΐνες οξείας φάσης",
+  "keys": [
+    "πρωτεινων οξειασ φασησ",
+    "πρωτεινεσ οξειασ φασησ"
+  ],
+  "slides": "6",
+  "def": "Πρωτεΐνες που παράγονται αυξημένα από το ήπαρ (π.χ. CRP, ινωδογόνο) ως συστηματική απάντηση στη φλεγμονή και τη δράση κυτταροκινών που επάγονται από ενδοτοξίνες."
+},
+{
+  "term": "TNF (Παράγοντας νέκρωσης όγκων)",
+  "keys": [
+    "tnf"
+  ],
+  "slides": "6",
+  "def": "Κεντρική προφλεγμονώδης κυτταροκίνη (κυρίως από μακροφάγα) που εκκρίνεται μετά από διέγερση από LPS. Επιδρά στον υποθάλαμο προκαλώντας πυρετό και συμβάλλει στην ενδοθηλιακή ενεργοποίηση και το σηπτικό σοκ."
+},
+{
+  "term": "IL-1 (Ιντερλευκίνη-1)",
+  "keys": [
+    "il 1"
+  ],
+  "slides": "6",
+  "def": "Προφλεγμονώδης κυτταροκίνη που παράγεται παράλληλα με τον TNF υπό την επίδραση ενδοτοξινών. Λειτουργεί ως ενδογενές πυρετογόνο επιδρώντας στο θερμορρυθμιστικό κέντρο του υποθαλάμου."
+},
+{
+  "term": "Διάχυτη ενδαγγειακή πήξη (ΔΕΠ)",
+  "keys": [
+    "διαχυτη ενδαγγειακη πηξ",
+    "ενδαγγειακησ πηξ",
+    "δεπ"
+  ],
+  "slides": "6",
+  "def": "Σοβαρή διαταραχή αιμόστασης όπου η συστηματική ενεργοποίηση του πηκτικού μηχανισμού (π.χ. από LPS) σχηματίζει μικροθρόμβους στα μικρά αγγεία, καταναλώνει παράγοντες πήξης και αιμοπετάλια και οδηγεί δευτεροπαθώς σε αιμορραγία."
+},
+{
+  "term": "Εξωτοξίνες",
+  "keys": [
+    "εξωτοξιν"
+  ],
+  "slides": "7",
+  "def": "Πρωτεϊνικές τοξίνες που εκκρίνονται ενεργά από ζωντανά Gram-θετικά ή Gram-αρνητικά μικρόβια (σε αντίθεση με την ενδοτοξίνη που είναι δομικό συστατικό LPS των Gram-αρνητικών). Έχουν ειδικούς κυτταρικούς στόχους (νεύρα, έντερο, ιστοί)."
+},
+{
+  "term": "Νευρομυϊκή σύναψη",
+  "keys": [
+    "νευρομυικ"
+  ],
+  "slides": "7, 9",
+  "def": "Η εξειδικευμένη χημική σύναψη μεταξύ της απόληξης ενός κινητικού νευρώνα και μιας σκελετικής μυϊκής ίνας, όπου η απελευθέρωση ακετυλοχολίνης πυροδοτεί τη μυϊκή σύσπαση."
+},
+{
+  "term": "Τέτανος",
+  "keys": [
+    "τεταν"
+  ],
+  "slides": "7",
+  "def": "Βαριά νευρολογική νόσος από τη νευροτοξίνη του Clostridium tetani, η οποία διαταράσσει τη νευρομυϊκή μετάδοση προκαλώντας επώδυνους σπασμούς και σπαστική παράλυση (σε αντίθεση με τη χαλαρή παράλυση της αλλαντίασης)."
+},
+{
+  "term": "Αλλαντίαση",
+  "keys": [
+    "αλλαντιασ",
+    "αλαντιασ"
+  ],
+  "slides": "7, 9",
+  "def": "Νευροπαραλυτική νόσος από τη νευροτοξίνη του Clostridium botulinum. Εμποδίζει την απελευθέρωση ακετυλοχολίνης στη νευρομυϊκή σύναψη, οδηγώντας σε χαλαρή μυϊκή παράλυση."
+},
+{
+  "term": "Σύνδρομο τοξικού σοκ",
+  "keys": [
+    "συνδρομο τοξικου σοκ",
+    "τοξικου σοκ"
+  ],
+  "slides": "7",
+  "def": "Οξεία, απειλητική για τη ζωή συστηματική αντίδραση με υψηλό πυρετό, εξάνθημα, υπόταση και πολυοργανική δυσλειτουργία, που προκαλείται από πυρετογόνο εξωτοξίνη του Staphylococcus aureus."
+},
+{
+  "term": "Οστρακιά",
+  "keys": [
+    "οστρακι"
+  ],
+  "slides": "7",
+  "def": "Λοιμώδες νόσημα που προκαλείται από πυρετογόνο (ερυθρογόνο) εξωτοξίνη του Streptococcus pyogenes και χαρακτηρίζεται από πυρετό, φαρυγγίτιδα και διάχυτο ερυθρό δερματικό εξάνθημα."
+},
+{
+  "term": "Πρωτεΐνη Gs",
+  "keys": [
+    "πρωτεινη gs",
+    "πρωτεινησ gs",
+    "gs"
+  ],
+  "slides": "8",
+  "def": "Διεγερτική G-πρωτεΐνη της κυτταρικής μεμβράνης (τριμερές α, β, γ) που στην ενεργό μορφή της (δεσμευμένη με GTP) ενεργοποιεί την αδενυλική κυκλάση. Αποτελεί τον μοριακό στόχο της τοξίνης της χολέρας."
+},
+{
+  "term": "Αδενυλική κυκλάση",
+  "keys": [
+    "αδενυλικη κυκλασ",
+    "αδενυλικησ κυκλασ"
+  ],
+  "slides": "8",
+  "def": "Μεμβρανικό ένζυμο που μετατρέπει το ATP σε κυκλικό AMP (cAMP) όταν διεγείρεται από την ενεργό πρωτεΐνη Gs. Η παρατεταμένη ενεργοποίησή της στη χολέρα οδηγεί σε εκκριτική διάρροια."
+},
+{
+  "term": "cAMP (Κυκλικό AMP)",
+  "keys": [
+    "camp"
+  ],
+  "slides": "8",
+  "def": "Κύριος ενδοκυττάριος δεύτερος αγγελιοφόρος που ενεργοποιεί πρωτεϊνικές κινάσες (όπως οι κινάσες A και G). Στα εντεροκύτταρα ρυθμίζει τη διαμεμβρανική μεταφορά ιόντων (Na+, Cl-) και νερού."
+},
+{
+  "term": "Υποδοχέας GM1 / Γαγγλιοσίδης",
+  "keys": [
+    "gm1",
+    "γαγγλιοσιδ"
+  ],
+  "slides": "8–9",
+  "def": "Γλυκοσφιγγολιπίδια της κυτταρικής μεμβράνης πλούσια σε σιαλικό οξύ. Λειτουργούν ως ειδικοί επιφανειακοί υποδοχείς πρόσδεσης για βακτηριακές εξωτοξίνες, όπως της χολέρας (GM1 στο έντερο) και της αλλαντίασης (νευρικές απολήξεις)."
+},
+{
+  "term": "Ριβοζυλίωση (ADP-ριβοζυλίωση / ADPr)",
+  "keys": [
+    "ριβοζυλιωσ",
+    "adpr"
+  ],
+  "slides": "8",
+  "def": "Ενζυμική προσθήκη μιας ομάδας ADP-ριβόζης (ADPr) σε μια πρωτεΐνη-στόχο. Η υπομονάδα A1 της τοξίνης της χολέρας προκαλεί ADPr-ριβοζυλίωση της α-υπομονάδας της Gs, κλειδώνοντάς την σε μόνιμα ενεργό κατάσταση."
+},
+{
+  "term": "CAM (Καλμοδουλίνη)",
+  "keys": [
+    "cam"
+  ],
+  "slides": "8",
+  "def": "Ενδοκυττάρια πρωτεΐνη δέσμευσης ασβεστίου (Ca2+) που ενεργοποιεί εξαρτώμενες από ασβέστιο πρωτεϊνικές κινάσες και συμμετέχει στη ρύθμιση της μεταφοράς ιόντων στο εντερικό επιθήλιο."
+},
+{
+  "term": "Κύτταρα λάχνης & κρύπτης",
+  "keys": [
+    "λαχνη",
+    "κρυπτη"
+  ],
+  "slides": "8",
+  "def": "Τα δύο λειτουργικά διαμερίσματα του εντερικού βλεννογόνου: τα κύτταρα των λαχνών είναι κυρίως απορροφητικά (Na+, Cl-, H2O), ενώ τα κύτταρα των κρυπτών είναι κυρίως εκκριτικά (Cl- και H2O προς τον αυλό)."
+},
+{
+  "term": "Ακετυλοχολίνη (ACH)",
+  "keys": [
+    "ακετυλοχολιν",
+    "ach"
+  ],
+  "slides": "9",
+  "def": "Ο χημικός νευροδιαβιβαστής που απελευθερώνεται από τις απολήξεις των κινητικών νευρώνων στη νευρομυϊκή σύναψη για να διεγείρει τη σύσπαση των σκελετικών μυών."
+},
+{
+  "term": "Ιστοχημικές χρώσεις",
+  "keys": [
+    "ιστοχημικ"
+  ],
+  "slides": "10, 30",
+  "def": "Ειδικές χημικές χρώσεις ιστικών τομών (όπως PAS, αργύρου, Ziehl-Neelsen, GMS) που αναδεικνύουν εκλεκτικά μικροοργανισμούς ή βιοχημικά συστατικά τα οποία δεν ξεχωρίζουν εύκολα στη ρουτίνα H&E."
+},
+{
+  "term": "Χρώση αργύρου",
+  "keys": [
+    "χρωση αργυρου",
+    "χρωσησ αργυρου"
+  ],
+  "slides": "12, 35",
+  "def": "Ομάδα ιστοχημικών χρώσεων (π.χ. Warthin-Starry για Helicobacter pylori, GMS για μύκητες όπως Pneumocystis jirovecii) όπου άλατα αργύρου εναποτίθενται στους μικροοργανισμούς βάφοντάς τους σκούρους/μαύρους."
+},
+{
+  "term": "Χρώση Ziehl-Neelsen",
+  "keys": [
+    "ziehl",
+    "ziehl neelsen"
+  ],
+  "slides": "13",
+  "def": "Ειδική ιστοχημική χρώση οξεάντοχων βακτηρίων που αναδεικνύει τα μυκοβακτηρίδια (π.χ. φυματίωσης) με έντονο ερυθρό χρώμα λόγω του πλούσιου σε μυκολικά οξέα κυτταρικού τους τοιχώματος."
+},
+{
+  "term": "Ψευδομεμβρανώδης κολίτιδα",
+  "keys": [
+    "ψευδομεμβρανωδ"
+  ],
+  "slides": "14–15",
+  "def": "Οξεία φλεγμονώδης νόσος του παχέος εντέρου από τοξίνες του Clostridioides (Clostridium) difficile, συχνά μετά από αντιβιοτικά. Σχηματίζει κιτρινωπές «ψευδομεμβράνες» από ινική, βλέννη και νεκρωτικά κύτταρα στον βλεννογόνο."
+},
+{
+  "term": "Καψίδιο & Νουκλεοκαψίδιο",
+  "keys": [
+    "καψιδι",
+    "νουκλεοκαψιδι"
+  ],
+  "slides": "17–18",
+  "def": "Το καψίδιο είναι το πρωτεϊνικό περίβλημα που προστατεύει το γενετικό υλικό του ιού· μαζί με το εσωτερικό νουκλεϊκό οξύ (DNA ή RNA) συγκροτούν το νουκλεοκαψίδιο."
+},
+{
+  "term": "Ενδοκύτωση διαμεσολαβούμενη από υποδοχέα",
+  "keys": [
+    "ενδοκυτωσ"
+  ],
+  "slides": "17",
+  "def": "Μηχανισμός κυτταρικής εισόδου κατά τον οποίο ο ιός προσδένεται σε ειδικό υποδοχέα της μεμβράνης και εγκολπώνεται εντός ενδοκυτταρικού κυστιδίου."
+},
+{
+  "term": "«Θετικοί» & «Αρνητικοί» ιοί RNA",
+  "keys": [
+    "θετικοι ιοι rna",
+    "αρνητικοι ιοι rna"
+  ],
+  "slides": "17",
+  "def": "Οι θετικής πολικότητας ιοί RNA έχουν γονιδίωμα που λειτουργεί άμεσα ως mRNA στα ριβοσώματα του ξενιστή, ενώ οι αρνητικής πολικότητας ιοί RNA απαιτούν πρώτα μεταγραφή από δικά τους ιικά ένζυμα."
+},
+{
+  "term": "Ρετροϊός",
+  "keys": [
+    "ρετροι"
+  ],
+  "slides": "17–18",
+  "def": "Ιός RNA (όπως ο HIV) που χρησιμοποιεί το ένζυμο ανάστροφη τρανσκριπτάση για να μετατρέψει το ιικό RNA σε δίκλωνο DNA, το οποίο κατόπιν ενσωματώνεται στο γονιδίωμα του ξενιστή."
+},
+{
+  "term": "CD4 & gp120",
+  "keys": [
+    "cd4",
+    "gp120"
+  ],
+  "slides": "18",
+  "def": "Το CD4 είναι επιφανειακός υποδοχέας των Τ-βοηθητικών λεμφοκυττάρων, στον οποίο προσδένεται εκλεκτικά η γλυκοπρωτεΐνη περιβλήματος gp120 του ιού HIV για να εισέλθει στο κύτταρο."
+},
+{
+  "term": "Ανάστροφη τρανσκριπτάση & Ιντεγκράση",
+  "keys": [
+    "αναστροφη τρανσκριπτασ",
+    "ιντεγκρασ"
+  ],
+  "slides": "18",
+  "def": "Δύο βασικά ένζυμα των ρετροϊών (κωδικοποιούμενα από το γονίδιο pol): η ανάστροφη τρανσκριπτάση συνθέτει δίκλωνο DNA από το ιικό RNA, και η ιντεγκράση το ενσωματώνει στο πυρηνικό DNA του ξενιστή."
+},
+{
+  "term": "Μακρές τελικές επαναλαμβανόμενες αλληλουχίες (LTR)",
+  "keys": [
+    "ltr",
+    "μακρεσ τελικεσ επαναλαμβανομενεσ"
+  ],
+  "slides": "18",
+  "def": "Ειδικές ρυθμιστικές αλληλουχίες DNA στα δύο άκρα του ενσωματωμένου γονιδιώματος ενός ρετροϊού (προϊού), απαραίτητες για την ενσωμάτωση και την ενεργοποίηση της μεταγραφής των ιικών γονιδίων."
+},
+{
+  "term": "Κυτταροτοξικά λεμφοκύτταρα",
+  "keys": [
+    "κυτταροτοξικ"
+  ],
+  "slides": "19",
+  "def": "Τ-λεμφοκύτταρα (CD8+) της κυτταρικής ανοσίας που αναγνωρίζουν ιικές πρωτεΐνες στην επιφάνεια μολυσμένων κυττάρων και προκαλούν τη θανάτωσή τους για να περιορίσουν τη λοίμωξη."
+},
+{
+  "term": "Κυτταρική σύντηξη & Συγκύτια",
+  "keys": [
+    "συντηξ",
+    "συγκυτι"
+  ],
+  "slides": "19, 23",
+  "def": "Η ένωση των μεμβρανών γειτονικών κυττάρων υπό την επίδραση ιικών πρωτεϊνών (π.χ. HSV), που οδηγεί στον σχηματισμό μεγάλων πολυπύρηνων κυττάρων καλούμενων συγκυτίων."
+},
+{
+  "term": "Λανθάνουσα λοίμωξη",
+  "keys": [
+    "λανθανουσ"
+  ],
+  "slides": "21",
+  "def": "Κατάσταση κατά την οποία το γενετικό υλικό ενός ιού παραμένει αδρανές μέσα στα κύτταρα του ξενιστή χωρίς παραγωγή νέων ιών, με δυνατότητα επαναδραστηριοποίησης σε ανοσοκαταστολή ή εξασθένηση (π.χ. ερπητοϊοί)."
+},
+{
+  "term": "Κίρρωση",
+  "keys": [
+    "κιρρωσ"
+  ],
+  "slides": "21",
+  "def": "Τελικό στάδιο χρόνιας ηπατικής βλάβης (π.χ. από χρόνια ηπατίτιδα Β ή C) που χαρακτηρίζεται από εκτεταμένη ίνωση, αναγεννητικά οζίδια και μόνιμη διαταραχή της ηπατικής αρχιτεκτονικής."
+},
+{
+  "term": "Λέμφωμα Burkitt & Λέμφωμα Hodgkin",
+  "keys": [
+    "burkitt",
+    "hodgkin"
+  ],
+  "slides": "21",
+  "def": "Δύο διαφορετικοί τύποι κακοήθων λεμφωμάτων που συσχετίζονται αιτιολογικά με τη λοίμωξη από τον ιό Epstein-Barr (EBV), μαζί με το ρινοφαρυγγικό καρκίνωμα."
+},
+{
+  "term": "Έγκλειστα (πυρηνικά & κυτταροπλασματικά)",
+  "keys": [
+    "εγκλειστ"
+  ],
+  "slides": "23, 25",
+  "def": "Χαρακτηριστικές μικροσκοπικές αθροίσεις ιικών σωματιδίων ή πρωτεϊνών μέσα στον πυρήνα ή το κυτταρόπλασμα μολυσμένων κυττάρων (π.χ. υαλοειδή πυρηνικά έγκλειστα στον HSV, «μάτι κουκουβάγιας» στον CMV)."
+},
+{
+  "term": "HSV (Ιός απλού έρπητα)",
+  "keys": [
+    "hsv",
+    "απλου ερπητα"
+  ],
+  "slides": "21–23",
+  "def": "Δίκλωνος ιός DNA που προκαλεί φυσαλιδώδεις βλάβες δέρματος και βλεννογόνων (επιχείλιος έρπης, έλκη γεννητικών οργάνων) και παραμένει σε λανθάνουσα κατάσταση. Ιστολογικά δίνει πολυπύρηνα συγκύτια με υαλοειδή πυρηνικά έγκλειστα."
+},
+{
+  "term": "CMV & CMV-EA (Κυτταρομεγαλοϊός)",
+  "keys": [
+    "cmv",
+    "cmv ea"
+  ],
+  "slides": "24–26",
+  "def": "Ερπητοϊός που προκαλεί κυτταρομεγαλία (διόγκωση κυττάρου) με χαρακτηριστικά πυρηνικά και κυτταροπλασματικά έγκλειστα («μάτι κουκουβάγιας»). Το CMV-EA (Early Antigen) είναι πρώιμο ιικό αντιγόνο που ανιχνεύεται ανοσοϊστοχημικά."
+},
+{
+  "term": "Ανοσοϊστοχημική χρώση",
+  "keys": [
+    "ανοσοιστοχημικ"
+  ],
+  "slides": "26",
+  "def": "Τεχνική ανίχνευσης ειδικών αντιγόνων (π.χ. ιικών πρωτεϊνών όπως το CMV-EA) σε ιστολογικές τομές με τη χρήση ειδικών αντισωμάτων συνδεδεμένων με χρωμογόνο δείκτη. Διακρίνεται από τις απλές ιστοχημικές χρώσεις."
+},
+{
+  "term": "HPV & Κοιλοκύτταρα",
+  "keys": [
+    "hpv",
+    "κοιλοκυτταρ"
+  ],
+  "slides": "27–28",
+  "def": "Ο HPV (ιός ανθρώπινων θηλωμάτων) προσβάλλει πλακώδη επιθήλια (π.χ. τράχηλο μήτρας). Τα κοιλοκύτταρα είναι χαρακτηριστικά επιθηλιακά κύτταρα με περιπυρηνική διαύγαση (άλω) και ακανόνιστο υπερχρωματικό πυρήνα."
+},
+{
+  "term": "Υαλοκοκκώδες κυτταρόπλασμα (Ground-glass cells)",
+  "keys": [
+    "υαλοκοκκωδ",
+    "ground glass"
+  ],
+  "slides": "29",
+  "def": "Χαρακτηριστική όψη ηπατοκυττάρων στη χρόνια ηπατίτιδα Β, με ομοιογενές, λεπτοκοκκώδες ηωσινόφιλο κυτταρόπλασμα (σαν θαμπό γυαλί) λόγω άφθονης συσσώρευσης επιφανειακού αντιγόνου του HBV (HBsAg)."
+},
+{
+  "term": "Χρώση H&E (Αιματοξυλίνης-Ηωσίνης)",
+  "keys": [
+    "h e",
+    "η ε"
+  ],
+  "slides": "31",
+  "def": "Η βασική χρώση ρουτίνας της παθολογικής ανατομικής: η αιματοξυλίνη βάφει τους πυρήνες κυανούς/ιώδεις και η ηωσίνη το κυτταρόπλασμα και τις εξωκυττάριες ίνες ρόδινες. Ορισμένοι μύκητες (π.χ. ασπέργιλλος) φαίνονται ήδη στην H&E."
+},
+{
+  "term": "Χρώση PAS",
+  "keys": [
+    "pas"
+  ],
+  "slides": "32, 47",
+  "def": "Periodic Acid-Schiff: ιστοχημική χρώση που βάφει πορφυρούς τους πολυσακχαρίτες και τις γλυκοπρωτεΐνες. Αναδεικνύει εξαιρετικά τα κυτταρικά τοιχώματα μυκήτων (π.χ. δερματόφυτα) καθώς και τις ιστολυτικές αμοιβάδες."
+},
+{
+  "term": "Χρώση GMS (Grocott-Gomori)",
+  "keys": [
+    "gms"
+  ],
+  "slides": "35",
+  "def": "Grocott-Gomori Methenamine Silver: εξειδικευμένη χρώση αργύρου που βάφει μαύρα τα κυτταρικά τοιχώματα των μυκήτων, αποτελώντας τη χρώση εκλογής για την ανάδειξη του Pneumocystis jirovecii."
+},
+{
+  "term": "Δερματόφυτα",
+  "keys": [
+    "δερματοφυτ"
+  ],
+  "slides": "32",
+  "def": "Ομάδα μυκήτων που προσβάλλουν κερατινοποιημένους ιστούς (επιδερμίδα, τρίχες, νύχια) προκαλώντας επιπολής μυκητιάσεις. Αναδεικνύονται στην κεράτινη στιβάδα με χρώση PAS."
+},
+{
+  "term": "Pneumocystis jirovecii",
+  "keys": [
+    "pneumocystis",
+    "jirovecii"
+  ],
+  "slides": "33–35",
+  "def": "Ευκαιριακός μύκητας που προκαλεί σοβαρή πνευμονία κυρίως σε ανοσοκατασταλμένους ασθενείς, γεμίζοντας τις κυψελίδες με αφρώδες εξίδρωμα. Αναδεικνύεται ιστολογικά με χρώση αργύρου GMS."
+},
+{
+  "term": "Αιμοζωίνη",
+  "keys": [
+    "αιμοζωιν"
+  ],
+  "slides": "39–40",
+  "def": "Σκούρα καστανόμαυρη χρωστική (χρωστική της ελονοσίας) που παράγεται από την πέψη της αιμοσφαιρίνης από τα πλασμώδια μέσα στα ερυθρά αιμοσφαίρια και φαγοκυτταρώνεται από τα κύτταρα Kupffer του ήπατος."
+},
+{
+  "term": "ΔΕΣ & Κύτταρα Kupffer",
+  "keys": [
+    "του δεσ",
+    "kupffer"
+  ],
+  "slides": "40",
+  "def": "Δικτυοενδοθηλιακό Σύστημα (μονοπυρηνικό φαγοκυτταρικό σύστημα): δίκτυο ιστικών μακροφάγων. Τα κύτταρα Kupffer είναι τα εξειδικευμένα μακροφάγα των ηπατικών κολποειδών, όπου συσσωρεύεται η αιμοζωίνη στην ελονοσία."
+},
+{
+  "term": "«Φλασκοειδή» έλκη",
+  "keys": [
+    "φλασκοειδ"
+  ],
+  "slides": "44",
+  "def": "Χαρακτηριστική μορφολογία ελκών του παχέος εντέρου στην αμοιβαδική κολίτιδα: έχουν στενό στόμιο στον βλεννογόνο και ευρεία, υποσκαμμένη βάση στον υποβλεννογόνιο χιτώνα (σαν φιάλη/φλάσκα)."
+},
+{
+  "term": "Σκωληκοκεφαλή & Χιτινούχο περίβλημα",
+  "keys": [
+    "σκωληκοκεφαλ",
+    "χιτινουχ"
+  ],
+  "slides": "49–50",
+  "def": "Διαγνωστικές δομές της εχινοκόκκου κύστης (Echinococcus granulosus): η σκωληκοκεφαλή είναι το προνυμφικό κεφάλι του παρασίτου, ενώ το χιτινούχο περίβλημα είναι πεταλιώδης ακυτταρική μεμβράνη με χαρακτηριστική όψη «φύλλων βιβλίου»."
+},
+{
+  "term": "Τριχίνωση (Trichinella)",
+  "keys": [
+    "τριχινωσ",
+    "trichinella"
+  ],
+  "slides": "51–52",
+  "def": "Παρασιτική λοίμωξη από τον νηματώδη σκώληκα Trichinella (συνήθως από ατελώς μαγειρεμένο κρέας), του οποίου οι προνύμφες εγκαθίστανται και εγκυστώνονται μέσα στις γραμμωτές σκελετικές μυϊκές ίνες."
+},
+{
+  "term": "Helicobacter pylori",
+  "keys": [
+    "helicobacter",
+    "h pylori"
+  ],
+  "slides": "12",
+  "def": "Σπειροειδές Gram-αρνητικό βακτήριο που αποικίζει τον γαστρικό βλεννογόνο. Αποτελεί το συχνότερο αίτιο χρόνιας γαστρίτιδας, σχετίζεται με >70% των ελκών στομάχου και δωδεκαδακτύλου και αναδεικνύεται ιστολογικά με χρώση αργύρου."
+},
+{
+  "term": "Μυκοβακτηρίδια",
+  "keys": [
+    "μυκοβακτηριδ"
+  ],
+  "slides": "13",
+  "def": "Οξεάντοχα βακτήρια (π.χ. Mycobacterium tuberculosis) με κηρώδες κυτταρικό τοίχωμα πλούσιο σε λιπίδια/μυκολικά οξέα, που δεν βάφονται με κλασική χρώση Gram αλλά αναδεικνύονται με τη χρώση Ziehl-Neelsen."
+},
+{
+  "term": "dsDNA (Δίκλωνο DNA)",
+  "keys": [
+    "dsdna",
+    "δικλωνο dna",
+    "dna διπλησ ελικασ"
+  ],
+  "slides": "5, 17–18",
+  "def": "Double-stranded DNA: μόριο δεοξυριβονουκλεϊκού οξέος αποτελούμενο από δύο συμπληρωματικές αλυσίδες. Αποτελεί το πυρηνικό γενετικό υλικό του κυττάρου του ξενιστή καθώς και το ενδιάμεσο μόριο που παράγουν οι ρετροϊοί μέσω ανάστροφης τρανσκριπτάσης."
+},
+{
+  "term": "Ιός Epstein-Barr (EBV)",
+  "keys": [
+    "epstein barr",
+    "ebv"
+  ],
+  "slides": "21",
+  "def": "Ανθρώπινος ερπητοϊός-4 που μολύνει Β-λεμφοκύτταρα και επιθηλιακά κύτταρα του ρινοφάρυγγα. Συσχετίζεται ογκογενετικά με το λέμφωμα Burkitt, το ρινοφαρυγγικό καρκίνωμα και το λέμφωμα Hodgkin."
+},
+{
+  "term": "Ιός ανεμοβλογιάς-ζωστήρα (VZV)",
+  "keys": [
+    "ανεμοβλογιασ",
+    "ερπητα ζωστηρα",
+    "ερπητασ ζωστηρασ",
+    "vzv"
+  ],
+  "slides": "21",
+  "def": "Ερπητοϊός που προκαλεί πρωτοπαθώς ανεμοβλογιά και παραμένει σε λανθάνουσα κατάσταση στα αισθητικά γάγγλια. Σε εξασθένηση ή ανοσοκαταστολή επαναδραστηριοποιείται προκαλώντας έρπητα ζωστήρα."
+},
+{
+  "term": "GDP & GTP",
+  "keys": [
+    "gdp",
+    "gtp"
+  ],
+  "slides": "8",
+  "def": "Διφωσφορική (GDP) και τριφωσφορική γουανοσίνη (GTP): νουκλεοτίδια που ρυθμίζουν τη δραστικότητα των G-πρωτεϊνών. Η πρωτεΐνη Gs είναι ανενεργός όταν δεσμεύει GDP και ενεργοποιείται όταν το GDP αντικατασταθεί από GTP."
+},
+{
+  "term": "Κινάσες (A, G και πρωτεϊνικές κινάσες)",
+  "keys": [
+    "κινασ"
+  ],
+  "slides": "8",
+  "def": "Ένζυμα που φωσφορυλιώνουν άλλες πρωτεΐνες για να τροποποιήσουν τη λειτουργία τους. Στα εντεροκύτταρα, οι κινάσες A και G (μέσω cAMP) και οι εξαρτώμενες από CAM/Ca2+ κινάσες ρυθμίζουν τη μεταφορά Na+, Cl- και H2O."
+},
+{
+  "term": "Περιμεμβρανικός (περιπλασμικός) χώρος",
+  "keys": [
+    "περιμεμβρανικ",
+    "σε πηκτη",
+    "πηκτωδ"
+  ],
+  "slides": "5",
+  "def": "Ο χώρος ανάμεσα στην κυτταρική μεμβράνη και το εξωτερικό περίβλημα των Gram-αρνητικών μικροβίων. Περιέχει τη λεπτή στιβάδα πεπτιδογλυκάνης καθώς και ένζυμα και πρωτεΐνες μέσα σε πηκτή."
+},
+{
+  "term": "Φυσαλίδα",
+  "keys": [
+    "φυσαλιδ",
+    "φυσσαλιδ"
+  ],
+  "slides": "22",
+  "def": "Μικρή επηρμένη δερματική ή βλεννογονική βλάβη γεμάτη διαυγές υγρό, χαρακτηριστική της λοίμωξης δέρματος από HSV. Ιστολογικά συνοδεύεται από πολυπύρηνα συγκύτια με υαλοειδή πυρηνικά έγκλειστα."
+},
+{
+  "term": "Ασπέργιλλος (Aspergillus)",
+  "keys": [
+    "ασπεργιλλ",
+    "aspergillus"
+  ],
+  "slides": "31",
+  "def": "Νηματοειδής ευκαιριακός μύκητας με διαφραγματικές υφές που διακλαδίζονται σε οξεία γωνία. Σε αντίθεση με μικρότερους μύκητες, οι υφές του ασπεργίλλου είναι συχνά ορατές ήδη στη χρώση ρουτίνας H&E."
+},
+{
+  "term": "Ελονοσία",
+  "keys": [
+    "ελονοσι"
+  ],
+  "slides": "37–42",
+  "def": "Σοβαρή παρασιτική νόσος που μεταδίδεται από κουνούπια (Anopheles) και προκαλείται από πρωτόζωα του γένους Plasmodium. Προσβάλλει τα ερυθρά αιμοσφαίρια και προκαλεί συσσώρευση αιμοζωίνης στα κύτταρα Kupffer του ήπατος."
+},
+{
+  "term": "Plasmodium falciparum (Πλασμώδια)",
+  "keys": [
+    "falciparum",
+    "πλασμωδι"
+  ],
+  "slides": "38, 41–42",
+  "def": "Τα πρωτόζωα-παράσιτα της ελονοσίας που πολλαπλασιάζονται μέσα στα ερυθρά αιμοσφαίρια (ανιχνεύονται σε επίχρισμα αίματος και αγγεία οργάνων όπως ήπαρ και πνεύμονας). Το P. falciparum προκαλεί τη βαρύτερη μορφή της νόσου."
+},
+{
+  "term": "Ιστολυτικές αμοιβάδες (Αμοιβαδική κολίτιδα)",
+  "keys": [
+    "αμοιβαδ"
+  ],
+  "slides": "43–47",
+  "def": "Παθογόνα εντερικά πρωτόζωα (Entamoeba histolytica) που διηθούν τον βλεννογόνο του παχέος εντέρου προκαλώντας «φλασκοειδή» έλκη. Διακρίνονται από μακροφάγα χάρη στη φαγοκυττάρωση ερυθρών αιμοσφαιρίων και τη θετική χρώση PAS."
+},
+{
+  "term": "Φαγοκυττάρωση ερυθρών αιμοσφαιρίων",
+  "keys": [
+    "φαγοκυτταρωση ερυθρων",
+    "ερυθροφαγοκυτταρωσ"
+  ],
+  "slides": "46",
+  "def": "Η ενσωμάτωση ερυθρών αιμοσφαιρίων μέσα στο κυτταρόπλασμα των ιστολυτικών αμοιβάδων. Αποτελεί παθογνωμονικό ιστολογικό κριτήριο διηθητικής αμοιβαδικής κολίτιδας σε βιοψία εντέρου."
+},
+{
+  "term": "Εχινόκοκκος κύστη (Echinococcus granulosus)",
+  "keys": [
+    "εχινοκοκκ",
+    "echinococcus"
+  ],
+  "slides": "48–50",
+  "def": "Υδατίδα κύστη που σχηματίζεται σε όργανα (κυρίως ήπαρ) από την προνυμφική μορφή του κεστώδους σκώληκα Echinococcus granulosus. Χαρακτηρίζεται ιστολογικά από σκωληκοκεφαλή και πεταλιώδες χιτινούχο περίβλημα («φύλλα βιβλίου»)."
+}
+];
+// === GLOSSARY END ===
+// === DATA END ===
+
+(function () {
+  "use strict";
+
+  const DIFF_LABELS = {
+    "basic": "Βασική",
+    "intermediate": "Μέτρια",
+    "hard": "Δύσκολη",
+    "very-hard": "Πολύ δύσκολη"
+  };
+
+  const TYPE_LABELS = {
+    "definition": "Ορισμός",
+    "morphology": "Μορφολογία",
+    "histology": "Ιστολογία",
+    "mechanism": "Μηχανισμός",
+    "comparison": "Συγκριτική",
+    "negative": "Αρνητική",
+    "exception": "Εξαίρεση",
+    "molecular": "Μοριακή",
+    "sequence": "Αλληλουχία",
+    "clinical": "Κλινική",
+    "numerical": "Αριθμητική",
+    "integrative": "Συνδυαστική"
+  };
+
+  const state = {
+    answers: {},          // { [questionId]: selectedOptionId }
+    flagged: {},          // { [questionId]: true }
+    mode: "all",            // all | unanswered | wrong | flagged
+    topic: "all",
+    difficulty: "all",
+    type: "all",
+    slide: "all",
+    shuffleQuestions: false,
+    shuffledOrder: [],
+    currentIndex: 0,
+    optionOrders: {},     // { [questionId]: [optObj, ...] }
+    showAllWrong: {}      // { [questionId]: boolean }
+  };
+
+  const el = {
+    courseName: document.getElementById("courseName"),
+    chapterName: document.getElementById("chapterName"),
+    openGlossaryBtn: document.getElementById("openGlossaryBtn"),
+    shuffleToggleBtn: document.getElementById("shuffleToggleBtn"),
+    resetBtn: document.getElementById("resetBtn"),
+    statAnswered: document.getElementById("statAnswered"),
+    statCorrect: document.getElementById("statCorrect"),
+    statAccuracy: document.getElementById("statAccuracy"),
+    statFlagged: document.getElementById("statFlagged"),
+    progressBar: document.getElementById("progressBar"),
+    progressFill: document.getElementById("progressFill"),
+    modeGroup: document.getElementById("modeGroup"),
+    filterSummary: document.getElementById("filterSummary"),
+    topicFilter: document.getElementById("topicFilter"),
+    difficultyFilter: document.getElementById("difficultyFilter"),
+    typeFilter: document.getElementById("typeFilter"),
+    slideFilter: document.getElementById("slideFilter"),
+    navGrid: document.getElementById("navGrid"),
+    positionIndicator: document.getElementById("positionIndicator"),
+    quizMain: document.getElementById("quizMain"),
+    glossaryModal: document.getElementById("glossaryModal"),
+    closeGlossaryBtn: document.getElementById("closeGlossaryBtn"),
+    glossarySearch: document.getElementById("glossarySearch"),
+    glossaryList: document.getElementById("glossaryList")
+  };
+
+  function normalizeText(str) {
+    if (!str) return "";
+    return str
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/ς/g, "σ")
+      .replace(/[^a-zα-ω0-9]+/g, " ")
+      .trim();
+  }
+
+  function escapeRegex(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function keyMatchesNormalized(normPadded, rawKey) {
+    const nk = normalizeText(rawKey);
+    if (!nk) return false;
+    const isAsciiOnly = /^[a-z0-9 ]+$/.test(nk);
+    const pattern = (isAsciiOnly || nk.length <= 3)
+      ? "(?:^|\\s)" + escapeRegex(nk) + "(?=\\s|$)"
+      : "(?:^|\\s)" + escapeRegex(nk);
+    return new RegExp(pattern).test(normPadded);
+  }
+
+  function findGlossaryMatchesForQuestion(q) {
+    const parts = [
+      q.question,
+      ...q.options.map(o => o.text),
+      q.rationale.correct,
+      ...Object.values(q.rationale.wrong || {}),
+      q.rationale.takeaway
+    ];
+    const normPadded = " " + normalizeText(parts.join(" ")) + " ";
+    return glossary
+      .filter(entry => (entry.keys || []).some(k => keyMatchesNormalized(normPadded, k)))
+      .sort((a, b) => a.term.localeCompare(b.term, "el"));
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function loadStorage() {
+    try {
+      const raw = window.localStorage.getItem(quizConfig.storageKey);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        if (parsed.answers && typeof parsed.answers === "object") state.answers = parsed.answers;
+        if (parsed.flagged && typeof parsed.flagged === "object") state.flagged = parsed.flagged;
+      }
+    } catch (_err) {
+      // Storage unavailable (private browsing / sandbox)
+    }
+  }
+
+  function saveStorage() {
+    try {
+      window.localStorage.setItem(quizConfig.storageKey, JSON.stringify({
+        answers: state.answers,
+        flagged: state.flagged
+      }));
+    } catch (_err) {
+      // Ignore storage errors
+    }
+    notifyParentProgress();
+  }
+
+  function notifyParentProgress() {
+    try {
+      if (window.parent && window.parent !== window) {
+        const total = mcqData.length;
+        let answered = 0;
+        let correct = 0;
+        mcqData.forEach(q => {
+          if (state.answers[q.id]) {
+            answered++;
+            if (state.answers[q.id] === q.correctId) correct++;
+          }
+        });
+        window.parent.postMessage({
+          type: "quiz-progress",
+          storageKey: quizConfig.storageKey,
+          course: quizConfig.course,
+          chapter: quizConfig.chapter,
+          answered,
+          correct,
+          total
+        }, "*");
+      }
+    } catch (_err) {
+      // Ignore cross-origin postMessage errors
+    }
+  }
+
+  function getOptionOrder(q, forceReshuffle) {
+    if (forceReshuffle || !state.optionOrders[q.id]) {
+      state.optionOrders[q.id] = shuffleArray(q.options);
+    }
+    return state.optionOrders[q.id];
+  }
+
+  function getFilteredQuestions() {
+    const baseList = state.shuffleQuestions && state.shuffledOrder.length === mcqData.length
+      ? state.shuffledOrder.map(id => mcqData.find(q => q.id === id)).filter(Boolean)
+      : mcqData;
+
+    return baseList.filter(q => {
+      const ans = state.answers[q.id];
+      if (state.mode === "unanswered" && ans) return false;
+      if (state.mode === "wrong" && (!ans || ans === q.correctId)) return false;
+      if (state.mode === "flagged" && !state.flagged[q.id]) return false;
+      if (state.topic !== "all" && q.topic !== state.topic) return false;
+      if (state.difficulty !== "all" && q.difficulty !== state.difficulty) return false;
+      if (state.type !== "all" && q.type !== state.type) return false;
+      if (state.slide !== "all" && !q.slide.includes(Number(state.slide))) return false;
+      return true;
+    });
+  }
+
+  function populateSelect(selectEl, allLabel, items) {
+    selectEl.textContent = "";
+    const allOpt = document.createElement("option");
+    allOpt.value = "all";
+    allOpt.textContent = allLabel;
+    selectEl.appendChild(allOpt);
+    items.forEach(item => {
+      const opt = document.createElement("option");
+      opt.value = item.value;
+      opt.textContent = item.label;
+      selectEl.appendChild(opt);
+    });
+  }
+
+  function initFilters() {
+    const topics = Array.from(new Set(mcqData.map(q => q.topic)));
+    populateSelect(el.topicFilter, "Όλες οι ενότητες", topics.map(t => ({ value: t, label: t })));
+
+    const diffs = ["basic", "intermediate", "hard", "very-hard"].filter(d => mcqData.some(q => q.difficulty === d));
+    populateSelect(el.difficultyFilter, "Όλες οι δυσκολίες", diffs.map(d => ({ value: d, label: DIFF_LABELS[d] || d })));
+
+    const types = Array.from(new Set(mcqData.map(q => q.type)));
+    populateSelect(el.typeFilter, "Όλοι οι τύποι", types.map(t => ({ value: t, label: TYPE_LABELS[t] || t })));
+
+    const slides = Array.from(new Set(mcqData.flatMap(q => q.slide))).sort((a, b) => a - b);
+    populateSelect(el.slideFilter, "Όλες οι μονάδες", slides.map(s => ({ value: String(s), label: "Διαφάνεια " + s })));
+  }
+
+  function updateStats() {
+    const total = mcqData.length;
+    let answered = 0;
+    let correct = 0;
+    let flaggedCount = 0;
+
+    mcqData.forEach(q => {
+      const ans = state.answers[q.id];
+      if (ans) {
+        answered++;
+        if (ans === q.correctId) correct++;
+      }
+      if (state.flagged[q.id]) flaggedCount++;
+    });
+
+    const pct = total ? Math.round((answered / total) * 100) : 0;
+    const acc = answered ? Math.round((correct / answered) * 100) : 0;
+
+    el.statAnswered.textContent = answered + " / " + total;
+    el.statCorrect.textContent = correct + " / " + answered;
+    el.statAccuracy.textContent = acc + "%";
+    el.statFlagged.textContent = String(flaggedCount);
+    el.progressFill.style.width = pct + "%";
+    el.progressBar.setAttribute("aria-valuenow", String(pct));
+  }
+
+  function renderNavGrid(filtered) {
+    el.navGrid.textContent = "";
+    filtered.forEach((q, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "q-pill";
+      btn.textContent = String(q.id);
+      btn.setAttribute("aria-label", "Ερώτηση " + q.id);
+
+      const ans = state.answers[q.id];
+      if (ans) {
+        btn.classList.add(ans === q.correctId ? "is-correct" : "is-wrong");
+      }
+      if (state.flagged[q.id]) btn.classList.add("is-flagged");
+      if (idx === state.currentIndex) btn.classList.add("is-current");
+
+      btn.addEventListener("click", () => {
+        state.currentIndex = idx;
+        render();
+      });
+      el.navGrid.appendChild(btn);
+    });
+
+    if (filtered.length > 0) {
+      el.positionIndicator.textContent = "Ερώτηση " + (state.currentIndex + 1) + " από " + filtered.length;
+      el.filterSummary.textContent = "Εμφανίζονται " + filtered.length + " από " + mcqData.length + " ερωτήσεις";
+    } else {
+      el.positionIndicator.textContent = "0 ερωτήσεις";
+      el.filterSummary.textContent = "0 ερωτήσεις με τα τρέχοντα φίλτρα";
+    }
+  }
+
+  function renderQuizCard(filtered) {
+    el.quizMain.textContent = "";
+
+    if (filtered.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      const msg = document.createElement("p");
+      msg.textContent = "Δεν υπάρχουν ερωτήσεις που να αντιστοιχούν στη συγκεκριμένη επιλογή φίλτρων ή λειτουργίας μελέτης.";
+      const clearBtn = document.createElement("button");
+      clearBtn.type = "button";
+      clearBtn.className = "btn btn-accent";
+      clearBtn.textContent = "Εμφάνιση όλων των ερωτήσεων";
+      clearBtn.addEventListener("click", () => {
+        state.mode = "all";
+        state.topic = "all";
+        state.difficulty = "all";
+        state.type = "all";
+        state.slide = "all";
+        el.topicFilter.value = "all";
+        el.difficultyFilter.value = "all";
+        el.typeFilter.value = "all";
+        el.slideFilter.value = "all";
+        updateModeButtons();
+        state.currentIndex = 0;
+        render();
+      });
+      empty.appendChild(msg);
+      empty.appendChild(clearBtn);
+      el.quizMain.appendChild(empty);
+      return;
+    }
+
+    if (state.currentIndex >= filtered.length) state.currentIndex = filtered.length - 1;
+    if (state.currentIndex < 0) state.currentIndex = 0;
+
+    const q = filtered[state.currentIndex];
+    const selectedId = state.answers[q.id] || null;
+    const isAnswered = Boolean(selectedId);
+    const isCorrect = isAnswered && selectedId === q.correctId;
+    const orderedOptions = getOptionOrder(q, false);
+
+    // Top meta row
+    const metaRow = document.createElement("div");
+    metaRow.className = "card-meta-row";
+
+    const badges = document.createElement("div");
+    badges.className = "meta-badges";
+
+    const bId = document.createElement("span");
+    bId.className = "badge";
+    bId.textContent = "#" + q.id;
+    badges.appendChild(bId);
+
+    const bSlide = document.createElement("span");
+    bSlide.className = "badge badge-slide";
+    bSlide.textContent = (q.slide.length > 1 ? "Διαφάνειες " : "Διαφάνεια ") + q.slide.join(", ");
+    badges.appendChild(bSlide);
+
+    const bTopic = document.createElement("span");
+    bTopic.className = "badge";
+    bTopic.textContent = q.topic;
+    badges.appendChild(bTopic);
+
+    const bType = document.createElement("span");
+    bType.className = "badge";
+    bType.textContent = TYPE_LABELS[q.type] || q.type;
+    badges.appendChild(bType);
+
+    const bDiff = document.createElement("span");
+    bDiff.className = "badge badge-diff-" + q.difficulty;
+    bDiff.textContent = DIFF_LABELS[q.difficulty] || q.difficulty;
+    badges.appendChild(bDiff);
+
+    const flagBtn = document.createElement("button");
+    flagBtn.type = "button";
+    flagBtn.className = "flag-btn" + (state.flagged[q.id] ? " is-flagged" : "");
+    flagBtn.textContent = state.flagged[q.id] ? "★ Σημειωμένη" : "☆ Σημείωση";
+    flagBtn.addEventListener("click", () => {
+      if (state.flagged[q.id]) {
+        delete state.flagged[q.id];
+      } else {
+        state.flagged[q.id] = true;
+      }
+      saveStorage();
+      render();
+    });
+
+    metaRow.appendChild(badges);
+    metaRow.appendChild(flagBtn);
+    el.quizMain.appendChild(metaRow);
+
+    // Question stem
+    const qText = document.createElement("h2");
+    qText.className = "question-text";
+    qText.textContent = q.question;
+    el.quizMain.appendChild(qText);
+
+    // Options
+    const optList = document.createElement("div");
+    optList.className = "options-list";
+
+    orderedOptions.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.disabled = isAnswered;
+
+      if (isAnswered) {
+        if (opt.id === q.correctId) {
+          btn.classList.add("opt-correct");
+        } else if (opt.id === selectedId) {
+          btn.classList.add("opt-wrong");
+        } else {
+          btn.classList.add("opt-muted");
+        }
+      }
+
+      const keyBadge = document.createElement("span");
+      keyBadge.className = "option-key";
+      keyBadge.textContent = String(idx + 1);
+
+      const textSpan = document.createElement("span");
+      textSpan.textContent = opt.text;
+
+      btn.appendChild(keyBadge);
+      btn.appendChild(textSpan);
+
+      btn.addEventListener("click", () => {
+        if (state.answers[q.id]) return;
+        state.answers[q.id] = opt.id;
+        saveStorage();
+        render();
+      });
+
+      optList.appendChild(btn);
+    });
+    el.quizMain.appendChild(optList);
+
+    // Feedback (shown ONLY after answering)
+    if (isAnswered) {
+      const fbStack = document.createElement("div");
+      fbStack.className = "feedback-stack";
+
+      const banner = document.createElement("div");
+      banner.className = "feedback-banner " + (isCorrect ? "is-correct" : "is-wrong");
+      const bannerMsg = document.createElement("span");
+      bannerMsg.textContent = isCorrect ? "✓ Σωστή απάντηση" : "✕ Λανθασμένη επιλογή";
+      banner.appendChild(bannerMsg);
+      fbStack.appendChild(banner);
+
+      if (!isCorrect && q.rationale.wrong && q.rationale.wrong[selectedId]) {
+        const wrongBox = document.createElement("div");
+        wrongBox.className = "note-box note-wrong";
+        const wt = document.createElement("div");
+        wt.className = "note-title";
+        wt.textContent = "Γιατί η επιλογή σου είναι λανθασμένη";
+        const wb = document.createElement("p");
+        wb.className = "note-body";
+        wb.textContent = q.rationale.wrong[selectedId];
+        wrongBox.appendChild(wt);
+        wrongBox.appendChild(wb);
+        fbStack.appendChild(wrongBox);
+      }
+
+      const corrBox = document.createElement("div");
+      corrBox.className = "note-box note-correct";
+      const ct = document.createElement("div");
+      ct.className = "note-title";
+      ct.textContent = "Αιτιολόγηση σωστής απάντησης";
+      const cb = document.createElement("p");
+      cb.className = "note-body";
+      cb.textContent = q.rationale.correct;
+      corrBox.appendChild(ct);
+      corrBox.appendChild(cb);
+      fbStack.appendChild(corrBox);
+
+      const takeBox = document.createElement("div");
+      takeBox.className = "note-box note-takeaway";
+      const tt = document.createElement("div");
+      tt.className = "note-title";
+      tt.textContent = "High-Yield Takeaway";
+      const tb = document.createElement("p");
+      tb.className = "note-body";
+      tb.textContent = q.rationale.takeaway;
+      takeBox.appendChild(tt);
+      takeBox.appendChild(tb);
+      fbStack.appendChild(takeBox);
+
+      // Expandable all wrong explanations
+      if (state.showAllWrong[q.id]) {
+        const allWrongBox = document.createElement("div");
+        allWrongBox.className = "note-box";
+        const awTitle = document.createElement("div");
+        awTitle.className = "note-title";
+        awTitle.textContent = "Ανάλυση όλων των υπόλοιπων επιλογών";
+        allWrongBox.appendChild(awTitle);
+
+        const list = document.createElement("div");
+        list.className = "all-wrong-list";
+
+        orderedOptions
+          .filter(o => o.id !== q.correctId)
+          .forEach(o => {
+            const item = document.createElement("div");
+            item.className = "wrong-item-card";
+            const optHeading = document.createElement("div");
+            optHeading.className = "wrong-item-opt";
+            optHeading.textContent = "• " + o.text;
+            const optExp = document.createElement("div");
+            optExp.className = "wrong-item-exp";
+            optExp.textContent = (q.rationale.wrong && q.rationale.wrong[o.id]) || "";
+            item.appendChild(optHeading);
+            item.appendChild(optExp);
+            list.appendChild(item);
+          });
+
+        allWrongBox.appendChild(list);
+        fbStack.appendChild(allWrongBox);
+      }
+
+      const srcLine = document.createElement("div");
+      srcLine.className = "source-line";
+      srcLine.textContent = "Πηγή: " + q.rationale.source;
+      fbStack.appendChild(srcLine);
+
+      // Post-answer glossary box ("Όροι σε αυτή την ερώτηση")
+      const matchedTerms = findGlossaryMatchesForQuestion(q);
+      if (matchedTerms.length > 0) {
+        const termsBox = document.createElement("div");
+        termsBox.className = "question-terms-box";
+
+        const th = document.createElement("div");
+        th.className = "terms-header";
+        const tTitle = document.createElement("span");
+        tTitle.className = "terms-title";
+        tTitle.textContent = "📖 Όροι σε αυτή την ερώτηση (" + matchedTerms.length + ")";
+        const tDisc = document.createElement("span");
+        tDisc.className = "terms-disclaimer";
+        tDisc.textContent = "Συμπληρωματικές επεξηγήσεις — δεν είναι κείμενο της πηγής";
+        th.appendChild(tTitle);
+        th.appendChild(tDisc);
+        termsBox.appendChild(th);
+
+        const tList = document.createElement("div");
+        tList.className = "terms-list";
+        matchedTerms.forEach(entry => {
+          const card = document.createElement("div");
+          card.className = "term-mini-card";
+
+          const head = document.createElement("div");
+          head.className = "term-mini-head";
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = entry.term;
+          const slideSpan = document.createElement("span");
+          slideSpan.className = "term-mini-slides";
+          slideSpan.textContent = "Διαφ. " + entry.slides;
+          head.appendChild(nameSpan);
+          head.appendChild(slideSpan);
+
+          const defDiv = document.createElement("div");
+          defDiv.className = "term-mini-def";
+          defDiv.textContent = entry.def;
+
+          card.appendChild(head);
+          card.appendChild(defDiv);
+          tList.appendChild(card);
+        });
+        termsBox.appendChild(tList);
+        fbStack.appendChild(termsBox);
+      }
+
+      el.quizMain.appendChild(fbStack);
+    }
+
+    // Footer actions
+    const footer = document.createElement("div");
+    footer.className = "card-footer";
+
+    const fLeft = document.createElement("div");
+    fLeft.className = "footer-left";
+
+    if (isAnswered) {
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "btn";
+      allBtn.textContent = state.showAllWrong[q.id] ? "Απόκρυψη εξηγήσεων" : "Δες όλες τις εξηγήσεις";
+      allBtn.addEventListener("click", () => {
+        state.showAllWrong[q.id] = !state.showAllWrong[q.id];
+        render();
+      });
+      fLeft.appendChild(allBtn);
+
+      const retryBtn = document.createElement("button");
+      retryBtn.type = "button";
+      retryBtn.className = "btn";
+      retryBtn.textContent = "↻ Ξανά";
+      retryBtn.addEventListener("click", () => {
+        delete state.answers[q.id];
+        state.showAllWrong[q.id] = false;
+        getOptionOrder(q, true);
+        saveStorage();
+        render();
+      });
+      fLeft.appendChild(retryBtn);
+    }
+
+    const fRight = document.createElement("div");
+    fRight.className = "footer-right";
+
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "btn";
+    prevBtn.textContent = "← Προηγούμενη";
+    prevBtn.disabled = state.currentIndex <= 0;
+    prevBtn.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        render();
+      }
+    });
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "btn btn-accent";
+    nextBtn.textContent = "Επόμενη →";
+    nextBtn.disabled = state.currentIndex >= filtered.length - 1;
+    nextBtn.addEventListener("click", () => {
+      if (state.currentIndex < filtered.length - 1) {
+        state.currentIndex++;
+        render();
+      }
+    });
+
+    fRight.appendChild(prevBtn);
+    fRight.appendChild(nextBtn);
+    footer.appendChild(fLeft);
+    footer.appendChild(fRight);
+    el.quizMain.appendChild(footer);
+  }
+
+  function updateModeButtons() {
+    const btns = el.modeGroup.querySelectorAll("button[data-mode]");
+    btns.forEach(b => {
+      b.classList.toggle("btn-active", b.getAttribute("data-mode") === state.mode);
+    });
+  }
+
+  function renderGlossaryModal(query) {
+    el.glossaryList.textContent = "";
+    const nq = normalizeText(query || "");
+    const sorted = glossary
+      .slice()
+      .sort((a, b) => a.term.localeCompare(b.term, "el"))
+      .filter(item => {
+        if (!nq) return true;
+        const hay = normalizeText(item.term + " " + item.def + " " + (item.keys || []).join(" "));
+        return hay.includes(nq);
+      });
+
+    if (sorted.length === 0) {
+      const p = document.createElement("p");
+      p.className = "empty-state";
+      p.textContent = "Δεν βρέθηκαν όροι για αυτή την αναζήτηση.";
+      el.glossaryList.appendChild(p);
+      return;
+    }
+
+    sorted.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "glossary-card";
+
+      const top = document.createElement("div");
+      top.className = "glossary-card-top";
+      const term = document.createElement("span");
+      term.className = "glossary-term";
+      term.textContent = item.term;
+      const slides = document.createElement("span");
+      slides.className = "glossary-slides";
+      slides.textContent = "Διαφ. " + item.slides;
+      top.appendChild(term);
+      top.appendChild(slides);
+
+      const def = document.createElement("p");
+      def.className = "glossary-def";
+      def.textContent = item.def;
+
+      card.appendChild(top);
+      card.appendChild(def);
+      el.glossaryList.appendChild(card);
+    });
+  }
+
+  function render() {
+    const filtered = getFilteredQuestions();
+    if (state.currentIndex >= filtered.length) {
+      state.currentIndex = Math.max(0, filtered.length - 1);
+    }
+    updateStats();
+    renderNavGrid(filtered);
+    renderQuizCard(filtered);
+  }
+
+  function bindEvents() {
+    el.modeGroup.addEventListener("click", evt => {
+      const btn = evt.target.closest("button[data-mode]");
+      if (!btn) return;
+      state.mode = btn.getAttribute("data-mode");
+      state.currentIndex = 0;
+      updateModeButtons();
+      render();
+    });
+
+    el.topicFilter.addEventListener("change", () => {
+      state.topic = el.topicFilter.value;
+      state.currentIndex = 0;
+      render();
+    });
+
+    el.difficultyFilter.addEventListener("change", () => {
+      state.difficulty = el.difficultyFilter.value;
+      state.currentIndex = 0;
+      render();
+    });
+
+    el.typeFilter.addEventListener("change", () => {
+      state.type = el.typeFilter.value;
+      state.currentIndex = 0;
+      render();
+    });
+
+    el.slideFilter.addEventListener("change", () => {
+      state.slide = el.slideFilter.value;
+      state.currentIndex = 0;
+      render();
+    });
+
+    el.shuffleToggleBtn.addEventListener("click", () => {
+      state.shuffleQuestions = !state.shuffleQuestions;
+      if (state.shuffleQuestions) {
+        state.shuffledOrder = shuffleArray(mcqData.map(q => q.id));
+      }
+      el.shuffleToggleBtn.classList.toggle("btn-active", state.shuffleQuestions);
+      el.shuffleToggleBtn.setAttribute("aria-pressed", String(state.shuffleQuestions));
+      state.currentIndex = 0;
+      render();
+    });
+
+    el.resetBtn.addEventListener("click", () => {
+      if (!window.confirm("Επαναφορά όλων των απαντήσεων και των σημειωμένων ερωτήσεων;")) return;
+      state.answers = {};
+      state.flagged = {};
+      state.optionOrders = {};
+      state.showAllWrong = {};
+      state.currentIndex = 0;
+      saveStorage();
+      render();
+    });
+
+    el.openGlossaryBtn.addEventListener("click", () => {
+      el.glossaryModal.classList.add("is-open");
+      el.glossarySearch.value = "";
+      renderGlossaryModal("");
+      el.glossarySearch.focus();
+    });
+
+    el.closeGlossaryBtn.addEventListener("click", () => {
+      el.glossaryModal.classList.remove("is-open");
+    });
+
+    el.glossaryModal.addEventListener("click", evt => {
+      if (evt.target === el.glossaryModal) {
+        el.glossaryModal.classList.remove("is-open");
+      }
+    });
+
+    el.glossarySearch.addEventListener("input", () => {
+      renderGlossaryModal(el.glossarySearch.value);
+    });
+
+    document.addEventListener("keydown", evt => {
+      const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select") {
+        if (evt.key === "Escape" && el.glossaryModal.classList.contains("is-open")) {
+          el.glossaryModal.classList.remove("is-open");
+        }
+        return;
+      }
+
+      if (el.glossaryModal.classList.contains("is-open")) {
+        if (evt.key === "Escape") {
+          el.glossaryModal.classList.remove("is-open");
+        }
+        return;
+      }
+
+      const filtered = getFilteredQuestions();
+      if (filtered.length === 0) return;
+
+      if (evt.key >= "1" && evt.key <= "4") {
+        const q = filtered[state.currentIndex];
+        if (!q || state.answers[q.id]) return;
+        const ordered = getOptionOrder(q, false);
+        const target = ordered[Number(evt.key) - 1];
+        if (target) {
+          state.answers[q.id] = target.id;
+          saveStorage();
+          render();
+        }
+      } else if (evt.key === "ArrowRight" || evt.key === "Enter") {
+        if (state.currentIndex < filtered.length - 1) {
+          evt.preventDefault();
+          state.currentIndex++;
+          render();
+        }
+      } else if (evt.key === "ArrowLeft") {
+        if (state.currentIndex > 0) {
+          evt.preventDefault();
+          state.currentIndex--;
+          render();
+        }
+      }
+    });
+  }
+
+  function init() {
+    el.courseName.textContent = quizConfig.course;
+    el.chapterName.textContent = quizConfig.chapter;
+    document.title = quizConfig.chapter + " — Active Recall";
+    el.openGlossaryBtn.textContent = "📖 Γλωσσάρι όρων (" + glossary.length + ")";
+    loadStorage();
+    initFilters();
+    bindEvents();
+    render();
+  }
+
+  init();
+})();
+  </script>
+</body>
+</html>
