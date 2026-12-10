@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Παθολογική Ανατομική — Ανοσολογική Απάντηση (Μέρος 1)</title>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-grad-1: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 45%);
+      --bg-grad-2: radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.16), transparent 45%);
+      --bg-grad-3: radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12), transparent 50%);
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-bg-hover: rgba(255, 255, 255, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-highlight: rgba(255, 255, 255, 0.22);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --success-border: rgba(52, 211, 153, 0.5);
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.16);
+      --danger-border: rgba(251, 113, 133, 0.5);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.15);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --blur: blur(22px);
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      background-image: var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.58;
+      min-height: 100vh;
+      padding: 20px 16px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    /* Header */
+    .header {
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .course-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .chapter-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .stats-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stat-pill strong { color: var(--text-primary); }
+
+    /* Progress Bar */
+    .progress-wrap {
+      padding: 0 22px 18px;
+    }
+    .progress-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Controls / Filters */
+    .controls {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    select, .btn {
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    select:hover, .btn:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-highlight);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #e0f2fe;
+    }
+    .btn-danger {
+      border-color: rgba(251, 113, 133, 0.35);
+      color: #fecdd3;
+    }
+    .btn-primary {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.55);
+      font-weight: 600;
+    }
+
+    /* Glossary Panel */
+    .glossary-panel {
+      display: none;
+      padding: 18px 20px;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .glossary-panel.visible { display: flex; }
+    .glossary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .glossary-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .glossary-search {
+      min-height: 40px;
+      min-width: 220px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      font-size: 0.88rem;
+    }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .glossary-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      font-size: 0.85rem;
+    }
+    .glossary-term {
+      font-weight: 700;
+      color: #bae6fd;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .glossary-desc {
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Quiz Card */
+    .quiz-card {
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+    }
+    .badge-diff-basic { color: #6ee7b7; border-color: rgba(52, 211, 153, 0.35); }
+    .badge-diff-intermediate { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+    .badge-diff-hard { color: #fcd34d; border-color: rgba(251, 191, 36, 0.35); }
+    .badge-diff-very-hard { color: #fda4af; border-color: rgba(251, 113, 133, 0.35); }
+
+    .star-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .star-btn.starred {
+      color: var(--warning);
+      background: var(--warning-bg);
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+
+    .q-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: background 0.18s, border-color 0.18s, transform 0.1s;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-highlight);
+    }
+    .option-btn:disabled { cursor: default; }
+    .opt-key {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+    .option-btn.is-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+    .option-btn.is-correct .opt-key {
+      background: var(--success);
+      color: #022c22;
+      border-color: var(--success);
+    }
+    .option-btn.is-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+    .option-btn.is-wrong .opt-key {
+      background: var(--danger);
+      color: #4c0519;
+      border-color: var(--danger);
+    }
+
+    /* Feedback */
+    .feedback {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid var(--glass-border);
+    }
+    .feedback.visible { display: flex; }
+    .fb-status {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .fb-status.ok { color: var(--success); }
+    .fb-status.bad { color: var(--danger); }
+    .fb-block {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--accent);
+      font-size: 0.93rem;
+    }
+    .fb-block.correct-block { border-left-color: var(--success); }
+    .fb-block.wrong-block { border-left-color: var(--danger); }
+    .fb-block.takeaway-block {
+      border-left-color: var(--warning);
+      background: rgba(251, 191, 36, 0.08);
+    }
+    .fb-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .all-wrong-list {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .all-wrong-list.visible { display: flex; }
+    .fb-source {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Navigation */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 6px;
+      flex-wrap: wrap;
+    }
+    .kbd-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="glass">
+      <div class="header">
+        <div>
+          <div class="course-label" id="courseLabel"></div>
+          <h1 class="chapter-title" id="chapterTitle"></h1>
+        </div>
+        <div class="stats-row">
+          <div class="stat-pill">Ερώτηση <strong id="statIndex">0/0</strong></div>
+          <div class="stat-pill">Σκορ <strong id="statScore">0%</strong></div>
+          <div class="stat-pill">Λάθη <strong id="statWrong">0</strong></div>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </header>
+
+    <section class="glass controls" aria-label="Φίλτρα και ρυθμίσεις">
+      <div class="filters-grid">
+        <select id="filterTopic" aria-label="Φίλτρο θεματικής"></select>
+        <select id="filterDifficulty" aria-label="Φίλτρο δυσκολίας">
+          <option value="all">Όλες οι δυσκολίες</option>
+          <option value="basic">Basic</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="hard">Hard</option>
+          <option value="very-hard">Very Hard</option>
+        </select>
+        <select id="filterType" aria-label="Φίλτρο τύπου"></select>
+        <select id="filterSlide" aria-label="Φίλτρο διαφάνειας"></select>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="btnMistakes" type="button">Επανάληψη λαθών</button>
+        <button class="btn" id="btnStarred" type="button">Σημαντικές (★)</button>
+        <button class="btn" id="btnShuffleQ" type="button">Ανακάτεμα ερωτήσεων</button>
+        <button class="btn" id="btnGlossary" type="button">Γλωσσάρι όρων</button>
+        <button class="btn btn-danger" id="btnReset" type="button">Επαναφορά προόδου</button>
+      </div>
+    </section>
+
+    <section class="glass glossary-panel" id="glossaryPanel" aria-label="Γλωσσάρι όρων">
+      <div class="glossary-header">
+        <div class="glossary-title">Γλωσσάρι Όρων, Ακρωνυμίων &amp; Μοριακών Περιοχών</div>
+        <input type="text" class="glossary-search" id="glossarySearch" placeholder="Αναζήτηση όρου (π.χ. PAMP, TIR, CMP)..." aria-label="Αναζήτηση στο γλωσσάρι" />
+      </div>
+      <div class="glossary-grid" id="glossaryGrid"></div>
+    </section>
+
+    <main class="glass quiz-card" id="quizCard">
+      <div class="q-meta">
+        <div class="badges" id="qBadges"></div>
+        <button class="star-btn" id="starBtn" type="button" aria-label="Σήμανση ερώτησης">★</button>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="options-list" id="optionsList"></div>
+
+      <div class="feedback" id="feedbackBox">
+        <div class="fb-status" id="fbStatus"></div>
+        <div class="fb-block correct-block">
+          <span class="fb-label">Αιτιολόγηση σωστής απάντησης</span>
+          <div id="fbCorrect"></div>
+        </div>
+        <div class="fb-block wrong-block" id="fbUserWrongWrap" style="display:none;">
+          <span class="fb-label">Γιατί η επιλογή σου είναι λανθασμένη</span>
+          <div id="fbUserWrong"></div>
+        </div>
+        <div>
+          <button class="btn" id="btnShowAllWrong" type="button">Δες όλες τις εξηγήσεις</button>
+        </div>
+        <div class="all-wrong-list" id="allWrongList"></div>
+        <div class="fb-block takeaway-block">
+          <span class="fb-label">High-Yield Takeaway</span>
+          <div id="fbTakeaway"></div>
+        </div>
+        <div class="fb-source">
+          <span id="fbSource"></span>
+          <span id="fbCoverage"></span>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <button class="btn" id="btnPrev" type="button">← Προηγούμενη</button>
+        <span class="kbd-hint">Πληκτρολόγιο: 1–4 επιλογή · ← / → πλοήγηση</span>
+        <button class="btn btn-primary" id="btnNext" type="button">Επόμενη →</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+// === DATA START ===
+const quizConfig = {
+  course: "Γενική Παθολογία & Παθολογική Ανατομική",
+  chapter: "Ανοσολογική Απάντηση (Μέρος 1 — Φυσική Ανοσία)",
+  storageKey: "patho-immune1-v2"
+};
+
+const glossaryData = [
+  { term: "PAMPs (Pathogen-Associated Molecular Patterns)", desc: "Μοριακά πρότυπα που σχετίζονται με παθογόνα (συντηρημένες μικροβιακές δομές που αναγνωρίζει η φυσική ανοσία)." },
+  { term: "DAMPs (Damage-Associated Molecular Patterns)", desc: "Μοριακά πρότυπα που σχετίζονται με κυτταρική βλάβη/νέκρωση (ενδογενή μόρια από νεκρά ή βλαμμένα κύτταρα)." },
+  { term: "PRRs (Pattern Recognition Receptors)", desc: "Υποδοχείς αναγνώρισης προτύπου στα κύτταρα της φυσικής ανοσίας που ανιχνεύουν PAMPs και DAMPs." },
+  { term: "NK (Natural Killer cells)", desc: "Φυσικά κυτταροκτόνα κύτταρα της φυσικής ανοσίας που λύουν κύτταρα-στόχους (π.χ. μέσω περφορίνης)." },
+  { term: "ILCs (Innate Lymphoid Cells)", desc: "Έμφυτα λεμφοειδή κύτταρα που ανήκουν στη φυσική ανοσία (δρουν άμεσα χωρίς ειδικούς αντιγονικούς υποδοχείς)." },
+  { term: "sIgA (Secretory IgA)", desc: "Εκκριτική ανοσοσφαιρίνη Α· αντίσωμα των βλεννογόνων που σχηματίζει το «ανοσολογικό χαλί»." },
+  { term: "AMPs (Antimicrobial Peptides)", desc: "Αντιμικροβιακά πεπτίδια (πρωτεΐνες άμυνας) που εκκρίνονται π.χ. από τα κύτταρα Paneth στο έντερο." },
+  { term: "Lamina propria", desc: "Το ιδίως χόριο (χαλαρός συνδετικός ιστός) κάτω από το επιθήλιο του βλεννογόνου." },
+  { term: "Peyer's patch (Πλάκα Peyer)", desc: "Οργανωμένος λεμφικός ιστός του εντερικού βλεννογόνου με B, T και δενδριτικά κύτταρα." },
+  { term: "M cells (Κύτταρα Μ)", desc: "Εξειδικευμένα επιθηλιακά κύτταρα πάνω από τις πλάκες Peyer που μεταφέρουν αντιγόνα από τον αυλό στα κύτταρα του ανοσοποιητικού." },
+  { term: "Goblet cells (Καλυκοειδή κύτταρα)", desc: "Επιθηλιακά κύτταρα του βλεννογόνου που εκκρίνουν βλέννα (mucus)." },
+  { term: "S100 & CD1a", desc: "Ανοσοϊστοχημικοί δείκτες που χρησιμοποιούνται στην παθολογική ανατομική για την ανάδειξη αντιγονοπαρουσιαστικών/δενδριτικών κυττάρων." },
+  { term: "Περφορίνη (Perforin)", desc: "Κυτταρολυτική πρωτεΐνη (χαρακτηριστική των NK κυττάρων) που δημιουργεί πόρους στη μεμβράνη του κυττάρου-στόχου." },
+  { term: "CMP / GMP / MDP", desc: "Πρόδρομα μυελοειδή κύτταρα: CMP = Κοινός Μυελοειδής Πρόδρομος · GMP = Πρόδρομος Κοκκιοκυττάρων & Μακροφάγων · MDP = Πρόδρομος Μακροφάγων & Δενδριτικών." },
+  { term: "cMoP / CDP / cDC / pDC", desc: "cMoP = Κοινός πρόδρομος μονοκυττάρων · CDP = Κοινός πρόδρομος δενδριτικών · cDC = συμβατικά δενδριτικά (conventional) · pDC = πλασματοκυτταροειδή δενδριτικά (plasmacytoid)." },
+  { term: "Ly6Chi / Ly6Clo", desc: "Υποπληθυσμοί μονοκυττάρων ανάλογα με την υψηλή (hi) ή χαμηλή (lo) έκφραση του επιφανειακού δείκτη Ly6C." },
+  { term: "PU.1, IRF8, RUNX1, GATA2, Nr4a1, c-jun, JunB", desc: "Μεταγραφικοί παράγοντες που κατευθύνουν τη διαφοροποίηση των μυελοειδών κυττάρων σε μονοκύτταρα, δενδριτικά και ουδετερόφιλα." },
+  { term: "TLRs (Toll-like Receptors)", desc: "Οικογένεια υποδοχέων αναγνώρισης προτύπου (μεμβρανικοί και ενδοσωμικοί) με δομή LRR–διαμεμβρανική–TIR." },
+  { term: "LRR / TIR (περιοχές TLRs)", desc: "LRR (Leucine-Rich Repeats) = περιοχές πλούσιες σε λευκίνη που αναγνωρίζουν το PAMP · TIR (Toll/IL-1 Receptor) = ενδοκυττάρια περιοχή που ξεκινά τη σηματοδότηση." },
+  { term: "MyD88 & TRIF", desc: "Ενδοκυττάριες πρωτεΐνες-προσαρμογείς (adaptors) που μεταβιβάζουν το σήμα από τους TLRs προς τον πυρήνα." },
+  { term: "LPS & HSPs", desc: "LPS = λιποπολυσακχαρίτες (συστατικό τοιχώματος Gram-αρνητικών βακτηρίων) · HSPs (Heat-Shock Proteins) = πρωτεΐνες θερμικού σοκ του ξενιστή." },
+  { term: "dsRNA / ssRNA / CpG DNA", desc: "dsRNA = δίκλωνο RNA · ssRNA = μονόκλωνο RNA · μη μεθυλιωμένο CpG DNA = αλληλουχίες DNA πλούσιες σε κυτοσίνη-γουανίνη (χαρακτηριστικές μικροβίων)." },
+  { term: "NLRs / NBD / iE-DAP / MDP", desc: "NLRs = κυτταροπλασματικοί υποδοχείς με περιοχή δέσμευσης νουκλεοτιδίων (NBD). Οι NOD1 και NOD2 αναγνωρίζουν θραύσματα βακτηριακής πεπτιδογλυκάνης (iE-DAP και MDP αντίστοιχα)." },
+  { term: "RLRs / RIG-I / MDA5 / LGP2 / poly I:C", desc: "Κυτταροπλασματικοί υποδοχείς ιικού RNA με περιοχή ελικάσης (DExD/H) και περιοχή CARD. Το poly I:C είναι συνθετικό ανάλογο μακρού dsRNA." },
+  { term: "CLRs / CTLD / ITAM", desc: "Υποδοχείς λεκτίνης τύπου C (Dectin-1/2 για μύκητες) με περιοχή αναγνώρισης υδατανθράκων (CTLD) και μοτίβο ενεργοποίησης μέσω τυροσίνης (ITAM)." },
+  { term: "ALRs / HIN-200 / PYD / Πυρόπτωση", desc: "Κυτταροπλασματικοί υποδοχείς βακτηριακού dsDNA (περιοχές HIN-200 και πυρίνης PYD) που ενεργοποιούν φλεγμονόσωμα και πυρόπτωση (φλεγμονώδη προγραμματισμένο κυτταρικό θάνατο)." },
+  { term: "NLRP3 / ASC / Pro-caspase-1", desc: "Τα 3 συστατικά του φλεγμονοσώματος NLRP3: ο αισθητήρας NLRP3 (PYD–NACHT–LRR), η πρωτεΐνη-προσαρμογέας ASC (PYD–CARD) και το πρόδρομο ένζυμο προ-κασπάση-1 (CARD–p20/10)." },
+  { term: "Deubiquitination (Αποουβικιτινίωση)", desc: "Αφαίρεση μορίων ουβικιτίνης από μια πρωτεΐνη (εδώ το NLRP3), που λειτουργεί ως σήμα ενεργοποίησης." },
+  { term: "ROS & mtDNA", desc: "ROS (Reactive Oxygen Species) = δραστικές μορφές οξυγόνου · mtDNA = μιτοχονδριακό DNA (απελευθερώνονται σε μιτοχονδριακό στρες)." },
+  { term: "Τμήμα Fc ανοσοσφαιρίνης", desc: "Το σταθερό (Fragment crystallizable) τμήμα του αντισώματος μέσω του οποίου αλληλεπιδρά με φαγοκύτταρα και συμπλήρωμα." },
+  { term: "MHC-1 (Μείζον Σύμπλεγμα Ιστοσυμβατότητας τάξης Ι)", desc: "Μόρια επιφανείας που παρουσιάζουν ενδοκυττάρια (π.χ. ιικά) πεπτίδια στα κυτταροτοξικά T8 λεμφοκύτταρα." },
+  { term: "CMV (Κυτταρομεγαλοϊός)", desc: "Ερπητοϊός που παρεμποδίζει την παρουσίαση αντιγόνων μέσω MHC-1 και εκφράζει μιμητή τους." },
+  { term: "Σ.Δ. & ΧΑΠ", desc: "Σ.Δ. = Σακχαρώδης Διαβήτης · ΧΑΠ = Χρόνια Αποφρακτική Πνευμονοπάθεια." }
+];
+
+const mcqData = [
+  {
+    id: 1,
+    slide: [2, 3],
+    topic: "Εισαγωγή: Ανοσία & Ανοσοπαθολογία",
+    type: "definition",
+    difficulty: "basic",
+    question: "Ποια από τις παρακάτω προτάσεις ορίζει ακριβέστερα το αντικείμενο μελέτης της ανοσοπαθολογίας;",
+    options: [
+      { id: "a", text: "Τη φυσιολογική προφύλαξη του οργανισμού που εξασφαλίζει την επιβίωση ενάντια στις λοιμώξεις" },
+      { id: "b", text: "Τους παθολογικούς ανοσολογικούς μηχανισμούς που προκαλούν αλλοιώσεις σε ιστούς και όργανα" },
+      { id: "c", text: "Τους φυσικούς φραγμούς που εμποδίζουν την είσοδο λοιμογόνων παραγόντων μέσω βλεννογόνων" },
+      { id: "d", text: "Την αποκλειστική διάκριση μεταξύ φυσικής και επίκτητης ανοσίας κατά την αντιμετώπιση μικροβίων" }
+    ],
+    correctId: "b",
+    rationale: {
+      correct: "Η ανοσοπαθολογία μελετά τους παθολογικούς ανοσολογικούς μηχανισμούς που προκαλούν αλλοιώσεις σε ιστούς και όργανα. Σε αυτούς περιλαμβάνονται: (1) η εκτροπή των μηχανισμών ανοσίας, (2) οι παράδοξες ανοσοαντιδράσεις και (3) η συγγενής (εκ γενετής) ή επίκτητη ανεπάρκεια του ανοσοποιητικού συστήματος.",
+      wrong: {
+        a: "Περιγράφει τον ορισμό της φυσιολογικής ανοσίας (προφύλαξη ή αντίσταση του οργανισμού σε βλαπτικούς παράγοντες για επιβίωση ενάντια στις λοιμώξεις) και όχι της ανοσοπαθολογίας.",
+        c: "Αφορά τους επιθηλιακούς/ανατομικούς φραγμούς της φυσικής ανοσίας και όχι τους παθολογικούς μηχανισμούς που προκαλούν ιστικές βλάβες.",
+        d: "Η διάκριση σε φυσική και επίκτητη ανοσία αποτελεί βασική ταξινόμηση της φυσιολογικής ανοσίας και δεν ορίζει το αντικείμενο της ανοσοπαθολογίας."
+      },
+      takeaway: "Ανοσία = προφύλαξη/αντίσταση σε βλαπτικούς παράγοντες. Ανοσοπαθολογία = παθολογικοί ανοσολογικοί μηχανισμοί (εκτροπή, παράδοξες αντιδράσεις, συγγενής/επίκτητη ανεπάρκεια) που προκαλούν ιστικές αλλοιώσεις.",
+      source: "Διαφάνειες 2–3"
+    },
+    coverage: ["S002-K001", "S002-K002", "S003-K001", "S003-K002"]
+  },
+  {
+    id: 2,
+    slide: [4],
+    topic: "Οδοί Μετάδοσης Λοίμωξης",
+    type: "comparison",
+    difficulty: "basic",
+    question: "Ποιος συνδυασμός οδού μετάδοσης λοίμωξης και αντίστοιχου παραδείγματος είναι ΟΡΘΟΣ;",
+    options: [
+      { id: "a", text: "Από άνθρωπο σε άνθρωπο — κοπρανοστοματική οδός μέσω μολυσμένων τροφών" },
+      { id: "b", text: "Από τροφές ή νερό — μετάδοση μέσω πταρμού, βήχα και βλεννογόνων" },
+      { id: "c", text: "Από ζώο ή έντομα σε άνθρωπο — ελονοσία, κίτρινος πυρετός και λύσσα" },
+      { id: "d", text: "Μέσω αντικειμένων — αποκλειστικά μέσω εισπνοής σταγονιδίων από τον αέρα" }
+    ],
+    correctId: "c",
+    rationale: {
+      correct: "Η μετάδοση από ζώο ή έντομα (διαβιβαστές) σε άνθρωπο περιλαμβάνει χαρακτηριστικά την ελονοσία, τον κίτρινο πυρετό και τη λύσσα.",
+      wrong: {
+        a: "Η κοπρανοστοματική οδός (κατάποση μικροβίων από κόπρανα μέσω μολυσμένων τροφών ή νερού) αποτελεί ξεχωριστή κύρια οδό μετάδοσης και όχι τη μετάδοση απευθείας από άνθρωπο σε άνθρωπο.",
+        b: "Ο πταρμός (φτέρνισμα), ο βήχας και οι βλεννογόνοι αφορούν τη μετάδοση από άνθρωπο σε άνθρωπο, ενώ οι τροφές ή το νερό σχετίζονται με την κοπρανοστοματική οδό.",
+        d: "Η μετάδοση μέσω αντικειμένων αφορά τραυματισμούς και μολυσμένες βελόνες, όχι εισπνοή σταγονιδίων."
+      },
+      takeaway: "Οι 4 κύριες οδοί μετάδοσης είναι: άνθρωπος→άνθρωπος (πταρμός, βήχας, βλεννογόνοι), τροφές/νερό (κοπρανοστοματική), ζώα/έντομα (ελονοσία, κίτρινος πυρετός, λύσσα) και αντικείμενα (τραυματισμοί, βελόνες).",
+      source: "Διαφάνεια 4"
+    },
+    coverage: ["S004-K001", "S004-K002", "S004-K003", "S004-K004"]
+  },
+  {
+    id: 3,
+    slide: [5, 6],
+    topic: "Φυσική vs Επίκτητη Ανοσία",
+    type: "comparison",
+    difficulty: "intermediate",
+    question: "Ποιο χαρακτηριστικό διακρίνει τη φυσική (ενδογενή) από την επίκτητη (προσαρμοστική) ανοσία;",
+    options: [
+      { id: "a", text: "Δρα άμεσα (0–12 ώρες), δεν απαιτεί προηγούμενη επαφή και δεν διαθέτει ανοσολογική μνήμη" },
+      { id: "b", text: "Ενεργοποιείται μετά από 1–6 ημέρες μέσω κλωνικού πολλαπλασιασμού και διαφοροποίησης λεμφοκυττάρων" },
+      { id: "c", text: "Προϋποθέτει προηγούμενη έκθεση στον βλαπτικό παράγοντα ώστε να αναπτύξει ειδική απόκριση" },
+      { id: "d", text: "Εξουδετερώνει αποκλειστικά εξωκυττάρια μικρόβια χωρίς να συμμετέχει στον καθαρισμό κατεστραμμένων κυττάρων" }
+    ],
+    correctId: "a",
+    rationale: {
+      correct: "Η φυσική (ενδογενής, μη ειδική, αυθόρμητη) ανοσία αποτελείται από κύτταρα και πρωτεΐνες που είναι πάντα παρόντα, ενεργεί άμεσα μέσα στις πρώτες 0–12 ώρες από τη λοίμωξη, δεν προϋποθέτει προηγούμενη επαφή με τον βλαπτικό παράγοντα και δεν διαθέτει ανοσολογική μνήμη.",
+      wrong: {
+        b: "Η χρονική κλίμακα 1–6 ημερών με πολλαπλασιασμό και διαφοροποίηση B και T λεμφοκυττάρων χαρακτηρίζει την επίκτητη (προσαρμοστική) ανοσία.",
+        c: "Η φυσική ανοσία είναι αυθόρμητη και δεν προϋποθέτει προηγούμενη επαφή· η ειδική προσαρμογή αφορά την επίκτητη ανοσία.",
+        d: "Η φυσική ανοσία όχι μόνο αντιδρά έναντι λοιμογόνων παθογόνων, αλλά ρητά «καθαρίζει» και τα κατεστραμμένα κύτταρα του οργανισμού."
+      },
+      takeaway: "Φυσική ανοσία = πάντα παρούσα, δράση 0–12 ώρες, χωρίς προηγούμενη επαφή, χωρίς μνήμη, καθαρίζει και κατεστραμμένα κύτταρα. Επίκτητη = 1–6+ ημέρες, ειδική προσαρμογή.",
+      source: "Διαφάνειες 5–6 (Διάγραμμα χρονικής εξέλιξης & κείμενο)"
+    },
+    coverage: ["S005-K001", "S005-K002", "S005-K003", "S006-K001", "S006-K002"]
+  },
+  {
+    id: 4,
+    slide: [5],
+    topic: "Φυσική vs Επίκτητη Ανοσία",
+    type: "mechanism",
+    difficulty: "hard",
+    question: "Σύμφωνα με το σχήμα σύγκρισης φυσικής και επίκτητης ανοσίας, ποια αλληλουχία αντιστοιχεί ορθά στη μετάβαση προς την κυτταρική επίκτητη απόκριση;",
+    options: [
+      { id: "a", text: "Ενεργοποίηση B λεμφοκυττάρων → διαφοροποίηση σε δραστικά T κύτταρα → εξουδετέρωση μικροβίων" },
+      { id: "b", text: "Παρουσίαση αντιγόνου από NK κύτταρα → ενεργοποίηση πλασματοκυττάρων → παραγωγή αντισωμάτων" },
+      { id: "c", text: "Πρόσληψη αντιγόνου από φαγοκύτταρα → άμεση διαφοροποίηση σε πλασματοκύτταρα → λύση μικροβίων" },
+      { id: "d", text: "Παρουσίαση αντιγόνου από δενδριτικά κύτταρα → ενεργοποίηση T λεμφοκυττάρων → δραστικά T κύτταρα" }
+    ],
+    correctId: "d",
+    rationale: {
+      correct: "Τα δενδριτικά κύτταρα συλλαμβάνουν το αντιγόνο στη φυσική ανοσία (antigen capture) και στη συνέχεια το παρουσιάζουν (antigen presentation) για να ενεργοποιήσουν τα T λεμφοκύτταρα. Αυτά πολλαπλασιάζονται και διαφοροποιούνται σε δραστικά T κύτταρα (effector T cells), τα οποία οδηγούν στη θανάτωση των φαγοκυτταρωμένων μικροβίων.",
+      wrong: {
+        a: "Τα B λεμφοκύτταρα πολλαπλασιάζονται και διαφοροποιούνται σε πλασματοκύτταρα (κύτταρα που εκκρίνουν αντισώματα για εξουδετέρωση μικροβίων), όχι σε δραστικά T κύτταρα.",
+        b: "Τα NK κύτταρα (Natural Killer = φυσικά κυτταροκτόνα) ανήκουν στη φυσική ανοσία και δεν παρουσιάζουν αντιγόνα για ενεργοποίηση πλασματοκυττάρων· τα πλασματοκύτταρα προέρχονται από B λεμφοκύτταρα.",
+        c: "Τα φαγοκύτταρα αναγνωρίζουν PAMPs (μοριακά πρότυπα παθογόνων) μέσω PRRs (υποδοχέων αναγνώρισης προτύπου) στη φυσική ανοσία και δεν διαφοροποιούνται σε πλασματοκύτταρα."
+      },
+      takeaway: "Δενδριτικά κύτταρα = γέφυρα (σύλληψη στη φυσική → παρουσίαση στην επίκτητη → ενεργοποίηση T → δραστικά T → θανάτωση φαγοκυτταρωμένων μικροβίων). B λεμφοκύτταρα → πλασματοκύτταρα → αντισώματα.",
+      source: "Διαφάνεια 5 — Διάγραμμα Innate vs Adaptive Immunity"
+    },
+    coverage: ["S005-K004", "S005-K005", "S005-K006"]
+  },
+  {
+    id: 5,
+    slide: [6],
+    topic: "Συστατικά Φυσικής Ανοσίας",
+    type: "mechanism",
+    difficulty: "intermediate",
+    question: "Ποιο στοιχείο της φυσικής ανοσίας διαδραματίζει καθοριστικό ρόλο στην υποκίνηση της οξείας φλεγμονής;",
+    options: [
+      { id: "a", text: "Η ενεργοποίηση της ανοσολογικής μνήμης από τα έμφυτα λεμφοειδή κύτταρα (ILCs)" },
+      { id: "b", text: "Η αναγνώριση των μοριακών προτύπων που σχετίζονται με παθογόνα (PAMPs)" },
+      { id: "c", text: "Η διαφοροποίηση των ουδετεροφίλων σε πλασματοκύτταρα που παράγουν συμπλήρωμα" },
+      { id: "d", text: "Η παραγωγή ειδικών αντισωμάτων από τους επιθηλιακούς φραγμούς" }
+    ],
+    correctId: "b",
+    rationale: {
+      correct: "Όπως τονίζεται ρητά, τα PAMPs (Pathogen-Associated Molecular Patterns = μοριακά πρότυπα που υπάρχουν σε παθογόνους μικροοργανισμούς) παίζουν καθοριστικό ρόλο στην υποκίνηση της οξείας φλεγμονής μέσω της σύνδεσής τους με τους υποδοχείς αναγνώρισης προτύπου (PRRs) των κυττάρων της φυσικής ανοσίας.",
+      wrong: {
+        a: "Τα ILCs (Innate Lymphoid Cells = έμφυτα λεμφοειδή κύτταρα) αποτελούν όντως κυτταρικό συστατικό της φυσικής ανοσίας, όμως η φυσική ανοσία δεν διαθέτει ανοσολογική μνήμη.",
+        c: "Τα ουδετερόφιλα (μαζί με τα μακροφάγα) είναι φαγοκύτταρα της φυσικής ανοσίας, δεν διαφοροποιούνται σε πλασματοκύτταρα και το συμπλήρωμα αποτελεί ξεχωριστό πρωτεϊνικό σύστημα.",
+        d: "Οι επιθηλιακοί φραγμοί παράγουν αντιμικροβιακά προϊόντα στη φυσική ανοσία, όχι ειδικά αντισώματα (τα οποία παράγονται από πλασματοκύτταρα στην επίκτητη ανοσία)."
+      },
+      takeaway: "Συστατικά φυσικής ανοσίας: επιθηλιακοί φραγμοί, φαγοκύτταρα (μακροφάγα, ουδετερόφιλα), δενδριτικά, NK (φυσικά κυτταροκτόνα), ILCs (έμφυτα λεμφοειδή) και πρωτεΐνες (π.χ. συμπλήρωμα). Τα PAMPs υποκινούν την οξεία φλεγμονή.",
+      source: "Διαφάνεια 6"
+    },
+    coverage: ["S006-K003", "S006-K004", "S006-K005"]
+  },
+  {
+    id: 6,
+    slide: [7],
+    topic: "Αμυντικοί Μηχανισμοί στις Επιφάνειες του Σώματος",
+    type: "comparison",
+    difficulty: "hard",
+    question: "Ποια αντιστοίχιση ανατομικής περιοχής και τοπικού αμυντικού μηχανισμού της φυσικής ανοσίας είναι ΟΡΘΗ;",
+    options: [
+      { id: "a", text: "Ρινική κοιλότητα — κροσσοί και μακροφάγα· Βρόγχος — τρίχες και βλέννα" },
+      { id: "b", text: "Στόμαχος — έκκριση χολής και παγκρεατικού υγρού· Έντερα — γαστρικό οξύ" },
+      { id: "c", text: "Πνεύμονες — μακροφάγα· Έντερα — χολή, παγκρεατικό υγρό και κύτταρα Paneth" },
+      { id: "d", text: "Κύτταρα Paneth — παραγωγή κερατίνης· Δέρμα — πρωτεΐνες άμυνας" }
+    ],
+    correctId: "c",
+    rationale: {
+      correct: "Σύμφωνα με το ανατομικό διάγραμμα άμυνας επιφανειών, οι πνεύμονες διαθέτουν μακροφάγα, ενώ στα έντερα συμβάλλουν η έκκριση χολής, το παγκρεατικό υγρό και τα κύτταρα Paneth (εξειδικευμένα εκκριτικά κύτταρα του εντερικού επιθηλίου που παράγουν πρωτεΐνες άμυνας).",
+      wrong: {
+        a: "Αντιστρέφει τους μηχανισμούς: η ρινική κοιλότητα διαθέτει τρίχες και βλέννα, ο βρόγχος διαθέτει κροσσούς και βλέννα, ενώ τα μακροφάγα αναφέρονται στους πνεύμονες.",
+        b: "Αντιστρέφει τις περιοχές: το οξύ αποτελεί τον μηχανισμό του στομάχου, ενώ η έκκριση χολής και παγκρεατικού υγρού ανήκει στα έντερα.",
+        d: "Αντιστρέφει τους παράγοντες: η κερατίνη είναι η προστατευτική πρωτεΐνη-φραγμός του δέρματος, ενώ τα κύτταρα Paneth παράγουν πρωτεΐνες άμυνας στο έντερο."
+      },
+      takeaway: "Ρινική κοιλότητα: τρίχες/βλέννα · Βρόγχος: κροσσοί/βλέννα · Πνεύμονες: μακροφάγα · Στόμαχος: οξύ · Έντερα: χολή, παγκρεατικό υγρό, κύτταρα Paneth (πρωτεΐνες άμυνας).",
+      source: "Διαφάνεια 7 — Ανατομικό διάγραμμα επιφανειών"
+    },
+    coverage: ["S007-K002", "S007-K003", "S007-K004", "S007-K005"]
+  },
+  {
+    id: 7,
+    slide: [7],
+    topic: "Αμυντικοί Μηχανισμοί στις Επιφάνειες του Σώματος",
+    type: "comparison",
+    difficulty: "intermediate",
+    question: "Ποια διαφορά εντοπίζεται μεταξύ «όλων των επιφανειών των βλεννογόνων» και «όλων των επιθηλιακών επιφανειών» ως προς τους αμυντικούς τους μηχανισμούς;",
+    options: [
+      { id: "a", text: "Οι βλεννογόνοι διαθέτουν IgA και λεμφικό ιστό, ενώ οι επιθηλιακές επιφάνειες αντιγονοπαρουσιαστικά δενδριτικά κύτταρα" },
+      { id: "b", text: "Οι βλεννογόνοι προστατεύονται από κερατίνη, ενώ οι επιθηλιακές επιφάνειες από γαλακτοβάκιλλους και χλωρίδα" },
+      { id: "c", text: "Οι βλεννογόνοι διαθέτουν αποκλειστικά έκπλυση από υγρά, ενώ οι επιθηλιακές επιφάνειες IgA και δάκρυα" },
+      { id: "d", text: "Οι βλεννογόνοι περιέχουν κύτταρα Paneth, ενώ οι επιθηλιακές επιφάνειες λεμφικό ιστό συσχετιζόμενο με βλεννογόνους" }
+    ],
+    correctId: "a",
+    rationale: {
+      correct: "Στο διάγραμμα άμυνας επιφανειών, όλες οι επιφάνειες των βλεννογόνων διαθέτουν IgA (ανοσοσφαιρίνη Α, το κύριο αντίσωμα των βλεννογόνων) και λεμφικό ιστό που συσχετίζεται με βλεννογόνους, ενώ όλες οι επιθηλιακές επιφάνειες διαθέτουν δενδριτικά κύτταρα που παρουσιάζουν αντιγόνα.",
+      wrong: {
+        b: "Η κερατίνη αφορά ειδικά το δέρμα και οι γαλακτοβάκιλλοι με την άλλη χλωρίδα αφορούν ειδικά τον κόλπο.",
+        c: "Η έκπλυση από τα ούρα αφορά το ουροποιητικό σύστημα και τα δάκρυα τους οφθαλμούς, ενώ η IgA ανήκει στις επιφάνειες των βλεννογόνων.",
+        d: "Τα κύτταρα Paneth εντοπίζονται ειδικά στο έντερο, ενώ ο λεμφικός ιστός που συσχετίζεται με βλεννογόνους ανήκει στις επιφάνειες των βλεννογόνων και όχι γενικά σε όλες τις επιθηλιακές."
+      },
+      takeaway: "Όλοι οι βλεννογόνοι → IgA (ανοσοσφαιρίνη Α) + λεμφικός ιστός βλεννογόνων. Όλες οι επιθηλιακές επιφάνειες → δενδριτικά κύτταρα παρουσίασης αντιγόνων. Οφθαλμοί → δάκρυα, Ουροποιητικό → έκπλυση ούρων, Κόλπος → γαλακτοβάκιλλοι.",
+      source: "Διαφάνεια 7 — Ανατομικό διάγραμμα επιφανειών"
+    },
+    coverage: ["S007-K001", "S007-K006", "S007-K007", "S007-K008"]
+  },
+  {
+    id: 8,
+    slide: [8, 9],
+    topic: "Ανατομικός Φραγμός & Απομάκρυνση Μικροοργανισμών",
+    type: "negative",
+    difficulty: "intermediate",
+    question: "Ποια από τις παρακάτω επιλογές ΔΕΝ εντάσσεται στους μηχανισμούς μηχανικής απομάκρυνσης μικροοργανισμών από τις επιφάνειες του σώματος;",
+    options: [
+      { id: "a", text: "Η αποφολίδωση του δέρματος και των επιθηλίων" },
+      { id: "b", text: "Η αφόδευση και η ούρηση" },
+      { id: "c", text: "Η κίνηση των βλεφάρων, τα δάκρυα, το σάλιο και ο πταρμός" },
+      { id: "d", text: "Η βακτηριακή παρεμβολή από τη φυσιολογική μικροβιακή χλωρίδα" }
+    ],
+    correctId: "d",
+    rationale: {
+      correct: "Η βακτηριακή παρεμβολή (ανταγωνισμός παθογόνων από τη φυσιολογική μικροβιακή χλωρίδα) αποτελεί ξεχωριστή κατηγορία από τις 5 κύριες ομάδες αμυντικών μηχανισμών στις επιφάνειες του σώματος και ΔΕΝ υπάγεται στη μηχανική απομάκρυνση μικροοργανισμών.",
+      wrong: {
+        a: "Είναι ΣΩΣΤΗ ως μηχανισμός απομάκρυνσης: η αποφολίδωση (φυσιολογική απόπτωση επιφανειακών κυττάρων) απομακρύνει φυσικά τους προσκολλημένους μικροοργανισμούς.",
+        b: "Είναι ΣΩΣΤΗ ως μηχανισμός απομάκρυνσης: η αφόδευση και η ούρηση απομακρύνουν μικροοργανισμούς από τη γαστρεντερική και ουροποιητική οδό αντίστοιχα.",
+        c: "Είναι ΣΩΣΤΗ ως μηχανισμός απομάκρυνσης: τα βλέφαρα, τα δάκρυα, το σάλιο και ο πταρμός (φτέρνισμα) αναφέρονται ρητά στη μηχανική απομάκρυνση."
+      },
+      takeaway: "Οι 5 κατηγορίες επιφανειακής άμυνας: (1) ανατομικός φραγμός (δέρμα, αναπνευστική, γαστρεντερική οδός), (2) απομάκρυνση (αποφολίδωση, αφόδευση, ούρηση, βλέφαρα, δάκρυα, σάλιο, πταρμός), (3) χημικοί παράγοντες, (4) βακτηριακή παρεμβολή, (5) πρόληψη προσκόλλησης.",
+      source: "Διαφάνειες 8–9"
+    },
+    coverage: ["S008-K001", "S009-K001", "S009-K002"]
+  },
+  {
+    id: 9,
+    slide: [10, 11],
+    topic: "Χημικοί Αντιμικροβιακοί Παράγοντες",
+    type: "mechanism",
+    difficulty: "hard",
+    question: "Ποιο σύνολο παραγόντων ανήκει αποκλειστικά στην τοπική παραγωγή χημικών αντιμικροβιακών παραγόντων στις επιφάνειες του σώματος;",
+    options: [
+      { id: "a", text: "Λυσοζύμη, αποφολίδωση επιθηλίου και κροσσοί των βρόγχων" },
+      { id: "b", text: "Γαστρική οξύτητα, έκπλυση από τα ούρα και αντανακλαστικό πταρμού" },
+      { id: "c", text: "Γλυκολιπίδια και σύστημα λακτοϋπεροξειδάσης σάλιου, όξινες εκκρίσεις δέρματος/κόλπου και σπερμίνη προστάτη" },
+      { id: "d", text: "Βακτηριοκτόνες ιδιότητες σπέρματος, δενδριτικά κύτταρα επιθηλίου και λεμφικός ιστός βλεννογόνων" }
+    ],
+    correctId: "c",
+    rationale: {
+      correct: "Όλα τα στοιχεία της επιλογής (γλυκολιπίδια σάλιου, σύστημα λακτοϋπεροξειδάσης του σάλιου, όξινες εκκρίσεις δέρματος και κόλπου, σπερμίνη της προστατικής έκκρισης) — μαζί με τη λυσοζύμη (ένζυμο που διασπά το βακτηριακό τοίχωμα), τη γαστρική οξύτητα και τις βακτηριοκτόνες ιδιότητες του σπέρματος — συνιστούν την τοπική παραγωγή χημικών αντιμικροβιακών παραγόντων.",
+      wrong: {
+        a: "Αν και η λυσοζύμη είναι χημικός παράγοντας, η αποφολίδωση και οι κροσσοί των βρόγχων αποτελούν μηχανισμούς μηχανικής απομάκρυνσης/ανατομικού φραγμού.",
+        b: "Αν και η γαστρική οξύτητα είναι χημικός παράγοντας, η έκπλυση από τα ούρα και ο πταρμός ανήκουν στη μηχανική απομάκρυνση μικροοργανισμών.",
+        d: "Αν και οι βακτηριοκτόνες ιδιότητες του σπέρματος είναι χημικός παράγοντας, τα δενδριτικά κύτταρα και ο λεμφικός ιστός βλεννογόνων είναι κυτταρικοί/ανοσολογικοί μηχανισμοί."
+      },
+      takeaway: "Χημικοί αντιμικροβιακοί παράγοντες: λυσοζύμη, γλυκολιπίδια & λακτοϋπεροξειδάση σάλιου, γαστρική οξύτητα, όξινες εκκρίσεις δέρματος & κόλπου, σπερμίνη προστάτη, βακτηριοκτόνες ιδιότητες σπέρματος.",
+      source: "Διαφάνειες 10–11"
+    },
+    coverage: ["S011-K001", "S011-K002", "S011-K003", "S011-K004"]
+  },
+  {
+    id: 10,
+    slide: [13, 14],
+    topic: "Βακτηριακή Παρεμβολή",
+    type: "comparison",
+    difficulty: "intermediate",
+    question: "Ποια αντιστοίχιση μικροοργανισμού της φυσιολογικής χλωρίδας με το παθογόνο που ανταγωνίζεται είναι ΟΡΘΗ;",
+    options: [
+      { id: "a", text: "Propionibacterium acnes — επιβραδύνει την αποίκηση των Staphylococcus aureus και Streptococcus pyogenes" },
+      { id: "b", text: "Streptococcus viridans — επιβραδύνει στον εντερικό αυλό την αύξηση των διαφόρων ειδών Salmonella" },
+      { id: "c", text: "Αναερόβια βακτηρίδια εντέρου — προλαμβάνουν στον φάρυγγα την ανάπτυξη του πνευμονιόκοκκου" },
+      { id: "d", text: "Λακτοβάκιλλος του κόλπου — αναστέλλει στο δέρμα την εγκατάσταση διαφόρων ειδών Shigella" }
+    ],
+    correctId: "a",
+    rationale: {
+      correct: "Στο πλαίσιο της βακτηριακής παρεμβολής (όπου η φυσιολογική χλωρίδα ανταγωνίζεται την εγκατάσταση παθογόνων), το Propionibacterium acnes επιβραδύνει την αποίκηση των Staphylococcus aureus και Streptococcus pyogenes.",
+      wrong: {
+        b: "Ο Streptococcus viridans δρα στον φάρυγγα όπου προλαμβάνει την αύξηση του πνευμονιόκοκκου, ενώ την αύξηση των διαφόρων ειδών Salmonella επιβραδύνουν τα αναερόβια βακτηρίδια του εντέρου.",
+        c: "Τα αναερόβια βακτηρίδια του εντέρου επιβραδύνουν την αύξηση της Salmonella στο έντερο, ενώ την αύξηση του πνευμονιόκοκκου στον φάρυγγα προλαμβάνει ο Streptococcus viridans.",
+        d: "Η εγκατάσταση διαφόρων ειδών Shigella προλαμβάνεται από τη χλωρίδα του εντέρου, ενώ ο λακτοβάκιλλος αποτελεί χαρακτηριστικό στοιχείο της φυσιολογικής χλωρίδας του κόλπου."
+      },
+      takeaway: "Βακτηριακή παρεμβολή: P. acnes → κατά S. aureus & S. pyogenes · Αναερόβια εντέρου → κατά Salmonella · Χλωρίδα εντέρου → κατά Shigella · S. viridans (φάρυγγας) → κατά πνευμονιόκοκκου.",
+      source: "Διαφάνειες 13–14"
+    },
+    coverage: ["S013-K001", "S013-K003", "S013-K004", "S014-K001"]
+  },
+  {
+    id: 11,
+    slide: [13, 14],
+    topic: "Βακτηριακή Παρεμβολή",
+    type: "numerical",
+    difficulty: "basic",
+    question: "Πόσα διαφορετικά είδη μικροβίων αποικίζουν το λεπτό και το παχύ έντερο και ποιος μικροοργανισμός αναδεικνύεται ως στοιχείο βακτηριακής παρεμβολής στο PAP TEST;",
+    options: [
+      { id: "a", text: "Περίπου 40 διαφορετικά είδη μικροβίων · Streptococcus viridans στον φάρυγγα" },
+      { id: "b", text: "Περίπου 100 διαφορετικά είδη μικροβίων · Propionibacterium acnes στο δέρμα" },
+      { id: "c", text: "Περίπου 1000 διαφορετικά είδη μικροβίων · αναερόβια βακτηρίδια του εντέρου" },
+      { id: "d", text: "Περίπου 400 διαφορετικά είδη μικροβίων · λακτοβάκιλλος του κόλπου" }
+    ],
+    correctId: "d",
+    rationale: {
+      correct: "Το λεπτό και το παχύ έντερο αποικίζονται από 400 διαφορετικά είδη μικροβίων, ενώ στη Διαφάνεια 14 ο λακτοβάκιλλος του κόλπου παρουσιάζεται μαζί με την αντίστοιχη κυτταρολογική εικόνα PAP TEST (κολποτραχηλικό επίχρισμα Παπανικολάου).",
+      wrong: {
+        a: "Ο αριθμός 40 υποεκτιμά κατά δέκα φορές τα 400 είδη μικροβίων του εντέρου, ενώ ο Streptococcus viridans αφορά τον φάρυγγα και όχι το PAP TEST.",
+        b: "Ο αριθμός 100 δεν αφορά τα είδη της εντερικής χλωρίδας (που είναι 400), ενώ το Propionibacterium acnes δεν συσχετίζεται με το PAP TEST.",
+        c: "Ο αριθμός 1000 είναι υπερδιπλάσιος των 400 ειδών που αναφέρονται για το έντερο, ενώ τα αναερόβια του εντέρου δεν αποτελούν το εύρημα του PAP TEST."
+      },
+      takeaway: "Λεπτό & παχύ έντερο = 400 διαφορετικά είδη μικροβίων. Στον κόλπο (PAP TEST) η βακτηριακή παρεμβολή ασκείται από τον λακτοβάκιλλο.",
+      source: "Διαφάνειες 13–14 (Κείμενο & εικόνα PAP TEST)"
+    },
+    coverage: ["S013-K002", "S014-K002"]
+  },
+  {
+    id: 12,
+    slide: [16],
+    topic: "Παρεμπόδιση Προσκόλλησης Μικροοργανισμών",
+    type: "mechanism",
+    difficulty: "intermediate",
+    question: "Ποιος συνδυασμός μηχανισμών παρεμποδίζει την προσκόλληση των μικροοργανισμών στα επιθηλιακά κύτταρα των βλεννογόνων;",
+    options: [
+      { id: "a", text: "Κατάληψη υποδοχέων από παθογόνα, αλκαλοποίηση από χολή και αποκλειστική δράση IgG" },
+      { id: "b", text: "Κατάληψη υποδοχέων από φυσιολογική χλωρίδα, τοπικό pH/γλυκοπρωτεΐνες και εκκριτικές IgA" },
+      { id: "c", text: "Μηχανική αποφολίδωση κερατίνης, αντανακλαστικό πταρμού και αποκοκκίωση από πρωτόζωα" },
+      { id: "d", text: "Ενεργοποίηση δραστικών T λεμφοκυττάρων, έκπλυση από ούρα και παραγωγή σπερμίνης" }
+    ],
+    correctId: "b",
+    rationale: {
+      correct: "Η παρεμπόδιση της προσκόλλησης στα επιθηλιακά κύτταρα επιτυγχάνεται μέσω: (1) κατάληψης των υποδοχέων από μικροοργανισμούς της φυσιολογικής χλωρίδας, (2) επιβράδυνσης από τοπικούς παράγοντες (pH, γλυκοπρωτεΐνες) και (3) του «ανοσολογικού χαλιού» από εκκριτικές IgA (sIgA = secretory IgA), που προκαλούν εξουδετέρωση, αναστολή της προσκόλλησης, λύση και φαγοκυττάρωση των βακτηρίων.",
+      wrong: {
+        a: "Τους υποδοχείς καταλαμβάνει η φυσιολογική χλωρίδα (όχι τα παθογόνα), ενώ το ανοσολογικό χαλί συγκροτείται από εκκριτικές IgA και όχι από IgG.",
+        c: "Η αποφολίδωση και ο πταρμός ανήκουν στη μηχανική απομάκρυνση, όχι στην παρεμπόδιση προσκόλλησης.",
+        d: "Η έκπλυση από ούρα (μηχανική απομάκρυνση) και η σπερμίνη (χημικός αντιμικροβιακός παράγοντας) ανήκουν σε άλλες κατηγορίες επιφανειακής άμυνας."
+      },
+      takeaway: "Παρεμπόδιση προσκόλλησης: κατάληψη υποδοχέων από φυσιολογική χλωρίδα + τοπικοί παράγοντες (pH, γλυκοπρωτεΐνες) + ανοσολογικό χαλί/εκκριτικές IgA (εξουδετέρωση, αναστολή προσκόλλησης, λύση, φαγοκυττάρωση βακτηρίων).",
+      source: "Διαφάνεια 16"
+    },
+    coverage: ["S016-K001", "S016-K002", "S016-K003"]
+  },
+  {
+    id: 13,
+    slide: [16],
+    topic: "Δομή Εντερικού Βλεννογόνου & Ανοσία",
+    type: "histology",
+    difficulty: "hard",
+    question: "Με βάση το σχήμα του εντερικού βλεννογόνου, ποια αντιστοίχιση κυττάρου με τη θέση ή το εκκριτικό του προϊόν είναι ΟΡΘΗ;",
+    options: [
+      { id: "a", text: "Κύτταρα M — εκκρίνουν αντιμικροβιακά πεπτίδια (AMPs) στη βάση της εντερικής κρύπτης" },
+      { id: "b", text: "Καλυκοειδή κύτταρα (Goblet cells) — παράγουν εκκριτικές IgA μέσα στο χόριο (lamina propria)" },
+      { id: "c", text: "Πλασματοκύτταρα στη lamina propria — παράγουν sIgA, ενώ τα κύτταρα M υπέρκεινται των πλακών Peyer" },
+      { id: "d", text: "Κύτταρα Paneth — εντοπίζονται πάνω από την πλάκα Peyer όπου μεταφέρουν αντιγόνα στα B κύτταρα" }
+    ],
+    correctId: "c",
+    rationale: {
+      correct: "Στο σχήμα του εντερικού βλεννογόνου, τα πλασματοκύτταρα (plasma cells) βρίσκονται στη lamina propria (το ιδίως χόριο κάτω από το επιθήλιο, μαζί με έμφυτα λεμφοειδή ILCs, μακροφάγα και κύτταρα μνήμης T) και παράγουν εκκριτικές IgA (sIgA) που περνούν στον αυλό. Τα κύτταρα M (εξειδικευμένα επιθηλιακά κύτταρα μεταφοράς αντιγόνων) βρίσκονται πάνω από τις πλάκες Peyer (Peyer's patch = λεμφικός ιστός με B, T και δενδριτικά κύτταρα).",
+      wrong: {
+        a: "Τα αντιμικροβιακά πεπτίδια (AMPs = Antimicrobial Peptides) στη βάση της κρύπτης εκκρίνονται από τα κύτταρα Paneth (δίπλα στα βλαστικά κύτταρα / stem cells), όχι από τα κύτταρα M.",
+        b: "Τα καλυκοειδή κύτταρα (Goblet cells) βρίσκονται στο επιθήλιο και εκκρίνουν τη στιβάδα βλέννης (mucus), ενώ τις sIgA στη lamina propria παράγουν τα πλασματοκύτταρα.",
+        d: "Τη μεταφορά αντιγόνων πάνω από την πλάκα Peyer προς τα δενδριτικά, B και T κύτταρα επιτελούν τα κύτταρα M, ενώ τα κύτταρα Paneth βρίσκονται στη βάση της κρύπτης."
+      },
+      takeaway: "Εντερικός βλεννογόνος: Πλασματοκύτταρα (lamina propria/χόριο) → sIgA · Κύτταρα Paneth (βάση κρύπτης δίπλα σε βλαστικά/stem cells) → AMPs (αντιμικροβιακά πεπτίδια) · Κύτταρα M → πάνω από πλάκες Peyer · Καλυκοειδή (Goblet) → βλέννα.",
+      source: "Διαφάνεια 16 — Διάγραμμα εντερικού βλεννογόνου"
+    },
+    coverage: ["S016-K004"]
+  },
+  {
+    id: 14,
+    slide: [17],
+    topic: "Κύτταρα Paneth",
+    type: "exception",
+    difficulty: "hard",
+    question: "Ποια από τις παρακάτω ιδιότητες χαρακτηρίζει με ακρίβεια τα κύτταρα Paneth;",
+    options: [
+      { id: "a", text: "Αναγνωρίζουν PAMPs και εκκρίνουν λυσοζύμη, αλλά οι μύκητες και τα πρωτόζωα δεν προκαλούν αποκοκκίωσή τους" },
+      { id: "b", text: "Προστατεύουν τα βλαστικά κύτταρα των κρυπτών αποκοκκιούμενα επιλεκτικά μόνο έπειτα από επαφή με μύκητες" },
+      { id: "c", text: "Παράγουν αποκλειστικά εκκριτικές IgA στον αυλό χωρίς να διαθέτουν ενδοκυττάρια μικροβιοκτόνα κοκκία" },
+      { id: "d", text: "Ενεργοποιούνται κυρίως από πρωτόζωα ώστε να εκκρίνουν γλυκολιπίδια και λακτοϋπεροξειδάση στις κρύπτες" }
+    ],
+    correctId: "a",
+    rationale: {
+      correct: "Τα κύτταρα Paneth αναγνωρίζουν PAMPs (μοριακά πρότυπα σε παθογόνα), εκκρίνουν μικροβιοκτόνους παράγοντες των κοκκίων τους (λυσοζύμη, πρωτεΐνες άμυνας) και προστατεύουν τα βλαστικά κύτταρα στη βάση των εντερικών κρυπτών, με τη ρητή εξαίρεση ότι οι μύκητες και τα πρωτόζωα δεν προκαλούν αποκοκκίωσή τους (απελευθέρωση των κοκκίων τους).",
+      wrong: {
+        b: "Ισχύει το ακριβώς αντίθετο για την αποκοκκίωση: οι μύκητες (όπως και τα πρωτόζωα) ΔΕΝ προκαλούν αποκοκκίωση των κυττάρων Paneth.",
+        c: "Τα κύτταρα Paneth διαθέτουν κοκκία με λυσοζύμη και πρωτεΐνες άμυνας· τις εκκριτικές IgA παράγουν τα πλασματοκύτταρα.",
+        d: "Τα πρωτόζωα δεν προκαλούν αποκοκκίωση στα κύτταρα Paneth, ενώ τα γλυκολιπίδια και η λακτοϋπεροξειδάση αποτελούν χημικούς παράγοντες του σάλιου."
+      },
+      takeaway: "Κύτταρα Paneth: βάση κρυπτών (προστασία βλαστικών), αναγνώριση PAMPs, έκκριση κοκκίων (λυσοζύμη, πρωτεΐνες άμυνας). ΕΞΑΙΡΕΣΗ: μύκητες και πρωτόζωα ΔΕΝ προκαλούν αποκοκκίωση.",
+      source: "Διαφάνεια 17"
+    },
+    coverage: ["S017-K001", "S017-K002", "S017-K003", "S017-K004"]
+  },
+  {
+    id: 15,
+    slide: [18],
+    topic: "Διαταραχή Μικροβιακής Χλωρίδας Εντέρου",
+    type: "clinical",
+    difficulty: "intermediate",
+    question: "Ασθενής εμφανίζει κοιλιαλγία και διάρροια έπειτα από λήψη αντιβιοτικών. Ποιος παθογενετικός μηχανισμός εξηγεί την κλινική εικόνα σύμφωνα με το υλικό;",
+    options: [
+      { id: "a", text: "Άμεση καταστροφή των κυττάρων Paneth στο λεπτό έντερο με παύση έκκρισης λυσοζύμης" },
+      { id: "b", text: "Υπερανάπτυξη συμβιωτικών μικροβίων του παχέος εντέρου που εκκρίνουν προστατευτικές τοξίνες" },
+      { id: "c", text: "Διαταραχή της προστατευτικής χλωρίδας του παχέος εντέρου και ψευδομεμβρανώδης κολίτιδα από τοξίνες C. difficile" },
+      { id: "d", text: "Αναστολή της παραγωγής εκκριτικής IgA στις πλάκες Peyer με συνέπεια άμεση βακτηριαιμία από Salmonella" }
+    ],
+    correctId: "c",
+    rationale: {
+      correct: "Στο παχύ έντερο υπάρχουν συμβιωτικά μικρόβια (φυσιολογική χλωρίδα) που προστατεύουν από τα παθογόνα. Τα αντιβιοτικά προκαλούν διαταραχή αυτής της μικροβιακής χλωρίδας, οδηγώντας σε ψευδομεμβρανώδη κολίτιδα (π.χ. από το βακτήριο Clostridium difficile), του οποίου οι τοξίνες προκαλούν κοιλιαλγία (πόνο στην κοιλιά) και διάρροια.",
+      wrong: {
+        a: "Ο μηχανισμός της μετα-αντιβιοτικής κολίτιδας αποδίδεται στη διαταραχή της συμβιωτικής μικροβιακής χλωρίδας του παχέος εντέρου και όχι σε καταστροφή των κυττάρων Paneth.",
+        b: "Τα συμβιωτικά μικρόβια του παχέος εντέρου προστατεύουν από τα παθογόνα και διαταράσσονται (δεν υπεραναπτύσσονται) από τα αντιβιοτικά· τις τοξίνες παράγει το παθογόνο (π.χ. C. difficile).",
+        d: "Η κλινική εικόνα κοιλιαλγίας και διάρροιας μετά από αντιβιοτικά συνδέεται ρητά με την ψευδομεμβρανώδη κολίτιδα από τοξίνες C. difficile και όχι με αναστολή IgA ή Salmonella."
+      },
+      takeaway: "Αντιβιοτικά → διαταραχή συμβιωτικής χλωρίδας παχέος εντέρου → ψευδομεμβρανώδης κολίτιδα (π.χ. C. difficile) → τοξίνες → κοιλιαλγία και διάρροια.",
+      source: "Διαφάνεια 18"
+    },
+    coverage: ["S018-K001", "S018-K002", "S018-K003"]
+  },
+  {
+    id: 16,
+    slide: [19],
+    topic: "Αμυντικοί Μηχανισμοί Ουροποιητικού Συστήματος",
+    type: "negative",
+    difficulty: "hard",
+    question: "Ποια από τις παρακάτω προτάσεις για τους αμυντικούς μηχανισμούς και την προδιάθεση σε λοιμώξεις του ουροποιητικού συστήματος είναι ΛΑΝΘΑΣΜΕΝΗ;",
+    options: [
+      { id: "a", text: "Τα ούρα είναι φυσιολογικά στείρα μικροβίων και η μονή κατεύθυνση ροής τους λειτουργεί προστατευτικά" },
+      { id: "b", text: "Η κυστεοουρητηρική παλινδρόμηση προστατεύει τους νεφρούς από πυελονεφρίτιδα αυξάνοντας την έκπλυση" },
+      { id: "c", text: "Οι γυναίκες εμφανίζουν συχνές κυστίτιδες λόγω της κοντής ουρήθρας, ενώ το pH των ούρων αποτρέπει λοιμώξεις" },
+      { id: "d", text: "Η αυξημένη γλυκόζη στα ούρα των διαβητικών ασθενών τους καθιστά επιρρεπείς σε ουρολοιμώξεις" }
+    ],
+    correctId: "b",
+    rationale: {
+      correct: "Η πρόταση αυτή είναι ΛΑΝΘΑΣΜΕΝΗ: η κυστεοουρητηρική παλινδρόμηση (ανάστροφη ροή ούρων από την ουροδόχο κύστη προς τους ουρητήρες/νεφρούς) διαταράσσει τη μονή κατεύθυνση ροής και ΔΕΝ προστατεύει, αλλά αντιθέτως προκαλεί ουρολοιμώξεις και πυελονεφρίτιδα (λοίμωξη του νεφρού).",
+      wrong: {
+        a: "Είναι ΣΩΣΤΗ: τα ούρα είναι φυσιολογικά στείρα μικροβίων και η μονή κατεύθυνση ροής αποτελεί βασικό αμυντικό μηχανισμό.",
+        c: "Είναι ΣΩΣΤΗ: η κοντή ουρήθρα εξηγεί τις συχνές κυστίτιδες στις γυναίκες, ενώ το pH των ούρων είναι σημαντικό για την αποτροπή λοίμωξης.",
+        d: "Είναι ΣΩΣΤΗ: τα ούρα των διαβητικών έχουν αυξημένη γλυκόζη (γλυκοζουρία), γεγονός που τους καθιστά επιρρεπείς σε ουρολοιμώξεις."
+      },
+      takeaway: "Άμυνα ουροποιητικού: στείρα ούρα, μονή κατεύθυνση ροής, pH ούρων. Παράγοντες κινδύνου: κυστεοουρητηρική παλινδρόμηση (→ ουρολοιμώξεις/πυελονεφρίτιδα), κοντή ουρήθρα στις γυναίκες (→ κυστίτιδες), αυξημένη γλυκόζη ούρων σε διαβητικούς.",
+      source: "Διαφάνεια 19"
+    },
+    coverage: ["S019-K001", "S019-K002", "S019-K003", "S019-K004", "S019-K005"]
+  },
+  {
+    id: 17,
+    slide: [21],
+    topic: "Κύτταρα Φυσικής Ανοσίας & Δείκτες",
+    type: "molecular",
+    difficulty: "hard",
+    question: "Ποιος συνδυασμός μορίων και ανοσοϊστοχημικών δεικτών συνδέεται στη Διαφάνεια 21 με τα αντιγονοπαρουσιαστικά κύτταρα και την κυτταροτοξική δράση της φυσικής ανοσίας;",
+    options: [
+      { id: "a", text: "Ανοσοϊστοχημικοί δείκτες IgA και λυσοζύμη για τα ουδετερόφιλα · σπερμίνη για τα μακροφάγα" },
+      { id: "b", text: "Ανοσοϊστοχημικοί δείκτες PAMPs και PRRs για το συμπλήρωμα · κερατίνη για τα NK κύτταρα" },
+      { id: "c", text: "Ανοσοϊστοχημικοί δείκτες PU.1 και IRF8 για τα πλασματοκύτταρα · γλυκολιπίδια για τα δενδριτικά" },
+      { id: "d", text: "Ανοσοϊστοχημικοί δείκτες S100 και CD1a για τα αντιγονοπαρουσιαστικά κύτταρα · περφορίνη για τα NK κύτταρα" }
+    ],
+    correctId: "d",
+    rationale: {
+      correct: "Στη Διαφάνεια 21 τα κύτταρα της φυσικής ανοσίας (μακροφάγα, ουδετερόφιλα, NK, δενδριτικά) ασκούν μη ειδική απόκριση προς όλα τα αντιγόνα, ενώ ειδικά παρουσιάζονται οι ανοσοϊστοχημικοί δείκτες S100 και CD1a (πρωτεΐνες-δείκτες που χρωματίζουν τα αντιγονοπαρουσιαστικά/δενδριτικά κύτταρα σε ιστολογικές τομές) και η περφορίνη (κυτταρολυτική πρωτεΐνη που δημιουργεί πόρους στη μεμβράνη κυττάρων-στόχων, σε συνάφεια με τα NK κύτταρα).",
+      wrong: {
+        a: "Η IgA είναι εκκριτικό αντίσωμα βλεννογόνων, η λυσοζύμη και η σπερμίνη είναι χημικοί αντιμικροβιακοί παράγοντες, και όχι οι ανοσοϊστοχημικοί δείκτες της Διαφάνειας 21.",
+        b: "Τα PAMPs είναι μικροβιακά πρότυπα (όχι δείκτες συμπληρώματος) και η κερατίνη είναι πρωτεΐνη του δερματικού φραγμού.",
+        c: "Τα PU.1 και IRF8 είναι μεταγραφικοί παράγοντες μυελοειδούς διαφοροποίησης (Διαφάνεια 22) και τα γλυκολιπίδια αφορούν το σάλιο."
+      },
+      takeaway: "Κύτταρα φυσικής ανοσίας → μη ειδική απόκριση προς όλα τα αντιγόνα. Ανοσοϊστοχημικοί δείκτες αντιγονοπαρουσιαστικών/δενδριτικών: S100, CD1a. Μόριο κυτταροτοξικότητας (NK): περφορίνη.",
+      source: "Διαφάνεια 21 (Κείμενο & ανοσοϊστοχημικές εικόνες S100, CD1a)"
+    },
+    coverage: ["S021-K001", "S021-K002", "S021-K003"]
+  },
+  {
+    id: 18,
+    slide: [22],
+    topic: "Ιστικά Μακροφάγα",
+    type: "negative",
+    difficulty: "intermediate",
+    question: "Ποιος από τους παρακάτω κυτταρικούς τύπους ΔΕΝ περιλαμβάνεται στη λίστα των ιστικών μακροφάγων της φυσικής ανοσίας;",
+    options: [
+      { id: "a", text: "Κύτταρα Paneth της βάσης των εντερικών κρυπτών" },
+      { id: "b", text: "Κύτταρα Kupffer και κύτταρα της μικρογλοίας" },
+      { id: "c", text: "Συνοβιακά κύτταρα τύπου Α και κυψελιδικά μακροφάγα" },
+      { id: "d", text: "Μεσαγγειακά φαγοκύτταρα σπειραμάτων και μακροφάγα λεμφαδένων" }
+    ],
+    correctId: "a",
+    rationale: {
+      correct: "Η επιλογή αυτή είναι η σωστή απάντηση (ΔΕΝ ανήκει στα μακροφάγα): τα κύτταρα Paneth είναι εξειδικευμένα επιθηλιακά εκκριτικά κύτταρα στη βάση των εντερικών κρυπτών και όχι ιστικά μακροφάγα.",
+      wrong: {
+        b: "Είναι ΣΩΣΤΑ ιστικά μακροφάγα: τόσο τα κύτταρα Kupffer (μακροφάγα ήπατος) όσο και η μικρογλοία (μακροφάγα ΚΝΣ) αναφέρονται ρητά στη λίστα των μακροφάγων.",
+        c: "Είναι ΣΩΣΤΑ ιστικά μακροφάγα: τα συνοβιακά τύπου Α (αρθρικός υμένας) και τα κυψελιδικά μακροφάγα (πνεύμονες) περιλαμβάνονται ρητά στη λίστα.",
+        d: "Είναι ΣΩΣΤΑ ιστικά μακροφάγα: τα μεσαγγειακά φαγοκύτταρα των σπειραμάτων (νεφροί) και τα μακροφάγα των λεμφαδένων ανήκουν στη λίστα."
+      },
+      takeaway: "Τα 6 ιστικά μακροφάγα της διαφάνειας: κύτταρα Kupffer, μικρογλοία, κυψελιδικά μακροφάγα, μακροφάγα λεμφαδένων, συνοβιακά τύπου Α, μεσαγγειακά φαγοκύτταρα σπειραμάτων.",
+      source: "Διαφάνεια 22"
+    },
+    coverage: ["S022-K001"]
+  },
+  {
+    id: 19,
+    slide: [22],
+    topic: "Μυελοειδής Διαφοροποίηση Κυττάρων Φυσικής Ανοσίας",
+    type: "sequence",
+    difficulty: "very-hard",
+    question: "Σύμφωνα με το διάγραμμα μυελοειδούς διαφοροποίησης (από τον κοινό μυελοειδή πρόδρομο CMP προς μονοκύτταρα, δενδριτικά DCs και ουδετερόφιλα), ποια εξελικτική οδός είναι ΟΡΘΗ;",
+    options: [
+      { id: "a", text: "CMP → MDP → GMP (υπό PU.1/IRF8), από όπου προκύπτουν άμεσα τα πλασματοκυτταροειδή δενδριτικά (pDC)" },
+      { id: "b", text: "CMP → GMP → MDP, το οποίο διακλαδίζεται σε cMoP (→ μονοκύτταρα Ly6Chi/Ly6Clo) και σε CDP (→ cDC, pDC)" },
+      { id: "c", text: "CMP → CDP → cMoP, από όπου τα ουδετερόφιλα διαφοροποιούνται υπό την επίδραση των Nr4a1, c-jun και JunB" },
+      { id: "d", text: "CMP → GMP → cMoP, το οποίο δίνει απευθείας ουδετερόφιλα και cDC χωρίς τη μεσολάβηση του MDP" }
+    ],
+    correctId: "b",
+    rationale: {
+      correct: "Επεξήγηση οδού και ακρωνυμίων: ο κοινός μυελοειδής πρόδρομος CMP (Common Myeloid Progenitor) δίνει τον πρόδρομο κοκκιοκυττάρων-μακροφάγων GMP (Granulocyte & Macrophage Progenitor, με μεταγραφικούς παράγοντες PU.1, IRF8 και RUNX1 / συστάδα microRNAs MiR17-5p, 20a, 106a). Από το GMP προκύπτουν: (1) τα ουδετερόφιλα (με PU.1, Fli-1, C/EBPα, C/EBPβ) και (2) ο πρόδρομος μακροφάγων-δενδριτικών MDP (Macrophage & DC Progenitor, με PU.1, IRF8, GATA2, Hoxa9, N-myc). Το MDP διακλαδίζεται σε cMoP (κοινός πρόδρομος μονοκυττάρων → μονοκύτταρα με υψηλό δείκτη Ly6Chi που μεταπίπτουν σε χαμηλό Ly6Clo υπό τους μεταγραφικούς παράγοντες Nr4a1, c-jun, JunB) και σε CDP (κοινός πρόδρομος δενδριτικών → συμβατικά cDC και πλασματοκυτταροειδή pDC).",
+      wrong: {
+        a: "Αντιστρέφει τη σειρά GMP και MDP: το GMP προηγείται του MDP, ενώ τα πλασματοκυτταροειδή δενδριτικά (pDC) προέρχονται από το CDP (μέσω MDP) και όχι άμεσα από το GMP.",
+        c: "Το CDP είναι ο κοινός πρόδρομος δενδριτικών κυττάρων (όχι πρόδρομος του cMoP), ενώ οι παράγοντες Nr4a1, c-jun, JunB ρυθμίζουν τη μετάβαση Ly6Chi → Ly6Clo στα μονοκύτταρα και όχι τα ουδετερόφιλα.",
+        d: "Το cMoP (κοινός πρόδρομος μονοκυττάρων) προέρχεται από το MDP (όχι απευθείας από το GMP) και δίνει μονοκύτταρα, όχι ουδετερόφιλα ή συμβατικά δενδριτικά (cDC)."
+      },
+      takeaway: "CMP (κοινός μυελοειδής) → GMP (κοκκιοκύτταρα/μακροφάγα → Ουδετερόφιλα) → MDP (μακροφάγα/δενδριτικά) → (1) cMoP → Μονοκύτταρα (Ly6Chi → Ly6Clo με Nr4a1/c-jun/JunB) και (2) CDP → Δενδριτικά (cDC, pDC). Κεντρικοί ρυθμιστές: PU.1 & IRF8.",
+      source: "Διαφάνεια 22 — Διάγραμμα μυελοειδούς διαφοροποίησης"
+    },
+    coverage: ["S022-K002", "S022-K003"]
+  },
+  {
+    id: 20,
+    slide: [23],
+    topic: "Υποδοχείς Αναγνώρισης Προτύπου (PRRs)",
+    type: "numerical",
+    difficulty: "intermediate",
+    question: "Ποια σχέση ισχύει για το φάσμα αναγνώρισης των υποδοχέων αναγνώρισης προτύπου (PRRs) στα κύτταρα της φυσικής ανοσίας;",
+    options: [
+      { id: "a", text: "Περίπου 1000 υποδοχείς αναγνωρίζουν 100 μικροβιακά πρότυπα (PAMPs) χωρίς να ανιχνεύουν νεκρά κύτταρα" },
+      { id: "b", text: "Περίπου 400 υποδοχείς αναγνωρίζουν αποκλειστικά ενδοκυττάριες δομές νεκρών κυττάρων (DAMPs)" },
+      { id: "c", text: "Περίπου 100 υποδοχείς αναγνωρίζουν 1000 πρότυπα από μικροβιακές δομές (PAMPs) ή νεκρά κύτταρα (DAMPs)" },
+      { id: "d", text: "Περίπου 100 υποδοχείς αναγνωρίζουν 100 ειδικά αντιγόνα, ένας υποδοχέας ανά παθογόνο μικροοργανισμό" }
+    ],
+    correctId: "c",
+    rationale: {
+      correct: "Τα κύτταρα της φυσικής ανοσίας διαθέτουν περίπου 100 υποδοχείς αναγνώρισης προτύπου (PRRs = Pattern Recognition Receptors) για την αναγνώριση περίπου 1000 προτύπων, ανιχνεύοντας τόσο μικροβιακές δομές (PAMPs = μοριακά πρότυπα παθογόνων) όσο και δομές από νεκρά/βλαμμένα κύτταρα (DAMPs = Damage-Associated Molecular Patterns).",
+      wrong: {
+        a: "Αντιστρέφει τους αριθμούς (1000 υποδοχείς για 100 πρότυπα αντί 100 για 1000) και αγνοεί την αναγνώριση των DAMPs (νεκρά κύτταρα).",
+        b: "Ο αριθμός 400 αφορά τα είδη μικροβίων της εντερικής χλωρίδας (Διαφάνεια 13) και οι PRRs αναγνωρίζουν τόσο PAMPs όσο και DAMPs (όχι αποκλειστικά DAMPs).",
+        d: "Κάθε PRR αναγνωρίζει κοινά μοριακά πρότυπα (100 υποδοχείς → 1000 πρότυπα) και δεν υπάρχει αναλογία 1:1 ανά παθογόνο."
+      },
+      takeaway: "PRRs φυσικής ανοσίας: ~100 υποδοχείς αναγνωρίζουν ~1000 πρότυπα — τόσο μικροβιακές δομές (PAMPs) όσο και μόρια νεκρών κυττάρων (DAMPs).",
+      source: "Διαφάνεια 23"
+    },
+    coverage: ["S023-K001"]
+  },
+  {
+    id: 21,
+    slide: [23],
+    topic: "Εντόπιση PRRs & Συνδέτες",
+    type: "comparison",
+    difficulty: "hard",
+    question: "Ποια αντιστοίχιση κυτταρικής εντόπισης υποδοχέα αναγνώρισης προτύπου (PRR) με τον τύπο του υποδοχέα και τον συνδέτη του είναι ΟΡΘΗ;",
+    options: [
+      { id: "a", text: "Πλασματική μεμβράνη — NOD-like και RIG-like receptors για νουκλεϊκά οξέα φαγοκυτταρωμένων μικροβίων" },
+      { id: "b", text: "Ενδοσωμική μεμβράνη — υποδοχείς Lectin για βακτηριακή πεπτιδογλυκάνη και προϊόντα βλαμμένων κυττάρων" },
+      { id: "c", text: "Κυτταρόπλασμα — εξωκυττάριοι TLR για μικροβιακούς πολυσακχαρίτες και εξωκυττάρια παθογόνα πρότυπα" },
+      { id: "d", text: "Κυτταρόπλασμα — NOD-like receptors (πεπτιδογλυκάνη/βλαμμένα κύτταρα) και RIG-like receptors (ιικό RNA)" }
+    ],
+    correctId: "d",
+    rationale: {
+      correct: "Οι κυτταροπλασματικοί (cytosolic) υποδοχείς ανιχνεύουν μικρόβια στο κυτταρόπλασμα και περιλαμβάνουν τους NOD-like receptors (αναγνωρίζουν βακτηριακή πεπτιδογλυκάνη και προϊόντα βλαμμένων κυττάρων) και τους RIG-like receptors (αναγνωρίζουν ιικό RNA).",
+      wrong: {
+        a: "Στην πλασματική μεμβράνη (για εξωκυττάρια παθογόνα πρότυπα) εντοπίζονται οι μεμβρανικοί TLR (Toll-like receptors, για βακτηριακά προϊόντα) και οι Lectin (υποδοχείς λεκτίνης, για μικροβιακούς πολυσακχαρίτες), ενώ τα νουκλεϊκά οξέα φαγοκυτταρωμένων μικροβίων αναγνωρίζονται από ενδοσωμικούς TLR.",
+        b: "Στην ενδοσωμική μεμβράνη (κυστίδια που περιέχουν μικρόβια που έχουν προσληφθεί/φαγοκυτταρωθεί) εντοπίζονται οι ενδοσωμικοί TLR που αναγνωρίζουν νουκλεϊκά οξέα· οι Lectin είναι μεμβρανικοί στην πλασματική μεμβράνη.",
+        c: "Οι υποδοχείς για εξωκυττάρια παθογόνα πρότυπα (TLR, Lectin) βρίσκονται στην πλασματική μεμβράνη και όχι στο κυτταρόπλασμα."
+      },
+      takeaway: "Εντόπιση PRRs: Πλασματική μεμβράνη (TLR: βακτηριακά προϊόντα, Lectin: μικροβιακοί πολυσακχαρίτες) · Ενδόσωμα (TLR: νουκλεϊκά οξέα φαγοκυτταρωμένων μικροβίων) · Κυτταρόπλασμα (NOD-like: πεπτιδογλυκάνη/βλαμμένα κύτταρα, RIG-like: ιικό RNA).",
+      source: "Διαφάνεια 23 (Κείμενο & διάγραμμα εντόπισης PRRs)"
+    },
+    coverage: ["S023-K002", "S023-K003", "S023-K004"]
+  },
+  {
+    id: 22,
+    slide: [24],
+    topic: "Υποδοχείς Toll-like (TLRs): Δομή & Σηματοδότηση",
+    type: "molecular",
+    difficulty: "hard",
+    question: "Ποιος συνδυασμός δομικών περιοχών και ενδοκυττάριων οδών σηματοδότησης χαρακτηρίζει τους υποδοχείς Toll-like (TLRs);",
+    options: [
+      { id: "a", text: "Δομές LRR–διαμεμβρανική–TIR · οι περισσότεροι δρουν μέσω MyD88, ο TLR3 μέσω TRIF και ο TLR4 μέσω MyD88 και TRIF" },
+      { id: "b", text: "Δομές LRR–NBD–δραστικές · οι περισσότεροι δρουν μέσω TRIF, ο TLR3 μέσω MyD88 και ο TLR4 αποκλειστικά μέσω RIP2" },
+      { id: "c", text: "Δομές CTLD–ITAM–TIR · οι περισσότεροι δρουν μέσω MAVS, ο TLR3 μέσω MyD88 και ο TLR4 μέσω πυρόπτωσης" },
+      { id: "d", text: "Δομές HIN-200–PYD–LRR · οι περισσότεροι δρουν μέσω MyD88, ο TLR3 μέσω RIP2-TAK1 και ο TLR4 μόνο μέσω TRIF" }
+    ],
+    correctId: "a",
+    rationale: {
+      correct: "Οι υποδοχείς TLRs διαθέτουν (από το εξωκυττάριο προς το ενδοκυττάριο τμήμα) την περιοχή LRR (Leucine-Rich Repeats = επαναλήψεις πλούσιες σε λευκίνη που δεσμεύουν το παθογόνο), τη διαμεμβρανική περιοχή και την ενδοκυττάρια περιοχή TIR (Toll/IL-1 Receptor, που εκκινεί τη σηματοδότηση). Σηματοδοτούν μέσω των πρωτεϊνών-προσαρμογέων MyD88 και TRIF: οι περισσότεροι TLRs δρουν μέσω MyD88, ο TLR3 αποκλειστικά μέσω TRIF, ενώ ο TLR4 χρησιμοποιεί και τις δύο οδούς (MyD88 και TRIF).",
+      wrong: {
+        b: "Οι δομές LRR–NBD (περιοχή δέσμευσης νουκλεοτιδίων)–δραστικές και η οδός RIP2 (RIP2–TAK1–NF-κB) ανήκουν στους κυτταροπλασματικούς NLRs, ενώ αντιστρέφονται οι οδοί των TLR3 και των υπόλοιπων TLRs.",
+        c: "Οι δομές CTLD–ITAM ανήκουν στους υποδοχείς λεκτίνης CLRs, η πρωτεΐνη-προσαρμογέας MAVS στους RLRs και η πυρόπτωση (φλεγμονώδης κυτταρικός θάνατος) στους ALRs, όχι στους TLRs.",
+        d: "Οι δομές HIN-200–PYD ανήκουν στους ALRs, η οδός RIP2–TAK1 στους NLRs, ενώ ο TLR4 χρησιμοποιεί και τις δύο οδούς (MyD88 και TRIF)."
+      },
+      takeaway: "TLRs = LRR (αναγνώριση) – διαμεμβρανική – TIR (σήμα). Πρωτεΐνες-προσαρμογείς σηματοδότησης: οι περισσότεροι → MyD88 · TLR3 → TRIF · TLR4 → MyD88 + TRIF.",
+      source: "Διαφάνεια 24 — Πίνακας PRRs (Ομάδα TLRs)"
+    },
+    coverage: ["S024-K001", "S024-K002"]
+  },
+  {
+    id: 23,
+    slide: [24],
+    topic: "Υποδοχείς Toll-like (TLRs): Συνδέτες & Ειδικότητα",
+    type: "comparison",
+    difficulty: "very-hard",
+    question: "Ποια αντιστοίχιση υποδοχέα TLR με τον συνδέτη (PAMP) και την πηγή του είναι ΟΡΘΗ σύμφωνα με τον πίνακα PRRs;",
+    options: [
+      { id: "a", text: "TLR4 (MD-2/CD14) — φλαγγελίνη βακτηρίων · TLR5 — λιποπολυσακχαρίτες (LPS) και πρωτεΐνες θερμικού σοκ" },
+      { id: "b", text: "TLR3 — μη μεθυλιωμένο CpG DNA βακτηρίων · TLR9 — δίκλωνο RNA (dsRNA) ιών" },
+      { id: "c", text: "TLR4 (MD-2/CD14) — λιποπολυσακχαρίτες και πρωτεΐνες θερμικού σοκ · TLR9 — μη μεθυλιωμένο CpG DNA βακτηρίων/ιών" },
+      { id: "d", text: "TLR11/TLR12 (άνθρωπος) — 23s ριβοσωμικό RNA βακτηρίων · TLR13 (ποντικός) — προφιλίνη του Toxoplasma gondii" }
+    ],
+    correctId: "c",
+    rationale: {
+      correct: "Ο TLR4 (σε συνεργασία με τα βοηθητικά μόρια MD-2/CD14) αναγνωρίζει λιποπολυσακχαρίτες (LPS = συστατικό βακτηριακού τοιχώματος) και πρωτεΐνες θερμικού σοκ (heat-shock proteins) του ξενιστή, ενώ ο TLR9 αναγνωρίζει μη μεθυλιωμένο CpG DNA (αλληλουχίες DNA πλούσιες σε κυτοσίνη-γουανίνη) βακτηρίων και ιών. Επιπλέον στον πίνακα: TLR5 → φλαγγελίνη (πρωτεΐνη μαστιγίων βακτηρίων), TLR3 & ανθρώπινος TLR10 → δίκλωνο RNA (dsRNA), TLR7/8 → μονόκλωνο RNA (ssRNA), TLR1/2/6 → λιποπεπτίδια, λιποτεϊχοϊκό οξύ, πεπτιδογλυκάνη, ζυμοζάνη μυκήτων, αραβινομαννάνη μυκοβακτηριδίων.",
+      wrong: {
+        a: "Αντιστρέφει τους συνδέτες: ο TLR4 αναγνωρίζει LPS και πρωτεΐνες θερμικού σοκ, ενώ ο TLR5 αναγνωρίζει τη φλαγγελίνη βακτηρίων.",
+        b: "Αντιστρέφει τους συνδέτες: ο TLR3 αναγνωρίζει ιικό δίκλωνο RNA (dsRNA), ενώ ο TLR9 αναγνωρίζει μη μεθυλιωμένο CpG DNA βακτηρίων και ιών.",
+        d: "Οι TLR11, TLR12 και TLR13 αναφέρονται όλοι στον ποντικό (mouse — στον άνθρωπο αναφέρεται ο TLR10 για ιικό dsRNA) και επιπλέον αντιστρέφονται οι συνδέτες: οι TLR11/12 αναγνωρίζουν προφιλίνη του πρωτοζώου Toxoplasma gondii και ο TLR13 το 23s ριβοσωμικό RNA (rRNA) βακτηρίων."
+      },
+      takeaway: "Κλειδιά TLRs: TLR4 (MD-2/CD14) → LPS & HSPs · TLR5 → Φλαγγελίνη · TLR3/TLR10(άνθρωπος) → dsRNA · TLR7/8 → ssRNA · TLR9 → CpG DNA · TLR11/12(ποντικός) → προφιλίνη Toxoplasma · TLR13(ποντικός) → 23s rRNA.",
+      source: "Διαφάνεια 24 — Πίνακας PRRs (Ομάδα TLRs)"
+    },
+    coverage: ["S024-K003"]
+  },
+  {
+    id: 24,
+    slide: [24],
+    topic: "Κυτταροπλασματικοί PRRs: NLRs & RLRs",
+    type: "molecular",
+    difficulty: "hard",
+    question: "Ποια διάκριση μεταξύ των οικογενειών NLRs και RLRs είναι ΟΡΘΗ ως προς τους υποδοχείς, τους συνδέτες και την οδό σηματοδότησης;",
+    options: [
+      { id: "a", text: "Ο NOD1 αναγνωρίζει MDP σε Gram+ βακτήρια μέσω MAVS, ενώ ο RIG-I αναγνωρίζει μακράς αλύσου dsRNA μέσω RIP2" },
+      { id: "b", text: "Οι NOD1/NOD2 σηματοδοτούν μέσω RIP2–TAK1–NF-κB, ενώ οι RIG-I/MDA5/LGP2 αναγνωρίζουν ιικό RNA μέσω MAVS–TRAF6–NF-κB/TBK1" },
+      { id: "c", text: "Ο NOD2 αναγνωρίζει αποκλειστικά Gram- βακτήρια μέσω iE-DAP, ενώ ο MDA5 αναγνωρίζει βραχείας αλύσου 5'-τριφωσφορυλιωμένο RNA" },
+      { id: "d", text: "Οι NLRs φέρουν δομή ελικάσης DExD/H–CARD, ενώ οι RLRs φέρουν δομή LRR–NBD–δραστικών περιοχών" }
+    ],
+    correctId: "b",
+    rationale: {
+      correct: "Οι NLRs (Nucleotide-binding oligomerization domain-like receptors) διαθέτουν δομή LRR–NBD (περιοχή δέσμευσης νουκλεοτιδίων)–δραστικές περιοχές και σηματοδοτούν μέσω του καταρράκτη RIP2–TAK1–NF-κB: ο NOD1 αναγνωρίζει iE-DAP (θραύσμα πεπτιδογλυκάνης Gram-αρνητικών βακτηρίων) και ο NOD2 αναγνωρίζει MDP (μουραμυλ-διπεπτίδιο, κοινό σε Gram-αρνητικά και Gram-θετικά βακτήρια). Οι RLRs (RIG-I-like receptors) εντοπίζονται στο κυτταρόπλασμα, φέρουν δομή (RD)–CTD–DExD/H ελικάση–CARD (περιοχή αλληλεπίδρασης κασπάσης) και σηματοδοτούν μέσω MAVS–TRAF6–NF-κB/TBK1: ο RIG-I αναγνωρίζει 5'-τριφωσφορυλιωμένο RNA και βραχύ dsRNA, ο MDA5 αναγνωρίζει poly I:C (συνθετικό ανάλογο μακρού dsRNA) και μακρό dsRNA, και ο LGP2 αναγνωρίζει dsRNA.",
+      wrong: {
+        a: "Ο NOD1 αναγνωρίζει iE-DAP (Gram-αρνητικά) μέσω RIP2 (όχι MDP ούτε MAVS), ενώ ο RIG-I αναγνωρίζει βραχείας αλύσου dsRNA και 5'-τριφωσφορυλιωμένο RNA (το μακράς αλύσου dsRNA το αναγνωρίζει ο MDA5).",
+        c: "Αντιστρέφει τους συνδέτες: ο NOD2 αναγνωρίζει MDP σε Gram-αρνητικά και Gram-θετικά βακτήρια (το iE-DAP αφορά τον NOD1), ενώ το 5'-τριφωσφορυλιωμένο RNA αφορά τον RIG-I και όχι τον MDA5.",
+        d: "Αντιστρέφει τις δομικές περιοχές: η δομή LRR–NBD–δραστικές περιοχές ανήκει στους NLRs, ενώ η δομή (RD)–CTD–DExD/H ελικάση–CARD ανήκει στους RLRs."
+      },
+      takeaway: "NLRs (LRR–NBD–effector, οδός RIP2–TAK1–NF-κB): NOD1 → iE-DAP (Gram-), NOD2 → MDP (Gram±). RLRs (ελικάση DExD/H–CARD, οδός MAVS–TRAF6–NF-κB/TBK1): RIG-I (βραχύ dsRNA/5'-ppp-RNA), MDA5 (μακρό dsRNA/poly I:C), LGP2 (dsRNA).",
+      source: "Διαφάνεια 24 — Πίνακας PRRs (Ομάδες NLRs & RLRs)"
+    },
+    coverage: ["S024-K004", "S024-K005"]
+  },
+  {
+    id: 25,
+    slide: [24],
+    topic: "Υποδοχείς CLRs & ALRs",
+    type: "molecular",
+    difficulty: "hard",
+    question: "Ποιο ζεύγος χαρακτηριστικών διαχωρίζει ορθά τους υποδοχείς λεκτίνης τύπου C (CLRs) από τους υποδοχείς ALRs;",
+    options: [
+      { id: "a", text: "Οι CLRs (Dectin-1, Dectin-2) ανιχνεύουν βακτηριακό dsDNA στο κυτταρόπλασμα, ενώ οι ALRs αναγνωρίζουν μυκητιακές γλυκάνες" },
+      { id: "b", text: "Οι CLRs διαθέτουν δομές HIN-200–PYD με επαγωγή πυρόπτωσης, ενώ οι ALRs διαθέτουν δομές CTLD–ITAM σε δενδριτικά κύτταρα" },
+      { id: "c", text: "Οι CLRs σηματοδοτούν αποκλειστικά μέσω οδών ανεξάρτητων από τυροσινική κινάση, ενώ οι ALRs μέσω MyD88 και TRIF" },
+      { id: "d", text: "Οι CLRs (CTLD–ITAM) αναγνωρίζουν μυκητιακά γλυκάνια/μαννάνια σε DC/μακροφάγα, ενώ οι ALRs (HIN-200–PYD) ανιχνεύουν βακτηριακό dsDNA επάγοντας φλεγμονόσωμα–πυρόπτωση" }
+    ],
+    correctId: "d",
+    rationale: {
+      correct: "Οι CLRs (C-type lectin receptors: Dectin-1 για γλυκάνη, Dectin-2 για μαννάνη μυκήτων) διαθέτουν περιοχή αναγνώρισης υδατανθράκων CTLD και μοτίβο ενεργοποίησης ITAM σε δενδριτικά κύτταρα (DC) και μακροφάγα, και σηματοδοτούν μέσω οδών τόσο εξαρτώμενων όσο και ανεξάρτητων από τυροσινικές κινάσες. Οι ALRs (Absent in melanoma-2-like receptors) εντοπίζονται στο κυτταρόπλασμα, φέρουν περιοχές HIN-200 (δέσμευση DNA) και PYD (περιοχή πυρίνης), αναγνωρίζουν βακτηριακό δίκλωνο DNA (dsDNA) και ενεργοποιούν την οδό φλεγμονοσώματος–πυρόπτωσης (φλεγμονώδης προγραμματισμένος κυτταρικός θάνατος).",
+      wrong: {
+        a: "Αντιστρέφει τους συνδέτες: οι CLRs (Dectin-1/Dectin-2) αναγνωρίζουν πολυσακχαρίτες μυκήτων (γλυκάνη, μαννάνη), ενώ οι ALRs ανιχνεύουν βακτηριακό dsDNA στο κυτταρόπλασμα.",
+        b: "Αντιστρέφει τις δομές και τη σηματοδότηση: οι δομές CTLD–ITAM ανήκουν στους CLRs, ενώ οι δομές HIN-200–PYD και η πυρόπτωση ανήκουν στους ALRs.",
+        c: "Οι CLRs σηματοδοτούν τόσο μέσω εξαρτώμενων όσο και μέσω ανεξάρτητων από τυροσινική κινάση οδών, ενώ οι ALRs επάγουν φλεγμονόσωμα–πυρόπτωση (οι MyD88/TRIF αφορούν τους TLRs)."
+      },
+      takeaway: "CLRs (Dectin-1/2, CTLD–ITAM, DC/μακροφάγα): μύκητες (γλυκάνη/μαννάνη), τυροσινική κινάση-εξαρτώμενες & ανεξάρτητες οδοί. ALRs (HIN-200–PYD, κυτταρόπλασμα): βακτηριακό dsDNA → φλεγμονόσωμα–πυρόπτωση.",
+      source: "Διαφάνεια 24 — Πίνακας PRRs (Ομάδες CLRs & ALRs)"
+    },
+    coverage: ["S024-K006", "S024-K007"]
+  },
+  {
+    id: 26,
+    slide: [25],
+    topic: "Φλεγμονόσωμα (Inflammasome): Λειτουργία & Παθολογία",
+    type: "mechanism",
+    difficulty: "intermediate",
+    question: "Ποια είναι η βιολογική αλληλουχία δράσης του φλεγμονοσώματος (inflammasome) και η κλινική συνέπεια της υπερενεργοποίησής του;",
+    options: [
+      { id: "a", text: "Ενεργοποιεί την κασπάση-1 που διασπά την πρόδρομη IL-1 σε ενεργό μορφή (→ στρατολόγηση λευκοκυττάρων → πυρετός)· η υπερενεργοποίηση προκαλεί αυτοφλεγμονώδη σύνδρομα" },
+      { id: "b", text: "Αναστέλλει την κασπάση-1 παρεμποδίζοντας την έκκριση IL-1 (→ καταστολή λευκοκυττάρων → υποθερμία)· η υπερενεργοποίηση προκαλεί συγγενή ανοσοανεπάρκεια" },
+      { id: "c", text: "Ενεργοποιεί το συμπλήρωμα στον εξωκυττάριο χώρο διασπώντας εκκριτικές IgA (→ λύση βακτηρίων)· η υπερενεργοποίηση προκαλεί ψευδομεμβρανώδη κολίτιδα" },
+      { id: "d", text: "Ενεργοποιεί την περφορίνη στα NK κύτταρα για άμεση κυτταρόλυση (→ απόπτωση)· η υπερενεργοποίηση προκαλεί αποκλειστικά αλλεργικές αντιδράσεις" }
+    ],
+    correctId: "a",
+    rationale: {
+      correct: "Το φλεγμονόσωμα (inflammasome) είναι ένα κυτταροπλασματικό πολυπρωτεϊνικό σύμπλεγμα που ενεργοποιεί το ένζυμο κασπάση-1 (caspase-1). Αυτή διασπά την ανενεργή πρόδρομη μορφή της κυτταροκίνης ιντερλευκίνης-1 (IL-1) στη βιολογικά ενεργό μορφή, προκαλώντας στρατολόγηση λευκοκυττάρων (leukocyte recruitment) και πυρετό. Όταν το φλεγμονόσωμα είναι υπερενεργό (hyperactive inflammasome), προκαλούνται αυτοφλεγμονώδη σύνδρομα (autoinflammatory syndromes).",
+      wrong: {
+        b: "Το φλεγμονόσωμα ενεργοποιεί (δεν αναστέλλει) την κασπάση-1 προκαλώντας πυρετό και στρατολόγηση λευκοκυττάρων, ενώ η υπερενεργοποίησή του συνδέεται με αυτοφλεγμονώδη σύνδρομα και όχι με ανοσοανεπάρκεια.",
+        c: "Το φλεγμονόσωμα είναι κυτταροπλασματικό (όχι εξωκυττάριο), ενεργοποιεί την κασπάση-1 (όχι το συμπλήρωμα) και δεν προκαλεί ψευδομεμβρανώδη κολίτιδα.",
+        d: "Η περφορίνη αφορά τα NK κύτταρα, ενώ το φλεγμονόσωμα δρα μέσω κασπάσης-1/IL-1 και η υπερενεργοποίησή του προκαλεί αυτοφλεγμονώδη σύνδρομα."
+      },
+      takeaway: "Φλεγμονόσωμα (κυτταροπλασματικό πολυπρωτεϊνικό σύμπλεγμα) → κασπάση-1 → ενεργός IL-1 → στρατολόγηση λευκοκυττάρων → πυρετός. Υπερενεργό φλεγμονόσωμα → αυτοφλεγμονώδη σύνδρομα.",
+      source: "Διαφάνεια 25"
+    },
+    coverage: ["S025-K001", "S025-K002"]
+  },
+  {
+    id: 27,
+    slide: [25],
+    topic: "Μοριακή Συγκρότηση & Ενεργοποίηση Φλεγμονοσώματος NLRP3",
+    type: "molecular",
+    difficulty: "very-hard",
+    question: "Σύμφωνα με το μοριακό διάγραμμα ενεργοποίησης του φλεγμονοσώματος NLRP3, ποιος συνδυασμός δομικών περιοχών και ερεθισμάτων ενεργοποίησης είναι ΟΡΘΟΣ;",
+    options: [
+      { id: "a", text: "Το NLRP3 διαθέτει CARD–p20/10, η προ-κασπάση-1 διαθέτει PYD–NACHT–LRR και η ενεργοποίηση επάγεται από εισροή καλίου (K+)" },
+      { id: "b", text: "Το ASC διαθέτει μόνο NACHT–LRR, η μεταγραφή των NLRP3/IL1B αναστέλλεται από τον NF-κB και τα λυσοσώματα δεσμεύουν καθεψίνη" },
+      { id: "c", text: "NLRP3 (PYD–NACHT–LRR), ASC (PYD–CARD), προ-κασπάση-1 (CARD–p20/10)· ενεργοποίηση από εκροή K+, μιτοχονδριακά ROS/mtDNA/καρδιολιπίνη, μετεντόπιση NLRP3 και λυσοσωμική καθεψίνη" },
+      { id: "d", text: "Η LPS μέσω TLR4 επάγει απομεθυλίωση του ASC, ενώ η συγκρότηση απαιτεί αποδέσμευση καρδιολιπίνης από τον πυρήνα και αναστολή της κασπάσης-1" }
+    ],
+    correctId: "c",
+    rationale: {
+      correct: "Οι τρεις πρωτεΐνες που συγκροτούν το σύμπλεγμα είναι: ο αισθητήρας NLRP3 (περιοχές PYD πυρίνης – NACHT ολιγομερισμού – LRR αναγνώρισης), η πρωτεΐνη-προσαρμογέας ASC (PYD – CARD) και το πρόδρομο ένζυμο προ-κασπάση-1 (CARD – καταλυτικές υπομονάδες p20/10). Στην προετοιμασία (priming), η βακτηριακή LPS μέσω TLR4 ενεργοποιεί τον μεταγραφικό παράγοντα NF-κB (μεταγραφή γονιδίων NLRP3 και IL1B στον πυρήνα), προκαλεί αποουβικιτινίωση (deubiquitination = αφαίρεση αλυσίδων ουβικιτίνης) του NLRP3 και φωσφορυλίωση του ASC. Τα 4 αριθμημένα σήματα ενεργοποίησης είναι: (1) μετεντόπιση NLRP3 στο μιτοχόνδριο, (2) μιτοχονδριακές δραστικές μορφές οξυγόνου (ROS), μιτοχονδριακό DNA (mtDNA) και καρδιολιπίνη, (3) εκροή ιόντων καλίου (potassium efflux) και (4) απελευθέρωση του ενζύμου καθεψίνη από το λυσόσωμα.",
+      wrong: {
+        a: "Αντιστρέφει τις δομικές περιοχές NLRP3 και προ-κασπάσης-1 και την κατεύθυνση του ιόντος: απαιτείται εκροή (efflux, έξοδος από το κύτταρο) καλίου K+ και όχι εισροή.",
+        b: "Η πρωτεΐνη-προσαρμογέας ASC φέρει PYD–CARD (όχι NACHT–LRR), ο NF-κB επάγει (δεν αναστέλλει) τη μεταγραφή των NLRP3/IL1B και τα λυσοσώματα απελευθερώνουν (δεν δεσμεύουν) καθεψίνη.",
+        d: "Η οδός LPS/TLR4 προκαλεί φωσφορυλίωση του ASC και αποουβικιτινίωση του NLRP3 (όχι απομεθυλίωση), η καρδιολιπίνη προέρχεται από το μιτοχόνδριο (όχι από τον πυρήνα) και τελικό αποτέλεσμα είναι η ενεργοποίηση της κασπάσης-1."
+      },
+      takeaway: "NLRP3 inflammasome: NLRP3 (PYD–NACHT–LRR) + ASC (PYD–CARD) + Pro-caspase-1 (CARD–p20/10). Προετοιμασία: LPS→TLR4→NF-κB (NLRP3, IL1B), αποουβικιτινίωση NLRP3, φωσφορυλίωση ASC. 4 σήματα: μετεντόπιση NLRP3, μιτοχονδριακά ROS/mtDNA/καρδιολιπίνη, εκροή K+, λυσοσωμική καθεψίνη.",
+      source: "Διαφάνεια 25 — Διάγραμμα NLRP3 inflammasome"
+    },
+    coverage: ["S025-K003", "S025-K004"]
+  },
+  {
+    id: 28,
+    slide: [26],
+    topic: "Μηχανισμοί Αποφυγής του Ανοσοποιητικού: Αντιγονικές Στρατηγικές",
+    type: "comparison",
+    difficulty: "intermediate",
+    question: "Ποια αντιστοίχιση αντιγονικού μηχανισμού αποφυγής του ανοσοποιητικού συστήματος με το παθογόνο-παράδειγμα είναι ΟΡΘΗ;",
+    options: [
+      { id: "a", text: "Απόρριψη αντιγόνων — Ρινοϊός και ιός γρίπης" },
+      { id: "b", text: "Αλλαγή αντιγόνων κατά τη λοίμωξη — Στρεπτόκοκκοι ομάδας Α και μυοκάρδιο" },
+      { id: "c", text: "Πολλές αντιγονικές παραλλαγές χωρίς διασταυρούμενη ανοσία — Schistosoma mansoni" },
+      { id: "d", text: "Αλλαγή αντιγόνων κατά τη λοίμωξη — Neisseria sp. (πιλίνες) και Αφρικανική τρυπανοσωμίαση" }
+    ],
+    correctId: "d",
+    rationale: {
+      correct: "Η αλλαγή αντιγόνων κατά τη διάρκεια της λοίμωξης χαρακτηρίζει τα βακτήρια Neisseria sp. (που μεταβάλλουν τις πιλίνες, δηλαδή τις επιφανειακές πρωτεΐνες των ινιδίων προσκόλλησής τους) και την Αφρικανική τρυπανοσωμίαση.",
+      wrong: {
+        a: "Η απόρριψη αντιγόνων αφορά το παράσιτο Schistosoma mansoni, ενώ ο ρινοϊός και ο ιός της γρίπης παρουσιάζουν πολλές αντιγονικές παραλλαγές ώστε να μην αναπτύσσεται προστατευτική διασταυρούμενη ανοσία.",
+        b: "Οι στρεπτόκοκκοι ομάδας Α και το μυοκάρδιο αποτελούν το παράδειγμα απομίμησης αντιγόνων του ξενιστή και όχι αλλαγής αντιγόνων κατά τη λοίμωξη.",
+        c: "Το Schistosoma mansoni αποφεύγει το ανοσοποιητικό με απόρριψη αντιγόνων, ενώ τις πολλές αντιγονικές παραλλαγές παρουσιάζουν ο ρινοϊός και ο ιός της γρίπης."
+      },
+      takeaway: "Αντιγονική αποφυγή: Απόρριψη αντιγόνων → Schistosoma mansoni · Αλλαγή κατά τη λοίμωξη → Neisseria (πιλίνες), Αφρικανική τρυπανοσωμίαση · Πολλές παραλλαγές → ρινοϊός, γρίπη · Απομίμηση ξενιστή → στρεπτόκοκκοι ομάδας Α & μυοκάρδιο.",
+      source: "Διαφάνεια 26 — Πίνακας μηχανισμών αποφυγής"
+    },
+    coverage: ["S026-K001", "S026-K002", "S026-K003", "S026-K010"]
+  },
+  {
+    id: 29,
+    slide: [26],
+    topic: "Μηχανισμοί Αποφυγής: Φαγοκυττάρωση, Αντισώματα & Συμπλήρωμα",
+    type: "comparison",
+    difficulty: "hard",
+    question: "Ποιος συνδυασμός μηχανισμού αποφυγής του ανοσοποιητικού και μικροβιακού παράγοντα είναι ΟΡΘΟΣ;",
+    options: [
+      { id: "a", text: "Αντίσταση στη λύση από συμπλήρωμα — υδατανθρακικά περιβλήματα των pneumococcus, meningococcus και Haemophilus sp." },
+      { id: "b", text: "Παρέμβαση στα αντισώματα/συμπλήρωμα — πρωτεΐνη Α του Staphylococcus (σύνδεση με Fc) και πρωτεάσες Neisseria, Streptococcus, Haemophilus" },
+      { id: "c", text: "Αντίσταση στη φαγοκυττάρωση — αντιγόνα Κ ορισμένων στελεχών E. coli που αναστέλλουν την οξεοποίηση" },
+      { id: "d", text: "Αντίσταση στη θανάτωση από μακροφάγα — σύνδεση μορίων πρωτεΐνης Α με το τμήμα Fc της ανοσοσφαιρίνης από Legionella" }
+    ],
+    correctId: "b",
+    rationale: {
+      correct: "Η παρέμβαση στα αντισώματα ή στο συμπλήρωμα περιλαμβάνει: (1) τα μόρια πρωτεΐνης Α του Staphylococcus που δεσμεύονται στο τμήμα Fc (το σταθερό τμήμα της ανοσοσφαιρίνης, εμποδίζοντας την οψωνοποίηση/ενεργοποίηση) και (2) την πέψη (διάσπαση) αντισωμάτων/συμπληρώματος με πρωτεάσες από Neisseria, Streptococcus και Haemophilus sp.",
+      wrong: {
+        a: "Τα υδατανθρακικά περιβλήματα (κάψες) των pneumococcus, meningococcus και Haemophilus sp. προσδίδουν αντίσταση στη φαγοκυττάρωση (όχι στη λύση από το συμπλήρωμα).",
+        c: "Τα αντιγόνα Κ ορισμένων E. coli προσδίδουν αντίσταση στη λύση που διαμεσολαβείται από το συμπλήρωμα, ενώ την οξεοποίηση (του φαγολυσοσώματος) αναστέλλουν τα Legionella, Mycobacterium και Toxoplasma sp. (αντίσταση στη θανάτωση από μακροφάγα).",
+        d: "Η αντίσταση στη θανάτωση από μακροφάγα (Legionella, Mycobacterium, Toxoplasma sp.) οφείλεται σε αναστολή της οξεοποίησης, ενώ η πρωτεΐνη Α (σύνδεση με το τμήμα Fc) ανήκει στον Staphylococcus."
+      },
+      takeaway: "Φαγοκυττάρωση → υδατανθρακικά περιβλήματα (pneumococcus, meningococcus, Haemophilus). Αντισώματα/συμπλήρωμα → πρωτεΐνη Α Staphylococcus (τμήμα Fc), πρωτεάσες (Neisseria, Streptococcus, Haemophilus). Λύση από συμπλήρωμα → αντιγόνα Κ E. coli. Μακροφάγα → αναστολή οξεοποίησης (Legionella, Mycobacterium, Toxoplasma).",
+      source: "Διαφάνεια 26 — Πίνακας μηχανισμών αποφυγής"
+    },
+    coverage: ["S026-K004", "S026-K005", "S026-K006", "S026-K007"]
+  },
+  {
+    id: 30,
+    slide: [26],
+    topic: "Μηχανισμοί Αποφυγής: MHC, Κυτταροκίνες & Ανοσοκαταστολή",
+    type: "mechanism",
+    difficulty: "hard",
+    question: "Ποια αντιστοίχιση ιού με τον ειδικό μηχανισμό αποφυγής του ανοσοποιητικού συστήματος είναι ΟΡΘΗ;",
+    options: [
+      { id: "a", text: "Απλός έρπης: αναστολή μεταφοράς πεπτιδίων · CMV: παρεμπόδιση παρουσίασης MHC-1 & έκφραση μιμητή · Ιός δαμαλίδας: διαλυτός υποδοχέας ιντερφερόνης" },
+      { id: "b", text: "Απλός έρπης: διαλυτός υποδοχέας ιντερφερόνης · CMV: ανοσοκαταστολή μαζί με HIV · Ιός δαμαλίδας: αναστολή μεταφοράς πεπτιδίων" },
+      { id: "c", text: "HIV και ιός Epstein-Barr: έκφραση μιμητή MHC-1 · Απλός έρπης: δέσμευση και ανάσχεση κυτταροκινών μέσω διαλυτών υποδοχέων" },
+      { id: "d", text: "CMV: αναστολή οξεοποίησης σε μακροφάγα · Ιός δαμαλίδας: παρεμπόδιση παρουσίασης MHC-1 · Ιός Epstein-Barr: παραγωγή λευκοτοξίνης" }
+    ],
+    correctId: "a",
+    rationale: {
+      correct: "Στην παρέμβαση στην παρουσίαση αντιγόνων μέσω MHC (Μείζον Σύμπλεγμα Ιστοσυμβατότητας, που παρουσιάζει πεπτίδια στα T λεμφοκύτταρα), ο απλός έρπης αναστέλλει τη μεταφορά πεπτιδίων και ο CMV (κυτταρομεγαλοϊός) εμποδίζει την παρουσίαση αντιγόνων MHC-1 και εκφράζει μιμητή τους. Στη δέσμευση και ανάσχεση κυτταροκινών, ο ιός της δαμαλίδας παράγει διαλυτό υποδοχέα ιντερφερόνης (που δεσμεύει την ιντερφερόνη πριν δράσει), ενώ την ανοσοκαταστολή προκαλούν ο HIV και ο ιός Epstein-Barr.",
+      wrong: {
+        b: "Αναμειγνύει τους μηχανισμούς: τον διαλυτό υποδοχέα ιντερφερόνης παράγει ο ιός της δαμαλίδας, την αναστολή μεταφοράς πεπτιδίων ο απλός έρπης, και την ανοσοκαταστολή ο HIV με τον ιό Epstein-Barr (όχι ο CMV).",
+        c: "Ο HIV και ο ιός Epstein-Barr αποτελούν παραδείγματα ανοσοκαταστολής (όχι έκφρασης μιμητή MHC-1, που αφορά τον CMV), ενώ η δέσμευση κυτταροκινών αφορά τον ιό της δαμαλίδας.",
+        d: "Η αναστολή οξεοποίησης αφορά τα Legionella/Mycobacterium/Toxoplasma, η παρεμπόδιση MHC-1 τον CMV και η παραγωγή λευκοτοξίνης την ψευδομονάδα."
+      },
+      takeaway: "Παρέμβαση σε MHC: απλός έρπης (αναστολή μεταφοράς πεπτιδίων) & CMV (κυτταρομεγαλοϊός: παρεμπόδιση MHC-1 + έκφραση μιμητή). Κυτταροκίνες: ιός δαμαλίδας (διαλυτός υποδοχέας ιντερφερόνης). Ανοσοκαταστολή: HIV, Epstein-Barr.",
+      source: "Διαφάνεια 26 — Πίνακας μηχανισμών αποφυγής"
+    },
+    coverage: ["S026-K011", "S026-K012", "S026-K013"]
+  },
+  {
+    id: 31,
+    slide: [26],
+    topic: "Μηχανισμοί Αποφυγής: Δυσπρόσιτα Παθογόνα & Κυτταρική Καταστροφή",
+    type: "negative",
+    difficulty: "intermediate",
+    question: "Ποια από τις παρακάτω προτάσεις για τα δυσπρόσιτα παθογόνα και την ειδική καταστροφή κυττάρων του ανοσοποιητικού είναι ΛΑΝΘΑΣΜΕΝΗ;",
+    options: [
+      { id: "a", text: "Η υπερπλασία του Clostridium difficile στον αυλό του εντέρου αποτελεί παράδειγμα παθογόνου δυσπρόσιτου στο ανοσολογικό σύστημα" },
+      { id: "b", text: "Ο ιός των θηλωμάτων και οι μύκητες στις επιφανειακές στιβάδες του δέρματος παραμένουν δυσπρόσιτοι στο ανοσολογικό σύστημα" },
+      { id: "c", text: "Η ψευδομονάδα αποφεύγει το ανοσοποιητικό παραμένοντας δυσπρόσιτη μέσω άμεσης μεταφοράς μεταξύ γειτονικών επιθηλιακών κυττάρων" },
+      { id: "d", text: "Η άμεση μεταφορά ιών μεταξύ γειτονικών κυττάρων εντάσσεται στα παραδείγματα παθογόνων δυσπρόσιτων στο ανοσολογικό σύστημα" }
+    ],
+    correctId: "c",
+    rationale: {
+      correct: "Η πρόταση αυτή είναι ΛΑΝΘΑΣΜΕΝΗ: η ψευδομονάδα ΔΕΝ αποφεύγει το ανοσοποιητικό ως δυσπρόσιτη με άμεση κυτταρική μεταφορά, αλλά μέσω ειδικής καταστροφής κυττάρων του ανοσοποιητικού συστήματος, εκκρίνοντας μια λευκοτοξίνη (τοξίνη που καταστρέφει λευκοκύτταρα) η οποία σκοτώνει τα ουδετερόφιλα.",
+      wrong: {
+        a: "Είναι ΣΩΣΤΗ: η υπερπλασία του Clostridium difficile στον αυλό του εντέρου αναφέρεται ρητά ως παράδειγμα δυσπρόσιτου παθογόνου.",
+        b: "Είναι ΣΩΣΤΗ: ο ιός θηλωμάτων και οι μύκητες στις επιφανειακές στιβάδες του δέρματος ανήκουν ρητά στα δυσπρόσιτα στο ανοσολογικό σύστημα.",
+        d: "Είναι ΣΩΣΤΗ: η άμεση μεταφορά ιών μεταξύ γειτονικών κυττάρων (χωρίς έξοδο στον εξωκυττάριο χώρο) αποτελεί το τρίτο παράδειγμα δυσπρόσιτων παθογόνων."
+      },
+      takeaway: "Δυσπρόσιτα στο ανοσολογικό σύστημα: C. difficile στον αυλό του εντέρου, ιός θηλωμάτων/μύκητες στις επιφανειακές στιβάδες δέρματος, άμεση μεταφορά ιών μεταξύ γειτονικών κυττάρων. Ειδική καταστροφή κυττάρων: ψευδομονάδα → λευκοτοξίνη → θανάτωση ουδετεροφίλων.",
+      source: "Διαφάνεια 26 — Πίνακας μηχανισμών αποφυγής"
+    },
+    coverage: ["S026-K008", "S026-K009"]
+  },
+  {
+    id: 32,
+    slide: [27],
+    topic: "Ευπαθείς Ομάδες σε Λοιμώξεις",
+    type: "negative",
+    difficulty: "basic",
+    question: "Ποια από τις παρακάτω προτάσεις σχετικά με τις ευπαθείς ομάδες σε λοιμώξεις είναι ΛΑΝΘΑΣΜΕΝΗ;",
+    options: [
+      { id: "a", text: "Ο υποσιτισμός και η ανοσοανεπάρκεια συγκαταλέγονται στις ευπαθείς ομάδες" },
+      { id: "b", text: "Ασθενείς με χρόνια νοσήματα όπως ο σακχαρώδης διαβήτης (Σ.Δ.) και η ΧΑΠ αποτελούν ευπαθείς ομάδες" },
+      { id: "c", text: "Η λήψη ανοσοκατασταλτικών ή χημειοθεραπευτικών φαρμάκων καθώς και η μετεγχειρητική κατάσταση αυξάνουν την ευπάθεια" },
+      { id: "d", text: "Οι νοσηλευόμενοι ασθενείς κινδυνεύουν κυρίως από εξωνοσοκομειακά στελέχη υψηλής ευαισθησίας στα κοινά αντιβιοτικά" }
+    ],
+    correctId: "d",
+    rationale: {
+      correct: "Η πρόταση αυτή είναι ΛΑΝΘΑΣΜΕΝΗ: οι νοσηλευόμενοι ασθενείς αποτελούν ευπαθή ομάδα επειδή εκτίθενται σε ενδονοσοκομειακές λοιμώξεις από ανθεκτικά (και όχι ευαίσθητα) στα αντιβιοτικά στελέχη.",
+      wrong: {
+        a: "Είναι ΣΩΣΤΗ: τόσο η ανοσοανεπάρκεια όσο και ο υποσιτισμός αναφέρονται ρητά στη λίστα των ευπαθών ομάδων.",
+        b: "Είναι ΣΩΣΤΗ: τα χρόνια νοσήματα με χαρακτηριστικά παραδείγματα τον Σ.Δ. (Σακχαρώδης Διαβήτης) και τη ΧΑΠ (Χρόνια Αποφρακτική Πνευμονοπάθεια) περιλαμβάνονται στις ευπαθείς ομάδες.",
+        c: "Είναι ΣΩΣΤΗ: τα ανοσοκατασταλτικά φάρμακα, τα χημειοθεραπευτικά φάρμακα και οι μετεγχειρητικοί ασθενείς ανήκουν ρητά στις ευπαθείς ομάδες."
+      },
+      takeaway: "Ευπαθείς ομάδες: ανοσοανεπάρκεια, υποσιτισμός, χρόνια νοσήματα (Σ.Δ. = Σακχαρώδης Διαβήτης, ΧΑΠ = Χρόνια Αποφρακτική Πνευμονοπάθεια), ανοσοκατασταλτικά & χημειοθεραπευτικά φάρμακα, μετεγχειρητικοί ασθενείς, νοσηλευόμενοι (ενδονοσοκομειακές λοιμώξεις — ανθεκτικά στελέχη).",
+      source: "Διαφάνεια 27"
+    },
+    coverage: ["S027-K001"]
+  },
+  {
+    id: 33,
+    slide: [28],
+    topic: "Εξέλιξη της Ανοσολογικής Απόκρισης",
+    type: "sequence",
+    difficulty: "intermediate",
+    question: "Ποια ακολουθία περιγράφει ορθά την εξέλιξη της ανοσολογικής απόκρισης καθώς και την ιδιαιτερότητα των αυτοάνοσων νοσημάτων;",
+    options: [
+      { id: "a", text: "Επιτυχής φυσική ανοσία → χρόνια φλεγμονή · υπερκερασμός φυσικής ανοσίας → αποκατάσταση · αυτοάνοσα → πρώτα φυσική ανοσία" },
+      { id: "b", text: "Επιτυχής φυσική ανοσία → καταστροφή/καθαρισμός/αποκατάσταση · υπερκερασμός → οξεία φλεγμονή · αποτυχία → επίκτητη & χρόνια φλεγμονή · αυτοάνοσα → πρώτη απόκριση η επίκτητη" },
+      { id: "c", text: "Αποτυχία φυσικής ανοσίας → άμεση αποκατάσταση χωρίς φλεγμονή · υπερκερασμός → χρόνια φλεγμονή · αυτοάνοσα → αποκλειστική δράση NK και ουδετεροφίλων" },
+      { id: "d", text: "Υπερκερασμός φυσικής ανοσίας → καταστροφή εισβολέα και καθαρισμός · αποτυχία πρώτης γραμμής → οξεία φλεγμονή χωρίς ενεργοποίηση επίκτητης ανοσίας" }
+    ],
+    correctId: "b",
+    rationale: {
+      correct: "Όταν η φυσική ανοσία (NK, μακροφάγα, ουδετερόφιλα, κυτταροκίνες) επαρκεί, ακολουθεί καταστροφή εισβολέα → καθαρισμός → αποκατάσταση. Ο υπερκερασμός (υπέρβαση/παράκαμψη) της φυσικής ανοσίας οδηγεί σε οξεία φλεγμονή. Σε αποτυχία της πρώτης γραμμής άμυνας ενεργοποιείται η επίκτητη ανοσολογική απόκριση και η οξεία φλεγμονή εξελίσσεται σε χρόνια. Αντίθετα, στα αυτοάνοσα νοσήματα θεωρείται ότι η φύση του ερεθίσματος κινητοποιεί ως πρώτη απόκριση το σύστημα επίκτητης ανοσίας.",
+      wrong: {
+        a: "Αντιστρέφει πλήρως τις εκβάσεις: η επιτυχής φυσική ανοσία οδηγεί σε αποκατάσταση (όχι χρόνια φλεγμονή), ο υπερκερασμός σε οξεία φλεγμονή και στα αυτοάνοσα πρώτη απόκριση είναι η επίκτητη ανοσία.",
+        c: "Η αποτυχία της πρώτης γραμμής ενεργοποιεί την επίκτητη απόκριση με εξέλιξη της οξείας φλεγμονής σε χρόνια, ενώ στα αυτοάνοσα κινητοποιείται πρωταρχικά η επίκτητη ανοσία και όχι μόνο NK/ουδετερόφιλα.",
+        d: "Ο υπερκερασμός της φυσικής ανοσίας προκαλεί οξεία φλεγμονή (όχι άμεσο καθαρισμό) και η αποτυχία της πρώτης γραμμής ενεργοποιεί την επίκτητη ανοσολογική απόκριση."
+      },
+      takeaway: "Φυσική ανοσία (NK, μακροφάγα, ουδετερόφιλα, κυτταροκίνες): επιτυχία → καταστροφή→καθαρισμός→αποκατάσταση · υπερκερασμός → οξεία φλεγμονή · αποτυχία → επίκτητη απόκριση & χρόνια φλεγμονή. Αυτοάνοσα → πρώτη απόκριση η επίκτητη ανοσία.",
+      source: "Διαφάνεια 28"
+    },
+    coverage: ["S028-K001", "S028-K002", "S028-K003", "S028-K004"]
+  },
+  {
+    id: 34,
+    slide: [29],
+    topic: "Επίκτητη Ανοσολογική Απάντηση: Χυμική & Κυτταρική",
+    type: "definition",
+    difficulty: "basic",
+    question: "Πώς διακρίνεται η επίκτητη ανοσολογική απάντηση σε χυμική και κυτταρική ανοσία σύμφωνα με τη Διαφάνεια 29;",
+    options: [
+      { id: "a", text: "Χυμική: παραγωγή αντισωμάτων · Κυτταρική: λεμφοκύτταρα (B, T8, T4, T/NK), πλασματοκύτταρα, μακροφάγα και δενδριτικά" },
+      { id: "b", text: "Χυμική: λεμφοκύτταρα (T8, T4) και μακροφάγα · Κυτταρική: αποκλειστική παραγωγή αντισωμάτων και συμπληρώματος" },
+      { id: "c", text: "Χυμική: παραγωγή λυσοζύμης και σπερμίνης · Κυτταρική: αποκλειστικά ουδετερόφιλα, κύτταρα Paneth και επιθηλιακοί φραγμοί" },
+      { id: "d", text: "Χυμική: ενεργοποίηση φλεγμονοσώματος NLRP3 · Κυτταρική: μόνο πλασματοκύτταρα χωρίς συμμετοχή δενδριτικών και μακροφάγων" }
+    ],
+    correctId: "a",
+    rationale: {
+      correct: "Στη Διαφάνεια 29 η επίκτητη ανοσολογική απάντηση διαιρείται σε χυμική ανοσία (παραγωγή αντισωμάτων) και κυτταρική ανοσία, στην οποία παρατίθενται τα λεμφοκύτταρα (B, T8 = κυτταροτοξικά CD8+, T4 = βοηθητικά CD4+, T/NK), τα πλασματοκύτταρα (παράγουν αντισώματα), τα μακροφάγα και τα δενδριτικά κύτταρα.",
+      wrong: {
+        b: "Αντιστρέφει τα δύο σκέλη: η παραγωγή αντισωμάτων αποτελεί τη χυμική ανοσία, ενώ τα λεμφοκύτταρα και τα μακροφάγα αναφέρονται στην κυτταρική.",
+        c: "Η λυσοζύμη, η σπερμίνη, τα κύτταρα Paneth και οι επιθηλιακοί φραγμοί ανήκουν στη φυσική ανοσία και όχι στην επίκτητη.",
+        d: "Το φλεγμονόσωμα NLRP3 ανήκει στη φυσική ανοσία, ενώ στην κυτταρική επίκτητη ανοσία περιλαμβάνονται ρητά και τα λεμφοκύτταρα (B, T8, T4, T/NK), τα μακροφάγα και τα δενδριτικά."
+      },
+      takeaway: "Επίκτητη ανοσία: Χυμική = παραγωγή αντισωμάτων · Κυτταρική = λεμφοκύτταρα (B, T8, T4, T/NK), πλασματοκύτταρα, μακροφάγα, δενδριτικά.",
+      source: "Διαφάνεια 29"
+    },
+    coverage: ["S029-K001", "S029-K002"]
+  }
+];
+// === DATA END ===
+
+(function () {
+  const state = {
+    filtered: [...mcqData],
+    index: 0,
+    answers: {},
+    starred: {},
+    onlyMistakes: false,
+    onlyStarred: false,
+    shuffledQ: false,
+    optionOrder: {}
+  };
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(quizConfig.storageKey);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        state.answers = parsed.answers || {};
+        state.starred = parsed.starred || {};
+      }
+    } catch (_) {}
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(quizConfig.storageKey, JSON.stringify({
+        answers: state.answers,
+        starred: state.starred
+      }));
+    } catch (_) {}
+  }
+
+  function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  const els = {
+    courseLabel: document.getElementById("courseLabel"),
+    chapterTitle: document.getElementById("chapterTitle"),
+    statIndex: document.getElementById("statIndex"),
+    statScore: document.getElementById("statScore"),
+    statWrong: document.getElementById("statWrong"),
+    progressFill: document.getElementById("progressFill"),
+    filterTopic: document.getElementById("filterTopic"),
+    filterDifficulty: document.getElementById("filterDifficulty"),
+    filterType: document.getElementById("filterType"),
+    filterSlide: document.getElementById("filterSlide"),
+    btnMistakes: document.getElementById("btnMistakes"),
+    btnStarred: document.getElementById("btnStarred"),
+    btnShuffleQ: document.getElementById("btnShuffleQ"),
+    btnGlossary: document.getElementById("btnGlossary"),
+    btnReset: document.getElementById("btnReset"),
+    glossaryPanel: document.getElementById("glossaryPanel"),
+    glossarySearch: document.getElementById("glossarySearch"),
+    glossaryGrid: document.getElementById("glossaryGrid"),
+    qBadges: document.getElementById("qBadges"),
+    starBtn: document.getElementById("starBtn"),
+    qText: document.getElementById("qText"),
+    optionsList: document.getElementById("optionsList"),
+    feedbackBox: document.getElementById("feedbackBox"),
+    fbStatus: document.getElementById("fbStatus"),
+    fbCorrect: document.getElementById("fbCorrect"),
+    fbUserWrongWrap: document.getElementById("fbUserWrongWrap"),
+    fbUserWrong: document.getElementById("fbUserWrong"),
+    btnShowAllWrong: document.getElementById("btnShowAllWrong"),
+    allWrongList: document.getElementById("allWrongList"),
+    fbTakeaway: document.getElementById("fbTakeaway"),
+    fbSource: document.getElementById("fbSource"),
+    fbCoverage: document.getElementById("fbCoverage"),
+    btnPrev: document.getElementById("btnPrev"),
+    btnNext: document.getElementById("btnNext")
+  };
+
+  function renderGlossary(query = "") {
+    const q = query.trim().toLowerCase();
+    els.glossaryGrid.textContent = "";
+    const items = glossaryData.filter(item =>
+      !q || item.term.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+    );
+    items.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "glossary-item";
+      const t = document.createElement("span");
+      t.className = "glossary-term";
+      t.textContent = item.term;
+      const d = document.createElement("div");
+      d.className = "glossary-desc";
+      d.textContent = item.desc;
+      card.appendChild(t);
+      card.appendChild(d);
+      els.glossaryGrid.appendChild(card);
+    });
+  }
+
+  function populateFilters() {
+    const topics = [...new Set(mcqData.map(q => q.topic))];
+    const types = [...new Set(mcqData.map(q => q.type))];
+    const slides = [...new Set(mcqData.flatMap(q => q.slide))].sort((a, b) => a - b);
+
+    const fillSelect = (sel, label, items, prefix = "") => {
+      sel.textContent = "";
+      const optAll = document.createElement("option");
+      optAll.value = "all";
+      optAll.textContent = label;
+      sel.appendChild(optAll);
+      items.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = String(item);
+        opt.textContent = prefix + item;
+        sel.appendChild(opt);
+      });
+    };
+
+    fillSelect(els.filterTopic, "Όλες οι θεματικές", topics);
+    fillSelect(els.filterType, "Όλοι οι τύποι", types);
+    fillSelect(els.filterSlide, "Όλες οι διαφάνειες", slides, "Διαφάνεια ");
+  }
+
+  function applyFilters() {
+    const t = els.filterTopic.value;
+    const d = els.filterDifficulty.value;
+    const ty = els.filterType.value;
+    const s = els.filterSlide.value;
+
+    let list = mcqData.filter(q => {
+      if (t !== "all" && q.topic !== t) return false;
+      if (d !== "all" && q.difficulty !== d) return false;
+      if (ty !== "all" && q.type !== ty) return false;
+      if (s !== "all" && !q.slide.includes(Number(s))) return false;
+      if (state.onlyMistakes) {
+        const ans = state.answers[q.id];
+        if (!ans || ans === q.correctId) return false;
+      }
+      if (state.onlyStarred && !state.starred[q.id]) return false;
+      return true;
+    });
+
+    if (state.shuffledQ) list = shuffleArray(list);
+    state.filtered = list;
+    state.index = 0;
+    render();
+  }
+
+  function updateStats() {
+    const total = mcqData.length;
+    const answeredIds = Object.keys(state.answers);
+    let correctCount = 0;
+    let wrongCount = 0;
+    answeredIds.forEach(id => {
+      const q = mcqData.find(x => String(x.id) === String(id));
+      if (!q) return;
+      if (state.answers[id] === q.correctId) correctCount++;
+      else wrongCount++;
+    });
+
+    const pct = answeredIds.length ? Math.round((correctCount / answeredIds.length) * 100) : 0;
+    els.statIndex.textContent = state.filtered.length ? `${state.index + 1}/${state.filtered.length}` : "0/0";
+    els.statScore.textContent = `${pct}%`;
+    els.statWrong.textContent = String(wrongCount);
+    els.progressFill.style.width = total ? `${Math.round((answeredIds.length / total) * 100)}%` : "0%";
+  }
+
+  function render() {
+    updateStats();
+    els.btnMistakes.classList.toggle("btn-active", state.onlyMistakes);
+    els.btnStarred.classList.toggle("btn-active", state.onlyStarred);
+    els.btnShuffleQ.classList.toggle("btn-active", state.shuffledQ);
+
+    if (!state.filtered.length) {
+      els.qBadges.textContent = "";
+      els.qText.textContent = "Δεν βρέθηκαν ερωτήσεις με τα επιλεγμένα φίλτρα.";
+      els.optionsList.textContent = "";
+      els.feedbackBox.classList.remove("visible");
+      els.starBtn.style.visibility = "hidden";
+      els.btnPrev.disabled = true;
+      els.btnNext.disabled = true;
+      return;
+    }
+
+    els.starBtn.style.visibility = "visible";
+    const q = state.filtered[state.index];
+    const userAns = state.answers[q.id];
+
+    els.qBadges.textContent = "";
+    const addBadge = (text, cls = "") => {
+      const b = document.createElement("span");
+      b.className = "badge " + cls;
+      b.textContent = text;
+      els.qBadges.appendChild(b);
+    };
+    addBadge(`#${q.id}`);
+    addBadge(`Διαφ. ${q.slide.join(", ")}`);
+    addBadge(q.topic);
+    addBadge(q.difficulty, `badge-diff-${q.difficulty}`);
+    addBadge(q.type);
+
+    els.starBtn.classList.toggle("starred", !!state.starred[q.id]);
+    els.qText.textContent = q.question;
+
+    if (!state.optionOrder[q.id]) {
+      state.optionOrder[q.id] = shuffleArray(q.options);
+    }
+    const opts = state.optionOrder[q.id];
+
+    els.optionsList.textContent = "";
+    opts.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.disabled = !!userAns;
+
+      if (userAns) {
+        if (opt.id === q.correctId) btn.classList.add("is-correct");
+        else if (opt.id === userAns) btn.classList.add("is-wrong");
+      }
+
+      const keySpan = document.createElement("span");
+      keySpan.className = "opt-key";
+      keySpan.textContent = String(idx + 1);
+
+      const textSpan = document.createElement("span");
+      textSpan.textContent = opt.text;
+
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener("click", () => selectOption(q, opt.id));
+      els.optionsList.appendChild(btn);
+    });
+
+    els.allWrongList.classList.remove("visible");
+    els.btnShowAllWrong.textContent = "Δες όλες τις εξηγήσεις";
+
+    if (userAns) {
+      els.feedbackBox.classList.add("visible");
+      const isRight = userAns === q.correctId;
+      els.fbStatus.textContent = isRight ? "✓ Σωστή απάντηση" : "✕ Λανθασμένη απάντηση";
+      els.fbStatus.className = "fb-status " + (isRight ? "ok" : "bad");
+      els.fbCorrect.textContent = q.rationale.correct;
+
+      if (!isRight && q.rationale.wrong[userAns]) {
+        els.fbUserWrongWrap.style.display = "block";
+        els.fbUserWrong.textContent = q.rationale.wrong[userAns];
+      } else {
+        els.fbUserWrongWrap.style.display = "none";
+      }
+
+      els.allWrongList.textContent = "";
+      opts.forEach(opt => {
+        if (opt.id === q.correctId) return;
+        const block = document.createElement("div");
+        block.className = "fb-block wrong-block";
+        const lbl = document.createElement("span");
+        lbl.className = "fb-label";
+        lbl.textContent = `Επιλογή: ${opt.text}`;
+        const txt = document.createElement("div");
+        txt.textContent = q.rationale.wrong[opt.id] || "";
+        block.appendChild(lbl);
+        block.appendChild(txt);
+        els.allWrongList.appendChild(block);
+      });
+
+      els.fbTakeaway.textContent = q.rationale.takeaway;
+      els.fbSource.textContent = `Πηγή: ${q.rationale.source}`;
+      els.fbCoverage.textContent = `AKUs: ${q.coverage.join(", ")}`;
+    } else {
+      els.feedbackBox.classList.remove("visible");
+    }
+
+    els.btnPrev.disabled = state.index === 0;
+    els.btnNext.disabled = state.index >= state.filtered.length - 1;
+  }
+
+  function selectOption(q, optId) {
+    if (state.answers[q.id]) return;
+    state.answers[q.id] = optId;
+    saveProgress();
+    render();
+  }
+
+  els.filterTopic.addEventListener("change", applyFilters);
+  els.filterDifficulty.addEventListener("change", applyFilters);
+  els.filterType.addEventListener("change", applyFilters);
+  els.filterSlide.addEventListener("change", applyFilters);
+
+  els.btnMistakes.addEventListener("click", () => {
+    state.onlyMistakes = !state.onlyMistakes;
+    applyFilters();
+  });
+  els.btnStarred.addEventListener("click", () => {
+    state.onlyStarred = !state.onlyStarred;
+    applyFilters();
+  });
+  els.btnShuffleQ.addEventListener("click", () => {
+    state.shuffledQ = !state.shuffledQ;
+    applyFilters();
+  });
+  els.btnGlossary.addEventListener("click", () => {
+    const open = els.glossaryPanel.classList.toggle("visible");
+    els.btnGlossary.classList.toggle("btn-active", open);
+  });
+  els.glossarySearch.addEventListener("input", e => renderGlossary(e.target.value));
+
+  els.btnReset.addEventListener("click", () => {
+    if (!confirm("Επαναφορά όλης της αποθηκευμένης προόδου;")) return;
+    state.answers = {};
+    state.starred = {};
+    state.optionOrder = {};
+    saveProgress();
+    applyFilters();
+  });
+
+  els.starBtn.addEventListener("click", () => {
+    const q = state.filtered[state.index];
+    if (!q) return;
+    if (state.starred[q.id]) delete state.starred[q.id];
+    else state.starred[q.id] = true;
+    saveProgress();
+    render();
+  });
+
+  els.btnShowAllWrong.addEventListener("click", () => {
+    const open = els.allWrongList.classList.toggle("visible");
+    els.btnShowAllWrong.textContent = open ? "Απόκρυψη εξηγήσεων" : "Δες όλες τις εξηγήσεις";
+  });
+
+  els.btnPrev.addEventListener("click", () => {
+    if (state.index > 0) {
+      state.index--;
+      render();
+    }
+  });
+  els.btnNext.addEventListener("click", () => {
+    if (state.index < state.filtered.length - 1) {
+      state.index++;
+      render();
+    }
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+    const q = state.filtered[state.index];
+    if (["1", "2", "3", "4"].includes(e.key) && q && !state.answers[q.id]) {
+      const opts = state.optionOrder[q.id];
+      const chosen = opts && opts[Number(e.key) - 1];
+      if (chosen) selectOption(q, chosen.id);
+    } else if (e.key === "ArrowRight" || e.key === "Enter") {
+      if (state.index < state.filtered.length - 1) {
+        state.index++;
+        render();
+      }
+    } else if (e.key === "ArrowLeft") {
+      if (state.index > 0) {
+        state.index--;
+        render();
+      }
+    }
+  });
+
+  els.courseLabel.textContent = quizConfig.course;
+  els.chapterTitle.textContent = quizConfig.chapter;
+  loadProgress();
+  populateFilters();
+  renderGlossary();
+  render();
+})();
+  </script>
+</body>
+</html>
