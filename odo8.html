@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Οδοντική Χειρουργική – Κεφ. 8: Έμμεσες αποκαταστάσεις ενθέτων-επενθέτων</title>
+<style>
+  :root {
+    --bg-base: #070911;
+    --glass-bg: rgba(255, 255, 255, 0.065);
+    --glass-bg-strong: rgba(24, 28, 42, 0.72);
+    --glass-hover: rgba(255, 255, 255, 0.11);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-highlight: rgba(255, 255, 255, 0.22);
+    --text-primary: #F5F7FA;
+    --text-secondary: rgba(235, 240, 255, 0.72);
+    --text-muted: rgba(235, 240, 255, 0.48);
+    --accent-blue: #0A84FF;
+    --accent-blue-soft: rgba(10, 132, 255, 0.22);
+    --accent-green: #30D158;
+    --accent-green-soft: rgba(48, 209, 88, 0.18);
+    --accent-red: #FF453A;
+    --accent-red-soft: rgba(255, 69, 58, 0.18);
+    --accent-amber: #FF9F0A;
+    --accent-amber-soft: rgba(255, 159, 10, 0.16);
+    --accent-purple: #BF5AF2;
+    --accent-purple-soft: rgba(191, 90, 242, 0.16);
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow-glass: 0 18px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    --sidebar-w: 300px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    min-height: 100%;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(110px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.45;
+  }
+  body::before {
+    width: 520px;
+    height: 520px;
+    top: -160px;
+    left: -120px;
+    background: radial-gradient(circle, #0A84FF 0%, #3A2392 60%, transparent 100%);
+  }
+  body::after {
+    width: 480px;
+    height: 480px;
+    bottom: -140px;
+    right: -100px;
+    background: radial-gradient(circle, #30D158 0%, #0E4D64 60%, transparent 100%);
+  }
+
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+  }
+
+  /* Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(10, 13, 24, 0.72);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 12px 20px;
+  }
+
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .menu-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    font-size: 19px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .seg-control {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .seg-btn.active {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--text-primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  .score-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--glass-border);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .score-pct {
+    color: var(--accent-green);
+  }
+
+  .progress-wrap {
+    max-width: 1320px;
+    margin: 10px auto 0;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-blue), #5AC8FA, var(--accent-green));
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Main Layout */
+  .layout {
+    max-width: 1320px;
+    margin: 22px auto 48px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  /* Sidebar / Drawer */
+  .sidebar {
+    position: sticky;
+    top: 104px;
+    border-radius: var(--radius-xl);
+    padding: 18px;
+    max-height: calc(100vh - 124px);
+    overflow-y: auto;
+  }
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .sidebar-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+  }
+
+  .drawer-close {
+    display: none;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  .filter-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .filter-btn {
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-secondary);
+    border-radius: 10px;
+    padding: 7px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter-btn.active {
+    background: var(--accent-blue-soft);
+    border-color: rgba(10, 132, 255, 0.55);
+    color: #fff;
+  }
+
+  .grid-group {
+    margin-bottom: 18px;
+  }
+
+  .grid-group-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .grid-group-label.special-label {
+    color: var(--accent-amber);
+  }
+
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+  }
+
+  .q-dot {
+    height: 38px;
+    border-radius: 11px;
+    border: 1.5px solid rgba(255, 255, 255, 0.13);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .q-dot:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+
+  .q-dot.correct {
+    background: var(--accent-green-soft);
+    border-color: rgba(48, 209, 88, 0.65);
+    color: #79F298;
+  }
+
+  .q-dot.wrong {
+    background: var(--accent-red-soft);
+    border-color: rgba(255, 69, 58, 0.65);
+    color: #FF8A80;
+  }
+
+  .q-dot.current {
+    border: 2px solid var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.25);
+    color: #fff;
+  }
+
+  .q-dot.dimmed {
+    opacity: 0.28;
+    pointer-events: none;
+  }
+
+  .legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--glass-border);
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .sidebar-actions {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn-soft {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-soft:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .btn-primary {
+    padding: 11px 18px;
+    border-radius: 13px;
+    border: 1px solid rgba(10, 132, 255, 0.6);
+    background: linear-gradient(180deg, rgba(10, 132, 255, 0.92), rgba(0, 102, 214, 0.92));
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(10, 132, 255, 0.35);
+    transition: transform 0.15s ease, filter 0.2s ease;
+  }
+
+  .btn-primary:hover { filter: brightness(1.1); }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-amber {
+    padding: 11px 18px;
+    border-radius: 13px;
+    border: 1px solid rgba(255, 159, 10, 0.55);
+    background: rgba(255, 159, 10, 0.2);
+    color: #FFD180;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .btn-amber:hover { background: rgba(255, 159, 10, 0.3); }
+
+  /* Content Cards */
+  .main-pane {
+    min-width: 0;
+  }
+
+  .retry-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-radius: var(--radius-md);
+    background: var(--accent-amber-soft);
+    border: 1px solid rgba(255, 159, 10, 0.45);
+    color: #FFE0A6;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .retry-banner.visible { display: flex; }
+
+  .question-card {
+    border-radius: var(--radius-xl);
+    padding: 28px;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .badge-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+  }
+
+  .badge-type {
+    background: var(--accent-blue-soft);
+    border-color: rgba(10, 132, 255, 0.45);
+    color: #8AC4FF;
+  }
+
+  .badge-special {
+    background: var(--accent-amber-soft);
+    border-color: rgba(255, 159, 10, 0.5);
+    color: #FFD180;
+  }
+
+  .kbd-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .q-stem {
+    font-size: 18.5px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--text-primary);
+    margin-bottom: 22px;
+    letter-spacing: -0.01em;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px 18px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.055);
+    color: var(--text-primary);
+    font-size: 16px;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.28);
+    transform: translateY(-1px);
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .opt-btn.is-correct {
+    background: var(--accent-green-soft);
+    border-color: rgba(48, 209, 88, 0.72);
+    box-shadow: 0 0 0 1px rgba(48, 209, 88, 0.3);
+  }
+  .opt-btn.is-correct .opt-letter {
+    background: var(--accent-green);
+    color: #05200D;
+    border-color: transparent;
+  }
+
+  .opt-btn.is-wrong {
+    background: var(--accent-red-soft);
+    border-color: rgba(255, 69, 58, 0.72);
+  }
+  .opt-btn.is-wrong .opt-letter {
+    background: var(--accent-red);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .opt-btn.is-faded {
+    opacity: 0.52;
+  }
+
+  /* Rationale Panel */
+  .rationale {
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--glass-border);
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    animation: fadeUp 0.28s ease;
+  }
+
+  .rationale.visible { display: flex; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .rat-block {
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 16px;
+    line-height: 1.66;
+    color: #EDF1FA;
+  }
+
+  .rat-block.rat-correct {
+    background: rgba(48, 209, 88, 0.08);
+    border-color: rgba(48, 209, 88, 0.28);
+  }
+
+  .rat-block.rat-wrong {
+    background: rgba(255, 69, 58, 0.065);
+    border-color: rgba(255, 69, 58, 0.24);
+  }
+
+  .rat-block.rat-essay {
+    background: rgba(10, 132, 255, 0.08);
+    border-color: rgba(10, 132, 255, 0.28);
+  }
+
+  .rat-block.rat-pearl {
+    background: rgba(255, 159, 10, 0.085);
+    border-color: rgba(255, 159, 10, 0.3);
+  }
+
+  .rat-block.rat-extra {
+    background: rgba(191, 90, 242, 0.09);
+    border-color: rgba(191, 90, 242, 0.32);
+  }
+
+  .rat-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin-bottom: 7px;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .rat-list {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .nav-bar {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    padding: 11px 18px;
+    border-radius: 13px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .nav-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.15); }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  /* Coverage Map View */
+  .view-panel {
+    display: none;
+  }
+  .view-panel.active {
+    display: block;
+  }
+
+  .map-card, .summary-card {
+    border-radius: var(--radius-xl);
+    padding: 28px;
+  }
+
+  .section-heading {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+  }
+
+  .map-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .map-row {
+    padding: 15px 18px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .map-info {
+    min-width: 220px;
+    flex: 1;
+  }
+
+  .map-name {
+    font-size: 15.5px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .map-pages {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .map-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .map-chip {
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .map-chip:hover {
+    background: var(--accent-blue-soft);
+    border-color: var(--accent-blue);
+  }
+  .map-chip.correct { background: var(--accent-green-soft); border-color: rgba(48, 209, 88, 0.6); color: #79F298; }
+  .map-chip.wrong { background: var(--accent-red-soft); border-color: rgba(255, 69, 58, 0.6); color: #FF8A80; }
+  .map-chip.special { border-color: rgba(255, 159, 10, 0.55); }
+
+  /* Summary Screen */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .kpi-box {
+    padding: 18px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--glass-border);
+  }
+
+  .kpi-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+
+  .kpi-val {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .breakdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-bottom: 24px;
+  }
+
+  .bd-row {
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid var(--glass-border);
+  }
+
+  .bd-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14.5px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .bd-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+  }
+
+  .bd-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+  }
+
+  .summary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(4px);
+    z-index: 50;
+  }
+
+  .drawer-backdrop.open { display: block; }
+
+  @media (max-width: 960px) {
+    .layout {
+      grid-template-columns: 1fr;
+      padding: 0 14px;
+    }
+    .menu-btn { display: flex; }
+    .drawer-close { display: flex; align-items: center; justify-content: center; }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      max-height: 100vh;
+      border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+      z-index: 60;
+      transform: translateX(-105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      background: rgba(14, 18, 30, 0.94);
+    }
+    .sidebar.open {
+      transform: translateX(0);
+    }
+    .question-card, .map-card, .summary-card {
+      padding: 20px 16px;
+    }
+    .q-stem { font-size: 17px; }
+    .kbd-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <button class="menu-btn" id="openDrawerBtn" aria-label="Άνοιγμα πλέγματος ερωτήσεων">☰</button>
+      <div>
+        <div class="brand-title">Οδοντική Χειρουργική – Κεφ. 8</div>
+        <div class="brand-sub">Έμμεσες αποκαταστάσεις ενθέτων-επενθέτων (σελ. 107–117)</div>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="seg-control" role="tablist">
+        <button class="seg-btn active" data-view="quiz">Εξέταση</button>
+        <button class="seg-btn" data-view="map">Χάρτης Κάλυψης</button>
+        <button class="seg-btn" data-view="summary">Αποτελέσματα</button>
+      </div>
+      <div class="score-pill" id="scorePill">
+        <span id="scoreText">0/0 (28)</span>
+        <span class="score-pct" id="scorePct">0%</span>
+      </div>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar glass" id="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-title">Πλέγμα Ερωτήσεων</span>
+      <button class="drawer-close" id="closeDrawerBtn" aria-label="Κλείσιμο">✕</button>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="all">Όλες</button>
+      <button class="filter-btn" data-filter="main">Κύριες</button>
+      <button class="filter-btn" data-filter="special">Ειδικές</button>
+    </div>
+
+    <div class="grid-group" id="mainGridGroup">
+      <div class="grid-group-label">
+        <span>Κύρια Ύλη</span>
+        <span id="mainGroupCount">0/21</span>
+      </div>
+      <div class="q-grid" id="mainGrid"></div>
+    </div>
+
+    <div class="grid-group" id="specialGridGroup">
+      <div class="grid-group-label special-label">
+        <span>⚠️ Ειδικές Περιπτώσεις & Παγίδες</span>
+        <span id="specialGroupCount">0/7</span>
+      </div>
+      <div class="q-grid" id="specialGrid"></div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="swatch" style="background:rgba(255,255,255,0.16)"></span> Αναπάντητη</div>
+      <div class="legend-item"><span class="swatch" style="border:2px solid var(--accent-blue)"></span> Τρέχουσα</div>
+      <div class="legend-item"><span class="swatch" style="background:var(--accent-green)"></span> Σωστή</div>
+      <div class="legend-item"><span class="swatch" style="background:var(--accent-red)"></span> Λάθος</div>
+    </div>
+
+    <div class="sidebar-actions">
+      <button class="btn-soft" id="sideSummaryBtn">📊 Προβολή Σύνοψης</button>
+      <button class="btn-soft" id="sideResetBtn">↺ Πλήρης επανεκκίνηση</button>
+    </div>
+  </aside>
+
+  <main class="main-pane">
+    <!-- Quiz View -->
+    <section class="view-panel active" id="view-quiz">
+      <div class="retry-banner" id="retryBanner">
+        <span>🔁 Λειτουργία επανάληψης μόνο των λαθών</span>
+        <button class="btn-soft" style="width:auto;padding:6px 12px;" id="exitRetryBtn">Επιστροφή σε όλες</button>
+      </div>
+
+      <article class="question-card glass" id="questionCard">
+        <div class="q-meta">
+          <div class="badge-row" id="qBadges"></div>
+          <span class="kbd-hint">Πλήκτρα: 1–4 ή Α–Δ για επιλογή • ← → για πλοήγηση</span>
+        </div>
+
+        <h1 class="q-stem" id="qStem"></h1>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="rationale" id="rationaleBox">
+          <div class="rat-block" id="ratRef"></div>
+          <div class="rat-block rat-correct" id="ratWhy"></div>
+          <div class="rat-block rat-wrong" id="ratWhyNot"></div>
+          <div class="rat-block rat-essay" id="ratEssay"></div>
+          <div class="rat-block rat-pearl" id="ratPearl" style="display:none;"></div>
+          <div class="rat-block rat-extra" id="ratExtra" style="display:none;"></div>
+        </div>
+
+        <div class="nav-bar">
+          <button class="nav-btn" id="prevBtn">← Προηγούμενη</button>
+          <button class="btn-primary" id="nextBtn">Επόμενη →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Coverage Map View -->
+    <section class="view-panel" id="view-map">
+      <div class="map-card glass">
+        <h2 class="section-heading">Χάρτης Κάλυψης – Κεφάλαιο 8</h2>
+        <p class="section-desc">Πλήρης αντιστοίχιση όλων των ενοτήτων, πινάκων και σχημάτων των σελίδων 107–117 με τις ερωτήσεις της εξέτασης. Πατήστε οποιονδήποτε αριθμό για άμεση μετάβαση.</p>
+        <div class="map-list" id="coverageMapList"></div>
+      </div>
+    </section>
+
+    <!-- Summary View -->
+    <section class="view-panel" id="view-summary">
+      <div class="summary-card glass">
+        <h2 class="section-heading">Αποτελέσματα & Ανάλυση Επίδοσης</h2>
+        <p class="section-desc" id="summarySubtitle">Αναλυτική αποτίμηση ανά ενότητα και επίπεδο δυσκολίας.</p>
+
+        <div class="kpi-grid" id="summaryKpis"></div>
+        <div class="breakdown-list" id="summaryBreakdown"></div>
+
+        <div class="summary-actions">
+          <button class="btn-amber" id="retryWrongBtn">🔁 Επανάληψη μόνο λαθών</button>
+          <button class="btn-primary" id="fullRestartBtn">↺ Πλήρης επανεκκίνηση</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const COVERAGE_MAP = [
+  { title: "Εισαγωγή & 8.0.1 Ενδείξεις – Κλινικά δεδομένα", pages: "σελ. 107–108", qIds: [1, 23] },
+  { title: "8.0.2 Προκαταρτική εξέταση (Ιστορικό, Ακτινογραφία, Χρώμα, Επαφές)", pages: "σελ. 108", qIds: [2, 3] },
+  { title: "8.0.2 Παρασκευή δοντιού & Τεχνολογία CAD/CAM", pages: "σελ. 108", qIds: [4, 22] },
+  { title: "Παρασκευή για ένθετα: Γεωμετρία, Διαστάσεις & Εγγλυφίδα", pages: "σελ. 109–110, Εικ. 8.1–8.2", qIds: [5, 6, 24] },
+  { title: "8.2 Περιφερειακή διαμόρφωση ορίων (Butt-joint, Λοξοτομή, Shoulder)", pages: "σελ. 111", qIds: [7] },
+  { title: "8.3 Όμορη αποκοπή ορίων (Κιβωτίδιο, Λοξοτομή, Διατήρηση ακρολοφίας)", pages: "σελ. 111–112, Εικ. 8.3 & 8.6", qIds: [8] },
+  { title: "8.4 Λεπτομερές πρωτόκολλο αποκοπής, Υλικά & Εγγλυφίδες KOMET", pages: "σελ. 112–113, Εικ. 8.4–8.5", qIds: [9, 10, 25] },
+  { title: "8.5 Ενδοδοντικά θεραπευμένα δόντια & Πίνακας 8.1", pages: "σελ. 114", qIds: [11, 26] },
+  { title: "8.6 Ταπείνωση φυμάτων (Όριο Shoulder vs Knife-edge)", pages: "σελ. 115", qIds: [12] },
+  { title: "8.7 & 8.8 Σύνοψη ενδείξεων & Αντενδείξεων έμμεσων συγκολλούμενων", pages: "σελ. 115", qIds: [13, 14] },
+  { title: "8.9 Ενδείξεις & Αντενδείξεις ενδορριζικού άξονα – Πίνακες 8.2 & 8.3", pages: "σελ. 115–117", qIds: [15, 16, 17, 18, 19, 27] },
+  { title: "Πίνακες 8.4 & 8.5: Αφαίρεση ενδορριζικών αξόνων", pages: "σελ. 117", qIds: [19, 20, 21, 28] }
+];
+
+const QUESTIONS = [
+  {
+    id: 1,
+    section: "main",
+    type: "Α — Κλινικό σενάριο",
+    stem: "Ασθενής 42 ετών προσέρχεται με εκτεταμένη παλαιά έμφραξη στον #36 που χρήζει αντικατάστασης, χωρίς πολφική συμπτωματολογία και με επαρκή περιφερειακή αδαμαντίνη. Σχεδιάζετε έμμεση αποκατάσταση με τεχνολογία CAD/CAM σε μία συνεδρία. Ποιος συνδυασμός πλεονεκτημάτων και μακροχρόνιων κλινικών δεδομένων τεκμηριώνει καλύτερα αυτή την επιλογή;",
+    options: [
+      "Η συγκόλληση στην οδοντίνη είναι ιστοπαθολογικά πιο προβλέψιμη από την αδαμαντίνη και η επιβίωση φτάνει τα 10 έτη χωρίς κίνδυνο αποκόλλησης.",
+      "Η διατήρηση αδαμαντίνης εξασφαλίζει προβλέψιμη συγκόλληση με λιγότερη ευαισθησία, η μία συνεδρία περιορίζει την τερηδόνα της προσωρινής φάσης και η επιβίωση υπερβαίνει τα 18 έτη.",
+      "Οι έμμεσες αποκαταστάσεις εμφανίζουν χαμηλότερο βαθμό πολυμερισμού από τις άμεσες, γεγονός που μειώνει τη θραύση του υλικού σε ασθενείς με βρυγμό.",
+      "Η τεχνολογία CAD/CAM εξαλείφει πλήρως τη δευτερογενή τερηδόνα και επιτρέπει ασφαλή τοποθέτηση κεραμικών αποκαταστάσεων ακόμη και σε κακή στοματική υγιεινή."
+    ],
+    correct: 1,
+    ref: "Σελ. 107–108, Εισαγωγή & 8.0.1 Ενδείξεις",
+    why: "Η αδαμαντίνη παρουσιάζει ελάχιστη βιολογική μεταβλητότητα από ασθενή σε ασθενή και από δόντι σε δόντι, προσφέροντας πολύ πιο προβλέψιμη συγκόλληση σε σχέση με την οδοντίνη, λιγότερη μετεπεμβατική ευαισθησία και λιγότερες ενδοδοντικές επιπλοκές σε βάθος χρόνου. Παράλληλα, η κατασκευή CAD/CAM σε μία συνεδρία καταργεί την προσωρινή φάση (όπου συχνά προκύπτει μικροδιείσδυση και τερηδονισμός), ενώ οι έμμεσες αποκαταστάσεις πετυχαίνουν αυξημένο βαθμό πολυμερισμού, καλύτερη ανατομία/επαφές, αντοχή στην αποτριβή και κλινική επιβίωση που ξεπερνά τα 18 έτη.",
+    whyNot: [
+      "Α: Ισχύει το ακριβώς αντίθετο — η αδαμαντίνη (όχι η οδοντίνη) είναι το πιο προβλέψιμο υπόστρωμα συγκόλλησης, ενώ η επιβίωση ξεπερνά τα 18 έτη και η αποκόλληση παραμένει υπαρκτό μειονέκτημα.",
+      "Γ: Οι έμμεσες αποκαταστάσεις έχουν αυξημένο (όχι χαμηλότερο) βαθμό πολυμερισμού, ενώ τα κεραμικά σε βρουξιστές σχετίζονται με αυξημένα προβλήματα θραύσης.",
+      "Δ: Η δευτερογενής τερηδόνα, η αποκόλληση και η θραύση παραμένουν οι κύριες αιτίες αποτυχίας, και η κακή στοματική υγιεινή επιβαρύνει την πρόγνωση των έμμεσων κεραμικών."
+    ],
+    essay: [
+      "Υπεροχή συγκόλλησης στην αδαμαντίνη: ελάχιστη διακύμανση, προβλέψιμη ιστοπαθολογικά, λιγότερη ευαισθησία & ενδοδοντικές επιπλοκές.",
+      "Πλεονεκτήματα έμμεσων: έλεγχος εφαρμογής, όμορων επαφών, μασητικής ανατομίας, χρώματος, υψηλός βαθμός πολυμερισμού, αντοχή στην αποτριβή.",
+      "CAD/CAM μίας συνεδρίας: μείωση κινδύνου τερηδονισμού κατά την προσωρινή φάση.",
+      "Κύριες ενδείξεις (8.0.1): μεσαίες-μεγάλες κοιλότητες με έλλειψη τοιχωμάτων/φυμάτων, ταπείνωση φυμάτων, μασητική μορφολογία/αύξηση κατακόρυφης διάστασης, ρωγμές/κατάγματα χωρίς πολφική συμπτωματολογία.",
+      "Επιβίωση >18 έτη · κύρια μειονεκτήματα: δευτερογενής τερηδόνα, αποκόλληση, θραύση (ιδίως κεραμικά σε βρουξιστές και κακή υγιεινή)."
+    ],
+    pearl: "Όταν αντικαθιστάτε μεγάλη παλαιά έμφραξη αμαλγάματος σε γομφίο, προστατέψτε συνειδητά το περιφερειακό χείλος αδαμαντίνης· ακόμη και 1–1,5 mm άθικτης αδαμαντίνης περιμετρικά αλλάζει ριζικά τη μακροχρόνια στεγανοποίηση.",
+    extra: ""
+  },
+  {
+    id: 2,
+    section: "main",
+    type: "Δ — Σειρά βημάτων",
+    stem: "Πριν ξεκινήσετε την αποκοπή οδοντικών ιστών για έμμεση επένθετη αποκατάσταση σε ζωντανό #16, ποια είναι η ορθή αλληλουχία της προκαταρτικής κλινικής εξέτασης και ποια η κλινική λογική του τρίτου σταδίου;",
+    options: [
+      "Τοποθέτηση ελαστικού απομονωτήρα → ακτινογραφικός έλεγχος → λήψη χρώματος → ιατρικό ιστορικό, ώστε η απομόνωση να αναδείξει την πραγματική φωτεινότητα του δοντιού.",
+      "Έλεγχος οδοντικών επαφών → αφαίρεση τερηδόνας → λήψη χρώματος → ακτινογραφία, ώστε το χρώμα να αντιστοιχεί στην υποκείμενη οδοντίνη.",
+      "Ακτινογραφία → έλεγχος οδοντικών επαφών → τοποθέτηση απομονωτήρα → λήψη χρώματος, ώστε το σάλιο να μην αλλοιώνει την ανάκλαση του φωτός.",
+      "Ιατρικό/οδοντιατρικό ιστορικό → υποχρεωτικός ακτινογραφικός έλεγχος → λήψη χρώματος πριν τον απομονωτήρα και την παρασκευή → έλεγχος οδοντικών επαφών."
+    ],
+    correct: 3,
+    ref: "Σελ. 108, 8.0.2 Αποκοπή οδοντικού ιστού – Προκαταρτική εξέταση",
+    why: "Το κλινικό πρωτόκολλο ακολουθεί αυστηρά τα 4 βήματα: (1) ιατρικό και οδοντιατρικό ιστορικό, (2) υποχρεωτική ακτινογραφία, (3) λήψη χρώματος και (4) έλεγχος οδοντικών επαφών. Η λήψη χρώματος πρέπει οπωσδήποτε να προηγείται του ελαστικού απομονωτήρα και της παρασκευής, επειδή η παραμονή του απομονωτήρα προκαλεί αφυδάτωση — απώλεια του επιφανειακού βιουμενίου και της υγρασίας του δοντιού — μεταβάλλοντας τεχνητά το αρχικό του χρώμα (το δόντι φαίνεται πιο λευκό/αδιαφανές).",
+    whyNot: [
+      "Α: Η τοποθέτηση απομονωτήρα πριν τη λήψη χρώματος αφυδατώνει το δόντι και αλλοιώνει την απόχρωση, ενώ το ιστορικό προηγείται πάντα κάθε παρέμβασης.",
+      "Β: Η παρασκευή/αφαίρεση τερηδόνας αλλοιώνει την οπτική συμπεριφορά του δοντιού και δεν πρέπει ποτέ να προηγείται της λήψης χρώματος ή της ακτινογραφίας.",
+      "Γ: Η παρουσία φυσιολογικής υγρασίας και βιουμενίου είναι απαραίτητη για την ακριβή χρωματοληψία· ο απομονωτήρας επιφέρει το αντίθετο αποτέλεσμα."
+    ],
+    essay: [
+      "4 βήματα προκαταρτικής εξέτασης: 1. Ιατρικό/οδοντιατρικό ιστορικό, 2. Υποχρεωτική ακτινογραφία, 3. Λήψη χρώματος, 4. Έλεγχος οδοντικών επαφών.",
+      "Λήψη χρώματος: πριν τον ελαστικό απομονωτήρα και πριν την παρασκευή — αποφυγή αλλαγής χρώματος λόγω απώλειας βιουμενίου και υγρασίας.",
+      "Έλεγχος οδοντικών επαφών: αξιολόγηση συγκλεισιακών επαφών και απαιτούμενου προσθετικού χώρου για ακεραιότητα και επιβίωση της αποκατάστασης."
+    ],
+    pearl: "Καταγράψτε τα συγκλεισιακά σημεία επαφής με αρθρωτικό χαρτί ΠΡΙΝ την αναισθησία, όσο ο ασθενής κλείνει φυσιολογικά στη μέγιστη συγγόμφωση, ώστε να μη σχεδιάσετε όριο αποκατάστασης ακριβώς πάνω σε κεντρική επαφή.",
+    extra: ""
+  },
+  {
+    id: 3,
+    section: "main",
+    type: "Ε — «ΕΚΤΟΣ από»",
+    stem: "Κατά τον υποχρεωτικό προεγχειρητικό ακτινογραφικό έλεγχο (ενότητα 8.0.2) για τη λήψη απόφασης και την εκτίμηση της μακρόχρονης επιβίωσης μιας έμμεσης αποκατάστασης, ο κλινικός ελέγχει όλα τα παρακάτω ΕΚΤΟΣ από:",
+    options: [
+      "Τον εντοπισμό αλλεργικών αντιδράσεων, βρουξισμού και υψηλής τερηδονικής δραστηριότητας του ασθενούς.",
+      "Την ύπαρξη ενδοδοντικών προβλημάτων, καταγμάτων του δοντιού ή των εμφρακτικών υλικών και την κατάσταση των όμορων δοντιών.",
+      "Την εκτίμηση προϋπαρχουσών εμφράξεων ή ουδέτερων στρωμάτων και την εγγύτητά τους με τον πολφικό θάλαμο.",
+      "Την παρουσία τερηδονικών αλλοιώσεων και την έκτασή τους σε υπερουλικό ή υποουλικό επίπεδο."
+    ],
+    correct: 0,
+    ref: "Σελ. 108, 8.0.2 Προκαταρτική εξέταση (βήματα 1 και 2)",
+    why: "Οι αλλεργικές καταστάσεις, ο βρουξισμός και η υψηλή τερηδονική δραστηριότητα αποτελούν αντενδείξεις που ανιχνεύονται από το ιατρικό και οδοντιατρικό ιστορικό (βήμα 1) και τη γενική κλινική εκτίμηση — όχι από την ακτινογραφία. Αντίθετα, ο υποχρεωτικός ακτινογραφικός έλεγχος (βήμα 2) κρίνει τη σκοπιμότητα και τη μακρόχρονη επιβίωση ελέγχοντας συγκεκριμένα πέντε πεδία: ενδοδοντικά προβλήματα, προϋπάρχουσες εμφράξεις/ουδέτερα στρώματα & εγγύτητα πολφού, κατάγματα, υπερουλική/υποουλική έκταση τερηδόνας και όμορα δόντια.",
+    whyNot: [
+      "Β: Τόσο τα ενδοδοντικά προβλήματα όσο και τα κατάγματα και η κατάσταση των όμορων δοντιών περιλαμβάνονται ρητά στον ακτινογραφικό έλεγχο.",
+      "Γ: Η αξιολόγηση παλαιών εμφράξεων, ουδέτερων στρωμάτων και της απόστασής τους από τον πολφό αποτελεί βασικό στόχο της προεγχειρητικής ακτινογραφίας.",
+      "Δ: Η διάκριση υπερουλικής από υποουλική έκταση της τερηδόνας είναι κρίσιμη ακτινογραφικά για τη δυνατότητα απομόνωσης και συγκόλλησης."
+    ],
+    essay: [
+      "Ιατρικό & οδοντιατρικό ιστορικό: εντοπισμός αντενδείξεων (αλλεργίες, βρουξισμός, υψηλή τερηδονική δραστηριότητα).",
+      "Ακτινογραφία (υποχρεωτική): 1) ενδοδοντικά προβλήματα, 2) παλιές εμφράξεις/ουδέτερα στρώματα & εγγύτητα πολφού, 3) κατάγματα δοντιού/εμφράξεων, 4) τερηδονικές αλλοιώσεις (υπερουλικά–υποουλικά), 5) κατάσταση όμορων δοντιών."
+    ],
+    pearl: "Συνδυάζετε περιακρορριζική ακτινογραφία (για ακρορρίζιο και ενδοδοντική κατάσταση) με ακτινογραφία δήξης/bitewing (για ακριβέστερη εκτίμηση όμορης τερηδόνας και εγγύτητας στον πολφό χωρίς γεωμετρική παραμόρφωση).",
+    extra: "[Συμπλήρωμα – εκτός συγγράμματος] Η ακτινογραφία bitewing υπερέχει της περιακρορριζικής στην ανίχνευση της υποουλικής έκτασης των όμορων βλαβών και της απόστασης από την ακρολοφία του φατνιακού οστού (βιολογικό εύρος)."
+  },
+  {
+    id: 4,
+    section: "main",
+    type: "Β — Αντενδείξεις/Κίνδυνος",
+    stem: "Κατά την παρασκευή οπίσθιου δοντιού για έμμεση CAD/CAM αποκατάσταση, ποιος χειρισμός αυξάνει τον κίνδυνο κλινικής αποτυχίας και αντιβαίνει στις βασικές αρχές σχεδιασμού της κοιλότητας;",
+    options: [
+      "Η διόρθωση τυχόν αναπόφευκτων υποσκαφών με χρήση σύνθετης ρητίνης αντί της υπερβολικής θυσίας υγιούς οδοντικής ουσίας.",
+      "Η διαμόρφωση εμφανών αυχενικών ορίων χωρίς υποουλικές επεκτάσεις και ο έλεγχος της φοράς ένθεσης ως προς τα γειτονικά δόντια.",
+      "Η συστηματική δημιουργία λοξοτομών στα όρια και η επιλογή του υλικού αποκατάστασης αφού ολοκληρωθεί η μασητική αποκοπή.",
+      "Η αξιοποίηση του λογισμικού CAD/CAM για επισκόπηση του αποτυπώματος πριν τον σχεδιασμό και έλεγχο της τελικής αποκατάστασης πριν την κοπή."
+    ],
+    correct: 2,
+    ref: "Σελ. 108, 8.0.2 Παρασκευή δοντιού για ένθετη και επένθετη αποκατάσταση",
+    why: "Το σύγγραμμα υπογραμμίζει δύο κρίσιμες αρχές: πρώτον, το υλικό αποκατάστασης πρέπει να έχει καθοριστεί ΠΡΟΚΑΤΑΡΚΤΙΚΑ στο σχέδιο θεραπείας, ώστε η ελάχιστη αφαίρεση ιστών να δώσει τον ακριβή προσθετικό χώρο που απαιτεί το συγκεκριμένο υλικό· δεύτερον, οι λοξοτομές πρέπει να αποφεύγονται όσο είναι δυνατόν (και όταν επιβάλλονται, να είναι απολύτως λείες και χωρίς ασυνέχειες), γιατί λεπτά λοξοτομημένα άκρα κεραμικού ή πολυμερούς θραύονται εύκολα στην κοπή και στη μάσηση.",
+    whyNot: [
+      "Α: Αποτελεί ενδεδειγμένη συντηρητική πρακτική — οι υποσκαφές είτε αποφεύγονται είτε αποκλείονται (block-out) με σύνθετη ρητίνη.",
+      "Β: Τα εμφανή υπερουλικά αυχενικά όρια και η συνεκτίμηση της φοράς ένθεσης σε σχέση με τα όμορα δόντια είναι υποχρεωτικά στοιχεία της παρασκευής.",
+      "Δ: Η επισκόπηση του αποτυπώματος πριν τον σχεδιασμό και ο έλεγχος πριν την κοπή στην κοπτική μονάδα αποτελούν το μεγαλύτερο πλεονέκτημα του CAD/CAM."
+    ],
+    essay: [
+      "Αρχή σχεδιασμού: καθορισμός υλικού πριν την αποκοπή για παροχή ακριβούς προσθετικού χώρου με ελάχιστη αφαίρεση ιστών.",
+      "Υποσκαφές: αποφυγή δημιουργίας ή διόρθωση με σύνθετη ρητίνη (τα νεότερα λογισμικά CAD/CAM διορθώνουν γεωμετρικές αποκλίσεις μόνο εντός λογικών πλαισίων).",
+      "Όρια: αποφυγή λοξοτομών όσο γίνεται (αν γίνουν → λείες, χωρίς ασυνέχειες)· αυχενικά όρια εμφανή χωρίς υποουλικές επεκτάσεις.",
+      "Φορά ένθεσης: αξιολόγηση τόσο της κοιλότητας όσο και των γειτονικών δοντιών.",
+      "Κύριο πλεονέκτημα CAD/CAM: επισκόπηση αποτυπώματος πριν τον σχεδιασμό + έλεγχος τελικής αποκατάστασης πριν την κοπή."
+    ],
+    pearl: "Στις ψηφιακές κοπτικές μονάδες, το ελάχιστο πάχος άκρου που μπορεί να κοπεί χωρίς μικροαποσπάσεις (chipping) εξαρτάται από τη διάμετρο της φρέζας· ένα σαφές, ομαλό όριο 90° υπερέχει της λεπτής λοξοτομής στα κεραμικά CAD/CAM.",
+    extra: ""
+  },
+  {
+    id: 5,
+    section: "main",
+    type: "ΣΤ — Αριθμοί & όρια",
+    stem: "Ποιος συνδυασμός γεωμετρικών διαστάσεων ανταποκρίνεται επακριβώς στις απαιτήσεις παρασκευής για έμμεση ένθετη αποκατάσταση, εξασφαλίζοντας επαρκές πάχος υλικού και ελαχιστοποίηση των τάσεων θραύσης;",
+    options: [
+      "Βάθος κοιλότητας 1,5–2,0 mm, όμορο κιβωτίδιο πλάτους 2,5 mm και ύψους 3 mm με γωνία 90° αυχενικού-αξονικού τοιχώματος, και μασητική απόκλιση τοιχωμάτων ≥6° (έως 10°).",
+      "Βάθος κοιλότητας 0,8–1,0 mm, όμορο κιβωτίδιο πλάτους 1,5 mm και ύψους 2 mm με οξεία γωνία αυχενικού-αξονικού τοιχώματος, και μασητική απόκλιση 2–4°.",
+      "Βάθος κοιλότητας 3,0–3,5 mm, όμορο κιβωτίδιο πλάτους 4 mm και ύψους 5 mm με αμβλεία γωνία 120°, και μασητική απόκλιση τοιχωμάτων 15–20°.",
+      "Βάθος κοιλότητας 1,0–1,2 mm, όμορο κιβωτίδιο πλάτους 3 mm και ύψους 2,5 mm με γωνία 45° αυχενικού-αξονικού τοιχώματος, και παράλληλα τοιχώματα 0°."
+    ],
+    correct: 0,
+    ref: "Σελ. 108–110, Παρασκευή για ένθετα (σημεία 3, 5, 6, 7 & Εικόνα 8.1)",
+    why: "Για ένα ένθετο συνιστάται βάθος κοιλότητας 1,5–2,0 mm (με ελάχιστο μασητικό βάθος 2 mm στη σελ. 110 ή βάσει οδηγιών κατασκευαστή), όμορο κιβωτίδιο διαστάσεων 2,5 mm σε πλάτος και 3 mm σε ύψος με το αυχενικό τοίχωμα να σχηματίζει γωνία 90° με το αξονικό, αποστρογγυλευμένες εσωτερικές γωνίες και μασητική απόκλιση τοιχωμάτων ≥6° (έως 10°). Κλίση μικρότερη των 6° αυξάνει την ένταση των δυνάμεων μέσα στην αποκατάσταση (φαινόμενο σφήνας) και εκτοξεύει τον κίνδυνο θραύσης.",
+    whyNot: [
+      "Β: Βάθος ≤1,0 mm δεν επαρκεί για τα περισσότερα υλικά ένθετων, ενώ κλίση 2–4° (<6°) προκαλεί συγκέντρωση τάσεων και δυσχεραίνει την παθητική ένθεση.",
+      "Γ: Βάθος 3–3,5 mm και απόκλιση 15–20° συνιστούν υπερβολική αποκοπή οδοντικής ουσίας που αποδυναμώνει το δόντι και μειώνει τη μηχανική σταθερότητα.",
+      "Δ: Παράλληλα τοιχώματα 0° αποτρέπουν την παθητική είσοδο της έμμεσης αποκατάστασης και αυξάνουν τις υδραυλικές πιέσεις κατά τη συγκόλληση, ενώ αντιστρέφονται το πλάτος και το ύψος του κιβωτιδίου."
+    ],
+    essay: [
+      "Βάθος κοιλότητας: 1,5–2,0 mm (ελάχιστο μασητικά 2 mm ή σύμφωνα με τον κατασκευαστή του υλικού).",
+      "Όμορο κιβωτίδιο: 2,5 mm πλάτος × 3 mm ύψος, γωνία 90° μεταξύ αυχενικού και αξονικού τοιχώματος.",
+      "Μασητική απόκλιση τοιχωμάτων: ≥6° (6–10°). Κλίση <6° → αύξηση τάσεων στην αποκατάσταση & αυξημένος κίνδυνος θραύσης.",
+      "Εσωτερικές & δίεδρες γωνίες: αποστρογγυλευμένες (Εικόνα 8.1) για αποφυγή συγκέντρωσης τάσεων."
+    ],
+    pearl: "Κατά τη δοκιμή του ένθετου, η εφαρμογή πρέπει να είναι απόλυτα παθητική χωρίς πίεση· αν χρειάζεται δύναμη για να καθίσει, ελέγξτε πρώτα τα όμορα σημεία επαφής και ακολούθως τυχόν υποσκαφές ή απόκλιση <6°.",
+    extra: ""
+  },
+  {
+    id: 6,
+    section: "main",
+    type: "Γ — Σύγκριση/Αντιστοίχιση",
+    stem: "Σχετικά με τους παράγοντες σχεδιασμού μιας κοιλότητας ένθετου και τα χαρακτηριστικά της εγγλυφίδας παρασκευής (όπως απεικονίζονται στην Εικόνα 8.2: δύο κωνικές εγγλυφίδες διαμαντιού με στρογγυλεμένα άκρα), ποια αντιστοίχιση είναι απόλυτα ορθή;",
+    options: [
+      "Πιο κρίσιμος παράγοντας = πλάτος ισθμού · Απώλεια αντοχής σε έλλειψη αξονικών τοιχωμάτων = 25% · Άκρα εγγλυφίδας = οξύαιχμα για σαφείς γωνίες.",
+      "Πιο κρίσιμος παράγοντας = μορφολογία εσωτερικών γωνιών · Λιγότερο σημαντικός = βάθος κοιλότητας · Κλίση εγγλυφίδας = 45° ως προς τον άξονα.",
+      "Πιο κρίσιμοι παράγοντες = βάθος & έλλειψη αξονικών τοιχωμάτων (>60% απώλεια αντοχής) · Λιγότερο σημαντικός = πλάτος ισθμού · Εγγλυφίδα = αποστρογγυλευμένα άκρα, παράλληλη στον επιμήκη άξονα.",
+      "Πιο κρίσιμος παράγοντας = κλίση τοιχωμάτων · Λιγότερο σημαντικός = έλλειψη αξονικών τοιχωμάτων · Υπερπολφικό τοίχωμα = κοίλο και ανώμαλο για μηχανική συγκράτηση."
+    ],
+    correct: 2,
+    ref: "Σελ. 109–110, Παρασκευή για ένθετα & Εικόνα 8.2",
+    why: "Από τους τέσσερις κύριους παράγοντες σχεδιασμού (βάθος κοιλότητας, πλάτος ισθμού, κλίση τοιχωμάτων, μορφολογία εσωτερικών γωνιών), το βάθος και η έλλειψη αξονικών τοιχωμάτων είναι οι πιο κρίσιμοι — η απουσία αξονικών τοιχωμάτων μειώνει την αντοχή του δοντιού κατά πάνω από 60%. Αντίθετα, το πλάτος του ισθμού είναι ο λιγότερο σημαντικός παράγοντας. Για την παρασκευή χρησιμοποιείται κωνική εγγλυφίδα με αποστρογγυλευμένα κοπτικά άκρα (ώστε να μη δημιουργούνται οξύαιχμες γωνίες που προκαλούν τάσεις στη διεπιφάνεια δοντιού-αποκατάστασης), η οποία κρατιέται σταθερά παράλληλη προς τον επιμήκη άξονα του δοντιού, διαμορφώνοντας λείο, επίπεδο υπερπολφικό τοίχωμα και παρειακά/γλωσσικά τοιχώματα σε υγιή ουσία.",
+    whyNot: [
+      "Α: Αντιστρέφει πλήρως τη σημασία ισθμού και αξονικών τοιχωμάτων, υποτιμά την απώλεια αντοχής (>60%) και προτείνει οξύαιχμα άκρα που δημιουργούν κέντρα συγκέντρωσης τάσεων.",
+      "Β: Το βάθος κοιλότητας είναι από τους πιο κρίσιμους (όχι ο λιγότερο σημαντικός) παράγοντες, ενώ η εγγλυφίδα πρέπει να μένει παράλληλη στον επιμήκη άξονα (η κωνικότητά της δίνει αυτόματα την απόκλιση).",
+      "Δ: Το υπερπολφικό τοίχωμα πρέπει να είναι λείο και όσο το δυνατόν επίπεδο (όχι ανώμαλο), ενώ η έλλειψη αξονικών τοιχωμάτων είναι ο βασικός παράγοντας εξασθένησης."
+    ],
+    essay: [
+      "4 κύριοι παράγοντες επιβίωσης στον σχεδιασμό: βάθος κοιλότητας, πλάτος ισθμού, κλίση τοιχωμάτων, μορφολογία εσωτερικών γωνιών.",
+      "4 καθοριστικοί παράγοντες γεωμετρίας: (i) προϋπάρχουσα κοιλότητα, (ii) ιδιότητες υλικού, (iii) τεχνολογία κατασκευής, (iv) κοιλότητα μετά την αφαίρεση τερηδόνας.",
+      "Ιεραρχία αντοχής: βάθος & έλλειψη αξονικών τοιχωμάτων = πιο κρίσιμοι (>60% μείωση αντοχής χωρίς αξονικά τοιχώματα) · πλάτος ισθμού = λιγότερο σημαντικός.",
+      "Εγγλυφίδα (Εικ. 8.2): κωνική (παθητική είσοδος), αποστρογγυλευμένα άκρα (αποφυγή οξύαιχμων γωνιών/τάσεων), παράλληλη στον επιμήκη άξονα.",
+      "Τοιχώματα: παρειακά/γλωσσικά σε υγιή ουσία, υπερπολφικό λείο και όσο το δυνατόν επίπεδο."
+    ],
+    pearl: "Μην γέρνετε την κωνική εγγλυφίδα προς τα έξω «για να δώσετε επιπλέον απόκλιση»· η ίδια η κωνικότητα της εγγλυφίδας παρέχει ήδη 6–8° όταν κρατιέται παράλληλα στον άξονα του δοντιού. Αν την κλίνετε, καταλήγετε σε υπερβολική απόκλιση >15°.",
+    extra: ""
+  },
+  {
+    id: 7,
+    section: "main",
+    type: "Γ — Σύγκριση/Αντιστοίχιση",
+    stem: "Ποια αντιστοίχιση μεταξύ τύπου περιφερειακού ορίου (ενότητα 8.2), γεωμετρικών χαρακτηριστικών και βασικής κλινικής ένδειξης είναι ακριβής;",
+    options: [
+      "Butt-joint = λοξοτόμηση 45° (1–1,5 mm) για κατάγματα αυχενικού επιπέδου · Shoulder = επίπεδη μασητική αποκοπή για διαβρώσεις.",
+      "Butt-joint = επίπεδη μη επιθετική απόληξη για ταπείνωση φυμάτων/κατάγματα μασητικού τριτημορίου/διαβρώσεις · Λοξοτομή = 45° σε εύρος 1–1,5 mm (αισθητική ζώνη/επιπλέον συγκράτηση) · Shoulder = αποστρογγυλευμένο επίπεδο 1 mm (κάταγμα αυχενικού επιπέδου/μεγαλύτερη ταπείνωση).",
+      "Λοξοτομή = αποστρογγυλευμένο όριο 1 mm αποκλειστικά στη γλωσσική επιφάνεια · Shoulder = λοξοτόμηση 45° σε εύρος 1–1,5 mm για αύξηση κατακόρυφης διάστασης.",
+      "Butt-joint = απαιτεί επιθετική αποκοπή για συγκράτηση στον αυχένα · Λοξοτομή = ενδείκνυται μόνο για έντονη αποτριβή · Shoulder = αποφεύγεται σε κατάγματα αυχενικού επιπέδου."
+    ],
+    correct: 1,
+    ref: "Σελ. 111, 8.2 Περιφερειακή διαμόρφωση των ορίων (8.2.1–8.2.3)",
+    why: "Τα τρία περιφερειακά όρια διακρίνονται με σαφήνεια: (1) Butt-joint (κάθετη απόληξη): εύκολος, συντηρητικός τροχισμός που ακολουθεί την καμπυλότητα φυμάτων/ελεύθερων ούλων, ιδανικός για συγκολλητικές αποκαταστάσεις, ταπείνωση φυμάτων, κάταγμα μασητικού τριτημορίου, έντονες αποτριβές/διαβρώσεις και αύξηση κατακόρυφης διάστασης. (2) Λοξοτομή ορίων: 45° σε εύρος 1–1,5 mm, συνήθως παρειακά (μπορεί και υπερώια), για δόντια στην αισθητική ζώνη, περαιτέρω συγκράτηση και επιπλέον περιφερειακό προσθετικό χώρο. (3) Shoulder (επίπεδο οριζόντιο όριο): αποστρογγυλευμένο επίπεδο όριο εύρους 1 mm περιφερειακά, για κάταγμα στο αυχενικό επίπεδο ή ανάγκη μεγαλύτερης ταπείνωσης με συγκράτηση στον αυχένα.",
+    whyNot: [
+      "Α: Μπερδεύει τα γεωμετρικά χαρακτηριστικά και τις ενδείξεις της λοξοτομής, του butt-joint και του shoulder.",
+      "Γ: Η λοξοτομή γίνεται συνήθως στην παρειακή επιφάνεια (με δυνατότητα επέκτασης υπερώια) και είναι 45°/1–1,5 mm, ενώ το shoulder είναι επίπεδο 1 mm.",
+      "Δ: Το butt-joint είναι συντηρητικό (όχι επιθετικό), ενώ το shoulder ενδείκνυται ακριβώς για κατάγματα στο αυχενικό επίπεδο και συγκράτηση στον αυχένα."
+    ],
+    essay: [
+      "8.2.1 Butt-joint (κάθετο όριο): εύκολο, συντηρητικό, ακολουθεί καμπυλότητα φυμάτων/ούλων. Ενδείξεις: ταπείνωση φυμάτων, κάταγμα μασητικού τριτημορίου, έντονη αποτριβή/διάβρωση ή αύξηση κατακόρυφης διάστασης.",
+      "8.2.2 Λοξοτομή ορίων: 45°, εύρος 1–1,5 mm, κυρίως παρειακά (και υπερώια). Ενδείξεις: αισθητική ζώνη, περαιτέρω συγκράτηση, μεγαλύτερος προσθετικός χώρος περιφερειακά.",
+      "8.2.3 Shoulder (επίπεδο οριζόντιο): αποστρογγυλευμένο επίπεδο εύρους 1 mm περιφερειακά. Ενδείξεις: κάταγμα αυχενικού επιπέδου, απαίτηση μεγαλύτερης ταπείνωσης για συγκράτηση στον αυχένα."
+    ],
+    pearl: "Στην αισθητική ζώνη (π.χ. άνω προγόμφιοι), η παρειακή λοξοτομή 45° επιτρέπει ομαλή χρωματική μετάβαση (chameleon effect) μεταξύ κεραμικού και φυσικής αδαμαντίνης, εξαφανίζοντας την ορατή γραμμή ένωσης.",
+    extra: ""
+  },
+  {
+    id: 8,
+    section: "main",
+    type: "Α — Κλινικό σενάριο",
+    stem: "Ενδοδοντικά θεραπευμένος #26 απαιτεί ταπείνωση του εγγύς-υπερώιου φύματος, ενώ η εγγύς επιφάνεια είναι τελείως άθικτη από τερηδόνα και διατηρεί ακέραια ακρολοφία. Αντίθετα, στην άπω επιφάνεια υπήρχε όμορη τερηδονική βλάβη που αφαιρέθηκε, ενώ σε άλλο όμορο περιστατικό υπάρχει μεγάλη κοιλότητα χωρίς τερηδόνα στο όμορο τοίχωμα με όριο αυχενικά του σημείου επαφής. Ποιες όμορες διαμορφώσεις (Εικόνα 8.6) αντιστοιχούν κατά σειρά στις τρεις αυτές καταστάσεις;",
+    options: [
+      "Όμορο κιβωτίδιο (Slot) στην άθικτη εγγύς → διατήρηση ακρολοφίας (Ridge up) στην τερηδονισμένη άπω → όμορο κιβωτίδιο στο μη τερηδονισμένο αυχενικό όριο.",
+      "Όμορη λοξοτομή στην άθικτη εγγύς → όμορη λοξοτομή στην τερηδονισμένη άπω → διατήρηση ακρολοφίας στο αυχενικό όριο.",
+      "Διατήρηση ακρολοφίας (Ridge up) στην άθικτη εγγύς → όμορη λοξοτομή στην τερηδονισμένη άπω → όμορο κιβωτίδιο στο μη τερηδονισμένο αυχενικό όριο.",
+      "Διατήρηση όμορης ακρολοφίας (Ridge up) στην άθικτη εγγύς → όμορο κιβωτίδιο (Slot) στην τερηδονισμένη άπω → όμορη λοξοτομή στο μη τερηδονισμένο τοίχωμα με όριο αυχενικά του σημείου επαφής."
+    ],
+    correct: 3,
+    ref: "Σελ. 111–113, 8.3 Όμορη αποκοπή των ορίων (8.3.1–8.3.3) & Εικόνες 8.3, 8.6",
+    why: "Όπως περιγράφεται στην ενότητα 8.3 και απεικονίζεται στο μοντέλο της Εικόνας 8.6: (1) Η διατήρηση όμορης ακρολοφίας («Ridge up») είναι τεχνικά απαιτητική, διατηρεί το φυσικό σημείο επαφής και ενδείκνυται όταν απαιτείται ταπείνωση φυμάτων αλλά οι όμορες επιφάνειες είναι υγιείς — είναι δε ιδιαίτερα πολύτιμη σε ενδοδοντικά θεραπευμένα δόντια για ενίσχυση της δομής. (2) Το όμορο κιβωτίδιο («Slot») είναι η πιο εύκολη και διαδεδομένη μορφή, γιατί προκύπτει φυσικά μετά την αφαίρεση όμορης τερηδόνας. (3) Η όμορη λοξοτομή είναι πιο συντηρητική από το κιβωτίδιο, αυξάνει την επιφάνεια συγκόλλησης και ενδείκνυται σε μεγάλη κοιλότητα με μη τερηδονισμένο όμορο τοίχωμα του οποίου το όριο βρίσκεται αυχενικά του σημείου επαφής.",
+    whyNot: [
+      "Α: Καταστρέφει άσκοπα μια υγιή οριακή ακρολοφία (που ενισχύει το ενδοδοντικά θεραπευμένο δόντι) και αγνοεί το κιβωτίδιο στην τερηδονισμένη άπω.",
+      "Β: Στην άθικτη όμορη με υγιή ακρολοφία δεν ανοίγουμε καν το σημείο επαφής (επιλέγουμε Ridge up), ενώ η τερηδονισμένη όμορη καταλήγει σε κιβωτίδιο.",
+      "Γ: Αντιστρέφει τις ενδείξεις του όμορου κιβωτιδίου και της όμορης λοξοτομής."
+    ],
+    essay: [
+      "8.3.1 Όμορο κιβωτίδιο (Slot): πιο εύκολη και διαδεδομένη τεχνική· προκύπτει άμεσα μετά την αφαίρεση όμορων τερηδονικών βλαβών.",
+      "8.3.2 Όμορη λοξοτομή: πιο συντηρητική από το κιβωτίδιο, αυξάνει την επιφάνεια συγκόλλησης· ένδειξη σε μεγάλη κοιλότητα χωρίς τερηδόνα στο όμορο τοίχωμα με όριο αυχενικά του σημείου επαφής.",
+      "8.3.3 Διατήρηση όμορης ακρολοφίας (Ridge up): τεχνικά απαιτητική· εφαρμόζεται σε ταπείνωση φυμάτων με μη τερηδονισμένες όμορες επιφάνειες. Διατηρεί το σημείο επαφής και είναι κρίσιμη σε ενδοδοντικά θεραπευμένα δόντια."
+    ],
+    pearl: "Κάθε άθικτη οριακή ακρολοφία λειτουργεί ως εμβιομηχανική «γέφυρα» που δένει το παρειακό με το γλωσσικό τοίχωμα· μην τη θυσιάζετε μηχανικά «για να βγει συμμετρική η παρασκευή».",
+    extra: ""
+  },
+  {
+    id: 9,
+    section: "main",
+    type: "Δ — Σειρά βημάτων",
+    stem: "Ποια είναι η ορθή ακολουθία εκτέλεσης και επιλογής εγγλυφίδων στο λεπτομερές πρωτόκολλο αποκοπής (ενότητα 8.4) για έμμεση αποκατάσταση με περιφερειακό όριο λοξοτομής ή shoulder;",
+    options: [
+      "Δημιουργία αυλάκων βάθους → αφαίρεση παλαιών εμφράξεων → τελείωση με αδρή πράσινη εγγλυφίδα → λήψη περιακρορριζικής ακτινογραφίας.",
+      "Περιακρορριζική ακτινογραφία → περιφερειακή αποκοπή με Komet 847314-012 (λοξοτομή) ή 858-314-010 (shoulder) → μασητικές αύλακες → φινίρισμα με αερότορ.",
+      "Περιακρορριζική ακτινογραφία & αφαίρεση τερηδόνας/παλαιών εμφράξεων → μασητικές αύλακες βάθους & ομαλοποίηση (KOMET 959KRD/487KRD) → περιφερειακή αποκοπή (858-314-010 για λοξοτομή, 847314-012 για shoulder) → τελείωση με λεπτόκοκκο διαμάντι σε κόκκινη χειρολαβή.",
+      "Αφαίρεση τερηδόνας → ομαλοποίηση μασητικής με 858-314-010 → αύλακες βάθους με λεπτόκοκκο διαμάντι → περιφερειακή αποκοπή με KOMET 959KRD σε μπλε χειρολαβή."
+    ],
+    correct: 2,
+    ref: "Σελ. 112–113, 8.4 Λεπτομερές πρωτόκολλο αποκοπής (8.4.1–8.4.3) & Εικόνες 8.4–8.5",
+    why: "Το πρωτόκολλο ξεκινά μόνο αφού εξεταστεί περιακρορριζική ακτινογραφία, εκτιμηθεί η κλινική εικόνα και εξασφαλιστούν οδοντικοί ιστοί ελεύθεροι από τερηδόνα και προϋπάρχουσες εμφράξεις. Ακολουθεί (1) η μασητική αποκοπή: αρχικά αύλακες συγκεκριμένου βάθους (με στρογγυλά διαμάντια υψηλών ταχυτήτων ή διαμάντια με ενσωματωμένα σημάδια βάθους, Εικ. 8.4) και έπειτα ομαλοποίηση με διαμάντια όπως KOMET 959KRD 313-018 ή 487KRD 314-016· (2) η περιφερειακή αποκοπή: Komet 858-314-010 (λεπτή φλογοειδής) για λοξοτομή και Komet 847314-012 (κωνική) για shoulder (Εικ. 8.5)· και (3) το τελικό φινίρισμα με λεπτόκοκκο διαμάντι σε κόκκινη (αυξητική) χειρολαβή.",
+    whyNot: [
+      "Α: Η ακτινογραφία και η αφαίρεση τερηδόνας/παλαιών εμφράξεων προηγούνται πάντα της αποκοπής, ενώ η τελείωση γίνεται με λεπτόκοκκο (όχι αδρό πράσινο) διαμάντι.",
+      "Β: Αντιστρέφει τους κωδικούς των Komet για λοξοτομή (858-314-010) και shoulder (847314-012), παρακάμπτει τη σειρά μασητικής→περιφερειακής και προτείνει αερότορ αντί κόκκινης χειρολαβής.",
+      "Δ: Μπερδεύει τις εγγλυφίδες μασητικής ομαλοποίησης με εκείνες της περιφερειακής λοξοτομής και αναστρέφει τη σειρά αυλάκων βάθους και ομαλοποίησης."
+    ],
+    essay: [
+      "Προϋποθέσεις έναρξης: περιακρορριζική ακτινογραφία, κλινική εκτίμηση, ιστοί απαλλαγμένοι από τερηδόνα και παλαιές εμφράξεις.",
+      "8.4.1 Μασητική αποκοπή: (α) αύλακες βάθους (στρογγυλά διαμάντια υψηλών ταχυτήτων ή διαμάντια με depth markers – Εικ. 8.4), (β) ομαλοποίηση (KOMET 959KRD 313-018 ή 487KRD 314-016).",
+      "8.4.2 Περιφερειακή αποκοπή (Εικ. 8.5): Komet 858-314-010 για λοξοτομή · Komet 847314-012 για shoulder.",
+      "8.4.3 Τελείωση: λεπτόκοκκο διαμάντι με κόκκινη χειρολαβή (και καθαρισμός υπολειμμάτων ρητίνης/συγκολλητικού από αδαμαντινικά όρια αν έγινε άμεση κάλυψη οδοντίνης)."
+    ],
+    pearl: "Η κόκκινη αυξητική χειρολαβή (1:5) παρέχει υψηλή ροπή χωρίς κραδασμούς σε χαμηλότερες στροφές φινιρίσματος, χαρίζοντας καθαρά, λεία όρια χωρίς ρωγμές στα πρίσματα αδαμαντίνης — ιδανικά για οπτική σάρωση CAD/CAM.",
+    extra: ""
+  },
+  {
+    id: 10,
+    section: "main",
+    type: "ΣΤ — Αριθμοί & όρια",
+    stem: "Κατά τη δημιουργία των μασητικών αυλάκων βάθους (ενότητα 8.4.1), ποιος είναι ο ενδεδειγμένος προσθετικός χώρος ανάλογα με το υλικό κατασκευής της έμμεσης αποκατάστασης;",
+    options: [
+      "Πολυμερές υλικό: 1,5–2,0 mm · υψηλής αντοχής μονολιθικό κεραμικό (π.χ. διπυριτικό λίθιο): 1,0 mm ελάχιστο, με 1,5 mm ως ασφαλές όριο σε έντονες μασητικές φορτίσεις.",
+      "Πολυμερές υλικό: 0,5–0,8 mm · υψηλής αντοχής μονολιθικό κεραμικό (διπυριτικό λίθιο): 2,5–3,0 mm ελάχιστο, με 3,5 mm σε έντονες φορτίσεις.",
+      "Πολυμερές υλικό: 1,0 mm ελάχιστο σε κάθε περίπτωση · διπυριτικό λίθιο: 2,0–2,5 mm ανεξάρτητα από τις μασητικές φορτίσεις.",
+      "Τόσο το πολυμερές υλικό όσο και το διπυριτικό λίθιο απαιτούν αυστηρά ενιαίο ελάχιστο πάχος 2,5 mm ώστε να μην υποστούν αποκόλληση."
+    ],
+    correct: 0,
+    ref: "Σελ. 112, 8.4.1 Αποκοπή μασητικά",
+    why: "Ο προσθετικός χώρος των αυλάκων βάθους προσαρμόζεται στις μηχανικές ιδιότητες του υλικού: τα πολυμερή υλικά (π.χ. έμμεσες σύνθετες ρητίνες / υβριδικά blocks) απαιτούν συνιστώμενο βάθος αποκοπής 1,5–2,0 mm. Αντίθετα, ένα υψηλής αντοχής μονολιθικό κεραμικό όπως το διπυριτικό λίθιο (lithium disilicate) μπορεί να λειτουργήσει με απαιτούμενο πάχος 1,0 mm, ενώ σε ασθενείς με έντονες μασητικές φορτίσεις ασφαλές θεωρείται το 1,5 mm.",
+    whyNot: [
+      "Β: Αντιστρέφει πλήρως τις απαιτήσεις πάχους μεταξύ πολυμερούς και διπυριτικού λιθίου, οδηγώντας σε υπερβολική αποκοπή για το κεραμικό και θραύση του πολυμερούς.",
+      "Γ: Το πολυμερές δεν αντέχει σε 1,0 mm (απαιτεί 1,5–2,0 mm), ενώ το διπυριτικό λίθιο χρειάζεται 1,0–1,5 mm και όχι 2,0–2,5 mm.",
+      "Δ: Η απαίτηση πάχους δεν είναι ενιαία 2,5 mm· τέτοιο βάθος θα παραβίαζε τη συντηρητική αποκοπή και θα πλησίαζε επικίνδυνα τον πολφό."
+    ],
+    essay: [
+      "Προσθετικός χώρος μασητικής αποκοπής εξαρτάται από το υλικό:",
+      "Πολυμερές υλικό → συνιστώμενο βάθος 1,5–2,0 mm.",
+      "Μονολιθικό κεραμικό υψηλής αντοχής (π.χ. διπυριτικό λίθιο) → απαιτούμενο πάχος 1,0 mm · 1,5 mm ασφαλές σε έντονες μασητικές φορτίσεις."
+    ],
+    pearl: "Ελέγχετε πάντα τον τελικό μασητικό χώρο όχι μόνο στη μέγιστη συγγόμφωση αλλά και στις πλάγιες/προολισθητικές κινήσεις· ένα «επαρκές» 1,5 mm στην κεντρική σύγκλειση συχνά περιορίζεται στο 0,8 mm κατά την πλάγια ολίσθηση.",
+    extra: ""
+  },
+  {
+    id: 11,
+    section: "main",
+    type: "Α — Κλινικό σενάριο",
+    stem: "Εξετάζετε τρεις ενδοδοντικά θεραπευμένους γομφίους βάσει του αλγορίθμου του Πίνακα 8.1: (Ι) Μασητική κοιλότητα χωρίς κάταγμα με πάχος φυμάτων 2,8 mm, (ΙΙ) Εγγύς-μασητική (MO) κοιλότητα με πάχος φύματος 1,7 mm, (ΙΙΙ) Εγγύς-άπω-μασητική (MOD) κοιλότητα με πάχος φυμάτων 2,5 mm. Ποιες είναι οι ενδεδειγμένες αποκαταστάσεις κατά σειρά;",
+    options: [
+      "(Ι) Έμμεση αποκατάσταση, (ΙΙ) Ένθετη αποκατάσταση, (ΙΙΙ) Ένθετη αποκατάσταση.",
+      "(Ι) Άμεση αποκατάσταση, (ΙΙ) Άμεση αποκατάσταση, (ΙΙΙ) Ένθετη αποκατάσταση.",
+      "(Ι) Επένθετη αποκατάσταση, (ΙΙ) Επένθετη αποκατάσταση, (ΙΙΙ) Άμεση διαστρωματική σύνθετη ρητίνη.",
+      "(Ι) Άμεση αποκατάσταση, (ΙΙ) Επένθετη αποκατάσταση, (ΙΙΙ) Επένθετη αποκατάσταση."
+    ],
+    correct: 3,
+    ref: "Σελ. 114, 8.5 Ενδοδοντικά θεραπευμένα δόντια & Πίνακας 8.1",
+    why: "Σύμφωνα με τον Πίνακα 8.1: (Ι) Απλή μασητική κοιλότητα χωρίς κάταγμα και με πάχος φυμάτων >2 mm αποκαθίσταται με άμεση αποκατάσταση (αν υπάρχει κάταγμα ή πάχος <2 mm → έμμεση). (ΙΙ) Σε MO/DO κοιλότητα με απουσία μίας όμορης ακρολοφίας, πάχος φύματος <2 mm απαιτεί επένθετη αποκατάσταση (ενώ >2 mm επιτρέπει ένθετη). (ΙΙΙ) Σε MOD κοιλότητα ενδείκνυται επένθετη αποκατάσταση ανεξαρτήτως κριτηρίων, διότι η άμεση τοποθέτηση σύνθετης ρητίνης σε MOD (ακόμη και διαστρωματικά) προκαλεί υψηλές τάσεις πολυμερισμού και μασητικής φόρτισης ανάλογες της έκτασης της κοιλότητας.",
+    whyNot: [
+      "Α: Το (Ι) πληροί τα κριτήρια για άμεση (όχι έμμεση), ενώ τόσο το (ΙΙ) (πάχος <2 mm) όσο και το (ΙΙΙ) (MOD) απαιτούν κάλυψη φυμάτων (επένθετη).",
+      "Β: Η έλλειψη όμορης ακρολοφίας με πάχος φύματος <2 mm και η MOD κοιλότητα δεν καλύπτονται ασφαλώς με άμεση ή ένθετη έμφραξη.",
+      "Γ: Η διαστρωματική άμεση ρητίνη σε MOD ενδοδοντικά θεραπευμένου δοντιού δεν εξουδετερώνει τις τάσεις πολυμερισμού/μάσησης, ενώ το (Ι) δεν χρειάζεται επένθετη."
+    ],
+    essay: [
+      "Σύγχρονη φιλοσοφία (8.5): μετατόπιση από την αυτόματη στεφάνη ολικής κάλυψης σε συντηρητικές έμμεσες (ένθετα/επένθετα) που ενισχύουν το δόντι.",
+      "Άμεση ρητίνη σε MOD: αυξάνει τις τάσεις κατά τον πολυμερισμό και τη μάσηση ακόμη και με διαστρωματική τεχνική.",
+      "Πίνακας 8.1: (1) Μασητική χωρίς κάταγμα & >2 mm → Άμεση · (2) Μασητική με κάταγμα ή <2 mm → Έμμεση · (3) MO/DO >2 mm → Ένθετη · (4) MO/DO <2 mm → Επένθετη · (5) MOD ανεξαρτήτως κριτηρίων → Επένθετη.",
+      "Απουσία 1 όμορης ακρολοφίας → κάλυψη του πλησίον φύματος."
+    ],
+    pearl: "Μετρήστε το πάχος στη βάση κάθε φύματος με παχύμετρο (Iwanson caliper) αφού ολοκληρώσετε την ενδοδοντική διάνοιξη και την αφαίρεση τερηδόνας — η οπτική εκτίμηση σχεδόν πάντα υπερεκτιμά το εναπομένον πάχος.",
+    extra: ""
+  },
+  {
+    id: 12,
+    section: "main",
+    type: "Γ — Σύγκριση/Αντιστοίχιση",
+    stem: "Όταν το πάχος στη βάση ενός φύματος είναι κάτω από 2 mm σε ζωτικό δόντι (ή κάτω από 3 mm σε ενδοδοντικά θεραπευμένο), απαιτείται ταπείνωση του φύματος. Ποια σύγκριση μεταξύ ταπείνωσης με όριο τύπου shoulder και όριο τύπου knife-edge είναι ορθή;",
+    options: [
+      "Shoulder: συντηρητική και εύκολη τεχνικά, χωρίς μηχανική ενίσχυση · Knife-edge: δύσκολη τεχνικά, ενδείκνυται στα παρειακά φύματα της κάτω γνάθου.",
+      "Shoulder: ενδείκνυται σε εκτεταμένη απώλεια μέσου/αυχενικού τριτημορίου και παρειακά φύματα κάτω γνάθου, είναι μη συντηρητική/δυσκολότερη αλλά ενισχύει μηχανικά · Knife-edge: για αποφυγή μασητικής επαφής στο όριο ή έλλειψη ουσίας στο μασητικό τριτημόριο, εύκολη αυχενικά αλλά δεν ενισχύει σημαντικά.",
+      "Shoulder: τοποθετείται υποουλικά και προτιμάται μόνο όταν λείπει ουσία στο μασητικό τριτημόριο · Knife-edge: ενισχύει σημαντικά τη συγκράτηση και την κατανομή τάσεων.",
+      "Και οι δύο τεχνικές θεωρούνται εξίσου συντηρητικές, όμως μόνο η knife-edge προσφέρει σημαντική ενίσχυση στην κατανομή των μασητικών τάσεων."
+    ],
+    correct: 1,
+    ref: "Σελ. 115, 8.6 Ταπείνωση φυμάτων (8.6.1 & 8.6.2)",
+    why: "Η ταπείνωση με όριο shoulder (8.6.1) επιλέγεται όταν υπάρχει εκτεταμένη απώλεια με εμπλοκή του μέσου και αυχενικού τριτημορίου καθώς και στα λειτουργικά παρειακά φύματα της κάτω γνάθου. Η αποκοπή γίνεται αξονο-μασητικά με υπερουλικό αυχενικό όριο, δεν θεωρείται συντηρητική και είναι τεχνικά δυσκολότερη, όμως ενισχύει τις μηχανικές ιδιότητες των εναπομεινάντων ιστών (συγκράτηση και κατανομή τάσεων). Αντίθετα, το όριο knife-edge (8.6.2) ενδείκνυται για αποφυγή μασητικής επαφής πάνω στο όριο δοντιού-αποκατάστασης και σε έλλειψη ουσίας στο μασητικό τριτημόριο: εφαρμόζεται εύκολα αυχενικά, αλλά δεν ενισχύει σημαντικά τη συγκράτηση ή την κατανομή τάσεων.",
+    whyNot: [
+      "Α: Αντιστρέφει πλήρως τη δυσκολία, τη μηχανική ενίσχυση και την ένδειξη στα παρειακά φύματα της κάτω γνάθου.",
+      "Γ: Το αυχενικό όριο του shoulder στην ταπείνωση φύματος πρέπει να είναι υπερουλικό (όχι υποουλικό), ενώ η knife-edge δεν παρέχει σημαντική μηχανική ενίσχυση.",
+      "Δ: Η shoulder ρητά δεν θεωρείται συντηρητική, και είναι εκείνη — όχι η knife-edge — που ενισχύει την κατανομή τάσεων."
+    ],
+    essay: [
+      "Βασικός κανόνας ταπείνωσης: πάχος βάσης φύματος <2 mm σε μη ΕΘΔ ή <3 mm σε ΕΘΔ (εξαρτάται και από την παρουσία όμορης οριακής ακρολοφίας).",
+      "8.6.1 Όριο shoulder — Ενδείξεις: απώλεια μέσου/αυχενικού τριτημορίου, παρειακά φύματα κάτω γνάθου. Χαρακτηριστικά: υπερουλικό όριο, μη συντηρητική, τεχνικά δυσκολότερη, ενισχύει συγκράτηση & κατανομή τάσεων.",
+      "8.6.2 Όριο knife-edge — Ενδείξεις: αποφυγή μασητικής επαφής στο όριο, ανεπαρκής ουσία στο μασητικό τριτημόριο. Χαρακτηριστικά: εύκολη αυχενικά, δεν ενισχύει σημαντικά συγκράτηση/κατανομή τάσεων."
+    ],
+    pearl: "Στα παρειακά φύματα των κάτω γομφίων (λειτουργικά φύματα που δέχονται ισχυρές έκκεντρες δυνάμεις), η αξονο-μασητική «αγκαλιά» τύπου shoulder μετατρέπει τις εφελκυστικές τάσεις σε θλιπτικές και αποτρέπει την αποκόλληση.",
+    extra: ""
+  },
+  {
+    id: 13,
+    section: "main",
+    type: "Ε — «ΕΚΤΟΣ από»",
+    stem: "Με βάση τη σύνοψη ενδείξεων για έμμεσες συγκολλούμενες αποκαταστάσεις (ενότητα 8.7), όλες οι παρακάτω κλινικές καταστάσεις συνιστούν τεκμηριωμένη ένδειξη ΕΚΤΟΣ από:",
+    options: [
+      "Κοιλότητες βάθους >4 mm ή πάχους υπολειπόμενου τοιχώματος <2 mm, καθώς και δόντια με διάβρωση, φθορά ή βιοδιαβρωτικά φαινόμενα.",
+      "Βαθιά εγγύς ή υποουλικά όρια που ωφελούνται από αυχενική μετατόπιση περιθωρίου, καθώς και αισθητικές/λειτουργικές ανάγκες σε προγόμφιους στην αισθητική ζώνη.",
+      "Ενδοδοντικά θεραπευμένα δόντια που αξιοποιούν τον πολφικό θάλαμο για συγκράτηση (π.χ. ενδοστεφάνες) ή περιστατικά αύξησης της κατακόρυφης διάστασης σύγκλεισης.",
+      "Μικρές βλάβες Ι και ΙΙ ομάδας με βάθος κοιλότητας <2 mm και επαρκές πάχος τοιχώματος >2 mm χωρίς εμπλοκή φυμάτων."
+    ],
+    correct: 3,
+    ref: "Σελ. 115, 8.7 Σύνοψη ενδείξεων & 8.8 Αντενδείξεις",
+    why: "Μικρές βλάβες Ι/ΙΙ ομάδας χωρίς εμπλοκή φυμάτων και κοιλότητες μικρού βάθους με τοίχωμα >2 mm αποτελούν κλασική αντένδειξη για έμμεση αποκατάσταση (ενότητα 8.8), καθώς οι άμεσες εμφράξεις σύνθετης ρητίνης είναι πιο συντηρητικές, ταχύτερες και κλινικά προτιμότερες. Αντίθετα, η ενότητα 8.7 περιλαμβάνει ρητά τις βαθιές κοιλότητες (>4 mm), τα λεπτά τοιχώματα (<2 mm), τις βιοδιαβρώσεις, τους προγόμφιους στην αισθητική ζώνη, τα βαθιά όρια που αντιμετωπίζονται με αυχενική μετατόπιση περιθωρίου (Deep Margin Elevation) και τις ενδοστεφάνες (endocrowns).",
+    whyNot: [
+      "Α: Τόσο το βάθος >4 mm / τοίχωμα <2 mm όσο και τα διαβρωτικά/βιοδιαβρωτικά φαινόμενα αναφέρονται ρητά στις ενδείξεις της 8.7.",
+      "Β: Η αυχενική μετατόπιση περιθωρίου σε βαθιά όρια και οι προγόμφιοι στην αισθητική ζώνη αποτελούν ειδικές ενδείξεις της 8.7.",
+      "Γ: Οι ενδοστεφάνες με συγκράτηση στον πολφικό θάλαμο και η αύξηση κατακόρυφης διάστασης περιλαμβάνονται στις βασικές ενδείξεις."
+    ],
+    essay: [
+      "9 βασικές ενδείξεις (8.7): εκτεταμένες βλάβες/λεπτά τοιχώματα/εμπλοκή φυμάτων · ΕΘΔ με ανάγκη κάλυψης ή ενίσχυσης · απώλεια ακρολοφιών ή ρωγμές.",
+      "Διάβρωση, φθορά, βιοδιάβρωση · ανάγκη αύξησης κατακόρυφης διάστασης σύγκλεισης.",
+      "Αισθητικές/λειτουργικές ανάγκες σε προγόμφιους στην αισθητική ζώνη.",
+      "Βαθιά εγγύς/υποουλικά όρια → αυχενική μετατόπιση περιθωρίου (DME).",
+      "ΕΘΔ με συγκράτηση στον πολφικό θάλαμο (ενδοστεφάνες) · κοιλότητες βάθους >4 mm ή πάχους τοιχώματος <2 mm."
+    ],
+    pearl: "Η αυχενική μετατόπιση περιθωρίου (Deep Margin Elevation) με σύνθετη ρητίνη κάτω από ελαστικό απομονωτήρα μεταφέρει ένα δυσπρόσιτο υποουλικό όριο υπερουλικά, διευκολύνοντας εντυπωσιακά την ψηφιακή σάρωση και τη στεγνή συγκόλληση της έμμεσης αποκατάστασης.",
+    extra: ""
+  },
+  {
+    id: 14,
+    section: "main",
+    type: "Β — Αντενδείξεις/Κίνδυνος",
+    stem: "Ασθενής 55 ετών με ιστορικό έντονου νυχτερινού βρυγμού παρουσιάζει στον #47 εκτεταμένη απώλεια οδοντικής ουσίας με πλήρη έλλειψη περιφερειακής αδαμαντίνης και υποουλική επέκταση όπου είναι αδύνατη η αποτελεσματική απομόνωση. Γιατί αντενδείκνυται η έμμεση συγκολλούμενη αποκατάσταση σε αυτό το περιστατικό;",
+    options: [
+      "Επειδή η παρουσία μεγάλου βάθους κοιλότητας >4 mm απαγορεύει τη χρήση έμμεσων συγκολλούμενων υλικών σε δεύτερους γομφίους.",
+      "Επειδή η έλλειψη αδαμαντίνης, η αδυναμία απομόνωσης και ο έντονος βρυγμός υπονομεύουν τη συγκόλληση και τη μηχανική επιβίωση, απαιτώντας εναλλακτική επιλογή υλικού ή πλήρη κάλυψη.",
+      "Επειδή οι έμμεσες συγκολλούμενες αποκαταστάσεις αντενδείκνυνται απόλυτα σε όλους τους κάτω γομφίους ανεξάρτητα από την απομόνωση.",
+      "Επειδή ο βρυγμός αυξάνει τη βιο-αποδόμηση των έμμεσων ρητινών από τις εστεράσες του σάλιου ταχύτερα από ό,τι στις άμεσες."
+    ],
+    correct: 1,
+    ref: "Σελ. 115, 8.8 Αντενδείξεις για έμμεσες συγκολλούμενες αποκαταστάσεις",
+    why: "Οι έμμεσες συγκολλούμενες αποκαταστάσεις βασίζονται σε αξιόπιστη χημική/μικρομηχανική συγκόλληση, η οποία απαιτεί στεγνό πεδίο (απομόνωση) και ιδανικά περιφερειακή αδαμαντίνη. Η ανεπαρκής ποσότητα ή πλήρης έλλειψη αδαμαντίνης και η δυσκολία απομόνωσης αποτελούν βασική αντένδειξη (8.8), ενώ ο έντονος βρυγμός αυξάνει δραματικά τον κίνδυνο θραύσης/αποκόλλησης και συχνά επιβάλλει διαφορετικό υλικό ή αποκατάσταση πλήρους κάλυψης.",
+    whyNot: [
+      "Α: Το βάθος κοιλότητας >4 mm είναι ένδειξη (8.7), όχι αντένδειξη — αντένδειξη είναι το μικρό βάθος με τοίχωμα >2 mm.",
+      "Γ: Οι κάτω γομφίοι αποκαθίστανται ευρέως με έμμεσες συγκολλούμενες εφόσον υπάρχει απομόνωση και κατάλληλο υπόστρωμα.",
+      "Δ: Ο βρυγμός προκαλεί μηχανική θραύση/αποτριβή, όχι ενζυμική βιο-αποδόμηση· επιπλέον οι έμμεσες έχουν μικρότερη βιο-αποδόμηση από τις άμεσες."
+    ],
+    essay: [
+      "4 κύριες αντενδείξεις έμμεσων συγκολλούμενων (8.8):",
+      "1. Μικρό βάθος κοιλότητας ή επαρκές υπολειπόμενο πάχος τοιχώματος (>2 mm) → προτιμώνται άμεσες.",
+      "2. Μικρές βλάβες Ι/ΙΙ ομάδας χωρίς εμπλοκή φυμάτων.",
+      "3. Έντονος βρυγμός (μπορεί να απαιτείται άλλο υλικό ή πλήρης κάλυψη).",
+      "4. Ανεπαρκής ποσότητα ή πλήρης έλλειψη αδαμαντίνης για συγκόλληση ή δυσκολία απομόνωσης."
+    ],
+    pearl: "Αν σε έναν #47 δεν μπορείτε να τοποθετήσετε ελαστικό απομονωτήρα χωρίς διαρροή αίματος ή σάλιου, μην ρισκάρετε συγκολλητική αποκατάσταση· προηγείται είτε χειρουργική επιμήκυνση μύλης είτε συμβατική στεφάνη με μη ευαίσθητη στην υγρασία κονία.",
+    extra: ""
+  },
+  {
+    id: 15,
+    section: "main",
+    type: "Β — Αντενδείξεις/Κίνδυνος",
+    stem: "Πρόκειται να αποκαταστήσετε έναν ενδοδοντικά θεραπευμένο προγόμφιο. Σε ποια από τις παρακάτω περιπτώσεις η τοποθέτηση ενδορριζικού άξονα αντενδείκνυται ρητά και αυξάνει αδικαιολόγητα τον κίνδυνο κάθετου ριζικού κατάγματος;",
+    options: [
+      "Σε δόντι με εκτεταμένη απώλεια μύλης, περιορισμένη συγκράτηση και απουσία ferrule effect που απαιτεί συγκράτηση του κολοβώματος.",
+      "Σε πρόσθιο ενδοδοντικά θεραπευμένο δόντι με απώλεια όλων των αξονικών τοιχωμάτων όπου προγραμματίζεται πλήρης στεφάνη.",
+      "Σε δόντι που διαθέτει επαρκές ferrule effect και επαρκή οδοντική δομή για συγκόλληση, ή που εμφανίζει βραχείες/λεπτές ρίζες και ρωγμές.",
+      "Σε οπίσθιο ενδοδοντικά θεραπευμένο δόντι με απουσία και των τεσσάρων αξονικών τοιχωμάτων και ανάγκη συγκράτησης του αποκαταστατικού υλικού."
+    ],
+    correct: 2,
+    ref: "Σελ. 115–116, 8.9 Ενδείξεις & Αντενδείξεις για τοποθέτηση ενδορριζικού άξονα",
+    why: "Ο ενδορριζικός άξονας ΔΕΝ ενισχύει τη ρίζα — μοναδικός του σκοπός είναι η συγκράτηση του κολοβώματος/αποκαταστατικού υλικού όταν δεν υπάρχει επαρκής μυλική δομή. Επομένως, αντενδείκνυται σε δόντια με επαρκές ferrule effect και επαρκή οδοντική δομή για συγκολλούμενη αποκατάσταση, καθώς και όταν υπάρχουν ρωγμές, λεπτές ρίζες (κίνδυνος κατάγματος από τη διάνοιξη του χώρου άξονα) ή βραχείες ρίζες με ανεπαρκές μήκος.",
+    whyNot: [
+      "Α: Η εκτεταμένη απώλεια δομής με περιορισμένη συγκράτηση και έλλειψη ferrule αποτελεί ρητή ένδειξη (8.9) για τοποθέτηση άξονα.",
+      "Β: Πρόσθιο δόντι με απώλεια όλων των τοιχωμάτων και σχέδιο πλήρους στεφάνης εμπίπτει στις ενδείξεις άξονα (Κατηγορία 2/3).",
+      "Δ: Η απουσία όλων των αξονικών τοιχωμάτων με ανάγκη συγκράτησης του αποκαταστατικού υλικού αποτελεί κλασική ένδειξη άξονα."
+    ],
+    essay: [
+      "Ενδείξεις ενδορριζικού άξονα (σελ. 115): (1) εκτεταμένη απώλεια δομής με περιορισμένη συγκράτηση, (2) ΕΘΔ χωρίς επαρκή ουσία ή με έλλειψη ferrule effect, (3) πρόσθια ή οπίσθια ΕΘΔ που απαιτούν συγκράτηση αποκαταστατικού υλικού.",
+      "Αντενδείξεις άξονα (σελ. 116): (1) επαρκές ferrule effect & επαρκής δομή για συγκολλούμενη αποκατάσταση, (2) ρωγμές, λεπτές ρίζες ή κίνδυνος κατάγματος από την παρασκευή, (3) βραχείες ρίζες / ανεπαρκές μήκος ρίζας."
+    ],
+    pearl: "Να θυμάστε τον χρυσό κανόνα της σύγχρονης ενδοδοντίας-προσθετικής: «Ο άξονας κρατάει το κολόβωμα, δεν δυναμώνει το δόντι» — κάθε χιλιοστό ενδορριζικής οδοντίνης που αφαιρείτε με φρέζες Peeso αποδυναμώνει τη ρίζα.",
+    extra: ""
+  },
+  {
+    id: 16,
+    section: "main",
+    type: "Α — Κλινικό σενάριο",
+    stem: "Σύμφωνα με τον Πίνακα 8.2 (θεραπευτικές ενδείξεις ανάλογα με την ποσότητα των οδοντικών ιστών σε Κατηγορίες 0–4), ποιο σχέδιο θεραπείας αντιστοιχεί ορθά σε ένα ενδοδοντικά θεραπευμένο δόντι Κατηγορίας 2 (απουσία όλων των αξονικών τοιχωμάτων, με δυνατότητα αποκατάστασης);",
+    options: [
+      "Άμεσος άξονας υαλονημάτων, ανασύσταση κολοβώματος με σύνθετη ρητίνη και τελική αποκατάσταση με στεφάνη.",
+      "Καμία τοποθέτηση άξονα, ανασύσταση με σύνθετη ρητίνη και οποιαδήποτε επιλογή τελικής αποκατάστασης.",
+      "Μη εφαρμόσιμος άξονας και μη εφαρμόσιμη τελική αποκατάσταση λόγω απώλειας όλων των τοιχωμάτων.",
+      "Άξονας μόνο αν πρόκειται για πρόσθιο δόντι, ανασύσταση με αμάλγαμα και τελική αποκατάσταση με ένθετο."
+    ],
+    correct: 0,
+    ref: "Σελ. 116, Πίνακας 8.2: Πιθανές θεραπευτικές ενδείξεις ανάλογα την ποσότητα των οδοντικών ιστών",
+    why: "Ο Πίνακας 8.2 ταξινομεί τα δόντια σε 5 κατηγορίες (0–4): Στην Κατηγορία 2 (απουσία όλων των αξονικών τοιχωμάτων με διατηρημένο ferrule/δυνατότητα αποκατάστασης), ενδείκνυται άμεσος άξονας υαλονημάτων, κολόβωμα από σύνθετη ρητίνη και τελική αποκατάσταση με στεφάνη. Το ίδιο πρωτόκολλο (άξονας υαλονημάτων + σύνθετη ρητίνη + στεφάνη) αναγράφεται και στην Κατηγορία 3 (απουσία όλων των τοιχωμάτων και έλλειψη ferrule), ενώ στην Κατηγορία 4 (χωρίς δυνατότητα αποκατάστασης) όλα χαρακτηρίζονται «Μη εφαρμόσιμο».",
+    whyNot: [
+      "Β: Αυτό είναι το σχέδιο θεραπείας της Κατηγορίας 0 (όλα τα αξονικά τοιχώματα παρόντα).",
+      "Γ: Το «Μη εφαρμόσιμο» αφορά την Κατηγορία 4 (απουσία όλων των τοιχωμάτων χωρίς δυνατότητα αποκατάστασης), όχι την Κατηγορία 2.",
+      "Δ: Η συνθήκη «μόνο σε πρόσθια δόντια αν προβλέπεται πλήρης στεφάνη» αφορά την Κατηγορία 1 (απουσία 1–3 τοιχωμάτων), ενώ το κολόβωμα στον Πίνακα 8.2 είναι παντού σύνθετη ρητίνη."
+    ],
+    essay: [
+      "Πίνακας 8.2 (Κατηγορίες 0–4):",
+      "Κατηγορία 0 (όλα τα αξονικά τοιχώματα παρόντα): Όχι άξονας · Κολόβωμα: σύνθετη ρητίνη · Τελική: οποιαδήποτε επιλογή.",
+      "Κατηγορία 1 (απουσία 1, 2 ή 3 τοιχωμάτων): Άξονας σε πρόσθια αν προβλέπεται πλήρης στεφάνη · Κολόβωμα: σύνθετη ρητίνη · Τελική: οποιαδήποτε επιλογή.",
+      "Κατηγορία 2 (απουσία όλων των τοιχωμάτων): Άμεσος άξονας υαλονημάτων · Σύνθετη ρητίνη · Στεφάνη.",
+      "Κατηγορία 3 (απουσία όλων + έλλειψη ferrule): Άξονας υαλονημάτων · Σύνθετη ρητίνη · Στεφάνη. | Κατηγορία 4 (μη αποκαταστάσιμο): Μη εφαρμόσιμο."
+    ],
+    pearl: "Στην Κατηγορία 3 (απουσία ferrule), στην κλινική πράξη εξετάστε αν μπορείτε να αποκτήσετε ferrule 1,5–2 mm μέσω ορθοδοντικής ανατολής ή χειρουργικής επιμήκυνσης μύλης πριν προχωρήσετε σε άξονα και στεφάνη.",
+    extra: "[Συμπλήρωμα – εκτός συγγράμματος] Ο Πίνακας 8.2 αναφέρει άξονα υαλονημάτων και στεφάνη στην Κατηγορία 3, ωστόσο η σύγχρονη προσθετική τονίζει ότι η απουσία ferrule (<1 mm) μειώνει δραστικά την πρόγνωση και συχνά επιβάλλει επιμήκυνση μύλης ή εξαγωγή/εμφύτευμα."
+  },
+  {
+    id: 17,
+    section: "main",
+    type: "ΣΤ — Αριθμοί & όρια",
+    stem: "Βάσει του Πίνακα 8.3 (παράγοντες αποκατάστασης ενδοδοντικά θεραπευμένων δοντιών), ποιο σύνολο αριθμητικών τιμών κατατάσσει ΟΛΟΥΣ τους εξεταζόμενους παράγοντες στη στήλη «Ευνοϊκό»;",
+    options: [
+      "Ferrule 1–2 mm, υπόλειμμα <50%, αναλογία στεφάνης-ρίζας 1:1, γουταπέρκα 3–4 mm.",
+      "Ferrule >2 mm, υπόλειμμα >50% της οδοντικής δομής, αναλογία στεφάνης-ρίζας ≤2:3, μήκος άξονα 5 mm ενδορριζικά (≥2/3 ύψους υπολείμματος) και 5 mm ακρορριζική γουταπέρκα.",
+      "Ferrule >1 mm, υπόλειμμα >30%, αναλογία στεφάνης-ρίζας >1:1, μήκος άξονα μικρότερο από το ύψος της κλινικής στεφάνης.",
+      "Ferrule >3 mm, υπόλειμμα 100%, αναλογία στεφάνης-ρίζας 1:2, μήκος άξονα 3 mm ενδορριζικά και 2 mm ακρορριζική γουταπέρκα."
+    ],
+    correct: 1,
+    ref: "Σελ. 116, Πίνακας 8.3: Παράγοντες στην αποκατάσταση ενδοδοντικά θεραπευμένων δοντιών",
+    why: "Ο Πίνακας 8.3 ορίζει με ακρίβεια τα ευνοϊκά όρια: Ferrule >2 mm (Αποδεκτό: 1–2 mm · Μη ευνοϊκό: <1 mm), υπόλειμμα δοντιού μετά την παρασκευή >50% (Αποδεκτό: <50% με ferrule 1–2 mm · Μη ευνοϊκό: <50% με ferrule <1 mm), περιοδοντική στήριξη με αναλογία στεφάνης-ρίζας ≤2:3 (Αποδεκτό: 2:3 έως 1:1 · Μη ευνοϊκό: >1:1), και μήκος άξονα 5 mm ενδορριζικά, τουλάχιστον τα 2/3 του ύψους του υπολείμματος, διατηρώντας 5 mm ακρορριζική γουταπέρκα (Αποδεκτό: 3–4 mm γουταπέρκα αν υπάρχει επαρκές υπόλειμμα, αλλιώς 5 mm ενδορριζικά · Μη ευνοϊκό: μήκος άξονα μικρότερο από το ύψος της κλινικής στεφάνης).",
+    whyNot: [
+      "Α: Όλες οι τιμές της επιλογής αυτής ανήκουν στη στήλη «Αποδεκτό» και όχι στη στήλη «Ευνοϊκό».",
+      "Γ: Αναλογία στεφάνης-ρίζας >1:1 και μήκος άξονα μικρότερο από το ύψος της κλινικής στεφάνης εμπίπτουν στη στήλη «Μη ευνοϊκό».",
+      "Δ: Μόνο 2 mm ακρορριζικής γουταπέρκας διακινδυνεύουν την ακρορριζική έμφραξη (απαιτούνται τουλάχιστον 3–4 mm, ιδανικά 5 mm) και οι υπόλοιπες τιμές δεν ταυτίζονται με τον πίνακα."
+    ],
+    essay: [
+      "Πίνακας 8.3 (Ευνοϊκό / Αποδεκτό / Μη ευνοϊκό):",
+      "Ferrule: >2 mm / 1–2 mm / <1 mm.",
+      "Υπόλειμμα δοντιού: >50% / <50% με ferrule 1–2 mm / <50% με ferrule <1 mm.",
+      "Περιοδοντική στήριξη (στεφάνη:ρίζα): ≤2:3 / μεταξύ 2:3 και 1:1 / >1:1.",
+      "Μήκος άξονα: 5 mm ενδορριζικά, ≥2/3 ύψους υπολείμματος & 5 mm γουταπέρκα / 3–4 mm γουταπέρκα με επαρκές υπόλειμμα (ή 5 mm ενδορριζικά αν όχι) / < ύψος κλινικής στεφάνης."
+    ],
+    pearl: "Διατηρείτε πάντα τουλάχιστον 4–5 mm άθικτης ακρορριζικής γουταπέρκας· κάτω από τα 3 mm η πιθανότητα μικροβιακής επαναμόλυνσης και περιακρορριζικής βλάβης αυξάνεται απότομα.",
+    extra: ""
+  },
+  {
+    id: 18,
+    section: "main",
+    type: "Β — Αντενδείξεις/Κίνδυνος",
+    stem: "Αξιολογώντας την πρόγνωση ενός ενδοδοντικά θεραπευμένου δοντιού με βάση τα χαρακτηριστικά σύγκλεισης και την ποιότητα συγκόλλησης του υπολείμματος (Πίνακας 8.3), ποιος συνδυασμός χαρακτηρίζεται ρητά ως «Μη ευνοϊκός» και απαιτεί αυξημένη κλινική προσοχή;",
+    options: [
+      "Ελαφρά συγκλεισιακή δυσαρμονία χωρίς παραλειτουργικές έξεις και παρουσία τόσο φυσιολογικής όσο και σκληρυνθείσας οδοντίνης.",
+      "Ιδανική σύγκλειση χωρίς παραλειτουργικές έξεις και απουσία σκληρυνθείσας οδοντίνης στο υπόλειμμα.",
+      "Ακόμη και ιδανική σύγκλειση εφόσον συνυπάρχουν παραλειτουργικές έξεις, καθώς και υπόστρωμα που αποτελείται αποκλειστικά από σκληρυνθείσα οδοντίνη.",
+      "Ελαφρά δυσαρμονία χωρίς παραλειτουργικές έξεις και πλήρης απουσία σκληρυνθείσας οδοντίνης."
+    ],
+    correct: 2,
+    ref: "Σελ. 116, Πίνακας 8.3 (Χαρακτηριστικά σύγκλεισης & Ποιότητα συγκόλλησης)",
+    why: "Στον Πίνακα 8.3 δύο ευρήματα μετατρέπουν αμέσως την πρόγνωση σε «Μη ευνοϊκή»: (1) η παρουσία παραλειτουργικών έξεων (βρυγμός/σφίξιμο), ακόμη και όταν η στατική σύγκλειση του ασθενούς είναι ιδανική (διότι οι μη φυσιολογικές, παρατεταμένες πλάγιες δυνάμεις υπερβαίνουν τα όρια κόπωσης της ρίζας και της αποκατάστασης), και (2) η παρουσία ΜΟΝΟ σκληρυνθείσας οδοντίνης, επειδή οι αποφραγμένοι από μεταλλικά άλατα οδοντινικοί σωληνίσκοι αντιστέκονται στην αδροποίηση και περιορίζουν δραστικά τον σχηματισμό υβριδικού στρώματος και την αντοχή συγκόλλησης.",
+    whyNot: [
+      "Α: Και οι δύο αυτοί παράγοντες κατατάσσονται στη στήλη «Αποδεκτό», όχι «Μη ευνοϊκό».",
+      "Β: Και οι δύο αυτοί παράγοντες αποτελούν το ιδανικό σενάριο της στήλης «Ευνοϊκό».",
+      "Δ: Συνδυάζει ένα «Αποδεκτό» (ελαφρά δυσαρμονία χωρίς παραλειτουργικές) με ένα «Ευνοϊκό» (χωρίς σκληρυνθείσα οδοντίνη) στοιχείο."
+    ],
+    essay: [
+      "Χαρακτηριστικά σύγκλεισης (Πίνακας 8.3): Ευνοϊκό = ιδανική χωρίς παραλειτουργικές · Αποδεκτό = ελαφρά δυσαρμονία χωρίς παραλειτουργικές · Μη ευνοϊκό = ιδανική ή δυσλειτουργική ΜΕ παραλειτουργικές έξεις.",
+      "Ποιότητα συγκόλλησης υπολείμματος: Ευνοϊκό = δεν υπάρχει σκληρυνθείσα οδοντίνη · Αποδεκτό = φυσιολογική + σκληρυνθείσα · Μη ευνοϊκό = μόνο σκληρυνθείσα οδοντίνη."
+    ],
+    pearl: "Όταν συναντάτε γυαλιστερή, σκουρόχρωμη σκληρυνθείσα οδοντίνη, φρεσκάρετε ελαφρά την επιφάνεια με αδρό διαμάντι ή αμμοβολή (Al₂O₃) πριν τη συγκόλληση για να αφαιρέσετε το επιφανειακό υπερανοργανοποιημένο στρώμα.",
+    extra: "[Συμπλήρωμα – εκτός συγγράμματος] Στη σκληρυνθείσα οδοντίνη η χρήση συγκολλητικού με λειτουργικό μονομερές 10-MDP (σε συνδυασμό με επιλεκτική αδροποίηση ή παρατεταμένο χρόνο αδροποίησης/αμμοβολής) βελτιώνει σημαντικά τη χημική σύνδεση με το ασβέστιο."
+  },
+  {
+    id: 19,
+    section: "main",
+    type: "Β — Αντενδείξεις/Κίνδυνος",
+    stem: "Ασθενής 52 ετών προσέρχεται για αξιολόγηση ενδοδοντικά θεραπευμένου #24 με προϋπάρχοντα ενδορριζικό άξονα, όπου διαπιστώνεται τέλεια μηχανική συγκράτηση μόνο στον αυχενικό τομέα, τερηδονισμένα όρια με πιθανολογούμενη μικροδιείσδυση και περιακρορριζική αλλοίωση. Σε ποια περίπτωση αντενδείκνυται η αφαίρεση του άξονα και πώς κατατάσσεται η διάμετρος του συγκεκριμένου άξονα (Πίνακες 8.3–8.4);",
+    options: [
+      "Αντενδείκνυται σε κίνδυνο διάτρησης ή πολύ λεπτά τοιχώματα με κίνδυνο ριζικού κατάγματος · η διάμετρος του άξονα κατατάσσεται ως «Αποδεκτή».",
+      "Αντενδείκνυται σε προσθετικούς λόγους ή μη ικανοποιητικό άξονα με αισθητικό έλλειμμα · η διάμετρος του άξονα κατατάσσεται ως «Ευνοϊκή».",
+      "Αντενδείκνυται σε κλινικά σημεία φλεγμονής ή τερηδονισμένα όρια με μικροδιείσδυση · η διάμετρος του άξονα κατατάσσεται ως «Μη ευνοϊκή».",
+      "Αντενδείκνυται αποκλειστικά σε απουσία μηχανικής συγκράτησης ή περιακρορριζική αλλοίωση · η διάμετρος του άξονα κατατάσσεται ως «Ευνοϊκή»."
+    ],
+    correct: 0,
+    ref: "Σελ. 117, Συνέχεια Πίνακα 8.3 (Διάμετρος άξονα) & Πίνακας 8.4: Ενδείξεις και αντενδείξεις για την αφαίρεση ενδορριζικού άξονα",
+    why: "Στη συνέχεια του Πίνακα 8.3, η διάμετρος του άξονα κρίνεται ως «Ευνοϊκή» όταν υπάρχει τέλεια μηχανική συγκράτηση με λεπτή γραμμή κονίας σε όλο το μήκος του άξονα, «Αποδεκτή» όταν υπάρχει τέλεια μηχανική συγκράτηση μόνο στον αυχενικό τομέα, και «Μη ευνοϊκή» όταν ο άξονας δεν έχει καθόλου μηχανική συγκράτηση. Παράλληλα, σύμφωνα με τον Πίνακα 8.4, η αφαίρεση άξονα ενδείκνυται για επανάληψη ενδοδοντικής θεραπείας (περιακρορριζική αλλοίωση, μη ικανοποιητική ενδοδοντική, κλινικά σημεία/συμπτώματα φλεγμονής), σε τερηδονισμένα όρια με πιθανολογούμενη μικροδιείσδυση, για προσθετικούς λόγους (λειτουργική/αισθητική διόρθωση) ή σε μη ικανοποιητικό άξονα — ενώ αντενδείκνυται όταν υπάρχει κίνδυνος διάτρησης ή πολύ λεπτά τοιχώματα ριζικού σωλήνα που απειλούνται με κάταγμα ρίζας.",
+    whyNot: [
+      "Β: Οι προσθετικοί λόγοι (λειτουργική/αισθητική διόρθωση) και ο μη ικανοποιητικός άξονας αποτελούν ενδείξεις (όχι αντενδείξεις) αφαίρεσης, ενώ η συγκράτηση μόνο στον αυχενικό τομέα είναι «Αποδεκτή».",
+      "Γ: Τα σημεία φλεγμονής και τα τερηδονισμένα όρια με μικροδιείσδυση αποτελούν ενδείξεις αφαίρεσης, ενώ «Μη ευνοϊκή» είναι μόνο η πλήρης απουσία μηχανικής συγκράτησης.",
+      "Δ: Η περιακρορριζική αλλοίωση αποτελεί βασική ένδειξη επανάληψης ενδοδοντικής θεραπείας (άρα αφαίρεσης άξονα), όχι αντένδειξη."
+    ],
+    essay: [
+      "Διάμετρος άξονα (Πίνακας 8.3, σελ. 117): Ευνοϊκό = τέλεια μηχανική συγκράτηση με λεπτή γραμμή κονίας σε κάθε άξονα · Αποδεκτό = τέλεια μηχανική συγκράτηση μόνο στον αυχενικό τομέα · Μη ευνοϊκό = άξονας χωρίς μηχανική συγκράτηση.",
+      "Ενδείξεις αφαίρεσης άξονα (Πίνακας 8.4): (1) επανάληψη ενδοδοντικής θεραπείας (περιακρορριζική αλλοίωση, ανεπαρκής ΕΘ, σημεία/συμπτώματα φλεγμονής), (2) τερηδονισμένα όρια & πιθανολογούμενη μικροδιείσδυση, (3) προσθετικοί λόγοι (λειτουργική/αισθητική διόρθωση), (4) μη ικανοποιητικός άξονας.",
+      "Αντενδείξεις αφαίρεσης άξονα (Πίνακας 8.4): (1) κίνδυνος διάτρησης κατά την αφαίρεση, (2) πολύ λεπτά τοιχώματα ριζικού σωλήνα με κίνδυνο κατάγματος ρίζας."
+    ],
+    pearl: "Όταν ένα δόντι έχει περιακρορριζική αλλοίωση αλλά εξαιρετικά λεπτά τοιχώματα γύρω από μακρύ χυτό άξονα, σκεφτείτε την ακρορριζεκτομή με ανάδρομη έμφραξη αντί να ρισκάρετε κάθετο ριζικό κάταγμα ή διάτρηση προσπαθώντας να αφαιρέσετε τον άξονα.",
+    extra: ""
+  },
+  {
+    id: 20,
+    section: "main",
+    type: "Δ — Σειρά βημάτων",
+    stem: "Πρέπει να αφαιρέσετε έναν προϋπάρχοντα χυτό μεταλλικό άξονα από τον #15 για επανάληψη ενδοδοντικής θεραπείας, ενώ σε δεύτερο περιστατικό καλείστε να αφαιρέσετε έναν προκατασκευασμένο μεταλλικό άξονα με σπείρωμα. Ποια είναι η ενδεδειγμένη ακολουθία χειρισμών και η βασική διαφορά επικινδυνότητας μεταξύ τους (Πίνακας 8.5);",
+    options: [
+      "Στον χυτό άξονα: άμεσο τρόχισμα με Peeso reamer χωρίς υπερήχους (υψηλός κίνδυνος κατάγματος) · στον άξονα με σπείρωμα: εξολκέας Eggler χωρίς κίνδυνο ριζικού κατάγματος.",
+      "Στον χυτό άξονα: άμεση χρήση σετ Masserann χωρίς ψύξη νερού (γρήγορη διαδικασία) · στον άξονα με σπείρωμα: αποκλειστικά τρόχισμα λόγω αδυναμίας ξεβιδώματος.",
+      "Στον χυτό άξονα: υπέρηχοι με ψύξη νερού, έπειτα εξολκέας Eggler ή τρόχισμα υπολειμμάτων (μικρός κίνδυνος κατάγματος) · στον άξονα με σπείρωμα: υπέρηχοι και ξεβίδωμα (κίνδυνος κατάγματος ρίζας).",
+      "Στον χυτό άξονα: διάνοιξη οπής με μικρή διαμαντόφρεζα και εμπορικό σετ διάλυσης (χωρίς ψύξη) · στον άξονα με σπείρωμα: απλό ξεβίδωμα χωρίς υπερήχους και χωρίς κίνδυνο κατάγματος."
+    ],
+    correct: 2,
+    ref: "Σελ. 117, Πίνακας 8.5: Αφαίρεση ενδοριζικών αξόνων (Μεταλλικοί άξονες)",
+    why: "Για χυτό ή προκατασκευασμένο (χωρίς σπείρωμα) μεταλλικό άξονα, η διαδικασία ξεκινά με υπερήχους (πάντα με επαρκή ψύξη νερού) για τη διάλυση/θραύση της κονίας συγκόλλησης· αν ο άξονας δεν χαλαρώσει, ακολουθεί προσπάθεια με εξολκέα τύπου Eggler, ενώ τυχόν υπολείμματα σπασμένου άξονα μπορούν να τροχιστούν. Η διαδικασία είναι χρονοβόρα αλλά έχει μικρό κίνδυνο κατάγματος ρίζας. Αντίθετα, στους προκατασκευασμένους μεταλλικούς άξονες με σπείρωμα εφαρμόζονται υπέρηχοι και προσπάθεια ξεβιδώματος: αν και ξεβιδώνεται εύκολα, η σπειροειδής εμπλοκή στην οδοντίνη ενέχει τον κίνδυνο πρόκλησης κατάγματος της ρίζας.",
+    whyNot: [
+      "Α: Το Peeso reamer αφορά άξονες υαλονημάτων (όχι μεταλλικούς), ενώ ο εξολκέας Eggler δεν πρέπει να έλκει άξονα με σπείρωμα χωρίς ξεβίδωμα.",
+      "Β: Το σετ Masserann αφαιρεί οδοντίνη αυξάνοντας τον κίνδυνο διάτρησης και δεν προηγείται των υπερήχων, ενώ ο άξονας με σπείρωμα ξεβιδώνεται εύκολα αντί να τροχίζεται.",
+      "Δ: Η διάνοιξη οπής με διαμαντόφρεζα και εμπορικό σετ αφορά άξονες υαλονημάτων, ενώ στον άξονα με σπείρωμα προηγούνται υπέρηχοι και υφίσταται κίνδυνος ριζικού κατάγματος."
+    ],
+    essay: [
+      "Χυτός ή προκατασκευασμένος μεταλλικός άξονας (Πίνακας 8.5): 1) Υπέρηχοι για διάλυση κονίας (με επαρκή ψύξη νερού), 2) Αν δεν αφαιρεθεί → εξολκέας τύπου Eggler, 3) Τρόχισμα υπολειμμάτων σπασμένου άξονα.",
+      "Χαρακτηριστικά αφαίρεσης χυτού/μεταλλικού: χρονοβόρο, μικρός κίνδυνος κατάγματος ρίζας· προσοχή με σετ Masserann (αφαιρεί οδοντίνη, εξασθενίζει τη ρίζα, αυξάνει κίνδυνο διάτρησης).",
+      "Προκατασκευασμένος μεταλλικός με σπείρωμα: υπέρηχοι + προσπάθεια ξεβιδώματος · εύκολο να ξεβιδωθεί, αλλά μπορεί να προκληθεί κάταγμα ρίζας."
+    ],
+    pearl: "Κατά την εφαρμογή υπερήχων σε μεταλλικό άξονα με σπείρωμα, κινήστε το ρύγχος αριστερόστροφα περιμετρικά του άξονα· συχνά η ίδια η δόνηση αρχίζει να τον ξεβιδώνει χωρίς να ασκήσετε στρεπτικές δυνάμεις στη ρίζα.",
+    extra: ""
+  },
+  {
+    id: 21,
+    section: "main",
+    type: "Γ — Σύγκριση/Αντιστοίχιση",
+    stem: "Ποια σύγκριση μεταξύ της αφαίρεσης ενός άξονα υαλονημάτων και ενός κεραμικού άξονα (π.χ. οξειδίου της ζιρκονίας) αποτυπώνει επακριβώς τη μέθοδο και τη σχετική δυσκολία σύμφωνα με τον Πίνακα 8.5;",
+    options: [
+      "Υαλονήματα: υπέρηχοι και εξολκέας Eggler με μηδενικό κίνδυνο διάτρησης και μικρή δυσκολία · Κεραμικός: εύκολο ξεβίδωμα με υπερήχους και μειωμένο κίνδυνο σε μεγαλύτερη διάμετρο.",
+      "Υαλονήματα: οπή με μικρή διαμαντόφρεζα και διάλυση ινών με Peeso reamer ή εμπορικά σετ (ευκολότερος με εμπειρία, μόνιμος κίνδυνος διάτρησης) · Κεραμικός: συχνά μόνο τρόχισμα, πιο δύσκολος τύπος με αυξανόμενο κίνδυνο διάτρησης όσο μεγαλώνει ο άξονας.",
+      "Υαλονήματα: αποκλειστικά τρόχισμα με αδρή φρέζα χωρίς εμπορικά σετ (πιο δύσκολος τύπος άξονα) · Κεραμικός: διάνοιξη οπής και διάλυση με Peeso reamer, με μειούμενο κίνδυνο διάτρησης όσο αυξάνεται το μέγεθος του άξονα.",
+      "Υαλονήματα: χημική διάλυση της κονίας με υπερήχους χωρίς Peeso reamer και χωρίς κίνδυνο διάτρησης · Κεραμικός: εξαγωγή με σετ Masserann ή εξολκέα Eggler, με ευκολότερη αφαίρεση σε σχέση με τους μεταλλικούς άξονες."
+    ],
+    correct: 1,
+    ref: "Σελ. 117, Πίνακας 8.5: Αφαίρεση ενδοριζικών αξόνων (Άξονας υαλονημάτων & Κεραμικός άξονας)",
+    why: "Οι άξονες υαλονημάτων απορροφούν τους κραδασμούς των υπερήχων αντί να τους μεταδίδουν στην κονία, γι' αυτό η αφαίρεσή τους γίνεται μηχανικά από το κέντρο τους: μια μικρή διαμαντόφρεζα δημιουργεί αρχική οπή στον άξονα και στη συνέχεια οι ίνες διαλύονται με χρήση Peeso reamer (διατίθενται και ειδικά εμπορικά σετ). Με την απόκτηση εμπειρίας η αφαίρεση γίνεται πιο εύκολη, αλλά υπάρχει πάντοτε ο κίνδυνος διάτρησης (λόγω παρόμοιου χρώματος με την οδοντίνη και κινδύνου παρεκτροπής από τον άξονα του σωλήνα). Αντίθετα, ο κεραμικός άξονας αποτελεί τον πιο δύσκολο τύπο για αφαίρεση: το τρόχισμα είναι συχνά η μόνη επιλογή — τα κεραμικά υψηλής αντοχής όπως το οξείδιο της ζιρκονίας είναι εξαιρετικά δύσκολα στην [ΔΥΣΑΝΑΓΝΩΣΤΟ – σελ. 117] (η τελευταία λέξη κόβεται στο κάτω άκρο της φωτογραφίας) — και όσο μεγαλύτερος είναι ο άξονας, τόσο αυξάνεται ο κίνδυνος διάτρησης ρίζας.",
+    whyNot: [
+      "Α: Ο εξολκέας Eggler αφορά μεταλλικούς άξονες, ο κεραμικός δεν έχει σπείρωμα για ξεβίδωμα και μεγαλύτερος κεραμικός άξονας αυξάνει (δεν μειώνει) τον κίνδυνο διάτρησης.",
+      "Γ: Αντιστρέφει πλήρως τις μεθόδους και τον βαθμό δυσκολίας μεταξύ αξόνων υαλονημάτων και κεραμικών αξόνων.",
+      "Δ: Οι άξονες υαλονημάτων απαιτούν διαμαντόφρεζα και Peeso reamer (με μόνιμο κίνδυνο διάτρησης), ενώ ο κεραμικός είναι ο πιο δύσκολος τύπος — όχι ευκολότερος από τους μεταλλικούς."
+    ],
+    essay: [
+      "Άξονας υαλονημάτων (Πίνακας 8.5): μικρή διαμαντόφρεζα δημιουργεί οπή → διάλυση ινών με Peeso reamer (ή ειδικά εμπορικά σετ). Με εμπειρία πιο εύκολη αφαίρεση από άλλους τύπους, αλλά υπάρχει πάντοτε κίνδυνος διάτρησης.",
+      "Κεραμικός άξονας (Πίνακας 8.5): αφαίρεση με τρόχισμα συχνά η μόνη επιλογή· κεραμικά υψηλής αντοχής (π.χ. οξείδιο της ζιρκονίας) είναι εξαιρετικά δύσκολα.",
+      "Κεραμικός = ο πιο δύσκολος τύπος άξονα για αφαίρεση · όσο μεγαλύτερος ο άξονας, τόσο αυξάνεται ο κίνδυνος διάτρησης ρίζας."
+    ],
+    pearl: "Κατά την αφαίρεση άξονα υαλονημάτων, εργάζεστε απαραίτητα με μεγέθυνση (λούπες ή μικροσκόπιο) και ελέγχετε συχνά με ενδιάμεση ακτινογραφία ότι το Peeso reamer μένει αυστηρά στο κέντρο του άξονα — μόλις «βγει» στην οδοντίνη, η διάτρηση συμβαίνει σε δευτερόλεπτα.",
+    extra: ""
+  },
+  {
+    id: 22,
+    section: "special",
+    type: "⚠️ Ειδική — Εισαγωγικά & CAD/CAM",
+    stem: "Το σύγγραμμα χρησιμοποιεί εντός εισαγωγικών τον όρο «δικλείδες ασφαλείας» στα λογισμικά CAD/CAM (σελ. 108). Ποια από τις παρακάτω ομάδες αντιστοιχεί ΑΚΡΙΒΩΣ στις προειδοποιήσεις που εκδίδει το λογισμικό κατά τον σχεδιασμό και ποιο το όριο διόρθωσης των γεωμετρικών αποκλίσεων;",
+    options: [
+      "Προειδοποιεί για μειωμένο προσθετικό χώρο, μειωμένο πάχος υλικού, λάθος φορά ένθεσης, λάθη στα σημεία επαφής και λάθος μασητικές επαφές με ανταγωνιστές · διορθώνει γεωμετρικές αποκλίσεις μόνο εντός λογικών πλαισίων.",
+      "Προειδοποιεί για αλλεργίες ασθενούς, βρουξισμό, υποουλική τερηδόνα και πολφική εγγύτητα · διορθώνει απεριόριστα κάθε υποσκαφή χωρίς ανάγκη σύνθετης ρητίνης.",
+      "Προειδοποιεί αποκλειστικά για αλλοίωση χρώματος από τον ελαστικό απομονωτήρα και για αποκόλληση της προσωρινής αποκατάστασης · δεν επεμβαίνει σε γεωμετρικές αποκλίσεις.",
+      "Προειδοποιεί μόνο για το μήκος του ενδορριζικού άξονα και την αναλογία στεφάνης-ρίζας · απαιτεί πάντοτε λοξοτομή 45° στα όρια για να ενεργοποιηθούν."
+    ],
+    correct: 0,
+    ref: "Σελ. 108, 8.0.2 Παρασκευή δοντιού για ένθετη και επένθετη αποκατάσταση",
+    why: "Οι «δικλείδες ασφαλείας» του λογισμικού CAD/CAM αποτελούν αυτοματοποιημένους αλγοριθμικούς ελέγχους πριν από την κοπή (milling) που χτυπούν συναγερμό σε πέντε συγκεκριμένα σφάλματα: (1) μειωμένος προσθετικός χώρος, (2) μειωμένο πάχος υλικού (κάτω από το ελάχιστο του κατασκευαστή), (3) λάθος φορά ένθεσης, (4) λάθη στην επίτευξη σωστών όμορων σημείων επαφής και (5) λάθος μασητικές επαφές με τους ανταγωνιστές. Κλασική παγίδα εξεταστών είναι η πεποίθηση ότι το CAD/CAM συγχωρεί κάθε κακή παρασκευή: το βιβλίο διευκρινίζει ρητά ότι τα νεότερα λογισμικά διορθώνουν γεωμετρικές αποκλίσεις (π.χ. ψηφιακό block-out μικρών υποσκαφών) «πάντα μέσα σε λογικά πλαίσια».",
+    whyNot: [
+      "Β: Αυτά ελέγχονται στο ιατρικό ιστορικό και την ακτινογραφία — όχι από το CAD/CAM — και το λογισμικό δεν διορθώνει απεριόριστα μεγάλες υποσκαφές.",
+      "Γ: Η απώλεια υγρασίας από τον απομονωτήρα αφορά την κλινική λήψη χρώματος, ενώ τα νεότερα CAD/CAM πράγματι διορθώνουν μικρές γεωμετρικές αποκλίσεις.",
+      "Δ: Το μήκος άξονα και η αναλογία στεφάνης-ρίζας είναι κλινικο-ακτινογραφικά κριτήρια (Πίνακας 8.3), ενώ οι λοξοτομές αντιθέτως αποφεύγονται όσο γίνεται στις παρασκευές CAD/CAM."
+    ],
+    essay: [
+      "Όρος «δικλείδες ασφαλείας» CAD/CAM (5 προειδοποιήσεις): (1) μειωμένος προσθετικός χώρος, (2) μειωμένο πάχος υλικού, (3) λάθος φορά ένθεσης, (4) λάθος όμορα σημεία επαφής, (5) λάθος μασητικές επαφές με ανταγωνιστές.",
+      "Δυνατότητα διόρθωσης αποκλίσεων: τα νεότερα λογισμικά διορθώνουν γεωμετρικές αποκλίσεις (υποσκαφές) μόνο «μέσα σε λογικά πλαίσια» — δεν υποκαθιστούν την ορθή παρασκευή.",
+      "Μέγιστο πλεονέκτημα CAD/CAM: επισκόπηση αποτυπώματος πριν τον σχεδιασμό + έλεγχος τελικής αποκατάστασης πριν την κοπή."
+    ],
+    pearl: "Αν το λογισμικό CAD/CAM κοκκινίσει την περιοχή της κεντρικής αύλακας (μειωμένο πάχος), τροχίστε 0,3–0,5 mm επιπλέον στο δόντι και ξανασαρώστε αντί να «παχύνετε» τη μασητική εις βάρος της σύγκλεισης — αλλιώς θα τροχίσετε το κεραμικό μετά τη συγκόλληση και θα το εξασθενήσετε.",
+    extra: ""
+  },
+  {
+    id: 23,
+    section: "special",
+    type: "⚠️ Ειδική — Παγίδα μηχανισμού",
+    stem: "Σε ερώτηση προφορικής εξέτασης σχετικά με τη βιο-αποδόμηση των άμεσων έναντι των έμμεσων αποκαταστάσεων σύνθετης ρητίνης (σελ. 107), ένας φοιτητής υποστηρίζει ότι «με άριστη διαστρωματική τεχνική και υψηλή επιδεξιότητα του οδοντιάτρου, η ενδοστοματική βιο-αποδόμηση των άμεσων ρητινών εξαλείφεται». Τι ισχύει σύμφωνα με το σύγγραμμα;",
+    options: [
+      "Ο φοιτητής έχει δίκιο, διότι η βιο-αποδόμηση των άμεσων ρητινών οφείλεται αποκλειστικά σε σφάλματα φωτοπολυμερισμού του κλινικού.",
+      "Η βιο-αποδόμηση αφορά μόνο τις έμμεσες κεραμικές αποκαταστάσεις λόγω έκλυσης πυριτίου υπό τη δράση της αμυλάσης του σάλιου.",
+      "Η βιο-αποδόμηση των άμεσων ρητινών εξαρτάται κυρίως από την τεχνική τοποθέτησης, αλλά όχι από τη σύσταση του σάλιου.",
+      "Ο ισχυρισμός είναι εσφαλμένος: οι άμεσες ρητίνες αποδομούνται σταδιακά (απελευθέρωση μονομερών υπό την επίδραση ενζύμων και εστερασών του σάλιου) λόγω μικρότερου βαθμού πολυμερισμού, και είναι αποδεδειγμένο ότι αυτό ΔΕΝ συσχετίζεται με την τεχνική τοποθέτησης ούτε με την επιδεξιότητα του κλινικού."
+    ],
+    correct: 3,
+    ref: "Σελ. 107, Εισαγωγή (δεξιά στήλη)",
+    why: "Πρόκειται για κλασική παγίδα εξεταστών: συχνά υποθέτουμε ότι κάθε αποτυχία άμεσης έμφραξης οφείλεται στον χειριστή. Το σύγγραμμα όμως τονίζει ρητά ότι οι άμεσες αποκαταστάσεις σύνθετης ρητίνης έχουν εγγενώς χαμηλότερο βαθμό μετατροπής/πολυμερισμού σε σύγκριση με τις έμμεσες (που πολυμερίζονται εξωστοματικά υπό ελεγχόμενες συνθήκες φωτός/θερμότητας/πίεσης). Ως αποτέλεσμα, υφίστανται σταδιακή ενδοστοματική βιο-αποδόμηση με απελευθέρωση μονομερών υπό την επίδραση ενζύμων και εστερασών του σάλιου — φαινόμενο αποδεδειγμένα ανεξάρτητο από την τεχνική τοποθέτησης και την επιδεξιότητα του οδοντιάτρου.",
+    whyNot: [
+      "Α: Αντιβαίνει ευθέως στο αποδεδειγμένο συμπέρασμα του συγγράμματος ότι η βιο-αποδόμηση δεν σχετίζεται με την επιδεξιότητα ή την τεχνική.",
+      "Β: Αφορά τις άμεσες σύνθετες ρητίνες (απελευθέρωση μονομερών από εστεράσες/ένζυμα σάλιου), όχι τα κεραμικά.",
+      "Γ: Αντιστρέφει πλήρως τους αιτιολογικούς παράγοντες: τα ένζυμα/εστεράσες του σάλιου και ο χαμηλότερος πολυμερισμός είναι οι αιτίες, όχι η τεχνική τοποθέτησης."
+    ],
+    essay: [
+      "Έμμεσες vs άμεσες αποκαταστάσεις: οι έμμεσες παρουσιάζουν αυξημένο βαθμό πολυμερισμού και μικρότερη βιο-αποδόμηση.",
+      "Μηχανισμός βιο-αποδόμησης άμεσων ρητινών: μικρότερος βαθμός πολυμερισμού → υδρόλυση/αποδόμηση υπό την επίδραση ενζύμων και εστερασών του σάλιου → απελευθέρωση συστατικών (μονομερών).",
+      "Κρίσιμη διευκρίνιση: η βιο-αποδόμηση των άμεσων ρητινών ΔΕΝ συσχετίζεται με την τεχνική τοποθέτησης ούτε με την επιδεξιότητα του κλινικού οδοντιάτρου."
+    ],
+    pearl: "Για να μεγιστοποιήσετε τον βαθμό πολυμερισμού ακόμη και σε άμεσες ρητίνες ή στην κονία συγκόλλησης μιας έμμεσης αποκατάστασης, εφαρμόστε γλυκερίνη στα όρια πριν τον τελικό φωτοπολυμερισμό ώστε να εξαλείψετε το αναστελλόμενο από το οξυγόνο στρώμα.",
+    extra: "[Συμπλήρωμα – εκτός συγγράμματος] Οι εστεράσες του σάλιου (όπως η εστεράση της χοληστερόλης και η ψευδοχολινεστεράση) υδρολύουν τους εστερικούς δεσμούς των μεθακρυλικών μονομερών (Bis-GMA, TEGDMA), παράγοντας υποπροϊόντα όπως το Bis-HPPP και επιταχύνοντας την υποβάθμιση της διεπιφάνειας ρητίνης-οδοντίνης."
+  },
+  {
+    id: 24,
+    section: "special",
+    type: "⚠️ Ειδική — Εσωτερικές αποκλίσεις & in vitro",
+    stem: "Ποια από τις παρακάτω παρατηρήσεις αποτυπώνει ορθά τόσο τα αποτελέσματα των in vitro μελετών αντοχής στη θραύση (σελ. 109) όσο και τις αριθμητικές διαφορές που συναντώνται μέσα στο ίδιο το Κεφάλαιο 8;",
+    options: [
+      "Στις in vitro μελέτες τα επένθετα έδειξαν υψηλότερη αντοχή δοντιού στη θραύση από τα ένθετα, ενώ το πλάτος ισθμού αναφέρεται παντού σταθερά ως 4 mm.",
+      "Στις in vitro μελέτες τα δόντια με ένθετα έδειξαν σημαντικά υψηλότερη αντοχή στη θραύση από εκείνα με επένθετα (λόγω μικρότερης αφαίρεσης οδοντικής δομής), ενώ το σύγγραμμα αναφέρει πλάτος ισθμού 3 mm στη σελ. 109 αλλά 2 mm στη σελ. 110.",
+      "Η διαδικασία της συγκόλλησης μειώνει την αντοχή του συμπλέγματος δοντιού-αποκατάστασης, ενώ το βάθος κοιλότητας είναι 4 mm στη σελ. 109 και 1 mm στη σελ. 110.",
+      "Τα δόντια με ένθετα και επένθετα έχουν ταυτόσημη αντοχή στη θραύση, ενώ η αφαίρεση οδοντικής δομής δεν επηρεάζει την αντοχή σε θραύση."
+    ],
+    correct: 1,
+    ref: "Σελ. 109 (σημείο 4 & τελευταίο κείμενο) vs Σελ. 110 (δεξιά στήλη)",
+    why: "Εδώ κρύβονται δύο κλασικές «παγίδες προσεκτικού αναγνώστη»: Πρώτον, πολλοί φοιτητές απαντούν ενστικτωδώς ότι τα επένθετα έχουν υψηλότερη αντοχή στη θραύση, όμως η σελ. 109 αναφέρει ρητά πως σε in vitro μελέτες η αντοχή στη θραύση συσχετίζεται με την ποσότητα οδοντικής δομής που αφαιρείται, και τα δόντια που αποκαταστάθηκαν με ένθετα (όπου αφαιρείται λιγότερη δομή) έδειξαν σημαντικά υψηλότερη αντοχή στη θραύση σε σχέση με τα επένθετα — ενώ η συγκόλληση αυξάνει την αντοχή του συμπλέγματος και κύρια προτεραιότητα παραμένει η συντηρητική αποκοπή. Δεύτερον, το ίδιο κεφάλαιο αναφέρει πλάτος ισθμού 3 mm στο σημείο 4 (σελ. 109) αλλά ελάχιστο εύρος 2 mm στη σελ. 110 (δεξιά στήλη).",
+    whyNot: [
+      "Α: Αντιστρέφει το in vitro εύρημα της σελ. 109 (ένθετα > επένθετα σε αντοχή δοντιού) και δίνει εσφαλμένο πλάτος ισθμού 4 mm.",
+      "Γ: Η συγκόλληση αυξάνει (δεν μειώνει) την αντοχή του συμπλέγματος δοντιού-αποκατάστασης, ενώ το βάθος είναι 1,5–2,0 mm (σελ. 109) και ελάχιστο 2 mm (σελ. 110).",
+      "Δ: Η ποσότητα οδοντικής ουσίας που αφαιρείται σχετίζεται άμεσα με την αντοχή του δοντιού στη θραύση."
+    ],
+    essay: [
+      "In vitro δεδομένα (σελ. 109): αντοχή στη θραύση εξαρτάται από την ποσότητα οδοντικής δομής που αφαιρείται → δόντια με ένθετα εμφάνισαν υψηλότερη αντοχή από δόντια με επένθετα.",
+      "Ρόλος συγκόλλησης: αυξάνει τη συνολική αντοχή του συμπλέγματος δοντιού-αποκατάστασης.",
+      "Εκτεταμένες MOD παρασκευές: υπονομεύουν σοβαρά το πάχος φυμάτων → συντηρητική αποκοπή σε βάθος και πλάτος = κύρια προτεραιότητα.",
+      "Προσοχή στις αριθμητικές τιμές ισθμού στο σύγγραμμα: 3 mm (σελ. 109, σημείο 4) vs 2 mm ελάχιστο μασητικό εύρος (σελ. 110)."
+    ],
+    pearl: "Κλινικά, το πλάτος 2 mm στον ισθμό αποτελεί το ελάχιστο ασφαλές όριο αντοχής του υλικού (ώστε να μη σπάσει το ίδιο το ένθετο στον ισθμό), ενώ η διεύρυνση στα 3 mm γίνεται μόνο αν το επιβάλλει η τερηδόνα ή η παλαιά έμφραξη — ποτέ προληπτικά.",
+    extra: "[Συμπλήρωμα – εκτός συγγράμματος] Η φαινομενική αντίφαση ένθετων vs επενθέτων εξηγείται από το αρχικό μέγεθος της βλάβης: σε υγιή ή μετρίως τερηδονισμένα δόντια, η λιγότερο επεμβατική παρασκευή ένθετου διατηρεί περισσότερη δομή· αντίθετα, σε ήδη αποδυναμωμένα/MOD ενδοδοντικά θεραπευμένα δόντια, η κάλυψη φυμάτων (επένθετο) προστατεύει από κάταγμα."
+  },
+  {
+    id: 25,
+    section: "special",
+    type: "⚠️ Ειδική — Τελείωση, IDS & Κωδικοποίηση",
+    stem: "Κατά το τελικό στάδιο της παρασκευής (ενότητα 8.4.3), εάν έχει προηγηθεί άμεση κάλυψη της οδοντίνης (Immediate Dentin Sealing – IDS), ποια κρίσιμη λεπτομέρεια πρέπει να εκτελεστεί και σε ποιο σημείο απαιτείται προσοχή σχετικά με την αναφορά χρωμάτων των εγγλυφίδων στη σελ. 112;",
+    options: [
+      "Πρέπει να καλυφθούν όλα τα όρια της αδαμαντίνης με παχύ στρώμα συγκολλητικού πριν το αποτύπωμα, ενώ το βιβλίο ονομάζει τη μαύρη εγγλυφίδα λεπτόκοκκη.",
+      "Πρέπει να αφαιρεθεί πλήρως η σύνθετη ρητίνη από το υπερπολφικό τοίχωμα ώστε να εκτεθεί φρέσκια οδοντίνη πριν την τελική συγκόλληση.",
+      "Πρέπει να αφαιρεθούν προσεκτικά τα υπολείμματα σύνθετης ρητίνης ή συγκολλητικού παράγοντα από τα όρια της κοιλότητας — ιδίως όπου υπάρχει αδαμαντίνη — ενώ στη σελ. 112 το βιβλίο αναγράφει το κόκκινο χρώμα ως «μεσαίας αδρότητας» (παρότι διεθνώς ISO το κόκκινο είναι λεπτόκοκκο και το μπλε μεσαίο).",
+      "Η άμεση κάλυψη οδοντίνης απαγορεύεται στις έμμεσες αποκαταστάσεις, ενώ το τελικό φινίρισμα γίνεται με πράσινη αδρή εγγλυφίδα σε μπλε χειρολαβή."
+    ],
+    correct: 2,
+    ref: "Σελ. 112–113, 8.4.1 Αποκοπή μασητικά & 8.4.3 Τελείωση της αποκοπής",
+    why: "Όταν εφαρμόζεται άμεση κάλυψη οδοντίνης (IDS) αμέσως μετά την παρασκευή για να προστατευθεί η φρεσκοκομμένη οδοντίνη και να αυξηθεί η αντοχή συγκόλλησης, τυχόν υπολείμματα συγκολλητικού ή λεπτόρρευστης ρητίνης πάνω στα περιφερειακά όρια της αδαμαντίνης παρεμποδίζουν την ακριβή εφαρμογή, την οπτική σάρωση και τη μετέπειτα αδροποίηση της αδαμαντίνης κατά την τελική συγκόλληση. Γι' αυτό το τελικό φινίρισμα (με λεπτόκοκκο διαμάντι σε κόκκινη χειρολαβή) πρέπει να καθαρίζει σχολαστικά τα αδαμαντινικά όρια. Επιπλέον, προσοχή στην εξεταστική λεπτομέρεια της σελ. 112: το κείμενο γράφει «εγγλυφίδα διαμαντιού μεσαίας αδρότητας (κόκκινο χρώμα)» και «αδρή (πράσινο χρώμα)» — καλό είναι να γνωρίζετε τι γράφει το βιβλίο αλλά και τη διεθνή κωδικοποίηση ISO.",
+    whyNot: [
+      "Α: Η κάλυψη των αδαμαντινικών ορίων με συγκολλητικό πριν το αποτύπωμα αλλοιώνει τα όρια και μειώνει τη μελλοντική συγκόλληση στην αδαμαντίνη.",
+      "Β: Η αφαίρεση του IDS από το υπερπολφικό τοίχωμα ακυρώνει τον σκοπό της άμεσης κάλυψης οδοντίνης· καθαρίζονται μόνο τα όρια της κοιλότητας (αδαμαντίνη).",
+      "Δ: Η άμεση κάλυψη οδοντίνης είναι σύγχρονη ενδεδειγμένη τεχνική, ενώ το φινίρισμα γίνεται με λεπτόκοκκο διαμάντι σε κόκκινη χειρολαβή."
+    ],
+    essay: [
+      "Τελείωση αποκοπής (8.4.3): λεπτόκοκκο διαμάντι + κόκκινη (αυξητική) χειρολαβή.",
+      "Άμεση κάλυψη οδοντίνης (IDS): υποχρεωτικός προσεκτικός καθαρισμός υπολειμμάτων σύνθετης ρητίνης/συγκολλητικού από τα περιφερειακά όρια, ιδίως στην αδαμαντίνη.",
+      "Εγγλυφίδες μασητικής ομαλοποίησης (8.4.1): KOMET 959KRD 313-018, 487KRD 314-016 (στο βιβλίο: κόκκινο = μεσαία αδρότητα, πράσινο = αδρή)."
+    ],
+    pearl: "Κατά το τελικό φινίρισμα των αδαμαντινικών ορίων μετά από IDS, περάστε ένα λεπτόκοκκο (κόκκινο) διαμάντι χωρίς πίεση μόνο κατά μήκος του περιφερειακού χείλους αδαμαντίνης· έτσι αποκαλύπτετε «καθαρή» αδαμαντίνη αφήνοντας άθικτο το σφραγισμένο στρώμα πάνω στην οδοντίνη.",
+    extra: "[Συμπλήρωμα – εκτός συγγράμματος] Κατά τη διεθνή χρωματική κωδικοποίηση ISO των διαμαντιών: Μαύρο = υπέρ-αδρό, Πράσινο = αδρό, Μπλε (ή χωρίς δακτύλιο) = μεσαίο, Κόκκινο = λεπτόκοκκο, Κίτρινο = υπέρ-λεπτόκοκκο, Λευκό = εξαιρετικά λεπτόκοκκο. Στη σελ. 112 η αντιστοίχιση «μεσαίας αδρότητας (κόκκινο)» αποκλίνει από το πρότυπο ISO, όπου το κόκκινο αντιστοιχεί σε λεπτόκοκκο (fine)."
+  },
+  {
+    id: 26,
+    section: "special",
+    type: "⚠️ Ειδική — Μελέτη Sakaguchi & ΕΘΔ",
+    stem: "Στην ενότητα 8.5 (σελ. 114) αναφέρονται τα ευρήματα του Sakaguchi για την παραμόρφωση φυμάτων ανάλογα με την απώλεια των όμορων οριακών ακρολοφιών, καθώς και η ένδειξη σε απώλεια και των δύο ακρολοφιών σε ενδοδοντικά θεραπευμένο δόντι. Ποια διατύπωση αποδίδει πιστά τι γράφει το σύγγραμμα στη σελ. 114 και ποια απόκλιση υπάρχει με τον Πίνακα 8.1 στην ίδια σελίδα;",
+    options: [
+      "Το κείμενο γράφει ότι η απώλεια μίας ακρολοφίας προκαλεί μεγαλύτερη παραμόρφωση από την απώλεια και των δύο (αντίθετα με την εμβιομηχανική πραγματικότητα), και ότι απώλεια και των δύο σε ΕΘΔ αποτελεί ένδειξη στεφάνης ολικής κάλυψης — ενώ ο Πίνακας 8.1 ακριβώς από κάτω προτείνει επένθετη για MOD.",
+      "Το κείμενο αναφέρει ότι οι όμορες οριακές ακρολοφίες δεν επηρεάζουν καθόλου την παραμόρφωση των φυμάτων, ενώ ο Πίνακας 8.1 προτείνει άμεση έμφραξη για MOD.",
+      "Το κείμενο προτείνει ένθετο όταν λείπουν και οι δύο ακρολοφίες σε ΕΘΔ, ενώ ο Πίνακας 8.1 απαιτεί υποχρεωτικά εξαγωγή.",
+      "Τόσο το κείμενο όσο και ο Πίνακας 8.1 ορίζουν όριο πάχους φύματος 3 mm για όλες τις κοιλότητες ΕΘΔ χωρίς καμία απόκλιση μεταξύ τους."
+    ],
+    correct: 0,
+    ref: "Σελ. 114, 8.5 Ενδοδοντικά θεραπευμένα δόντια & Πίνακας 8.1 (και σύγκριση με σελ. 109, 115)",
+    why: "Πρόκειται για τρεις σπουδαίες λεπτομέρειες που ξεχωρίζουν τον άριστο φοιτητή: (1) Στη σελ. 114 (δεξιά στήλη), το σύγγραμμα αναφέρει επί λέξει ότι «Όταν λείπει η μία όμορη οριακή ακρολοφία, η παραμόρφωση είναι μεγαλύτερη σε σχέση με την παραμόρφωση που παρατηρείται όταν λείπουν και οι δύο» — πρόκειται προφανώς για αναστροφή στη διατύπωση του ελληνικού κειμένου, αφού εμβιομηχανικά η απώλεια και των δύο ακρολοφιών (MOD) αυξάνει δραματικά την κάμψη των φυμάτων. (2) Στην ίδια παράγραφο, η απώλεια 1 ακρολοφίας απαιτεί κάλυψη του πλησίον φύματος, ενώ η απώλεια και των 2 ακρολοφιών σε ΕΘΔ αναφέρεται ως ένδειξη «στεφάνης ολικής κάλυψης», παρότι στον Πίνακα 8.1 ακριβώς από κάτω για MOD κοιλότητα ενδείκνυται «Επένθετη αποκατάσταση». (3) Επιπλέον, ο Πίνακας 8.1 χρησιμοποιεί όριο πάχους φύματος 2 mm, ενώ το κείμενο στις σελ. 109 και 115 ορίζει ρητά 3 mm για ενδοδοντικά θεραπευμένα δόντια (και 2 mm για ζωτικά).",
+    whyNot: [
+      "Β: Η μελέτη Sakaguchi αποδεικνύει ακριβώς ότι οι ακρολοφίες επηρεάζουν σημαντικά την παραμόρφωση, ενώ ο Πίνακας 8.1 δίνει επένθετη (όχι άμεση) για MOD.",
+      "Γ: Το κείμενο προτείνει στεφάνη ολικής κάλυψης (όχι ένθετο) και ο Πίνακας 8.1 δίνει επένθετη (όχι εξαγωγή).",
+      "Δ: Ο Πίνακας 8.1 αναγράφει όριο 2 mm (όχι 3 mm), δημιουργώντας την αναφερθείσα εσωτερική απόκλιση με τις σελ. 109 και 115."
+    ],
+    essay: [
+      "Μελέτη Sakaguchi [403]: η παραμόρφωση των φυμάτων εξαρτάται κρίσιμα από την παρουσία/απουσία των όμορων οριακών ακρολοφιών.",
+      "Κλινικός κανόνας σελ. 114: απουσία 1 ακρολοφίας → κάλυψη του παρακείμενου φύματος · απουσία και των 2 ακρολοφιών σε ΕΘΔ → στεφάνη ολικής κάλυψης (κείμενο) ή επένθετη αποκατάσταση ανεξαρτήτως κριτηρίων (Πίνακας 8.1).",
+      "Όριο πάχους βάσης φύματος: 2 mm ζωτικά / 3 mm ΕΘΔ (σελ. 109 & 115), ενώ στον Πίνακα 8.1 εμφανίζεται τιμή 2 mm."
+    ],
+    pearl: "Σε προφορική εξέταση, αν ρωτηθείτε για MOD σε ενδοδοντικά θεραπευμένο γομφίο, απαντήστε ότι απαιτείται υποχρεωτικά κάλυψη όλων των φυμάτων — συντηρητικά με συγκολλητική επένθετη/overlay (ή ενδοστεφάνη) όταν υπάρχει αδαμαντίνη, και με στεφάνη ολικής κάλυψης όταν λείπουν τα περιφερειακά τοιχώματα.",
+    extra: "[Συμπλήρωμα – εκτός συγγράμματος] Κλασικές εμβιομηχανικές μελέτες (Reeh et al., 1989; Sakaguchi) κατέδειξαν ότι η απώλεια μίας οριακής ακρολοφίας μειώνει την ακαμψία του δοντιού κατά ~46%, ενώ η απώλεια και των δύο ακρολοφιών (MOD) τη μειώνει κατά ~63%, αυξάνοντας επομένως τη μέγιστη παραμόρφωση των φυμάτων όταν λείπουν και οι δύο ακρολοφίες."
+  },
+  {
+    id: 27,
+    section: "special",
+    type: "⚠️ Ειδική — Παγίδα Κατηγορίας 1 & Ferrule",
+    stem: "Ένα ενδοδοντικά θεραπευμένο δόντι παρουσιάζει απώλεια δύο αξονικών τοιχωμάτων (Κατηγορία 1 στον Πίνακα 8.2). Πότε ΑΚΡΙΒΩΣ ενδείκνυται η τοποθέτηση ενδορριζικού άξονα σε αυτή την κατηγορία και τι σημαίνει κλινικά ο όρος «ferrule effect» που επαναλαμβάνεται στις σελ. 115–116;",
+    options: [
+      "Ενδείκνυται υποχρεωτικά σε όλους τους οπίσθιους γομφίους Κατηγορίας 1 · το ferrule effect είναι η χημική σύνδεση της ρητίνης με την αδαμαντίνη.",
+      "Δεν ενδείκνυται ποτέ σε Κατηγορία 1 ανεξάρτητα από τη θέση του δοντιού · το ferrule effect είναι το μήκος της ακρορριζικής γουταπέρκας.",
+      "Ενδείκνυται μόνο αν πρόκειται να τοποθετηθεί ένθετη αποκατάσταση · το ferrule effect είναι η γωνία απόκλισης 6–10° των αξονικών τοιχωμάτων.",
+      "Ενδείκνυται ειδικά σε πρόσθια δόντια και μόνο εφόσον προβλέπεται πλήρης στεφάνη · το ferrule effect είναι το περιμετρικό «κολάρο» υγιούς οδοντικής ουσίας (ιδανικά >2 mm ύψους) που αγκαλιάζει η στεφάνη αυχενικά, προστατεύοντας τη ρίζα από κάταγμα."
+    ],
+    correct: 3,
+    ref: "Σελ. 115–116, 8.9 Ενδείξεις/Αντενδείξεις άξονα & Πίνακες 8.2, 8.3",
+    why: "Στον Πίνακα 8.2, η Κατηγορία 1 (απουσία 1, 2 ή 3 αξονικών τοιχωμάτων) κρύβει μια εξαιρετικά συγκεκριμένη εξαίρεση: δεν μπαίνει άξονας κατά κανόνα σε οπίσθια δόντια με διατηρημένα τοιχώματα, αλλά «Ενδείκνυται σε πρόσθια δόντια αν προβλέπεται πλήρης στεφάνη» (διότι τα πρόσθια δόντια έχουν μικρότερο μυλικό όγκο, δέχονται έκκεντρες πλάγιες/διατμητικές δυνάμεις και η παρασκευή για πλήρη στεφάνη αφαιρεί μεγάλο μέρος των εναπομεινάντων λεπτών τοιχωμάτων). Ταυτόχρονα, το «ferrule effect» (δακτύλιος συγκράτησης) αποτελεί τον σημαντικότερο παράγοντα αντοχής σε κάταγμα: σύμφωνα με τον Πίνακα 8.3, ferrule >2 mm είναι «Ευνοϊκό», 1–2 mm «Αποδεκτό» και <1 mm «Μη ευνοϊκό».",
+    whyNot: [
+      "Α: Στους οπίσθιους γομφίους Κατηγορίας 1 ο πολφικός θάλαμος και τα εναπομείναντα τοιχώματα παρέχουν συγκράτηση χωρίς άξονα· επιπλέον το ferrule είναι μηχανικό κολάρο οδοντίνης, όχι χημικός δεσμός.",
+      "Β: Παραβλέπει τη ρητή εξαίρεση των πρόσθιων δοντιών με πρόβλεψη πλήρους στεφάνης και συγχέει το ferrule με την ακρορριζική γουταπέρκα.",
+      "Γ: Ένθετη αποκατάσταση σε Κατηγορία 1 δεν συνδυάζεται με ενδορριζικό άξονα, ενώ η απόκλιση 6–10° αφορά τα τοιχώματα ένθετου, όχι το ferrule."
+    ],
+    essay: [
+      "Κατηγορία 1 (Πίνακας 8.2): απουσία 1–3 αξονικών τοιχωμάτων · κολόβωμα σύνθετης ρητίνης · οποιαδήποτε τελική αποκατάσταση · άξονας ΜΟΝΟ σε πρόσθια δόντια εφόσον προβλέπεται πλήρης στεφάνη.",
+      "Ορισμός ferrule effect: περιμετρική ζώνη υγιούς οδοντικής δομής αυχενικά που αγκαλιάζεται από τα τοιχώματα της στεφάνης (λειτουργεί σαν στεφάνι βαρελιού αποτρέποντας τη σφήνωση/κάταγμα ρίζας).",
+      "Κατώφλια ferrule (Πίνακας 8.3): >2 mm = Ευνοϊκό · 1–2 mm = Αποδεκτό · <1 mm = Μη ευνοϊκό."
+    ],
+    pearl: "Στους άνω τομείς, ακόμη και αν λείπει μόνο ένα όμορο τοίχωμα, η περιφερειακή αποκοπή για πλήρη στεφάνη συχνά εξαφανίζει το υπερώιο υπόλειμμα· ελέγξτε το πάχος των τοιχωμάτων ΜΕΤΑ τον τροχισμό για τη στεφάνη προτού αποφασίσετε οριστικά για τον άξονα.",
+    extra: "[Συμπλήρωμα – εκτός συγγράμματος] Ο όρος ferrule προέρχεται από το λατινικό viriola (μικρό βραχιόλι) και περιγράφει την περιμετρική ζώνη υγιούς οδοντίνης ύψους τουλάχιστον 1,5–2 mm και πάχους ≥1 mm (ιδανικά 360°) πάνω από το αυχενικό όριο της παρασκευής."
+  },
+  {
+    id: 28,
+    section: "special",
+    type: "⚠️ Ειδική — Παγίδες αφαίρεσης αξόνων (Πίνακας 8.5)",
+    stem: "Κατά την αφαίρεση ενδορριζικών αξόνων (Πίνακας 8.5, σελ. 117), ποιος συνδυασμός κλινικών προφυλάξεων και λεπτομερειών του πίνακα σχετικά με το σετ Masserann, τους υπερήχους και τη σύγκριση μεταλλικών έναντι αξόνων υαλονημάτων είναι απόλυτα ορθός;",
+    options: [
+      "Το σετ Masserann διατηρεί άθικτη την οδοντίνη μηδενίζοντας τον κίνδυνο διάτρησης, οι υπέρηχοι εφαρμόζονται στεγνοί για ταχύτερη διάλυση της κονίας, ενώ οι μεταλλικοί άξονες θεωρούνται δυσκολότεροι στην αφαίρεση από τους κεραμικούς ζιρκονίας.",
+      "Το σετ Masserann ενδείκνυται ειδικά για κεραμικούς άξονες ζιρκονίας χωρίς κίνδυνο εξασθένησης, οι υπέρηχοι δεν απαιτούν ψύξη σε χυτούς άξονες, ενώ οι άξονες υαλονημάτων δεν παρουσιάζουν κίνδυνο διάτρησης μόλις αποκτηθεί κλινική εμπειρία.",
+      "Οι υπέρηχοι χωρίς ψύξη μειώνουν τον κίνδυνο κατάγματος στους μεταλλικούς άξονες με σπείρωμα, το σετ Masserann αντικαθιστά το Peeso reamer στα υαλονήματα, ενώ ο εξολκέας Eggler αποτελεί τη μόνη επιλογή για κεραμικούς άξονες.",
+      "Το σετ Masserann αφαιρεί οδοντίνη εξασθενίζοντας τη ρίζα και αυξάνοντας τον κίνδυνο διάτρησης, οι υπέρηχοι απαιτούν επαρκή ψύξη με νερό, ενώ ο πίνακας συγκρίνει τη σχετική ευκολία μεταλλικών έναντι υαλονημάτων τονίζοντας τον μόνιμο κίνδυνο διάτρησης."
+    ],
+    correct: 3,
+    ref: "Σελ. 117, Πίνακας 8.5: Αφαίρεση ενδοριζικών αξόνων",
+    why: "Ο Πίνακας 8.5 περιέχει τρεις κλασικές κλινικές και εξεταστικές παγίδες: (1) Το σετ Masserann (κοίλα τρύπανα trepan που περιβάλλουν τον άξονα) θυσιάζει σημαντική περιμετρική οδοντίνη, εξασθενίζοντας τη ρίζα και αυξάνοντας τον κίνδυνο διάτρησης — δεν είναι συντηρητική μέθοδος. (2) Η επαρκής ψύξη με νερό στους υπερήχους είναι απολύτως απαραίτητη, διότι η θερμότητα που αναπτύσσεται στον μεταλλικό άξονα μεταδίδεται ταχύτατα μέσω της οδοντίνης στο περιοδόντιο και το φατνιακό οστό. (3) Προσοχή στη φαινομενική εσωτερική αντίφαση του πίνακα: στην 1η γραμμή σημειώνεται ότι οι τεχνικές υπερήχων/Eggler αφαιρούν πιο εύκολα μεταλλικούς άξονες σε σύγκριση με άξονες υαλονημάτων, ενώ στην 3η γραμμή διευκρινίζεται ότι όταν αποκτηθεί εμπειρία η αφαίρεση αξόνων υαλονημάτων (με διαμαντόφρεζα + Peeso reamer/σετ) γίνεται πιο εύκολη από άλλους τύπους — όμως ο κίνδυνος διάτρησης παραμένει πάντοτε παρών.",
+    whyNot: [
+      "Α: Το σετ Masserann αφαιρεί οδοντίνη (δεν τη διατηρεί), οι στεγνοί υπέρηχοι προκαλούν θερμική βλάβη στο περιοδόντιο και οι κεραμικοί άξονες είναι οι πιο δύσκολοι στην αφαίρεση.",
+      "Β: Το σετ Masserann αφορά μεταλλικούς άξονες (όχι ζιρκονίας), οι υπέρηχοι απαιτούν πάντα ψύξη και στα υαλονήματα ο κίνδυνος διάτρησης υπάρχει πάντοτε ακόμη και με εμπειρία.",
+      "Γ: Η έλλειψη ψύξης δεν μειώνει τον κίνδυνο κατάγματος, το Masserann δεν αντικαθιστά το Peeso reamer στα υαλονήματα και για τους κεραμικούς η μόνη επιλογή είναι συχνά το τρόχισμα."
+    ],
+    essay: [
+      "Σετ Masserann: αφαιρεί περιμετρική οδοντίνη → εξασθένηση ρίζας + αυξημένος κίνδυνος διάτρησης.",
+      "Υπέρηχοι σε μεταλλικούς άξονες: υποχρεωτική επαρκής ψύξη με νερό για αποφυγή υπερθέρμανσης περιοδοντίου/οστού.",
+      "Λεπτομέρεια Πίνακα 8.5 (μεταλλικοί vs υαλονημάτων): υπέρηχοι/Eggler αφαιρούν ευκολότερα μεταλλικούς από υαλονημάτων · με εμπειρία (διαμαντόφρεζα + Peeso/εμπορικά σετ) τα υαλονήματα αφαιρούνται ευκολότερα, αλλά υπάρχει πάντοτε κίνδυνος διάτρησης.",
+      "Διαβάθμιση δυσκολίας: κεραμικός (οξείδιο ζιρκονίας) = ο πιο δύσκολος τύπος άξονα για αφαίρεση."
+    ],
+    pearl: "Όταν δουλεύετε με υπερήχους πάνω σε μεταλλικό άξονα, κάνετε διαλείμματα κάθε 15–20 δευτερόλεπτα με άφθονο νερό· η θερμοκρασία στην εξωτερική επιφάνεια της ρίζας μπορεί να αυξηθεί >10 °C μέσα σε λιγότερο από ένα λεπτό χωρίς ψύξη, προκαλώντας μη αναστρέψιμη βλάβη στο περιοδοντικό σύνδεσμο και το φατνιακό οστό.",
+    extra: "[Συμπλήρωμα – εκτός συγγράμματος] Αύξηση της θερμοκρασίας της εξωτερικής ριζικής επιφάνειας κατά >10 °C (πάνω από ~47 °C) για ≥1 λεπτό αποτελεί το κρίσιμο όριο για θερμική νέκρωση του φατνιακού οστού, αγκύλωση και εξωτερική απορρόφηση ρίζας (Eriksson & Albrektsson)."
+  }
+];
+
+const LETTERS = ["Α", "Β", "Γ", "Δ"];
+const STORAGE_KEY = "dental_surgery_ch8_quiz_v2";
+
+let state = {
+  answers: {},      // { [questionId]: selectedOptionIndex }
+  currentId: 1,
+  filter: "all",    // "all" | "main" | "special"
+  view: "quiz",     // "quiz" | "map" | "summary"
+  retryIds: null    // null or array of question IDs
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.answers === "object") {
+        state.answers = parsed.answers || {};
+      }
+      if (parsed && typeof parsed.currentId === "number") {
+        state.currentId = parsed.currentId;
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers: state.answers,
+      currentId: state.currentId
+    }));
+  } catch (e) {}
+}
+
+function getActiveList() {
+  if (Array.isArray(state.retryIds) && state.retryIds.length > 0) {
+    return QUESTIONS.filter(q => state.retryIds.includes(q.id));
+  }
+  if (state.filter === "main") return QUESTIONS.filter(q => q.section === "main");
+  if (state.filter === "special") return QUESTIONS.filter(q => q.section === "special");
+  return QUESTIONS;
+}
+
+function getQuestionById(id) {
+  return QUESTIONS.find(q => q.id === id) || QUESTIONS[0];
+}
+
+function ensureValidCurrent() {
+  const list = getActiveList();
+  if (!list.some(q => q.id === state.currentId)) {
+    state.currentId = list.length ? list[0].id : QUESTIONS[0].id;
+  }
+}
+
+function updateStatsUI() {
+  const total = QUESTIONS.length;
+  let answered = 0;
+  let correct = 0;
+  let mainDone = 0, mainTotal = 0;
+  let specDone = 0, specTotal = 0;
+
+  QUESTIONS.forEach(q => {
+    const isMain = q.section === "main";
+    if (isMain) mainTotal++; else specTotal++;
+    if (state.answers[q.id] !== undefined) {
+      answered++;
+      if (isMain) mainDone++; else specDone++;
+      if (state.answers[q.id] === q.correct) correct++;
+    }
+  });
+
+  const pct = answered ? Math.round((correct / answered) * 100) : 0;
+  const prog = Math.round((answered / total) * 100);
+
+  document.getElementById("scoreText").textContent = `${correct}/${answered} (${total})`;
+  document.getElementById("scorePct").textContent = `${pct}%`;
+  document.getElementById("progressFill").style.width = `${prog}%`;
+  document.getElementById("mainGroupCount").textContent = `${mainDone}/${mainTotal}`;
+  document.getElementById("specialGroupCount").textContent = `${specDone}/${specTotal}`;
+}
+
+function renderSidebar() {
+  const activeIds = new Set(getActiveList().map(q => q.id));
+  const mainGrid = document.getElementById("mainGrid");
+  const specialGrid = document.getElementById("specialGrid");
+  mainGrid.innerHTML = "";
+  specialGrid.innerHTML = "";
+
+  QUESTIONS.forEach(q => {
+    const btn = document.createElement("button");
+    btn.className = "q-dot";
+    btn.textContent = q.id;
+    const ans = state.answers[q.id];
+    if (ans !== undefined) {
+      btn.classList.add(ans === q.correct ? "correct" : "wrong");
+    }
+    if (q.id === state.currentId && state.view === "quiz") {
+      btn.classList.add("current");
+    }
+    if (!activeIds.has(q.id)) {
+      btn.classList.add("dimmed");
+    }
+    btn.addEventListener("click", () => {
+      state.currentId = q.id;
+      setView("quiz");
+      closeDrawer();
+      renderAll();
+    });
+    if (q.section === "main") mainGrid.appendChild(btn);
+    else specialGrid.appendChild(btn);
+  });
+
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.classList.toggle("active", !state.retryIds && b.dataset.filter === state.filter);
+  });
+}
+
+function renderQuestion() {
+  ensureValidCurrent();
+  const list = getActiveList();
+  const q = getQuestionById(state.currentId);
+  const idx = list.findIndex(item => item.id === q.id);
+  const userAns = state.answers[q.id];
+  const isAnswered = userAns !== undefined;
+
+  document.getElementById("retryBanner").classList.toggle("visible", !!state.retryIds);
+
+  const badges = document.getElementById("qBadges");
+  badges.innerHTML = `
+    <span class="badge">Ερώτηση ${q.id} από ${QUESTIONS.length}</span>
+    <span class="badge ${q.section === "special" ? "badge-special" : "badge-type"}">${q.type}</span>
+  `;
+
+  document.getElementById("qStem").textContent = q.stem;
+
+  const optList = document.getElementById("optionsList");
+  optList.innerHTML = "";
+  q.options.forEach((text, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.disabled = isAnswered;
+
+    if (isAnswered) {
+      if (i === q.correct) btn.classList.add("is-correct");
+      else if (i === userAns) btn.classList.add("is-wrong");
+      else btn.classList.add("is-faded");
+    }
+
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${text}</span>`;
+    btn.addEventListener("click", () => selectOption(i));
+    optList.appendChild(btn);
+  });
+
+  const ratBox = document.getElementById("rationaleBox");
+  if (isAnswered) {
+    ratBox.classList.add("visible");
+    document.getElementById("ratRef").innerHTML = `<div class="rat-title">📖 Παραπομπή</div><div>${q.ref}</div>`;
+    document.getElementById("ratWhy").innerHTML = `<div class="rat-title">✅ Γιατί είναι σωστό (${LETTERS[q.correct]})</div><div>${q.why}</div>`;
+    document.getElementById("ratWhyNot").innerHTML = `
+      <div class="rat-title">❌ Γιατί αποκλείονται οι άλλες 3 επιλογές</div>
+      <ul class="rat-list">${q.whyNot.map(item => `<li>${item}</li>`).join("")}</ul>
+    `;
+    document.getElementById("ratEssay").innerHTML = `
+      <div class="rat-title">✍️ Για την εξέταση ανάπτυξης</div>
+      <ul class="rat-list">${q.essay.map(item => `<li>${item}</li>`).join("")}</ul>
+    `;
+
+    const pearlEl = document.getElementById("ratPearl");
+    if (q.pearl) {
+      pearlEl.style.display = "block";
+      pearlEl.innerHTML = `<div class="rat-title">🦷 Κλινικό μαργαριτάριο</div><div>${q.pearl}</div>`;
+    } else {
+      pearlEl.style.display = "none";
+    }
+
+    const extraEl = document.getElementById("ratExtra");
+    if (q.extra) {
+      extraEl.style.display = "block";
+      extraEl.innerHTML = `<div class="rat-title">📌 Επιπλέον κλινική γνώση</div><div>${q.extra}</div>`;
+    } else {
+      extraEl.style.display = "none";
+    }
+  } else {
+    ratBox.classList.remove("visible");
+  }
+
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  prevBtn.disabled = idx <= 0;
+
+  if (idx >= list.length - 1) {
+    nextBtn.textContent = "Προβολή Αποτελεσμάτων →";
+  } else {
+    nextBtn.textContent = "Επόμενη →";
+  }
+}
+
+function selectOption(optionIdx) {
+  const q = getQuestionById(state.currentId);
+  if (state.answers[q.id] !== undefined) return;
+  state.answers[q.id] = optionIdx;
+  saveState();
+  renderAll();
+}
+
+function goPrev() {
+  const list = getActiveList();
+  const idx = list.findIndex(q => q.id === state.currentId);
+  if (idx > 0) {
+    state.currentId = list[idx - 1].id;
+    saveState();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function goNext() {
+  const list = getActiveList();
+  const idx = list.findIndex(q => q.id === state.currentId);
+  if (idx < list.length - 1) {
+    state.currentId = list[idx + 1].id;
+    saveState();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    setView("summary");
+    renderAll();
+  }
+}
+
+function renderCoverageMap() {
+  const container = document.getElementById("coverageMapList");
+  container.innerHTML = "";
+  COVERAGE_MAP.forEach(sec => {
+    const row = document.createElement("div");
+    row.className = "map-row";
+
+    const chipsHtml = sec.qIds.map(id => {
+      const q = getQuestionById(id);
+      const ans = state.answers[id];
+      const cls = ["map-chip"];
+      if (q.section === "special") cls.push("special");
+      if (ans !== undefined) cls.push(ans === q.correct ? "correct" : "wrong");
+      const label = q.section === "special" ? `⚠️ Ερ. ${id}` : `Ερ. ${id}`;
+      return `<button class="${cls.join(" ")}" data-qid="${id}">${label}</button>`;
+    }).join("");
+
+    row.innerHTML = `
+      <div class="map-info">
+        <div class="map-name">${sec.title}</div>
+        <div class="map-pages">${sec.pages}</div>
+      </div>
+      <div class="map-chips">${chipsHtml}</div>
+    `;
+    container.appendChild(row);
+  });
+
+  container.querySelectorAll(".map-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.retryIds = null;
+      state.filter = "all";
+      state.currentId = Number(btn.dataset.qid);
+      setView("quiz");
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+}
+
+function renderSummary() {
+  const total = QUESTIONS.length;
+  let answered = 0, correct = 0, wrongIds = [];
+  let mainC = 0, mainT = 0, specC = 0, specT = 0;
+
+  QUESTIONS.forEach(q => {
+    const ans = state.answers[q.id];
+    if (q.section === "main") mainT++; else specT++;
+    if (ans !== undefined) {
+      answered++;
+      if (ans === q.correct) {
+        correct++;
+        if (q.section === "main") mainC++; else specC++;
+      } else {
+        wrongIds.push(q.id);
+      }
+    }
+  });
+
+  const pct = answered ? Math.round((correct / answered) * 100) : 0;
+  document.getElementById("summarySubtitle").textContent =
+    answered === total
+      ? "Ολοκληρώσατε όλες τις ερωτήσεις του Κεφαλαίου 8. Ελέγξτε την επίδοσή σας ανά ενότητα."
+      : `Έχετε απαντήσει ${answered} από τις ${total} ερωτήσεις. Μπορείτε να συνεχίσετε ή να επαναλάβετε τα λάθη σας.`;
+
+  document.getElementById("summaryKpis").innerHTML = `
+    <div class="kpi-box">
+      <div class="kpi-label">Συνολικό Σκορ</div>
+      <div class="kpi-val" style="color:var(--accent-green)">${correct}/${total} (${pct}%)</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Κύρια Ύλη</div>
+      <div class="kpi-val">${mainC}/${mainT}</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">⚠️ Ειδικές & Παγίδες</div>
+      <div class="kpi-val" style="color:var(--accent-amber)">${specC}/${specT}</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Λάθη για Επανάληψη</div>
+      <div class="kpi-val" style="color:${wrongIds.length ? "var(--accent-red)" : "var(--accent-green)"}">${wrongIds.length}</div>
+    </div>
+  `;
+
+  const bd = document.getElementById("summaryBreakdown");
+  bd.innerHTML = "";
+  COVERAGE_MAP.forEach(sec => {
+    let sc = 0;
+    const st = sec.qIds.length;
+    sec.qIds.forEach(id => {
+      const q = getQuestionById(id);
+      if (state.answers[id] === q.correct) sc++;
+    });
+    const sp = Math.round((sc / st) * 100);
+    const row = document.createElement("div");
+    row.className = "bd-row";
+    row.innerHTML = `
+      <div class="bd-top">
+        <span>${sec.title}</span>
+        <span>${sc}/${st} (${sp}%)</span>
+      </div>
+      <div class="bd-bar"><div class="bd-fill" style="width:${sp}%"></div></div>
+    `;
+    bd.appendChild(row);
+  });
+
+  const retryBtn = document.getElementById("retryWrongBtn");
+  retryBtn.disabled = wrongIds.length === 0;
+  retryBtn.style.opacity = wrongIds.length === 0 ? "0.45" : "1";
+  retryBtn.textContent = wrongIds.length
+    ? `🔁 Επανάληψη μόνο λαθών (${wrongIds.length})`
+    : "✓ Δεν υπάρχουν λάθη για επανάληψη";
+}
+
+function setView(viewName) {
+  state.view = viewName;
+  document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+  document.getElementById(`view-${viewName}`).classList.add("active");
+  document.querySelectorAll(".seg-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.view === viewName);
+  });
+}
+
+function renderAll() {
+  updateStatsUI();
+  renderSidebar();
+  if (state.view === "quiz") renderQuestion();
+  if (state.view === "map") renderCoverageMap();
+  if (state.view === "summary") renderSummary();
+}
+
+function openDrawer() {
+  document.getElementById("sidebar").classList.add("open");
+  document.getElementById("drawerBackdrop").classList.add("open");
+}
+
+function closeDrawer() {
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("drawerBackdrop").classList.remove("open");
+}
+
+function fullRestart() {
+  if (!confirm("Να διαγραφεί όλη η πρόοδος και να ξεκινήσει το quiz από την αρχή;")) return;
+  state.answers = {};
+  state.retryIds = null;
+  state.filter = "all";
+  state.currentId = 1;
+  saveState();
+  setView("quiz");
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startRetryWrong() {
+  const wrongIds = QUESTIONS.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correct).map(q => q.id);
+  if (!wrongIds.length) return;
+  wrongIds.forEach(id => { delete state.answers[id]; });
+  state.retryIds = wrongIds;
+  state.currentId = wrongIds[0];
+  saveState();
+  setView("quiz");
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* Event Bindings */
+document.querySelectorAll(".seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    setView(btn.dataset.view);
+    renderAll();
+  });
+});
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.retryIds = null;
+    state.filter = btn.dataset.filter;
+    ensureValidCurrent();
+    setView("quiz");
+    renderAll();
+  });
+});
+
+document.getElementById("prevBtn").addEventListener("click", goPrev);
+document.getElementById("nextBtn").addEventListener("click", goNext);
+document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+document.getElementById("sideSummaryBtn").addEventListener("click", () => { closeDrawer(); setView("summary"); renderAll(); });
+document.getElementById("sideResetBtn").addEventListener("click", () => { closeDrawer(); fullRestart(); });
+document.getElementById("fullRestartBtn").addEventListener("click", fullRestart);
+document.getElementById("retryWrongBtn").addEventListener("click", startRetryWrong);
+document.getElementById("exitRetryBtn").addEventListener("click", () => {
+  state.retryIds = null;
+  renderAll();
+});
+
+document.addEventListener("keydown", e => {
+  if (state.view !== "quiz") return;
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+
+  const key = e.key;
+  if (key === "ArrowLeft") { e.preventDefault(); goPrev(); return; }
+  if (key === "ArrowRight") { e.preventDefault(); goNext(); return; }
+
+  const mapKey = {
+    "1": 0, "2": 1, "3": 2, "4": 3,
+    "α": 0, "Α": 0, "a": 0, "A": 0,
+    "β": 1, "Β": 1, "b": 1, "B": 1,
+    "γ": 2, "Γ": 2, "c": 2, "C": 2,
+    "δ": 3, "Δ": 3, "d": 3, "D": 3
+  };
+  if (key in mapKey) {
+    selectOption(mapKey[key]);
+  }
+});
+
+loadState();
+renderAll();
+</script>
+</body>
+</html>
