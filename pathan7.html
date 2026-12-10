@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathology Active Recall — Φλεγμονή III</title>
+  <style>
+    :root {
+      --bg-base: #07090f;
+      --bg-elevated: rgba(22, 27, 38, 0.58);
+      --glass-bg: rgba(255, 255, 255, 0.055);
+      --glass-bg-hover: rgba(255, 255, 255, 0.095);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --glass-border-strong: rgba(255, 255, 255, 0.24);
+      --text-primary: #f5f7fb;
+      --text-secondary: #a5b0c4;
+      --text-muted: #6e7b91;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.28);
+      --indigo: #818cf8;
+      --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.14);
+      --success-border: rgba(52, 211, 153, 0.45);
+      --danger: #fb7185;
+      --danger-bg: rgba(251, 113, 133, 0.14);
+      --danger-border: rgba(251, 113, 133, 0.45);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.14);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 9px;
+      --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Liquid Glass Ambient Mesh */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 86% 14%, rgba(129, 140, 248, 0.15), transparent 44%),
+        radial-gradient(circle at 52% 88%, rgba(52, 211, 153, 0.10), transparent 48%),
+        linear-gradient(160deg, #06080e 0%, #0b101d 55%, #070a12 100%);
+      pointer-events: none;
+    }
+
+    .app-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
+    }
+
+    /* Top Header */
+    .topbar {
+      border-radius: var(--radius-xl);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand-block { display: flex; flex-direction: column; gap: 4px; }
+    .course-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .course-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stat-chip {
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      min-width: 82px;
+      text-align: center;
+    }
+    .stat-val { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+    .stat-lbl { font-size: 11px; color: var(--text-muted); }
+
+    /* Controls Bar */
+    .controls-bar {
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.34);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .seg-btn:hover { color: var(--text-primary); }
+    .seg-btn.active {
+      background: rgba(255, 255, 255, 0.13);
+      color: var(--text-primary);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+
+    .filters-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, .btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+    select option { background: #0f1422; color: var(--text-primary); }
+    select:hover, .btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: var(--glass-border-strong);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(129, 140, 248, 0.28));
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.4), rgba(129, 140, 248, 0.4));
+    }
+    .btn-danger {
+      color: var(--danger);
+      border-color: rgba(251, 113, 133, 0.3);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--indigo), var(--success));
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Question Card */
+    .quiz-card {
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      transition: transform 0.25s ease;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+    }
+    .badge.slide { color: var(--accent); border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.1); }
+    .badge.diff-basic { color: #6ee7b7; border-color: rgba(110, 231, 183, 0.35); }
+    .badge.diff-intermediate { color: #93c5fd; border-color: rgba(147, 197, 253, 0.35); }
+    .badge.diff-hard { color: #fcd34d; border-color: rgba(252, 211, 77, 0.35); }
+    .badge.diff-very-hard { color: #fda4af; border-color: rgba(253, 164, 175, 0.4); }
+
+    .bookmark-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .bookmark-btn.active {
+      color: var(--warning);
+      background: var(--warning-bg);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .question-text {
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      margin-bottom: 22px;
+      color: var(--text-primary);
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+      transform: translateY(-1px);
+    }
+    .option-btn:disabled { cursor: default; }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+    .option-text { font-size: 15px; line-height: 1.5; }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+    .option-btn.correct .option-key {
+      background: var(--success);
+      color: #04130d;
+      border-color: var(--success);
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+    .option-btn.wrong .option-key {
+      background: var(--danger);
+      color: #1f050a;
+      border-color: var(--danger);
+    }
+
+    .option-btn.dimmed { opacity: 0.62; }
+
+    /* Structured Feedback (Mini Study Note) */
+    .feedback-panel {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--glass-border);
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeUp 0.28s ease;
+    }
+    .feedback-panel.visible { display: flex; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .verdict-banner {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 14.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .verdict-banner.ok { background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success); }
+    .verdict-banner.err { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger); }
+
+    .study-box {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--glass-border);
+    }
+    .study-box h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .study-box p { font-size: 14.2px; color: var(--text-primary); line-height: 1.6; }
+
+    .wrong-item {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      margin-top: 8px;
+    }
+    .wrong-item-quote {
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      font-style: italic;
+      margin-bottom: 5px;
+    }
+    .wrong-item-exp { font-size: 13.8px; color: var(--text-primary); line-height: 1.55; }
+
+    .takeaway-box {
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .takeaway-box h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .takeaway-box p { font-size: 14.2px; font-weight: 500; color: var(--text-primary); }
+
+    .source-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .aku-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .aku-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+    }
+
+    /* Nav Footer */
+    .nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 22px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-hint { font-size: 12px; color: var(--text-muted); }
+
+    /* Modal for Batch Import */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.72);
+      backdrop-filter: blur(10px);
+      display: none;
+      place-items: center;
+      z-index: 50;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      background: rgba(17, 22, 34, 0.94);
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+    }
+    .modal-card h3 { font-size: 17px; margin-bottom: 8px; }
+    .modal-card p { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
+    .modal-card textarea {
+      width: 100%;
+      min-height: 180px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      padding: 12px;
+      resize: vertical;
+      margin-bottom: 14px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 680px) {
+      .quiz-card { padding: 20px; }
+      .question-text { font-size: 17px; }
+      .topbar { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <div class="app-shell">
+    <header class="topbar glass">
+      <div class="brand-block">
+        <div class="course-pill" id="courseName"></div>
+        <h1 class="brand-title" id="moduleTitle"></h1>
+        <div class="brand-sub" id="moduleSub"></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-chip"><span class="stat-val" id="statProgress">0/0</span><span class="stat-lbl">Απαντημένες</span></div>
+        <div class="stat-chip"><span class="stat-val" id="statAccuracy">—</span><span class="stat-lbl">Ευστοχία</span></div>
+        <div class="stat-chip"><span class="stat-val" id="statBookmarks">0</span><span class="stat-lbl">Σελιδοδείκτες</span></div>
+      </div>
+    </header>
+
+    <section class="controls-bar glass">
+      <div class="segmented" id="modeSegmented">
+        <button class="seg-btn active" data-mode="serial">Σειριακή (Διαφάνειες)</button>
+        <button class="seg-btn" data-mode="shuffle">Τυχαία</button>
+        <button class="seg-btn" data-mode="wrong">Λάθη</button>
+        <button class="seg-btn" data-mode="bookmarked">Σελιδοδείκτες</button>
+      </div>
+      <div class="filters-group">
+        <select id="difficultyFilter" title="Φίλτρο Δυσκολίας">
+          <option value="all">Όλες οι δυσκολίες</option>
+          <option value="basic">Basic</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="hard">Hard</option>
+          <option value="very-hard">Very Hard</option>
+        </select>
+        <button class="btn btn-primary" id="openImportBtn">+ Εισαγωγή Batch</button>
+        <button class="btn btn-danger" id="resetBtn">Επαναφορά</button>
+      </div>
+    </section>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <main class="quiz-card glass" id="quizCard">
+      <div id="quizContent"></div>
+    </main>
+  </div>
+
+  <!-- Batch Import Modal -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal-card">
+      <h3>Εισαγωγή Νέου Batch (mcqData)</h3>
+      <p>Επικόλλησε τον πίνακα JSON ή τα αντικείμενα <code>mcqData</code> από το Batch 2+ για να προστεθούν άμεσα στην τράπεζα ερωτήσεων (αποθηκεύονται τοπικά στον browser).</p>
+      <textarea id="importTextarea" placeholder='[ { "id": 11, "slide": [11], ... } ]'></textarea>
+      <div class="modal-actions">
+        <button class="btn" id="closeImportBtn">Ακύρωση</button>
+        <button class="btn btn-primary" id="confirmImportBtn">Προσθήκη Ερωτήσεων</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. QUIZ CONFIGURATION & MCQ DATA (BATCH 1: SLIDES 1–10)
+    // =========================================================
+    const quizConfig = {
+  "course": "Γενική Παθολογία & Παθολογική Ανατομική",
+  "module": "Φλεγμονή III — Επιπτώσεις, Ειδικοί Τύποι Οξείας & Κλινικά Παραδείγματα",
+  "sourceFile": "2026 ΦΛΕΓΜΟΝΗ ΙΙΙ_Έκβαση_Τύποι οξείας φλεγμονής_Β. ΚΩΤΟΥΛΑ__.pdf",
+  "totalSlides": 64,
+  "coveredSlides": "1–10 (Batch 1)",
+  "version": "1.0"
+};
+
+    const baseMcqData = [
+  {
+    "id": 1,
+    "slide": [
+      4
+    ],
+    "topic": "Προφλεγμονώδεις Κυτοκίνες — Τοπική Αντίδραση",
+    "type": "mechanism",
+    "difficulty": "hard",
+    "question": "Κατά την τοπική οξεία φλεγμονώδη αντίδραση, ποιος από τους παρακάτω κυτοκινικούς άξονες περιγράφεται με ακρίβεια σύμφωνα με τις μείζονες δράσεις των προφλεγμονωδών κυτοκινών;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Η IL-6 δρα άμεσα στα ενδοθηλιακά κύτταρα για αύξηση της αγγειακής διαπερατότητας και έκφρασης μορίων προσκόλλησης."
+      },
+      {
+        "id": "b",
+        "text": "Ο TNF και η IL-17 ενεργοποιούν τα λευκοκύτταρα ώστε να εκκρίνουν αποκλειστικά TNF και μόρια προσκόλλησης."
+      },
+      {
+        "id": "c",
+        "text": "Οι IL-1 και IL-6 διεγείρουν τα Τ κύτταρα προς παραγωγή IL-17, η οποία επάγει έκκριση χημειοκινών από άλλα κύτταρα."
+      },
+      {
+        "id": "d",
+        "text": "Ο TNF και η IL-1 αναστέλλουν την παραγωγή χημειοκινών από τα ενδοθηλιακά κύτταρα για περιορισμό της τοπικής αντίδρασης."
+      }
+    ],
+    "correctId": "c",
+    "rationale": {
+      "correct": "Στην τοπική οξεία φλεγμονώδη αντίδραση, οι IL-1 και IL-6 δρουν στα Τ κύτταρα επάγοντας την παραγωγή IL-17, η οποία με τη σειρά της δρα σε άλλους κυτταρικούς τύπους προκαλώντας την έκκριση χημειοκινών.",
+      "wrong": {
+        "a": "Εσφαλμένη αντιστοίχιση κυτοκίνης: η αύξηση της αγγειακής διαπερατότητας προκαλείται από τον TNF, ενώ η αυξημένη έκφραση μορίων προσκόλλησης στα ενδοθηλιακά κύτταρα επάγεται από TNF και IL-1 (όχι από την IL-6).",
+        "b": "Εσφαλμένη κυτοκίνη και προϊόντα: τα λευκοκύτταρα ενεργοποιούνται από TNF και IL-1 (όχι IL-17) και εκκρίνουν IL-1, IL-6 και χημειοκίνες, όχι αποκλειστικά TNF και μόρια προσκόλλησης.",
+        "d": "Αντιστροφή δράσης (αναστολή αντί ενεργοποίησης): ο TNF και η IL-1 επάγουν —δεν αναστέλλουν— την παραγωγή IL-1 και χημειοκινών από τα ενδοθηλιακά κύτταρα για την ενίσχυση της τοπικής αντίδρασης."
+      },
+      "takeaway": "Τοπικά: TNF/IL-1 ενεργοποιούν ενδοθήλιο (μόρια προσκόλλησης, IL-1, χημειοκίνες) και λευκοκύτταρα (IL-1, IL-6, χημειοκίνες), ο TNF αυξάνει τη διαπερατότητα, ενώ IL-1/IL-6 → Τ κύτταρα → IL-17 → χημειοκίνες.",
+      "source": "Διαφάνεια 4 — Διάγραμμα Μειζόνων Επιπτώσεων Προφλεγμονωδών Κυτοκινών (Robbins 10th, Fig. 3.10)"
+    },
+    "coverage": [
+      "S004-K001",
+      "S004-K002",
+      "S004-K003",
+      "S004-K004"
+    ]
+  },
+  {
+    "id": 2,
+    "slide": [
+      4
+    ],
+    "topic": "Προφλεγμονώδεις Κυτοκίνες — Συστηματικές Δράσεις",
+    "type": "comparison",
+    "difficulty": "very-hard",
+    "question": "Ποιος συνδυασμός κυτοκινών, οργάνου-στόχου και αποτελέσματος αντιστοιχεί ορθά σε συστηματικές παθολογικές επιπτώσεις της οξείας φλεγμονής;",
+    "options": [
+      {
+        "id": "a",
+        "text": "TNF στην καρδιά με χαμηλή παροχή, καθώς και TNF με IL-1 στους σκελετικούς μύες με αντίσταση στην ινσουλίνη."
+      },
+      {
+        "id": "b",
+        "text": "IL-1 και IL-6 στο ήπαρ με πρωτεΐνες οξείας φάσης, καθώς και TNF στον μυελό με παραγωγή λευκοκυττάρων."
+      },
+      {
+        "id": "c",
+        "text": "IL-6 στα αιμοφόρα αγγεία με σχηματισμό θρόμβου, καθώς και IL-17 στον εγκέφαλο με πρόκληση υψηλού πυρετού."
+      },
+      {
+        "id": "d",
+        "text": "TNF και IL-6 στους σκελετικούς μύες με ευαισθησία στην ινσουλίνη, καθώς και IL-1 στην καρδιά με χαμηλή παροχή."
+      }
+    ],
+    "correctId": "a",
+    "rationale": {
+      "correct": "Στις συστηματικές παθολογικές επιπτώσεις εντάσσονται η δράση του TNF στην καρδιά (χαμηλή καρδιακή παροχή), η δράση του TNF στα ενδοθηλιακά κύτταρα/αγγεία (θρόμβος, αυξημένη διαπερατότητα) και η δράση των TNF και IL-1 σε πολλαπλούς ιστούς όπως οι σκελετικοί μύες (αντίσταση στην ινσουλίνη).",
+      "wrong": {
+        "b": "Παγίδα κατηγοριοποίησης: η παραγωγή πρωτεϊνών οξείας φάσης στο ήπαρ (από IL-1, IL-6) και η παραγωγή λευκοκυττάρων στον μυελό των οστών (από TNF, IL-1, IL-6) αποτελούν συστηματικές ΠΡΟΣΤΑΤΕΥΤΙΚΕΣ δράσεις, όχι παθολογικές επιπτώσεις.",
+        "c": "Διπλό σφάλμα κυτοκίνης και κατηγορίας: θρόμβο και αυξημένη αγγειακή διαπερατότητα προκαλεί ο TNF (όχι η IL-6), ενώ ο πυρετός στον εγκέφαλο επάγεται από TNF, IL-1 και IL-6 (όχι IL-17) και ταξινομείται στις προστατευτικές δράσεις.",
+        "d": "Εσφαλμένη κυτοκίνη και αντιστροφή αποτελέσματος: στους σκελετικούς μύες δρουν οι TNF και IL-1 προκαλώντας αντίσταση (όχι ευαισθησία) στην ινσουλίνη, ενώ χαμηλή καρδιακή παροχή προκαλεί ο TNF (όχι η IL-1)."
+      },
+      "takeaway": "Προστατευτικές συστηματικές: Εγκέφαλος (πυρετός: TNF/IL-1/IL-6), Ήπαρ (πρωτεΐνες οξείας φάσης: IL-1/IL-6), Μυελός (λευκοκύτταρα: TNF/IL-1/IL-6). Παθολογικές: Καρδιά (↓ παροχή: TNF), Αγγεία (θρόμβος/↑ διαπερατότητα: TNF), Μύες (αντίσταση ινσουλίνης: TNF/IL-1).",
+      "source": "Διαφάνεια 4 — Διάγραμμα Συστηματικών Προστατευτικών & Παθολογικών Επιπτώσεων (Robbins 10th, Fig. 3.10)"
+    },
+    "coverage": [
+      "S004-K005",
+      "S004-K006",
+      "S004-K007",
+      "S004-K008",
+      "S004-K009",
+      "S004-K010"
+    ]
+  },
+  {
+    "id": 3,
+    "slide": [
+      5
+    ],
+    "topic": "TNF και IL-1 — Προέλευση & Μοριακή Επαγωγή",
+    "type": "molecular",
+    "difficulty": "intermediate",
+    "question": "Ποια είναι η κύρια κυτταρική προέλευση και οι αντίστοιχοι μοριακοί μηχανισμοί επαγωγής της παραγωγής του TNF και της IL-1;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ενεργοποιημένα μακροφάγα και δενδριτικά κύτταρα, με τον TNF να επάγεται από το φλεγμονόσωμα και την IL-1 από TLRs."
+      },
+      {
+        "id": "b",
+        "text": "Ενεργοποιημένα ουδετερόφιλα και ινοβλάστες, με τον TNF να επάγεται από TLRs και την IL-1 από το φλεγμονόσωμα."
+      },
+      {
+        "id": "c",
+        "text": "Ενεργοποιημένα CD4+ κύτταρα και ενδοθήλιο, με αμφότερες τις κυτοκίνες να επάγονται αποκλειστικά από το φλεγμονόσωμα."
+      },
+      {
+        "id": "d",
+        "text": "Ενεργοποιημένα μακροφάγα και δενδριτικά κύτταρα, με τον TNF να επάγεται από TLRs και την IL-1 από το φλεγμονόσωμα."
+      }
+    ],
+    "correctId": "d",
+    "rationale": {
+      "correct": "Ο TNF και η IL-1 παράγονται κυρίως από ενεργοποιημένα μακροφάγα και δενδριτικά κύτταρα και εμφανίζουν αλληλοκαλυπτόμενες δράσεις. Η παραγωγή του TNF επάγεται από ενεργοποιημένους υποδοχείς TLRs, ενώ η παραγωγή της IL-1 από το ενεργοποιημένο φλεγμονόσωμα.",
+      "wrong": {
+        "a": "Αντιστροφή μοριακών μηχανισμών επαγωγής: οι ενεργοποιημένοι TLRs οδηγούν σε παραγωγή TNF, ενώ το ενεργοποιημένο φλεγμονόσωμα οδηγεί σε παραγωγή IL-1.",
+        "b": "Εσφαλμένη κύρια κυτταρική προέλευση: τα ουδετερόφιλα και οι ινοβλάστες αποτελούν κύτταρα-στόχους των τοπικών δράσεων των TNF/IL-1, ενώ η κύρια παραγωγή τους γίνεται από ενεργοποιημένα μακροφάγα και δενδριτικά κύτταρα.",
+        "c": "Εσφαλμένη κυτταρική προέλευση και υπεργενίκευση μηχανισμού: δεν παράγονται κυρίως από CD4+ και ενδοθήλιο, ούτε επάγονται αμφότερες από το φλεγμονόσωμα (ο TNF επάγεται από TLRs)."
+      },
+      "takeaway": "TNF & IL-1: κύρια πηγή τα ενεργοποιημένα μακροφάγα και δενδριτικά κύτταρα· TLRs → TNF, φλεγμονόσωμα → IL-1.",
+      "source": "Διαφάνεια 5 — TNF και IL-1"
+    },
+    "coverage": [
+      "S005-K001",
+      "S005-K002"
+    ]
+  },
+  {
+    "id": 4,
+    "slide": [
+      5
+    ],
+    "topic": "TNF και IL-1 — Τοπικές Δράσεις",
+    "type": "negative",
+    "difficulty": "hard",
+    "question": "Όσον αφορά τις τοπικές δράσεις των TNF και IL-1 κατά τη φλεγμονή, ποια από τις παρακάτω προτάσεις είναι ΛΑΝΘΑΣΜΕΝΗ;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Η ενεργοποίηση του ενδοθηλίου περιλαμβάνει έκφραση σελεκτινών, υποδοχέων ιντεγρινών και ενεργοποίηση της πήξης."
+      },
+      {
+        "id": "b",
+        "text": "Η IL-1 αυξάνει τη μικροβιοκτόνο δράση των ουδετεροφίλων, ενώ ο TNF επάγει πολλαπλασιασμό συνοβιακών κυττάρων."
+      },
+      {
+        "id": "c",
+        "text": "Οι IL-1 και IL-6 προάγουν τη διαφοροποίηση των CD4+ Τ κυττάρων προς υποπληθυσμό TH17."
+      },
+      {
+        "id": "d",
+        "text": "Οι τοπικές δράσεις περιλαμβάνουν παραγωγή εικοσανοειδών από το ενδοθήλιο και παραγωγή κολλαγόνου από ινοβλάστες."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Η πρόταση αυτή είναι επιστημονικά ΛΑΝΘΑΣΜΕΝΗ λόγω αντιστροφής των ειδικών δράσεων των δύο κυτοκινών: την αύξηση της μικροβιοκτόνου δραστηριότητας των ουδετεροφίλων την προκαλεί ο TNF, ενώ τον πολλαπλασιασμό των συνοβιακών κυττάρων στις αρθρώσεις τον επάγει η IL-1.",
+      "wrong": {
+        "a": "Η πρόταση είναι ΣΩΣΤΗ: η ενεργοποίηση του ενδοθηλίου από TNF και IL-1 περιλαμβάνει έκφραση σελεκτινών και υποδοχέων ιντεγρινών, παραγωγή άλλων μεσολαβητών και ενεργοποίηση του μηχανισμού πήξης.",
+        "c": "Η πρόταση είναι ΣΩΣΤΗ: οι IL-1 και IL-6 επάγουν τη διαφοροποίηση των CD4+ λεμφοκυττάρων σε κύτταρα TH17.",
+        "d": "Η πρόταση είναι ΣΩΣΤΗ: οι TNF/IL-1 επάγουν την παραγωγή εικοσανοειδών (μαζί με χημειοκίνες και άλλες κυτοκίνες) από το ενδοθήλιο καθώς και την παραγωγή κολλαγόνου από τους ινοβλάστες."
+      },
+      "takeaway": "Στις ειδικές τοπικές δράσεις: TNF → ↑ μικροβιοκτόνου δραστηριότητας ουδετεροφίλων· IL-1 → πολλαπλασιασμός συνοβιακών κυττάρων· IL-1 + IL-6 → διαφοροποίηση CD4+ σε TH17.",
+      "source": "Διαφάνεια 5 — Τοπικές δράσεις TNF και IL-1"
+    },
+    "coverage": [
+      "S005-K003",
+      "S005-K004"
+    ]
+  },
+  {
+    "id": 5,
+    "slide": [
+      3,
+      5
+    ],
+    "topic": "TNF και IL-1 — Συστηματικές Επιπτώσεις & Θεραπευτικοί Στόχοι",
+    "type": "clinical",
+    "difficulty": "intermediate",
+    "question": "Πώς συσχετίζονται ο TNF και η IL-1 με τη συστηματική παθολογία και τη στοχευμένη φαρμακευτική θεραπεία φλεγμονωδών νόσων;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ο TNF επάγει καχεξία μέσω ρύθμισης θερμιδικής ισορροπίας, ενώ αντι-TNF/αντι-IL-1 αντισώματα θεραπεύουν ρευματοειδή αρθρίτιδα και ψωρίαση."
+      },
+      {
+        "id": "b",
+        "text": "Η IL-1 επάγει καχεξία με μυϊκή υπερτροφία, ενώ αντι-TNF/αντι-IL-1 αντισώματα αποτελούν κύρια θεραπεία της διάχυτης σήψης."
+      },
+      {
+        "id": "c",
+        "text": "Ο TNF αναστέλλει το σύνδρομο SIRS στη βακτηριακή σήψη, ενώ αντι-TNF αντισώματα χορηγούνται μόνο σε οξείες λοιμώξεις."
+      },
+      {
+        "id": "d",
+        "text": "Το σύνδρομο SIRS οφείλεται σε ανεπάρκεια TNF, ενώ η καχεξία χαρακτηρίζεται από αύξηση βάρους και απώλεια όρεξης."
+      }
+    ],
+    "correctId": "a",
+    "rationale": {
+      "correct": "Οι μεσολαβητές φλεγμονής αποτελούν σημαντικούς φαρμακευτικούς στόχους: αντι-TNF και αντι-IL-1 αντισώματα χρησιμοποιούνται σε χρόνιες φλεγμονώδεις νόσους (ρευματοειδής αρθρίτιδα, ψωρίαση, τύποι φλεγμονώδους νόσου του εντέρου). Παράλληλα, ο TNF επηρεάζει τη ρύθμιση της θερμιδικής ισορροπίας προκαλώντας καχεξία (ανορεξία, απώλεια βάρους, μυϊκή ατροφία), ενώ οι TNF/IL-1 εμπλέκονται στον πυρετό και στο SIRS (λόγω σήψης).",
+      "wrong": {
+        "b": "Εσφαλμένη κυτοκίνη, κλινικό εύρημα και θεραπευτική ένδειξη: η καχεξία αποδίδεται στον TNF και περιλαμβάνει μυϊκή ατροφία (όχι υπερτροφία), ενώ τα αντι-TNF/αντι-IL-1 αντισώματα χορηγούνται σε χρόνιες φλεγμονώδεις νόσους, όχι ως κύρια θεραπεία της σήψης.",
+        "c": "Αντιστροφή ρόλου στο SIRS και λάθος ένδειξη: οι TNF/IL-1 συμμετέχουν στην πρόκληση (όχι αναστολή) του SIRS κατά τη διάχυτη βακτηριακή λοίμωξη, και τα αντισώματα στοχεύουν χρόνιες φλεγμονώδεις νόσους.",
+        "d": "Αντιστροφή παθογένειας και ορισμού: το SIRS συνδέεται με συστηματική δράση των TNF/IL-1 (όχι ανεπάρκεια), και η καχεξία χαρακτηρίζεται από απώλεια —όχι αύξηση— βάρους."
+      },
+      "takeaway": "TNF → καχεξία (ανορεξία, απώλεια βάρους, μυϊκή ατροφία)· TNF/IL-1 → πυρετός & SIRS σε σήψη· αντι-TNF & αντι-IL-1 αντισώματα → ρευματοειδής αρθρίτιδα, ψωρίαση, φλεγμονώδης νόσος εντέρου.",
+      "source": "Διαφάνειες 3 & 5 — Συστηματικές δράσεις και θεραπευτικά αντισώματα"
+    },
+    "coverage": [
+      "S003-K001",
+      "S005-K005",
+      "S005-K006",
+      "S005-K007"
+    ]
+  },
+  {
+    "id": 6,
+    "slide": [
+      6
+    ],
+    "topic": "Αντιδράσεις Οξείας Φάσης",
+    "type": "negative",
+    "difficulty": "basic",
+    "question": "Ποια από τις παρακάτω εκδηλώσεις ΔΕΝ περιλαμβάνεται στις συστηματικές αντιδράσεις οξείας φάσης της οξείας φλεγμονής;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Διέγερση της παραγωγής λευκοκυττάρων, πυρετός και εμφάνιση ρίγους."
+      },
+      {
+        "id": "b",
+        "text": "Απώλεια όρεξης, επεισόδια εμέτων και αίσθημα πόνου."
+      },
+      {
+        "id": "c",
+        "text": "Βραδυκαρδία και συστηματική αύξηση της αρτηριακής πίεσης αίματος."
+      },
+      {
+        "id": "d",
+        "text": "Κακουχία η οποία εκδηλώνεται ως μυοσκελετική αδυναμία."
+      }
+    ],
+    "correctId": "c",
+    "rationale": {
+      "correct": "Η πρόταση αυτή είναι ΛΑΝΘΑΣΜΕΝΗ (η ζητούμενη εξαίρεση), καθώς οι συστηματικές επιπτώσεις της οξείας φλεγμονής περιλαμβάνουν ταχυκαρδία και πτώση —όχι αύξηση— της αρτηριακής πίεσης του αίματος.",
+      "wrong": {
+        "a": "Η πρόταση είναι ΣΩΣΤΗ: η διέγερση παραγωγής λευκοκυττάρων, ο πυρετός και τα ρίγη αποτελούν κλασικές αντιδράσεις οξείας φάσης.",
+        "b": "Η πρόταση είναι ΣΩΣΤΗ: η απώλεια όρεξης, οι έμετοι και ο πόνος περιλαμβάνονται ρητά στις συστηματικές επιπτώσεις της οξείας φλεγμονής.",
+        "d": "Η πρόταση είναι ΣΩΣΤΗ: η κακουχία (μυοσκελετική αδυναμία) αποτελεί χαρακτηριστική απομακρυσμένη επίπτωση της φλεγμονής."
+      },
+      "takeaway": "Στις αντιδράσεις οξείας φάσης παρατηρούνται ταχυκαρδία και πτώση πίεσης αίματος (μαζί με λευκοκυττάρωση, πυρετό, ρίγη, ανορεξία, εμέτους, κακουχία, πόνο).",
+      "source": "Διαφάνεια 6 — Συστηματικές / απομακρυσμένες επιπτώσεις της οξείας φλεγμονής"
+    },
+    "coverage": [
+      "S006-K001"
+    ]
+  },
+  {
+    "id": 7,
+    "slide": [
+      7
+    ],
+    "topic": "Παθοφυσιολογία του Πυρετού",
+    "type": "mechanism",
+    "difficulty": "intermediate",
+    "question": "Μέσω ποιου συνδυασμού μηχανισμών επιτυγχάνεται η αύξηση της θερμοκρασίας του σώματος κατά τον πυρετό στα πλαίσια της φλεγμονής;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Επαναρρύθμιση θερμορυθμιστικού κέντρου υποθαλάμου, αγγειοδιαστολή για περιορισμό απώλειας θερμότητας και μυϊκό ρίγος."
+      },
+      {
+        "id": "b",
+        "text": "Καταστολή θερμορυθμιστικού κέντρου υποθαλάμου, αύξηση περιφερικής αιματικής ροής και αναστολή του ρίγους."
+      },
+      {
+        "id": "c",
+        "text": "Επαναρρύθμιση υποθαλάμου αποκλειστικά σε λοιμώξεις, αγγειοσύσπαση για αύξηση απώλειας θερμότητας και ρίγος."
+      },
+      {
+        "id": "d",
+        "text": "Επαναρρύθμιση θερμορυθμιστικού κέντρου υποθαλάμου, αγγειοσύσπαση για περιορισμό απώλειας θερμότητας και μυϊκό ρίγος."
+      }
+    ],
+    "correctId": "d",
+    "rationale": {
+      "correct": "Ο πυρετός είναι συνηθισμένο φαινόμενο στη φλεγμονή (όχι μόνο στη λοίμωξη) και προκαλείται από επαναρρύθμιση του θερμορυθμιστικού κέντρου του υποθαλάμου. Η θερμοκρασία αυξάνεται μέσω αγγειοσύσπασης (που περιορίζει την κυκλοφορία του αίματος και συνεπώς την απώλεια θερμότητας) και επαγωγής θερμότητας στους μύες με ρίγος.",
+      "wrong": {
+        "a": "Αντιστροφή αγγειακού μηχανισμού: η αγγειοδιαστολή θα αύξανε την αιματική ροή και την απώλεια θερμότητας· για την άνοδο της θερμοκρασίας απαιτείται αγγειοσύσπαση.",
+        "b": "Πολλαπλή αντιστροφή μηχανισμών: δεν υπάρχει καταστολή αλλά επαναρρύθμιση του υποθαλάμου, περιορισμός (όχι αύξηση) της κυκλοφορίας και επαγωγή (όχι αναστολή) του ρίγους.",
+        "c": "Διπλό σφάλμα περιορισμού και αποτελέσματος: ο πυρετός εμφανίζεται στα πλαίσια φλεγμονής γενικότερα (όχι αποκλειστικά σε λοιμώξεις), και η αγγειοσύσπαση περιορίζει —δεν αυξάνει— την απώλεια θερμότητας."
+      },
+      "takeaway": "Πυρετός (φλεγμονή, όχι μόνο λοίμωξη): επαναρρύθμιση υποθαλάμου → αγγειοσύσπαση (↓ απώλειας θερμότητας) + ρίγος (παραγωγή θερμότητας στους μύες).",
+      "source": "Διαφάνεια 7 — Πυρετός"
+    },
+    "coverage": [
+      "S007-K001",
+      "S007-K002",
+      "S007-K003"
+    ]
+  },
+  {
+    "id": 8,
+    "slide": [
+      8
+    ],
+    "topic": "Πυρετογόνες Ουσίες & Αντιπυρετικά",
+    "type": "integrative",
+    "difficulty": "very-hard",
+    "question": "Ποια από τις παρακάτω προτάσεις αποδίδει με ακρίβεια τη διάκριση των πυρετογόνων ουσιών, τον μηχανισμό δράσης τους και τη φαρμακευτική παρέμβαση;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Οι εξωτοξίνες των Gram αρνητικών βακτηρίων είναι εξωγενή πυρετογόνα που επάγουν IL-1/IL-6 και PGE2, οδό αναστελλόμενη από ασπιρίνη."
+      },
+      {
+        "id": "b",
+        "text": "Οι ενδοτοξίνες όπως το LPS είναι εξωγενή πυρετογόνα που διεγείρουν λευκοκύτταρα προς IL-1/IL-6, αυξάνοντας την PGE2 που αναστέλλεται από ασπιρίνη."
+      },
+      {
+        "id": "c",
+        "text": "Οι ενδοτοξίνες δρουν άμεσα στον υποθάλαμο χωρίς κυτοκίνες, ενώ TNF και IL-1 αναστέλλουν τη σύνθεση της PGE2 από αραχιδονικό οξύ."
+      },
+      {
+        "id": "d",
+        "text": "Οι ενδογενείς πυρετογόνες κυτοκίνες παράγονται από ιούς, ενώ η παρακεταμόλη αναστέλλει τις εξωτοξίνες εκτός του κέντρου θερμοκρασίας."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Οι ενδοτοξίνες (π.χ. LPS από Gram αρνητικά βακτήρια) είναι εξωγενείς πυρετογόνες ουσίες (αντίθετα από τις εξωτοξίνες που ΔΕΝ είναι πυρετογόνες). Τα εξωγενή πυρετογόνα από μικρόβια ή ιούς διεγείρουν τα λευκοκύτταρα να απελευθερώσουν ενδογενείς πυρετογόνες κυτοκίνες (TNF, IL-1, IL-6), οι οποίες αυξάνουν την προσταγλανδίνη Ε2 (PGE2, παράγωγο αραχιδονικού οξέος) στον υποθάλαμο — μηχανισμός που αναστέλλεται από την ασπιρίνη, ενώ η παρακεταμόλη δρα στο κέντρο θερμοκρασίας.",
+      "wrong": {
+        "a": "Κλασική παγίδα τοξινών: οι εξωτοξίνες ΔΕΝ είναι πυρετογόνες· πυρετογόνες είναι οι ενδοτοξίνες (όπως το LPS των Gram αρνητικών βακτηρίων).",
+        "c": "Διπλό σφάλμα μηχανισμού: τα εξωγενή πυρετογόνα δρουν έμμεσα διεγείροντας λευκοκύτταρα προς απελευθέρωση ενδογενών κυτοκινών, και οι TNF/IL-1 διεγείρουν —δεν αναστέλλουν— την αύξηση της PGE2.",
+        "d": "Σύγχυση ενδογενών/εξωγενών και φαρμάκων: οι ενδογενείς πυρετογόνες ουσίες (TNF, IL-1, IL-6) παράγονται από τον ίδιο τον οργανισμό (οι ιοί/μικρόβια παράγουν εξωγενή πυρετογόνα), ενώ η παρακεταμόλη δρα στο κέντρο θερμοκρασίας."
+      },
+      "takeaway": "Εξωτοξίνες = ΟΧΙ πυρετογόνες· Ενδοτοξίνες (LPS, Gram−) = εξωγενή πυρετογόνα → λευκοκύτταρα → TNF/IL-1/IL-6 → ↑ PGE2 στον υποθάλαμο (αναστολή από ασπιρίνη· παρακεταμόλη στο κέντρο θερμοκρασίας).",
+      "source": "Διαφάνεια 8 — Πυρετογόνες ουσίες"
+    },
+    "coverage": [
+      "S008-K001",
+      "S008-K002",
+      "S008-K003",
+      "S008-K004"
+    ]
+  },
+  {
+    "id": 9,
+    "slide": [
+      9
+    ],
+    "topic": "Δείκτες Οξείας Φάσης — CRP, Κινίνες & Αμυλοειδές Α",
+    "type": "mechanism",
+    "difficulty": "hard",
+    "question": "Ποια πρόταση περιγράφει ορθά την παραγωγή, τη λειτουργία της C-αντιδρώσας πρωτεΐνης (CRP) και τους λοιπούς δείκτες οξείας φάσης;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Η CRP παράγεται στο ήπαρ υπό επίδραση IL-6, περιβάλλει μικροοργανισμούς ενεργοποιώντας συμπλήρωμα και φαγοκυττάρωση, μαζί με κινίνες και αμυλοειδές Α."
+      },
+      {
+        "id": "b",
+        "text": "Η CRP παράγεται απευθείας από μακροφάγα και Τ κύτταρα, αναστέλλει το συμπλήρωμα για αποφυγή βλάβης, μαζί με κινίνες και αμυλοειδές Α."
+      },
+      {
+        "id": "c",
+        "text": "Η CRP παράγεται στο ήπαρ υπό επίδραση βραδυκινίνης, ανιχνεύει μόνο χρόνια φλεγμονή, ενώ οι κινίνες προέρχονται από το αμυλοειδές Α."
+      },
+      {
+        "id": "d",
+        "text": "Οι κινίνες παράγονται στο ήπαρ υπό επίδραση IL-6 για επικάλυψη μικροβίων, ενώ η CRP προέρχεται από κινινογόνα μέσω παράγοντα XII."
+      }
+    ],
+    "correctId": "a",
+    "rationale": {
+      "correct": "Η CRP παράγεται στο ήπαρ υπό την επίδραση της IL-6 (και άλλων κυτοκινών) που εκκρίνονται από μακροφάγα και Τ κύτταρα. Περιβάλλει μικροοργανισμούς και διεγείρει την ενεργοποίηση του συμπληρώματος και τη φαγοκυττάρωση, χρησιμεύοντας ως δείκτης οξείας φλεγμονής και αναζωπύρωσης χρόνιας φλεγμονής. Άλλοι δείκτες οξείας φάσης είναι οι κινίνες (από κινινογόνα μέσω παράγοντα XII και καλλικρεϊνών, π.χ. βραδυκινίνη) και το αμυλοειδές Α ορού.",
+      "wrong": {
+        "b": "Εσφαλμένη θέση σύνθεσης και δράσης: τα μακροφάγα και τα Τ κύτταρα παράγουν την IL-6 (όχι την ίδια την CRP, που συντίθεται στο ήπαρ), και η CRP διεγείρει —δεν αναστέλλει— το συμπλήρωμα.",
+        "c": "Πολλαπλή παραποίηση: η CRP επάγεται από IL-6 (όχι βραδυκινίνη), αποτελεί δείκτη οξείας φλεγμονής και αναζωπύρωσης χρόνιας, ενώ οι κινίνες προέρχονται από κινινογόνα μέσω παράγοντα XII και καλλικρεϊνών.",
+        "d": "Πλήρης αντιστροφή των δύο δεικτών: η CRP είναι αυτή που παράγεται στο ήπαρ υπό IL-6 και περιβάλλει μικροοργανισμούς, ενώ οι κινίνες προέρχονται από κινινογόνα μέσω παράγοντα XII και καλλικρεϊνών."
+      },
+      "takeaway": "CRP: σύνθεση στο ήπαρ (IL-6 από μακροφάγα/Τ κύτταρα) → επικάλυψη μικροβίων, ↑ συμπληρώματος & φαγοκυττάρωσης· δείκτης οξείας φλεγμονής & αναζωπύρωσης χρόνιας. Λοιποί δείκτες: κινίνες (παράγοντας XII/καλλικρεΐνες) & αμυλοειδές Α ορού.",
+      "source": "Διαφάνεια 9 — Δείκτες Οξείας Φάσης"
+    },
+    "coverage": [
+      "S009-K001",
+      "S009-K002",
+      "S009-K003",
+      "S009-K004"
+    ]
+  },
+  {
+    "id": 10,
+    "slide": [
+      10
+    ],
+    "topic": "CRP στον Ορό — Κινητική & Κλινική Παρακολούθηση",
+    "type": "clinical",
+    "difficulty": "hard",
+    "question": "Σε ασθενή με λοίμωξη, η CRP ορού και η θερμοκρασία παραμένουν αυξημένες με αντιβιοτικό πρώτης γραμμής αλλά υποχωρούν απότομα μετά την αλλαγή σε αντιβιοτικό δεύτερης γραμμής βάσει καλλιέργειας. Ποια ιδιότητα της CRP εξηγεί την κλινική της αξία;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Αυξάνει αμέσως μετά το φλεγμονώδες ερέθισμα με μακρά ημιπερίοδο ζωής, όντας απολύτως ειδικός και ευαίσθητος δείκτης οξείας λοίμωξης."
+      },
+      {
+        "id": "b",
+        "text": "Αυξάνει καθυστερημένα μετά το φλεγμονώδες ερέθισμα με μικρή ημιπερίοδο ζωής, ενώ σε χρόνια νοσήματα η αύξησή της αποκλείει νέα λοίμωξη."
+      },
+      {
+        "id": "c",
+        "text": "Παραμένει υψηλή ανεξάρτητα από την αποτελεσματικότητα της αντιβιοτικής αγωγής, χρησιμεύοντας αποκλειστικά στην αρχική ανίχνευση της φλεγμονής."
+      },
+      {
+        "id": "d",
+        "text": "Αυξάνει αμέσως μετά το φλεγμονώδες ερέθισμα με μικρή ημιπερίοδο ζωής, όντας ο χρησιμότερος δείκτης παρακολούθησης αν και όχι απολύτως ειδική."
+      }
+    ],
+    "correctId": "d",
+    "rationale": {
+      "correct": "Η CRP στον ορό είναι ο πιο χρήσιμος δείκτης για τη διαπίστωση και παρακολούθηση της εξέλιξης της οξείας φλεγμονώδους αντίδρασης και της ανταπόκρισης σε αντιβιοτικό, ακριβώς επειδή αυξάνει αμέσως μετά την αναγνώριση του φλεγμονώδους ερεθίσματος και έχει μικρή ημιπερίοδο ζωής (οπότε πέφτει γρήγορα μόλις αποδώσει η θεραπεία). Ωστόσο, δεν είναι απολύτως ειδική ή ευαίσθητη.",
+      "wrong": {
+        "a": "Διπλή ανακρίβεια κινητικής και διαγνωστικής ακρίβειας: η CRP έχει μικρή (όχι μακρά) ημιπερίοδο ζωής —γεγονός που επιτρέπει την ταχεία πτώση της στο διάγραμμα— και ΔΕΝ είναι απολύτως ειδική ή ευαίσθητη.",
+        "b": "Αντιστροφή κινητικής και κλινικής ερμηνείας: η CRP αυξάνει αμέσως (όχι καθυστερημένα), και σε χρόνια νοσήματα η ↑CRP αποτελεί ένδειξη οξείας επιδείνωσης της νόσου ή ανάπτυξης νέας λοιμώδους νόσου (δεν την αποκλείει).",
+        "c": "Αντίφαση με την κλινική παρακολούθηση: όπως καταδεικνύει η καμπύλη ανταπόκρισης, η CRP μειώνεται απότομα παράλληλα με τη θερμοκρασία μετά τη χορήγηση του κατάλληλου αντιβιοτικού, αποτελώντας βασικό δείκτη ανταπόκρισης."
+      },
+      "takeaway": "CRP ορού: ταχεία αύξηση + μικρή ημιπερίοδος ζωής → ιδανική για παρακολούθηση πορείας & ανταπόκρισης σε αντιβιοτικά (και ανίχνευση επιδείνωσης/νέας λοίμωξης σε χρόνια νοσήματα), χωρίς απόλυτη ειδικότητα ή ευαισθησία.",
+      "source": "Διαφάνεια 10 — CRP στον ορό & Διάγραμμα ανταπόκρισης σε αντιβιοτικό"
+    },
+    "coverage": [
+      "S010-K001",
+      "S010-K002",
+      "S010-K003",
+      "S010-K004"
+    ]
+  },
+  {
+    "id": 11,
+    "slide": [11, 12],
+    "topic": "Πρωτεΐνες Οξείας Φάσης & Λευκοκυττάρωση",
+    "type": "comparison",
+    "difficulty": "intermediate",
+    "question": "Ποιος συνδυασμός αιτιολογικού παράγοντα, ανταπόκρισης πρωτεϊνών οξείας φάσης και επικρατούντος λευκοκυτταρικού πληθυσμού στο περιφερικό αίμα είναι ορθός;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ιογενής λοίμωξη: σημαντική αύξηση πρωτεϊνών οξείας φάσης με επικράτηση ουδετεροφίλων στο περιφερικό αίμα."
+      },
+      {
+        "id": "b",
+        "text": "Μικροβιακή λοίμωξη: σημαντική αύξηση πρωτεϊνών οξείας φάσης με επικράτηση ουδετεροφίλων στο περιφερικό αίμα."
+      },
+      {
+        "id": "c",
+        "text": "Μικροβιακή λοίμωξη: ασθενής επαγωγή πρωτεϊνών οξείας φάσης με επικράτηση λεμφοκυττάρων στο περιφερικό αίμα."
+      },
+      {
+        "id": "d",
+        "text": "Παρασιτική ή αλλεργική αντίδραση: σημαντική αύξηση πρωτεϊνών οξείας φάσης με αποκλειστική αύξηση λεμφοκυττάρων."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Οι μικροβιακές λοιμώξεις προκαλούν σημαντική αύξηση των πρωτεϊνών οξείας φάσης και συνήθως συνοδεύονται από αύξηση των ουδετεροφίλων στο περιφερικό αίμα. Αντίθετα, οι ιογενείς λοιμώξεις αποτελούν ασθενή επαγωγό πρωτεϊνών οξείας φάσης και αυξάνουν κυρίως τα λεμφοκύτταρα.",
+      "wrong": {
+        "a": "Αντιστροφή ιογενούς και μικροβιακής απόκρισης: η ιογενής λοίμωξη είναι ασθενής επαγωγός πρωτεϊνών οξείας φάσης και συνήθως αυξάνει τα λεμφοκύτταρα, όχι τα ουδετερόφιλα.",
+        "c": "Αντιστροφή χαρακτηριστικών: η ασθενής επαγωγή πρωτεϊνών οξείας φάσης και η αύξηση λεμφοκυττάρων χαρακτηρίζουν τις ιογενείς, όχι τις μικροβιακές λοιμώξεις.",
+        "d": "Εσφαλμένος λευκοκυτταρικός πληθυσμός: στις αλλεργικές και παρασιτικές καταστάσεις παρατηρείται συνήθως αύξηση των ηωσινοφίλων, όχι των λεμφοκυττάρων."
+      },
+      "takeaway": "Μικροβιακές λοιμώξεις → σημαντική ↑ πρωτεϊνών οξείας φάσης & ↑ ουδετερόφιλα· Ιογενείς → ασθενής επαγωγή & ↑ λεμφοκύτταρα· Αλλεργικές/παρασιτικές → ↑ ηωσινόφιλα.",
+      "source": "Διαφάνειες 11 & 12 — Πρωτεΐνες οξείας φάσης και Λευκοκύτταρα"
+    },
+    "coverage": ["S011-K001", "S011-K002", "S012-K003"]
+  },
+  {
+    "id": 12,
+    "slide": [12],
+    "topic": "Μηχανισμός Λευκοκυττάρωσης",
+    "type": "mechanism",
+    "difficulty": "basic",
+    "question": "Μέσω ποιου μηχανισμού εξασφαλίζεται η αύξηση των λευκοκυττάρων στο περιφερικό αίμα κατά την οξεία φλεγμονή;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ενεργοποίηση ανοσοποιητικού και αιμοποιητικού συστήματος με απελευθέρωση κυτοκινών όπως οι CSFs για παραγωγή από τον μυελό των οστών."
+      },
+      {
+        "id": "b",
+        "text": "Καταστολή των παραγόντων CSFs στον μυελό των οστών ώστε να ανασταλεί η πρόωρη έξοδος ώριμων κυττάρων στην κυκλοφορία."
+      },
+      {
+        "id": "c",
+        "text": "Άμεσος πολλαπλασιασμός των ουδετεροφίλων εντός του περιφερικού αίματος χωρίς συμμετοχή κυτοκινών ή του μυελού των οστών."
+      },
+      {
+        "id": "d",
+        "text": "Απελευθέρωση αποκλειστικά αντι-φλεγμονωδών κυτοκινών από το ήπαρ για ειδική ανοσολογική αντιμετώπιση της οξείας λοίμωξης."
+      }
+    ],
+    "correctId": "a",
+    "rationale": {
+      "correct": "Η αύξηση των λευκοκυττάρων στο περιφερικό αίμα (διαθέσιμα για μη ειδική αντιμετώπιση λοίμωξης) προκύπτει από ενεργοποίηση του ανοσοποιητικού και αιμοποιητικού συστήματος, με απελευθέρωση κυτοκινών —μεταξύ των οποίων οι CSFs (παράγοντες διέγερσης αποικιών)— που επάγουν την παραγωγή και απελευθέρωση κυττάρων από τον μυελό των οστών.",
+      "wrong": {
+        "b": "Αντιστροφή μηχανισμού: οι CSFs απελευθερώνονται και διεγείρουν —δεν καταστέλλουν— την παραγωγή και απελευθέρωση λευκοκυττάρων από τον μυελό των οστών.",
+        "c": "Εσφαλμένη θέση παραγωγής: τα λευκοκύτταρα παράγονται και απελευθερώνονται από τον μυελό των οστών υπό την επίδραση κυτοκινών (CSFs), όχι από πολλαπλασιασμό στο περιφερικό αίμα.",
+        "d": "Εσφαλμένος ρόλος και πηγή: η λευκοκυττάρωση καθιστά τα κύτταρα διαθέσιμα για μη ειδική (όχι ειδική) αντιμετώπιση λοίμωξης και επάγεται από κυτοκίνες όπως οι CSFs."
+      },
+      "takeaway": "Ενεργοποίηση ανοσο-/αιμοποιητικού → κυτοκίνες (CSFs) → παραγωγή & απελευθέρωση λευκοκυττάρων από τον μυελό των οστών για μη ειδική άμυνα.",
+      "source": "Διαφάνεια 12 — Λευκοκύτταρα"
+    },
+    "coverage": ["S012-K001", "S012-K002"]
+  },
+  {
+    "id": 13,
+    "slide": [13],
+    "topic": "Έκβαση Οξείας Φλεγμονής σε Ιστικό Επίπεδο",
+    "type": "negative",
+    "difficulty": "hard",
+    "question": "Σχετικά με τις τρεις πιθανές εκβάσεις της οξείας φλεγμονής σε ιστικό επίπεδο, ποια από τις παρακάτω προτάσεις είναι ΛΑΝΘΑΣΜΕΝΗ;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Η ίαση (resolution) περιλαμβάνει απομάκρυνση βλαπτικού ερεθίσματος, μεσολαβητών και κυττάρων, αντικατάσταση βλαβέντων κυττάρων και φυσιολογική λειτουργία."
+      },
+      {
+        "id": "b",
+        "text": "Η ουλοποίηση (fibrosis) συνεπάγεται διακοπή της φλεγμονής με τοπική απώλεια λειτουργίας, χωρίς ποτέ πιθανότητα επαναφοράς σε πρόσφατες περιορισμένες βλάβες."
+      },
+      {
+        "id": "c",
+        "text": "Η μετάπτωση σε χρόνια φλεγμονή (νόσος) επέρχεται όταν η οξεία αντίδραση αποτυγχάνει στον στόχο της, όπως σε επίμονη βλάβη ή αυτοάνοσα."
+      },
+      {
+        "id": "d",
+        "text": "Τόσο η ουλοποίηση όσο και η χρόνια φλεγμονή εμπλέκουν διεργασίες επούλωσης (healing) με συμμετοχή ινοβλαστών και συνδετικού ιστού."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Η πρόταση αυτή είναι επιστημονικά ΛΑΝΘΑΣΜΕΝΗ: παρότι στην ουλοποίηση η φλεγμονή σταματά με τοπική απώλεια λειτουργίας, επισημαίνεται ρητά (σημείωση αστερίσκου) ότι υπάρχει πιθανή επαναφορά στο φυσιολογικό σε πρόσφατες, περιορισμένες βλάβες.",
+      "wrong": {
+        "a": "Η πρόταση είναι ΣΩΣΤΗ: η λύση/ίαση (resolution) ορίζεται από την κάθαρση ερεθίσματος, μεσολαβητών και κυττάρων οξείας φλεγμονής, την αντικατάσταση των βλαβέντων κυττάρων και την επαναφορά της φυσιολογικής λειτουργίας.",
+        "c": "Η πρόταση είναι ΣΩΣΤΗ: όταν η οξεία φλεγμονή αποτυγχάνει (χρόνιες λοιμώξεις, επίμονη βλάβη, αυτοάνοσα και αλλεργικά νοσήματα), μεταπίπτει σε χρόνια φλεγμονή (νόσος).",
+        "d": "Η πρόταση είναι ΣΩΣΤΗ: όπως φαίνεται στο διάγραμμα, η επούλωση με αγγειογένεση, ινοβλάστες και συνδετικό ιστό (ίνωση) αποτελεί δίοδο τόσο άμεσα προς ουλοποίηση όσο και δευτερογενώς από τη χρόνια φλεγμονή."
+      },
+      "takeaway": "3 ιστικές εκβάσεις οξείας φλεγμονής: (1) Λύση/Ίαση (φυσιολογική λειτουργία), (2) Ουλοποίηση/Ίνωση (απώλεια λειτουργίας, αλλά πιθανή επαναφορά σε πρόσφατες περιορισμένες βλάβες), (3) Χρόνια φλεγμονή/Νόσος.",
+      "source": "Διαφάνεια 13 — Έκβαση οξείας φλεγμονής σε ιστικό επίπεδο"
+    },
+    "coverage": ["S013-K001", "S013-K002", "S013-K003", "S013-K004"]
+  },
+  {
+    "id": 14,
+    "slide": [14],
+    "topic": "Λύση Οξείας Φλεγμονής — Κυτταρικοί & Κυτοκινικοί Μηχανισμοί",
+    "type": "mechanism",
+    "difficulty": "hard",
+    "question": "Ποιος είναι ο ακριβής ρόλος των βοηθητικών και ρυθμιστικών Τ λεμφοκυττάρων κατά τη λύση της οξείας φλεγμονής σε συστηματικό επίπεδο;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Επάγουν TNFa και IL-2, αναστέλλουν TGFb και IL-10, και παρατείνουν τον χρόνο ζωής των ενεργοποιημένων ουδετεροφίλων."
+      },
+      {
+        "id": "b",
+        "text": "Αναστέλλουν TNFa και IL-2, επάγουν TGFb και IL-10, και ενεργοποιούν μακροφάγα για φαγοκυττάρωση αποκομιδής νεκρών κυττάρων."
+      },
+      {
+        "id": "c",
+        "text": "Ανήκουν στη φυσική ανοσία, έχουν μικρό χρόνο ζωής και αντικαθιστούν τα μακροφάγα στη φαγοκυττάρωση ζωντανών μικροβίων."
+      },
+      {
+        "id": "d",
+        "text": "Αναστέλλουν τη φαγοκυττάρωση αποκομιδής και επάγουν TNFa και IL-10 πριν ακόμη αντιμετωπιστεί το βλαπτικό ερέθισμα."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Όταν αντιμετωπιστεί το βλαπτικό ερέθισμα, τα ενεργοποιημένα ουδετερόφιλα και μακροφάγα της φυσικής ανοσίας (μικρός χρόνος ζωής) υποχωρούν, ενώ εισέρχονται βοηθητικά και ρυθμιστικά Τ λεμφοκύτταρα (επίκτητη ανοσία). Αυτά αναστέλλουν προ-φλεγμονώδεις κυτοκίνες (TNFa, IL-2), επάγουν αντι-φλεγμονώδεις (TGFb, IL-10) και ενεργοποιούν άλλα μακροφάγα για καθαρισμό νεκρών ουδετεροφίλων/μακροφάγων (φαγοκυττάρωση αποκομιδής) προς ίαση.",
+      "wrong": {
+        "a": "Πλήρης αντιστροφή κυτοκινών: τα Τ λεμφοκύτταρα αναστέλλουν τις προ-φλεγμονώδεις (TNFa, IL-2) και επάγουν τις αντι-φλεγμονώδεις (TGFb, IL-10), χωρίς να παρατείνουν τη ζωή των ουδετεροφίλων.",
+        "c": "Σύγχυση ανοσίας και λειτουργίας: τα βοηθητικά/ρυθμιστικά Τ κύτταρα ανήκουν στην επίκτητη (όχι φυσική) ανοσία και ενεργοποιούν μακροφάγα για φαγοκυττάρωση αποκομιδής νεκρών κυττάρων.",
+        "d": "Εσφαλμένη χρονική αλληλουχία και δράση: η λύση ξεκινά αφού αντιμετωπιστεί το βλαπτικό ερέθισμα, ο TNFa αναστέλλεται (δεν επάγεται) και η φαγοκυττάρωση αποκομιδής ενεργοποιείται."
+      },
+      "takeaway": "Λύση φλεγμονής (μετά την εξάλειψη ερεθίσματος): Τ βοηθητικά/ρυθμιστικά (επίκτητη) → ↓ TNFa, IL-2 · ↑ TGFb, IL-10 → ενεργοποίηση μακροφάγων για φαγοκυττάρωση αποκομιδής.",
+      "source": "Διαφάνεια 14 — Έκβαση οξείας φλεγμονής σε συστηματικό επίπεδο"
+    },
+    "coverage": ["S014-K001", "S014-K002", "S014-K003", "S014-K004"]
+  },
+  {
+    "id": 15,
+    "slide": [14],
+    "topic": "Μεταφλεγμονώδης Ανοσολογική Δυσλειτουργία (CIID)",
+    "type": "clinical",
+    "difficulty": "intermediate",
+    "question": "Ποια κλινική επιπλοκή συνδέεται άμεσα με την παροδική ανεργία και τη βαριά ανοσολογική δυσλειτουργία (CIID) μετά από οξεία φλεγμονή ή καταρράκτη κυτοκινών;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ενδονοσοκομειακές λοιμώξεις, όπως πνευμονία από σταφυλόκοκκο μετά από πνευμονιοκοκκική πνευμονία ή λοίμωξη από ιό της γρίπης."
+      },
+      {
+        "id": "b",
+        "text": "Μόνιμη υπερενεργοποίηση της επίκτητης ανοσίας που προστατεύει πλήρως τον ασθενή από δευτερογενείς βακτηριακές λοιμώξεις."
+      },
+      {
+        "id": "c",
+        "text": "Εμφάνιση παροδικής ανεργίας αποκλειστικά μετά από βακτηριακές λοιμώξεις, χωρίς καμία συσχέτιση με προηγηθείσες ιογενείς λοιμώξεις."
+      },
+      {
+        "id": "d",
+        "text": "Άμεση και πλήρης αποκατάσταση του ανοσοποιητικού χωρίς κίνδυνο επιμόλυνσης σε περιπτώσεις καταρράκτη κυτοκινών."
+      }
+    ],
+    "correctId": "a",
+    "rationale": {
+      "correct": "Μετά την οξεία φλεγμονή μπορεί να ακολουθήσει εξάντληση και παροδική ανεργία (ιδίως μετά από ιογενείς λοιμώξεις) ή βαριά ανοσολογική δυσλειτουργία (CIID, π.χ. σε εκδηλώσεις cytokine storm), οδηγώντας σε ενδονοσοκομειακές λοιμώξεις όπως σταφυλοκοκκική πνευμονία μετά από πνευμονία από πνευμονιόκοκκο ή ιό της γρίπης.",
+      "wrong": {
+        "b": "Αντιστροφή κλινικού αποτελέσματος: η CIID και η ανεργία προκαλούν ανοσολογική εξάντληση και προδιαθέτουν σε —δεν προστατεύουν από— δευτερογενείς λοιμώξεις.",
+        "c": "Εσφαλμένος αποκλεισμός: η εξάντληση και η παροδική ανεργία παρατηρούνται ιδίως μετά από ιογενείς λοιμώξεις (όπως η γρίπη).",
+        "d": "Αντίφαση με την παθογένεια: ο καταρράκτης κυτοκινών συνδέεται με CIID και αυξημένο κίνδυνο δευτερογενών ενδονοσοκομειακών λοιμώξεων, όχι με άμεση αποκατάσταση."
+      },
+      "takeaway": "Εξάντληση/παροδική ανεργία (ιδίως μετά από ιογενείς) & CIID (cytokine storm) → ενδονοσοκομειακές λοιμώξεις (π.χ. σταφυλοκοκκική πνευμονία μετά από πνευμονιόκοκκο ή γρίπη).",
+      "source": "Διαφάνεια 14 — Συστηματικές επιπτώσεις μετά τη λύση"
+    },
+    "coverage": ["S014-K005", "S014-K006"]
+  },
+  {
+    "id": 16,
+    "slide": [15],
+    "topic": "Καταρράκτης Κυτοκινών (Cytokine Storm)",
+    "type": "integrative",
+    "difficulty": "very-hard",
+    "question": "Κατά τον καταρράκτη κυτοκινών (π.χ. σε λοίμωξη από SARS-CoV-2), ποια από τις παρακάτω παθογενετικές ακολουθίες αντιστοιχεί ορθά στις συστηματικές του επιπλοκές;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Έκλυση μόνο προ-φλεγμονωδών κυτοκινών με ρύθμιση → αναστολή μακροφάγων (MAS/HLH) → πολυκυτταραιμία και προστασία αγγειακής αιμόστασης."
+      },
+      {
+        "id": "b",
+        "text": "Ανεξέλεγκτη έκλυση προ- & αντι-φλεγμονωδών κυτοκινών → MAS/HLH με ερυθροφαγοκυττάρωση (αναιμία) και αγγειακή βλάβη → DIC → πολυοργανική ανεπάρκεια."
+      },
+      {
+        "id": "c",
+        "text": "Ενεργοποίηση μόνο της φυσικής ανοσίας χωρίς CD4/CD8 Τ κύτταρα → σύνδρομο διαφυγής τριχοειδών → περιορισμένη βλάβη αποκλειστικά στους πνεύμονες."
+      },
+      {
+        "id": "d",
+        "text": "Βλάβη αγγειακής αιμόστασης με θρόμβωση → άμεση πρόκληση ερυθροφαγοκυττάρωσης → αναστολή της μυελοποίησης και ταχεία ίαση."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Στον καταρράκτη κυτοκινών, η επιθηλιακή βλάβη (π.χ. SARS-CoV-2) ενεργοποιεί τόσο τη φυσική όσο και την επίκτητη ανοσία (CD4/CD8 Τ κύτταρα: IL-2, TNFα, IFN-γ), οδηγώντας σε ανεξέλεγκτη έκλυση προ- και αντι-φλεγμονωδών κυτοκινών χωρίς ρύθμιση. Αυτό προκαλεί (1) MAS/HLH με ανεξέλεγκτη ενεργοποίηση μακροφάγων και ερυθροφαγοκυττάρωση → αναιμία, και (2) βλάβη αγγειακής αιμόστασης (capillary leak syndrome, θρόμβωση) → DIC → πολυοργανική ανεπάρκεια (πνεύμονας/ARDS, ήπαρ, καρδιά, εγκέφαλος, νεφρός) → θάνατος.",
+      "wrong": {
+        "a": "Πολλαπλή αντιστροφή: εκλύονται τόσο προ- όσο και αντι-φλεγμονώδεις κυτοκίνες χωρίς ρύθμιση, τα μακροφάγα υπερενεργοποιούνται (όχι αναστέλλονται) προκαλώντας αναιμία (όχι πολυκυτταραιμία), και επέρχεται βλάβη αιμόστασης.",
+        "c": "Εσφαλμένος αποκλεισμός επίκτητης ανοσίας και οργάνων: συμμετέχουν ενεργά CD4 και CD8 Τ κύτταρα, και η τελική έκβαση είναι πολυοργανική ανεπάρκεια (ARDS, ήπαρ, καρδιά, εγκέφαλος, νεφρός), όχι μόνο πνευμονική βλάβη.",
+        "d": "Σύγχυση αιτίου-αποτελέσματος: η ερυθροφαγοκυττάρωση προκύπτει από ανεξέλεγκτη ενεργοποίηση μακροφάγων (MAS/HLH), ενώ η κοκκιοποίηση/μυελοποίηση διεγείρεται (όχι αναστέλλεται) και η πορεία απειλεί τη ζωή."
+      },
+      "takeaway": "Cytokine storm = ανεξέλεγκτες προ- & αντι-φλεγμονώδεις κυτοκίνες → (1) MAS/HLH → ερυθροφαγοκυττάρωση → αναιμία, (2) capillary leak & θρόμβωση → DIC → πολυοργανική ανεπάρκεια (ARDS, ήπαρ, καρδιά, εγκέφαλος, νεφρός) → θάνατος.",
+      "source": "Διαφάνεια 15 — Διάγραμμα Cytokine Storm (Signal Transduct Target Ther 2021)"
+    },
+    "coverage": ["S015-K001", "S015-K002", "S015-K003"]
+  },
+  {
+    "id": 17,
+    "slide": [16, 17],
+    "topic": "Ατομική Ποικιλότητα & Μορφολογική Ταξινόμηση Οξείας Φλεγμονής",
+    "type": "definition",
+    "difficulty": "basic",
+    "question": "Για ποιον κύριο λόγο διακρίνουμε τους τέσσερις ειδικούς τύπους οξείας φλεγμονής (ορώδη, ινωδοειδή, διαπυητική, έλκη) σε μορφολογικό επίπεδο;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Επειδή η αντίδραση κάθε οργανισμού στο ίδιο βλαπτικό ερέθισμα είναι απολύτως πανομοιότυπη ανεξάρτητα από ηλικία ή γενετικό υπόβαθρο."
+      },
+      {
+        "id": "b",
+        "text": "Επειδή επιτρέπει την πιθανή αναγνώριση του αιτίου της φλεγμονής καθώς και την εκτίμηση της σοβαρότητας της ιστικής βλάβης."
+      },
+      {
+        "id": "c",
+        "text": "Επειδή κάθε μορφολογικός τύπος αντιστοιχεί αποκλειστικά σε ένα και μοναδικό όργανο του ανθρωπίνου σώματος."
+      },
+      {
+        "id": "d",
+        "text": "Επειδή ο μορφολογικός τύπος καθορίζει με βεβαιότητα αν η φλεγμονή προκλήθηκε από ιογενή ή αυτοάνοσο παράγοντα."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Η μορφολογική διάκριση των ειδικών τύπων οξείας φλεγμονής (ορώδης, ινωδοειδής, διαπυητική/απόστημα, έλκη) είναι σημαντική επειδή μας επιτρέπει να αναγνωρίσουμε ενδεχομένως το αίτιο της φλεγμονής και να εκτιμήσουμε τη σοβαρότητα της ιστικής βλάβης.",
+      "wrong": {
+        "a": "Αντίφαση με τη διαφάνεια 16: η αντίδραση κάθε οργανισμού στο ίδιο βλαπτικό ερέθισμα ποικίλλει πολύ ανάλογα με γενετικό υπόβαθρο, ιδιοσυγκρασία, διατροφή/συνήθειες/περιβάλλον, ηλικία και ψυχική/σωματική κατάσταση.",
+        "c": "Εσφαλμένος περιορισμός: οι ειδικοί τύποι οξείας φλεγμονής απαντούν σε πολλαπλά όργανα και κοιλότητες, όχι σε ένα μόνο όργανο έκαστος.",
+        "d": "Υπεργενίκευση: η μορφολογία επιτρέπει την αναγνώριση του αιτίου «ενδεχομένως» (όχι με απόλυτη βεβαιότητα) και δεν περιορίζεται στη διάκριση ιογενούς έναντι αυτοάνοσου."
+      },
+      "takeaway": "Μορφολογική διάκριση ειδικών τύπων οξείας φλεγμονής (ορώδης, ινωδοειδής, διαπυητική/απόστημα, έλκη) → ενδεχόμενη αναγνώριση αιτίου & εκτίμηση σοβαρότητας ιστικής βλάβης.",
+      "source": "Διαφάνειες 16 & 17 — Ειδικοί τύποι οξείας φλεγμονής"
+    },
+    "coverage": ["S016-K001", "S017-K001", "S017-K002"]
+  },
+  {
+    "id": 18,
+    "slide": [18],
+    "topic": "Ορώδης Οξεία Φλεγμονή",
+    "type": "morphology",
+    "difficulty": "intermediate",
+    "question": "Ποιο από τα παρακάτω χαρακτηρίζει με ακρίβεια την ορώδη οξεία φλεγμονή και τη διαφορική της διάγνωση;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Εξίδρωση υγρού πλούσιου σε ουδετερόφιλα από το πλάσμα, το οποίο ταυτίζεται με το διίδρωμα της καρδιακής ανεπάρκειας."
+      },
+      {
+        "id": "b",
+        "text": "Εξίδρωση υγρού με μικρή περιεκτικότητα σε κύτταρα από πλάσμα ή μεσοθηλιακά κύτταρα, όπως οι δερματικές φυσαλίδες από έγκαυμα ή ιογενή λοίμωξη."
+      },
+      {
+        "id": "c",
+        "text": "Έξοδος μεγαλομοριακών πρωτεϊνών και ινικής σε ορώδεις κοιλότητες, που προκαλεί υποχρεωτικά ουλοποίηση χωρίς συλλογή υγρού."
+      },
+      {
+        "id": "d",
+        "text": "Εντοπισμένη συλλογή ρευστοποιημένου νεκρωτικού υλικού που προκύπτει από πυογόνα βακτήρια σε πλευριτική ή ασκιτική κοιλότητα."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Η ορώδης οξεία φλεγμονή χαρακτηρίζεται από εξίδρωση υγρού με μικρή περιεκτικότητα σε κύτταρα, προερχόμενου από το πλάσμα ή από εκκρίσεις μεσοθηλιακών κυττάρων σε κοιλότητες (πλευριτική, ασκιτική, περικαρδιακή συλλογή). Πρέπει να διακρίνεται από το διίδρωμα (καρδιακή ανεπάρκεια, νεφρική δυσλειτουργία), ενώ χαρακτηριστικά παραδείγματα είναι οι φυσαλίδες δέρματος από έγκαυμα ή ιογενή λοίμωξη.",
+      "wrong": {
+        "a": "Διπλό σφάλμα σύστασης και διάκρισης: το ορώδες εξίδρωμα έχει μικρή περιεκτικότητα σε κύτταρα (όχι πλούσιο σε ουδετερόφιλα) και διακρίνεται —δεν ταυτίζεται— από το διίδρωμα της καρδιακής/νεφρικής ανεπάρκειας.",
+        "c": "Μεταφορά ιδιότητας συγγενούς οντότητας: η έξοδος μεγαλομοριακών πρωτεϊνών και ινικής με κίνδυνο ουλοποίησης χαρακτηρίζει την ινωδοειδή, όχι την ορώδη φλεγμονή.",
+        "d": "Μεταφορά ιδιότητας συγγενούς οντότητας: η συλλογή ρευστοποιημένου νεκρωτικού υλικού από πυογόνα βακτήρια αντιστοιχεί στη διαπυητική (πυώδη) φλεγμονή, όχι στην ορώδη."
+      },
+      "takeaway": "Ορώδης φλεγμονή: εξίδρωμα φτωχό σε κύτταρα (πλάσμα / μεσοθηλιακές εκκρίσεις σε κοιλότητες), διάκριση από διίδρωμα (καρδιακή/νεφρική ανεπάρκεια)· παράδειγμα: φυσαλίδες εγκαύματος ή ιογενούς λοίμωξης.",
+      "source": "Διαφάνεια 18 — Ορώδης οξεία φλεγμονή"
+    },
+    "coverage": ["S018-K001", "S018-K002", "S018-K003", "S018-K004"]
+  },
+  {
+    "id": 19,
+    "slide": [19],
+    "topic": "Ινωδοειδής Οξεία Φλεγμονή",
+    "type": "histology",
+    "difficulty": "hard",
+    "question": "Σε ιστολογικό παρασκεύασμα περικαρδίου παρατηρείται δίκτυο από ηωσινόφιλα νημάτια και άμορφο πήγμα στον εξωκυττάριο χώρο. Ποιος μηχανισμός και ποια πιθανή έκβαση αντιστοιχούν στο εύρημα αυτό;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Εκτεταμένη αγγειακή διαρροή ή τοπική ενεργοποίηση πήξης με έξοδο ινικής· αν δεν απομακρυνθεί, ενεργοποιεί ινοβλάστες και αγγεία οδηγώντας σε ουλοποίηση."
+      },
+      {
+        "id": "b",
+        "text": "Ήπια αγγειακή διαρροή μικρομοριακών πρωτεϊνών χωρίς πήξη· αν δεν απομακρυνθεί, εξελίσσεται πάντα σε ρευστοποιό νέκρωση και απόστημα."
+      },
+      {
+        "id": "c",
+        "text": "Αποκόλληση νεκρωτικού επιθηλίου λόγω ισχαιμίας· η ινική προέρχεται από εκκρίσεις μεσοθηλιακών κυττάρων και λύεται πάντα χωρίς ουλή."
+      },
+      {
+        "id": "d",
+        "text": "Ενεργοποίηση πήξης αποκλειστικά σε βλεννογόνους του πεπτικού· η ινική αναστέλλει την αγγειογένεση και αποτρέπει την ουλοποίηση."
+      }
+    ],
+    "correctId": "a",
+    "rationale": {
+      "correct": "Η ινωδοειδής οξεία φλεγμονή (χαρακτηριστική μηνίγγων, περικαρδίου, υπεζωκότα) εμφανίζεται σε εκτεταμένη αγγειακή διαρροή ή τοπικό ερέθισμα που ενεργοποιεί την πήξη, οδηγώντας σε έξοδο μεγαλομοριακών πρωτεϊνών και ινικής στον εξωκυττάριο χώρο. Η ινική αναγνωρίζεται ως δίκτυο ηωσινόφιλων νηματίων ή άμορφο πήγμα και, αν δεν απομακρυνθεί, ενεργοποιεί ινοβλάστες και αιμοφόρα αγγεία προκαλώντας ουλοποίηση.",
+      "wrong": {
+        "b": "Εσφαλμένη βαρύτητα διαρροής και έκβαση: απαιτείται εκτεταμένη (όχι ήπια) αγγειακή διαρροή για έξοδο μεγαλομοριακών πρωτεϊνών/ινικής, και η μη απομάκρυνση οδηγεί σε ουλοποίηση, όχι σε ρευστοποιό νέκρωση.",
+        "c": "Σύγχυση οντοτήτων: η αποκόλληση νεκρωτικού ιστού ορίζει το έλκος, οι μεσοθηλιακές εκκρίσεις αφορούν την ορώδη φλεγμονή, και η παραμένουσα ινική οδηγεί σε ουλοποίηση.",
+        "d": "Εσφαλμένη εντόπιση και αντιστροφή αποτελέσματος: είναι χαρακτηριστική μηνίγγων, περικαρδίου και υπεζωκότα (όχι αποκλειστικά πεπτικού), και η ινική προάγει —δεν αποτρέπει— την αγγειογένεση και ουλοποίηση."
+      },
+      "takeaway": "Ινωδοειδής φλεγμονή (μήνιγγες, περικάρδιο, υπεζωκότας): εκτεταμένη διαρροή/πήξη → ινική (ηωσινόφιλα νημάτια/άμορφο πήγμα) → αν παραμείνει: ινοβλάστες + αγγεία → ουλοποίηση.",
+      "source": "Διαφάνεια 19 — Ινωδοειδής οξεία φλεγμονή (Ινωδοειδής περικαρδίτιδα)"
+    },
+    "coverage": ["S019-K001", "S019-K002", "S019-K003", "S019-K004"]
+  },
+  {
+    "id": 20,
+    "slide": [20],
+    "topic": "Έλκος — Μορφολογία, Εντοπίσεις & Ιστολογία",
+    "type": "morphology",
+    "difficulty": "intermediate",
+    "question": "Ποια από τις παρακάτω προτάσεις αποδίδει ορθά τον ορισμό, τις συχνότερες θέσεις και τη μικροσκοπική κατανομή της φλεγμονής σε ένα έλκος;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Εντοπισμένη συλλογή πύου χωρίς επαφή με επιφάνεια, συχνή σε στόμαχο και δέρμα, με χρόνια φλεγμονή στον κρατήρα και οξεία στην περιφέρεια."
+      },
+      {
+        "id": "b",
+        "text": "Τοπικό έλλειμμα επιφάνειας από αποκόλληση νεκρωτικού ιστού, συχνό σε βλεννογόνους και κάτω άκρα ηλικιωμένων/διαβητικών, με οξεία φλεγμονή στον κρατήρα και χρόνια στην περιφέρεια."
+      },
+      {
+        "id": "c",
+        "text": "Τοπική «εκσκαφή» επιφάνειας αποκλειστικά στον βλεννογόνο του δωδεκαδακτύλου, όπου παρατηρείται μόνο οξεία φλεγμονή χωρίς στοιχεία χρονιότητας."
+      },
+      {
+        "id": "d",
+        "text": "Τοπικό έλλειμμα επιφάνειας από αποκόλληση νεκρωτικού ιστού, με χρόνια φλεγμονή στον κρατήρα και οξεία φλεγμονή αποκλειστικά στην περιφέρεια."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Το έλκος είναι τοπικό έλλειμμα ή «εκσκαφή» επιφάνειας ιστού που δημιουργείται όταν αποκολληθεί νεκρωτικός ιστός. Συχνότερες θέσεις είναι ο βλεννογόνος στοματικής κοιλότητας, στομάχου, εντέρου (π.χ. δωδεκαδακτυλικό έλκος), ουρογεννητικής οδού, καθώς και το δέρμα και ο υποδόριος ιστός κάτω άκρων σε ηλικιωμένα ή διαβητικά άτομα. Συνυπάρχουν οξεία φλεγμονή στον κρατήρα και χρόνια φλεγμονή στην περιφέρεια.",
+      "wrong": {
+        "a": "Σύγχυση με απόστημα και αντιστροφή κατανομής: η εντοπισμένη συλλογή πύου χωρίς επαφή με επιφάνεια είναι ο ορισμός του αποστήματος, ενώ στο έλκος η οξεία φλεγμονή βρίσκεται στον κρατήρα.",
+        "c": "Εσφαλμένος περιορισμός θέσης και ιστολογίας: τα έλκη εμφανίζονται σε πολλούς βλεννογόνους και στο δέρμα κάτω άκρων (όχι μόνο στο δωδεκαδάκτυλο), και συνυπάρχουν οξεία και χρόνια φλεγμονή.",
+        "d": "Αντιστροφή τοπογραφίας φλεγμονής: η οξεία φλεγμονή εντοπίζεται στον κρατήρα του έλκους και η χρόνια φλεγμονή στην περιφέρεια, όχι αντιστρόφως."
+      },
+      "takeaway": "Έλκος = έλλειμμα/εκσκαφή από αποκόλληση νεκρωτικού ιστού· συχνά σε βλεννογόνους (στόμα, στόμαχος, έντερο, ουρογεννητικό) & κάτω άκρα (ηλικιωμένοι/διαβητικοί)· οξεία στον κρατήρα, χρόνια στην περιφέρεια.",
+      "source": "Διαφάνεια 20 — Έλκος (Δωδεκαδακτυλικό έλκος)"
+    },
+    "coverage": ["S020-K001", "S020-K002", "S020-K003"]
+  },
+  {
+    "id": 21,
+    "slide": [21],
+    "topic": "Διαπυητική (Πυώδης) Οξεία Φλεγμονή & Απόστημα",
+    "type": "definition",
+    "difficulty": "intermediate",
+    "question": "Ποια είναι η ακριβής σύσταση του πύου και ο χαρακτηριστικός τύπος ιστικής νέκρωσης που προκαλούν τα πυογόνα μικρόβια στη διαπυητική οξεία φλεγμονή;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Εξίδρωμα από λεμφοκύτταρα, ινική και πλάσμα, που συνδέεται με πηκτική ιστική νέκρωση από ιούς."
+      },
+      {
+        "id": "b",
+        "text": "Διίδρωμα φτωχό σε κύτταρα με μεσοθηλιακές εκκρίσεις, που προκαλεί ρευστοποιό νέκρωση από στρεπτόκοκκο."
+      },
+      {
+        "id": "c",
+        "text": "Εξίδρωμα από ουδετερόφιλα, ρευστοποιημένα υπολείμματα νεκρωμένων κυττάρων και οιδηματικό υγρό, με ρευστοποιό ιστική νέκρωση από πυογόνα μικρόβια."
+      },
+      {
+        "id": "d",
+        "text": "Εξίδρωμα από ηωσινόφιλα, ινική και ινοβλάστες, με ρευστοποιό ιστική νέκρωση χαρακτηριστική της ορώδους περικαρδίτιδας."
+      }
+    ],
+    "correctId": "c",
+    "rationale": {
+      "correct": "Το πύον είναι εξίδρωμα αποτελούμενο από ουδετερόφιλα, ρευστοποιημένα υπολείμματα νεκρωμένων κυττάρων και οιδηματικό υγρό. Χαρακτηριστικό αίτιο της διαπυητικής (πυώδους) οξείας φλεγμονής είναι η λοίμωξη από πυογόνα μικρόβια (π.χ. σταφυλόκοκκος) που προκαλούν ρευστοποιό ιστική νέκρωση, με χαρακτηριστικό παράδειγμα την οξεία σκωληκοειδίτιδα.",
+      "wrong": {
+        "a": "Εσφαλμένη κυτταρική σύσταση και τύπος νέκρωσης: το πύον κυριαρχείται από ουδετερόφιλα (όχι λεμφοκύτταρα) και προκύπτει από ρευστοποιό νέκρωση λόγω πυογόνων μικροβίων.",
+        "b": "Σύγχυση με διίδρωμα/ορώδη φλεγμονή: το πύον είναι κυτταροβριθές εξίδρωμα (όχι φτωχό διίδρωμα) από ουδετερόφιλα και νεκρωτικά υπολείμματα.",
+        "d": "Εσφαλμένα κύτταρα και κλινικό παράδειγμα: δεν αποτελείται από ηωσινόφιλα/ινοβλάστες και δεν χαρακτηρίζει την ορώδη περικαρδίτιδα αλλά π.χ. την οξεία σκωληκοειδίτιδα."
+      },
+      "takeaway": "Πύον = ουδετερόφιλα + ρευστοποιημένα υπολείμματα νεκρωμένων κυττάρων + οιδηματικό υγρό· πυογόνα μικρόβια (π.χ. σταφυλόκοκκος) → ρευστοποιός νέκρωση (π.χ. οξεία σκωληκοειδίτιδα).",
+      "source": "Διαφάνεια 21 — Διαπυητική (πυώδης) οξεία φλεγμονή"
+    },
+    "coverage": ["S021-K001", "S021-K002"]
+  },
+  {
+    "id": 22,
+    "slide": [21],
+    "topic": "Απόστημα — Δομή, Εξέλιξη & Κλινική Αντιμετώπιση",
+    "type": "negative",
+    "difficulty": "hard",
+    "question": "Σχετικά με τη μορφολογία, την εξέλιξη και τη διαχείριση του αποστήματος, ποια από τις παρακάτω προτάσεις είναι ΛΑΝΘΑΣΜΕΝΗ;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Το απόστημα ορίζεται ως εντοπισμένη συλλογή πύου χωρίς επαφή με επιφάνεια ιστών."
+      },
+      {
+        "id": "b",
+        "text": "Παρουσιάζει κεντρική νεκρωτική περιοχή και περιφερικές αντιδραστικές περιοχές με ουδετερόφιλα και κύτταρα χρόνιας φλεγμονής."
+      },
+      {
+        "id": "c",
+        "text": "Η συνήθης εξέλιξή του περιλαμβάνει περιχαράκωση και τελική αντικατάσταση από συνδετικό ιστό."
+      },
+      {
+        "id": "d",
+        "text": "Ανεξάρτητα από την ανατομική του εντόπιση (ακόμη και στον εγκέφαλο), η παροχέτευση αντενδείκνυται ώστε να επιτευχθεί αυτόματη περιχαράκωση."
+      }
+    ],
+    "correctId": "d",
+    "rationale": {
+      "correct": "Η πρόταση αυτή είναι επιστημονικά ΛΑΝΘΑΣΜΕΝΗ: ανάλογα με την εντόπιση του αποστήματος —με χαρακτηριστικό παράδειγμα τον εγκέφαλο— απαιτείται παροχέτευση το ταχύτερο δυνατό.",
+      "wrong": {
+        "a": "Η πρόταση είναι ΣΩΣΤΗ: το απόστημα ορίζεται ακριβώς ως εντοπισμένη συλλογή πύου χωρίς επαφή με επιφάνεια ιστών (σε αντιδιαστολή με το έλκος).",
+        "b": "Η πρόταση είναι ΣΩΣΤΗ: η αρχιτεκτονική του αποστήματος περιλαμβάνει κεντρική νεκρωτική περιοχή και περιφερικές αντιδραστικές περιοχές με ουδετερόφιλα και κύτταρα χρόνιας φλεγμονής.",
+        "c": "Η πρόταση είναι ΣΩΣΤΗ: η εξέλιξη του αποστήματος περιλαμβάνει περιχαράκωση και αντικατάσταση από συνδετικό ιστό."
+      },
+      "takeaway": "Απόστημα = εντοπισμένη συλλογή πύου χωρίς επαφή με επιφάνεια· κεντρικά νέκρωση, περιφερικά ουδετερόφιλα & κύτταρα χρόνιας φλεγμονής· εξέλιξη: περιχαράκωση → συνδετικός ιστός, αλλά σε κρίσιμες θέσεις (π.χ. εγκέφαλος) απαιτείται ταχεία παροχέτευση.",
+      "source": "Διαφάνεια 21 — Απόστημα"
+    },
+    "coverage": ["S021-K003", "S021-K004"]
+  },
+  {
+    "id": 23,
+    "slide": [26, 27],
+    "topic": "Φυσιολογική Ιστολογία Πνευμονικής Κυψελίδας",
+    "type": "histology",
+    "difficulty": "intermediate",
+    "question": "Ποιο ιστολογικό χαρακτηριστικό διακρίνει τον φυσιολογικό αιματο-αερικό φραγμό των πνευμονικών κυψελίδων;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Τα πνευμονοκύτταρα και τα ενδοθηλιακά κύτταρα των κυψελιδικών τριχοειδών μοιράζονται κοινή βασική μεμβράνη."
+      },
+      {
+        "id": "b",
+        "text": "Τα πνευμονοκύτταρα τύπου Ι και τα ενδοθηλιακά κύτταρα διαχωρίζονται από παχύ στρώμα λείων μυϊκών ινών."
+      },
+      {
+        "id": "c",
+        "text": "Τα κυψελιδικά μακροφάγα εντοπίζονται αποκλειστικά εντός του αυλού των τριχοειδών χωρίς παρουσία στον αερικό χώρο."
+      },
+      {
+        "id": "d",
+        "text": "Τα πνευμονοκύτταρα τύπου ΙΙ συνδέονται με το ενδοθήλιο μέσω ξεχωριστών βασικών μεμβρανών χωρίς στενούς συνδέσμους."
+      }
+    ],
+    "correctId": "a",
+    "rationale": {
+      "correct": "Στον φυσιολογικό πνεύμονα, τα κυψελιδικά τοιχώματα επενδύονται από πνευμονοκύτταρα τύπου Ι και τύπου ΙΙ, περιέχουν εντόπια κυψελιδικά μακροφάγα στον αερικό χώρο, ενώ κρίσιμο δομικό χαρακτηριστικό είναι ότι τα πνευμονοκύτταρα και τα ενδοθηλιακά κύτταρα των τριχοειδών των κυψελίδων έχουν κοινή βασική μεμβράνη (BM).",
+      "wrong": {
+        "b": "Εσφαλμένη ιστολογική δομή: μεταξύ επιθηλίου και τριχοειδών υπάρχει κοινή βασική μεμβράνη, όχι παχύ στρώμα λείων μυϊκών ινών.",
+        "c": "Εσφαλμένη εντόπιση κυττάρων: τα εντόπια κυψελιδικά μακροφάγα (resident alveolar macrophages) εντοπίζονται στον αερικό χώρο των κυψελίδων, όχι αποκλειστικά εντός των τριχοειδών.",
+        "d": "Διπλή ανακρίβεια: τα πνευμονοκύτταρα και τα ενδοθηλιακά κύτταρα έχουν κοινή βασική μεμβράνη (όχι ξεχωριστές) και φέρουν στενούς συνδέσμους (TJ)."
+      },
+      "takeaway": "Κυψελιδικό τοίχωμα: πνευμονοκύτταρα τύπου Ι & ΙΙ + εντόπια μακροφάγα στον αερικό χώρο· πνευμονοκύτταρα και ενδοθήλιο τριχοειδών έχουν κοινή βασική μεμβράνη.",
+      "source": "Διαφάνειες 26 & 27 — Φυσιολογικός πνεύμονας (Short KR, et al. Lancet 2013)"
+    },
+    "coverage": ["S026-K001", "S027-K001", "S027-K002"]
+  },
+  {
+    "id": 24,
+    "slide": [28],
+    "topic": "Παθοφυσιολογία & Κλινικά Χαρακτηριστικά Πνευμονίας",
+    "type": "mechanism",
+    "difficulty": "basic",
+    "question": "Ποιος μηχανισμός εξηγεί την αδυναμία οξυγόνωσης του αίματος και τα κλινικά συμπτώματα (δύσπνοια, υγρά ακροαστικά, βήχας με απόχρεμψη) στην πνευμονία;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Μείωση της διαπερατότητας του ενδοθηλίου που προκαλεί αφυδάτωση των κυψελίδων και εμποδίζει τη διάχυση του O2."
+      },
+      {
+        "id": "b",
+        "text": "Μετατροπή του φυσιολογικού ενδοθηλίου σε διαπερατό με πλήρωση των αερικών χώρων από υγρό που εμποδίζει το O2 να φτάσει στο αίμα."
+      },
+      {
+        "id": "c",
+        "text": "Αύξηση της διάχυσης O2 λόγω υπεραερισμού των κυψελίδων, η οποία συνοδεύεται από απουσία πόνου και πυρετού."
+      },
+      {
+        "id": "d",
+        "text": "Απόφραξη των μεγάλων βρόγχων χωρίς αγγειακή διαρροή, με πλήρη διατήρηση του αέρα εντός των κυψελιδικών χώρων."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Στην πνευμονία το φυσιολογικό ενδοθήλιο μετατρέπεται σε διαπερατό, με αποτέλεσμα τη συσσώρευση υγρού στους αερικούς χώρους των κυψελίδων. Το υγρό αυτό εμποδίζει το οξυγόνο (O2) να φτάσει στην αιματική κυκλοφορία, εξηγώντας κλινικά τη δύσπνοια, τον υποαερισμό, τον πόνο, τον πυρετό/ρίγος/κακουχία, τα υγρά ακροαστικά και τον βήχα με απόχρεμψη.",
+      "wrong": {
+        "a": "Αντιστροφή αγγειακού μηχανισμού: στην πνευμονία το ενδοθήλιο γίνεται διαπερατό (αυξημένη, όχι μειωμένη διαπερατότητα), οδηγώντας σε πλήρωση με υγρό και όχι σε αφυδάτωση.",
+        "c": "Αντιστροφή κλινικών ευρημάτων: η πνευμονία προκαλεί υποαερισμό (όχι υπεραερισμό), πόνο και πυρετό/ρίγος/κακουχία, με παρεμπόδιση της διάχυσης του O2.",
+        "d": "Εσφαλμένος παθογενετικός μηχανισμός: το κεντρικό φαινόμενο είναι η αγγειακή διαρροή μέσω διαπερατού ενδοθηλίου και η αντικατάσταση του αέρα στις κυψελίδες από υγρό."
+      },
+      "takeaway": "Πνευμονία: διαπερατό ενδοθήλιο → υγρό στις κυψελίδες → το O2 δεν φτάνει στο αίμα → δύσπνοια, υποαερισμός/πόνος, πυρετός/ρίγος/κακουχία, υγρά ακροαστικά, βήχας/απόχρεμψη.",
+      "source": "Διαφάνεια 28 — Κλινικά χαρακτηριστικά πνευμονίας"
+    },
+    "coverage": ["S028-K001", "S028-K002"]
+  },
+  {
+    "id": 25,
+    "slide": [29],
+    "topic": "Μικροβιακή Πνευμονία — Streptococcus pneumoniae",
+    "type": "clinical",
+    "difficulty": "intermediate",
+    "question": "Ποια από τις παρακάτω περιγραφές αποδίδει με ακρίβεια τα χαρακτηριστικά του Streptococcus pneumoniae και τις ομάδες υψηλού κινδύνου για νόσηση;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gram αρνητικός βάκιλος που δεν ενδημεί στον ρινοφάρυγγα και προκαλεί νόσο μόνο σε νεαρούς ανοσοενεργούς ενήλικες."
+      },
+      {
+        "id": "b",
+        "text": "Gram θετικός κόκκος που ενδημεί στον ρινοφάρυγγα χωρίς νόσο, αλλά γίνεται παθογόνος σε υπολειτουργούσα φυσική ανοσία."
+      },
+      {
+        "id": "c",
+        "text": "Gram αρνητικός κόκκος που προκαλεί νόσο αποκλειστικά σε ανοσοκαταστολή, χωρίς συσχέτιση με προηγηθείσα ιογενή λοίμωξη."
+      },
+      {
+        "id": "d",
+        "text": "Gram θετικός βάκιλος που αποικίζει τις κυψελίδες φυσιολογικά και ενεργοποιείται μόνο σε πολύ μικρή ηλικία."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Ο Streptococcus pneumoniae (πνευμονιόκοκκος) είναι Gram θετικός κόκκος που ενδημεί φυσιολογικά στον ρινοφάρυγγα (αποικίες) χωρίς να προκαλεί νόσο. Γίνεται παθογόνος σε άτομα με ελαττωμένη άμυνα (υπολειτουργούσα φυσική ανοσία), όπως σε ανοσοκαταστολή, μεγάλη ή πολύ μικρή ηλικία, και μετά από ιογενή λοίμωξη.",
+      "wrong": {
+        "a": "Πολλαπλό σφάλμα: είναι Gram θετικός κόκκος (όχι Gram αρνητικός βάκιλος), ενδημεί στον ρινοφάρυγγα και πλήττει κυρίως άτομα με ελαττωμένη άμυνα.",
+        "c": "Εσφαλμένη χρώση Gram και αποκλεισμός: είναι Gram θετικός (όχι αρνητικός) κόκκος, και η προηγηθείσα ιογενής λοίμωξη αποτελεί ρητό προδιαθεσικό παράγοντα.",
+        "d": "Εσφαλμένη μορφολογία και θέση αποικισμού: είναι κόκκος (όχι βάκιλος), αποικίζει τον ρινοφάρυγγα (όχι τις κυψελίδες φυσιολογικά) και αφορά επίσης μεγάλη ηλικία, ανοσοκαταστολή και μετα-ιογενείς καταστάσεις."
+      },
+      "takeaway": "S. pneumoniae = Gram(+) κόκκος· αποικίες στον ρινοφάρυγγα· γίνεται παθογόνος σε υπολειτουργούσα φυσική ανοσία (ανοσοκαταστολή, μεγάλη/πολύ μικρή ηλικία, μετά από ιογενή λοίμωξη).",
+      "source": "Διαφάνεια 29 — Μικροβιακή πνευμονία"
+    },
+    "coverage": ["S029-K001", "S029-K002", "S029-K003"]
+  },
+  {
+    "id": 26,
+    "slide": [30],
+    "topic": "Παθογένεια & Διασπορά Λοίμωξης από Πνευμονιόκοκκο",
+    "type": "sequence",
+    "difficulty": "hard",
+    "question": "Ποια είναι η ακριβής παθογενετική πορεία και οι εξωπνευμονικές επεκτάσεις της λοίμωξης από Streptococcus pneumoniae;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Αποικίες ρινοφάρυγγα → εισπνοή → πνευμονία (καταστροφή πνευμονοκυττάρων & βασικής μεμβράνης) → κυκλοφορία → μηνιγγίτιδα, ενώ μέσω ευσταχιανής σάλπιγγας προκαλεί ωτίτιδα."
+      },
+      {
+        "id": "b",
+        "text": "Αποικίες ρινοφάρυγγα → είσοδος στην κυκλοφορία → ωτίτιδα μέσω βακτηριαιμίας, ενώ η μηνιγγίτιδα προκύπτει μόνο από τοπική διασπορά μέσω ευσταχιανής σάλπιγγας."
+      },
+      {
+        "id": "c",
+        "text": "Εισπνοή → καταστροφή πνευμονοκυττάρων με απόλυτη διατήρηση της βασικής μεμβράνης των τριχοειδών, αποτρέποντας την είσοδο του μικροβίου στην κυκλοφορία."
+      },
+      {
+        "id": "d",
+        "text": "Τοπική διασπορά από τους μεγάλους βρόγχους προς τον ρινοφάρυγγα → μετατροπή σε μη παθογόνο στέλεχος → εμφάνιση μέσης ωτίτιδας και πνευμονίας."
+      }
+    ],
+    "correctId": "a",
+    "rationale": {
+      "correct": "Οι αποικίες του πνευμονιοκόκκου στον ρινοφάρυγγα, μετά από εισπνοή και μετατροπή σε παθογόνο, διασπείρονται τοπικά στο αναπνευστικό επιθήλιο (μικροί βρόγχοι και κυψελίδες) προκαλώντας πνευμονία με καταστροφή πνευμονοκυττάρων και βασικής μεμβράνης των τριχοειδών. Αυτό επιτρέπει την είσοδο στην κυκλοφορία (βακτηριαιμία) με κίνδυνο μηνιγγίτιδας. Παράλληλα, η τοπική διασπορά μέσω της ευσταχιανής σάλπιγγας προκαλεί ωτίτιδα.",
+      "wrong": {
+        "b": "Αντιστροφή οδών διασποράς: η ωτίτιδα προκύπτει από τοπική διασπορά μέσω της ευσταχιανής σάλπιγγας, ενώ η μηνιγγίτιδα από είσοδο στην κυκλοφορία (βακτηριαιμία).",
+        "c": "Αντίφαση με τον μηχανισμό διήθησης: στην πνευμονιοκοκκική πνευμονία συμβαίνει καταστροφή τόσο των πνευμονοκυττάρων όσο και της βασικής μεμβράνης των τριχοειδών, επιτρέποντας την είσοδο στην κυκλοφορία.",
+        "d": "Αντιστροφή κατεύθυνσης και λοιμογόνου δράσης: η πορεία ξεκινά από αποικίες στον ρινοφάρυγγα προς τους μικρούς βρόγχους/κυψελίδες με μετατροπή σε παθογόνο."
+      },
+      "takeaway": "S. pneumoniae: ρινοφάρυγγας → εισπνοή → κυψελίδες (πνευμονία, καταστροφή πνευμονοκυττάρων & βασικής μεμβράνης) → βακτηριαιμία → μηνιγγίτιδα· τοπικά μέσω ευσταχιανής σάλπιγγας → ωτίτιδα.",
+      "source": "Διαφάνεια 30 — Λοίμωξη από πνευμονιόκοκκο"
+    },
+    "coverage": ["S030-K001", "S030-K002", "S030-K003"]
+  },
+  {
+    "id": 27,
+    "slide": [31, 32],
+    "topic": "Λοβώδης Πνευμονία — Χρονική Αλληλουχία & Φάση Συμφόρησης",
+    "type": "sequence",
+    "difficulty": "intermediate",
+    "question": "Ποια είναι η σωστή χρονική σειρά των τεσσάρων φάσεων της λοβώδους πνευμονίας και τι χαρακτηρίζει την πρώτη φάση;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ερυθρά ηπάτωση → συμφόρηση → φαιά ηπάτωση → λύση· η πρώτη φάση διαρκεί 24 ώρες με εξίδρωμα χωρίς ινική."
+      },
+      {
+        "id": "b",
+        "text": "Συμφόρηση → φαιά ηπάτωση → ερυθρά ηπάτωση → λύση· η πρώτη φάση διαρκεί 2–3 ημέρες με υπεραιμία."
+      },
+      {
+        "id": "c",
+        "text": "Συμφόρηση → ερυθρά ηπάτωση → φαιά ηπάτωση → λύση· η συμφόρηση διαρκεί 24 ώρες με αυξημένη διαπερατότητα και εξίδρωμα με ινική."
+      },
+      {
+        "id": "d",
+        "text": "Συμφόρηση → ερυθρά ηπάτωση → λύση → φαιά ηπάτωση· η συμφόρηση διαρκεί 4–6 ημέρες με άφθονα λεμφοκύτταρα."
+      }
+    ],
+    "correctId": "c",
+    "rationale": {
+      "correct": "Οι τέσσερις φάσεις εξέλιξης της λοβώδους πνευμονίας είναι: (1) Συμφόρηση (24 ώρες), (2) Ερυθρά ηπάτωση (2η–3η μέρα), (3) Φαιά ηπάτωση (4η–6η μέρα) και (4) Λύση (επόμενες 4–7 μέρες). Στη συμφόρηση η εισβολή μικροβίων στις κυψελίδες προκαλεί οξεία φλεγμονώδη αντίδραση με αυξημένη αγγειακή διαπερατότητα, υπεραιμία και εξίδρωμα με ινική, όπου αρχίζουν να εισέρχονται κύτταρα φλεγμονής.",
+      "wrong": {
+        "a": "Λάθος σειρά φάσεων και σύστασης εξιδρώματος: η συμφόρηση προηγείται της ερυθράς ηπάτωσης και το εξίδρωμα περιέχει ινική.",
+        "b": "Αντιστροφή ερυθράς/φαιάς ηπάτωσης και λάθος διάρκεια: η ερυθρά προηγείται της φαιάς ηπάτωσης, ενώ η συμφόρηση διαρκεί 24 ώρες (2–3 ημέρες διαρκεί η ερυθρά ηπάτωση).",
+        "d": "Λάθος σειρά και διάρκεια: η φαιά ηπάτωση (4η–6η μέρα, με συρροή λεμφοκυττάρων) προηγείται της λύσης, ενώ η συμφόρηση διαρκεί 24 ώρες."
+      },
+      "takeaway": "4 φάσεις λοβώδους πνευμονίας: Συμφόρηση (24 ώρες: ↑ διαπερατότητα, υπεραιμία, εξίδρωμα με ινική) → Ερυθρά ηπάτωση (2η–3η μέρα) → Φαιά ηπάτωση (4η–6η μέρα) → Λύση (επόμενες 4–7 μέρες).",
+      "source": "Διαφάνειες 31 & 32 — Φάσεις λοβώδους πνευμονίας & Συμφόρηση"
+    },
+    "coverage": ["S031-K001", "S032-K001", "S032-K002"]
+  },
+  {
+    "id": 28,
+    "slide": [33, 34],
+    "topic": "Λοβώδης Πνευμονία — Ερυθρά Ηπάτωση",
+    "type": "morphology",
+    "difficulty": "intermediate",
+    "question": "Κατά τη 2η–3η ημέρα της λοβώδους πνευμονίας (ερυθρά ηπάτωση), ποια μικροσκοπικά και μακροσκοπικά ευρήματα εξηγούν την εικόνα του πάσχοντος λοβού;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Συρροή λεμφοκυττάρων και απομάκρυνση ερυθρών, προσδίδοντας στον λοβό υφή και φαιόχρωμη όψη μαγειρεμένου ήπατος."
+      },
+      {
+        "id": "b",
+        "text": "Συρροή ουδετεροφίλων και ερυθρών με διάχυση υγρού στους μεσοκυψελιδικούς χώρους, προκαλώντας πύκνωση με υφή και χρώμα νωπού ήπατος."
+      },
+      {
+        "id": "c",
+        "text": "Απομάκρυνση ινικής και λευκοκυττάρων με επάνοδο του πνευμονικού παρεγχύματος στην αρχική του αεριζόμενη σύσταση."
+      },
+      {
+        "id": "d",
+        "text": "Είσοδος υγρού χωρίς κυτταρική διήθηση, με ασαφή διάχυτη προσβολή που δεν σέβεται ποτέ τα όρια του πνευμονικού λοβού."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Στη φάση της ερυθράς ηπάτωσης (2η–3η μέρα) παρατηρείται έντονη συρροή ουδετεροφίλων (φαγοκυττάρωση μικροβίων) και ερυθρών αιμοσφαιρίων μαζί με διάχυση υγρού στους μεσοκυψελιδικούς χώρους. Αυτό οδηγεί σε πύκνωση του πνευμονικού παρεγχύματος, προσδίδοντας στον πάσχοντα λοβό υφή και χρώμα παρόμοιο με νωπό ήπαρ (σε σαφή αντίθεση με τον γειτονικό λοβό χωρίς προσβολή).",
+      "wrong": {
+        "a": "Μεταφορά χαρακτηριστικών επόμενης φάσης: η συρροή λεμφοκυττάρων, η απομάκρυνση ερυθρών και η υφή μαγειρεμένου (φαιόχρωμου) ήπατος αντιστοιχούν στη φαιά ηπάτωση (4η–6η μέρα).",
+        "c": "Μεταφορά χαρακτηριστικών τελικής φάσης: η απομάκρυνση ινικής/λευκοκυττάρων και η επάνοδος στο φυσιολογικό αντιστοιχούν στη φάση της λύσης.",
+        "d": "Εσφαλμένη ιστολογία και κατανομή: στην ερυθρά ηπάτωση υπάρχει μαζική κυτταρική συρροή (ουδετερόφιλα, ερυθρά) και η προσβολή αφορά διακριτά τον πάσχοντα λοβό έναντι του υγιούς."
+      },
+      "takeaway": "Ερυθρά ηπάτωση (2η–3η μέρα): συρροή ουδετεροφίλων (φαγοκυττάρωση) + ερυθρών + υγρού → πύκνωση παρεγχύματος → υφή & χρώμα νωπού ήπατος.",
+      "source": "Διαφάνειες 33 & 34 — Ερυθρά ηπάτωση"
+    },
+    "coverage": ["S033-K001", "S033-K002", "S034-K001"]
+  },
+  {
+    "id": 29,
+    "slide": [35],
+    "topic": "Λοβώδης Πνευμονία — Φαιά Ηπάτωση",
+    "type": "histology",
+    "difficulty": "hard",
+    "question": "Ποιος συνδυασμός κυτταρικών διεργασιών χαρακτηρίζει τη φαιά ηπάτωση (4η–6η ημέρα) στη λοβώδη πνευμονία;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Συρροή ουδετεροφίλων και μακροφάγων (έντονη φαγοκυττάρωση, απομάκρυνση νεκρών μικροβίων και ερυθρών) συν συρροή λεμφοκυττάρων, δίνοντας υφή μαγειρεμένου ήπατος."
+      },
+      {
+        "id": "b",
+        "text": "Μαζική εξαγγείωση νέων ερυθρών αιμοσφαιρίων και απουσία μακροφάγων, δίνοντας στον λοβό ερυθρή υφή νωπού ήπατος."
+      },
+      {
+        "id": "c",
+        "text": "Πλήρης απομάκρυνση της ινικής και όλων των λευκοκυττάρων χωρίς συμμετοχή λεμφοκυττάρων, με άμεση αποκατάσταση του αερισμού."
+      },
+      {
+        "id": "d",
+        "text": "Καταστροφή του ινοδικτυωτού ικριώματος από ουδετερόφιλα και αντικατάσταση του λοβού από πυκνό ινώδη συνδετικό ιστό."
+      }
+    ],
+    "correctId": "a",
+    "rationale": {
+      "correct": "Στη φάση της φαιάς ηπάτωσης (4η–6η μέρα) συμβαίνουν δύο κύρια φαινόμενα: (1) συρροή ουδετεροφίλων και μακροφάγων με εντονότατη αύξηση της φαγοκυττάρωσης μικροβίων και απομάκρυνση νεκρών στοιχείων (μικροβίων, ερυθρών), και (2) συρροή λεμφοκυττάρων. Ο συνδυασμός αυτός προσδίδει στον λοβό υφή και φαιόχρωμη όψη μαγειρεμένου ήπατος.",
+      "wrong": {
+        "b": "Σύγχυση με ερυθρά ηπάτωση: η παρουσία άφθονων ερυθρών και η υφή νωπού ήπατος αφορούν την ερυθρά ηπάτωση, ενώ στη φαιά ηπάτωση τα νεκρά ερυθρά απομακρύνονται από τα μακροφάγα.",
+        "c": "Σύγχυση με φάση λύσης: η απομάκρυνση ινικής και λευκοκυττάρων προς επάνοδο στο φυσιολογικό συμβαίνει στη φάση της λύσης (επόμενες 4–7 μέρες).",
+        "d": "Σύγχυση με βρογχοπνευμονία/ουλοποίηση: στη λοβώδη πνευμονία το ινοδικτυωτό ικρίωμα των κυψελίδων διατηρείται, επιτρέποντας επάνοδο χωρίς ουλή."
+      },
+      "takeaway": "Φαιά ηπάτωση (4η–6η μέρα): (1) ουδετερόφιλα & μακροφάγα (↑↑↑ φαγοκυττάρωση, κάθαρση νεκρών μικροβίων & ερυθρών) + (2) λεμφοκύτταρα → υφή μαγειρεμένου (φαιόχρωμου) ήπατος.",
+      "source": "Διαφάνεια 35 — Φαιά ηπάτωση"
+    },
+    "coverage": ["S035-K001", "S035-K002", "S035-K003"]
+  },
+  {
+    "id": 30,
+    "slide": [36, 37],
+    "topic": "Λύση Λοβώδους Πνευμονίας vs Βρογχοπνευμονία",
+    "type": "comparison",
+    "difficulty": "hard",
+    "question": "Γιατί στη λοβώδη πνευμονία σε κατά τα άλλα υγιή άτομα ο πνεύμονας επανέρχεται κατά κανόνα στο φυσιολογικό χωρίς ουλή, σε αντίθεση με τη βρογχοπνευμονία;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Επειδή στη λοβώδη πνευμονία δεν σχηματίζεται ποτέ εξίδρωμα με ινική, ενώ στη βρογχοπνευμονία σχηματίζεται άφθονη ινική."
+      },
+      {
+        "id": "b",
+        "text": "Επειδή στη λοβώδη πνευμονία διατηρείται το ινοδικτυωτό ικρίωμα των κυψελίδων, ενώ στη βρογχοπνευμονία το ικρίωμα καταστρέφεται οδηγώντας σε ουλή."
+      },
+      {
+        "id": "c",
+        "text": "Επειδή στη λοβώδη πνευμονία η φάση της λύσης ολοκληρώνεται σε 24 ώρες, ενώ στη βρογχοπνευμονία διαρκεί 4–7 ημέρες."
+      },
+      {
+        "id": "d",
+        "text": "Επειδή στη βρογχοπνευμονία διατηρείται πλήρως το ικρίωμα των κυψελίδων αλλά απουσιάζουν τα μακροφάγα για την απομάκρυνση των μικροβίων."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Κατά τη φάση της λύσης (επόμενες 4–7 μέρες) στη λοβώδη πνευμονία απομακρύνονται η ινική, τα λευκοκύτταρα και τα μικρόβια, και ο πνεύμονας επανέρχεται στο φυσιολογικό χωρίς ουλή (ο κανόνας σε υγιή άτομα χωρίς συννοσηρότητες) ακριβώς επειδή διατηρείται το ινοδικτυωτό ικρίωμα των κυψελίδων. Αντίθετα, στη βρογχοπνευμονία επέρχεται καταστροφή του ικριώματος με αποτέλεσμα τον σχηματισμό ουλής.",
+      "wrong": {
+        "a": "Εσφαλμένη υπόθεση: στη λοβώδη πνευμονία σχηματίζεται εξίδρωμα με ινική (ήδη από τη φάση της συμφόρησης), η οποία όμως απομακρύνεται κατά τη λύση.",
+        "c": "Εσφαλμένα χρονικά δεδομένα: στη λοβώδη πνευμονία η φάση της λύσης διαρκεί τις επόμενες 4–7 ημέρες (24 ώρες διαρκεί η συμφόρηση).",
+        "d": "Αντιστροφή παθολογοανατομικής βλάβης: στη βρογχοπνευμονία το ικρίωμα των κυψελίδων καταστρέφεται —δεν διατηρείται— και αυτός είναι ο λόγος της ουλοποίησης."
+      },
+      "takeaway": "Λοβώδης πνευμονία (υγιή άτομα): διατήρηση ινοδικτυωτού ικριώματος κυψελίδων → λύση (4–7 μέρες) χωρίς ουλή. Βρογχοπνευμονία: καταστροφή ικριώματος → ουλή.",
+      "source": "Διαφάνειες 36 & 37 — Λύση λοβώδους πνευμονίας vs Βρογχοπνευμονία"
+    },
+    "coverage": ["S036-K001", "S036-K002", "S037-K001", "S037-K002"]
+  },
+  {
+    "id": 31,
+    "slide": [38, 39],
+    "topic": "Καλπάζουσα Πνευμονιοκοκκική Πνευμονία — Κλινικοπαθολογική Συσχέτιση",
+    "type": "clinical",
+    "difficulty": "hard",
+    "question": "Σε ασθενή 73 ετών, βαρύ καπνιστή με παλαιό έμφραγμα, που κατέληξε 18 ώρες μετά την εισαγωγή από καλπάζουσα πνευμονιοκοκκική πνευμονία με σήψη και DIC, ποια νεκροτομικά ευρήματα τεκμηριώθηκαν;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Κάτω λοβός αριστερού πνεύμονα σε φάση λύσης και απουσία θρόμβων σε εξωπνευμονικά όργανα."
+      },
+      {
+        "id": "b",
+        "text": "Κάτω λοβός αριστερού πνεύμονα σε φάση ερυθράς ηπάτωσης και ευρήματα διάχυτης ενδαγγειακής πήξης σε πνεύμονα, νεφρικά σωληνάρια και ηπατικά κολποειδή."
+      },
+      {
+        "id": "c",
+        "text": "Άνω λοβός δεξιού πνεύμονα σε φάση φαιάς ηπάτωσης και εντοπισμένα αποστήματα αποκλειστικά στον μυελό των οστών."
+      },
+      {
+        "id": "d",
+        "text": "Αμφοτερόπλευρη ουλοποίηση πνευμόνων χωρίς οξεία κυτταρική διήθηση, με παροδική ανεργία χωρίς σήψη."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Στο κλινικό περιστατικό καλπάζουσας πνευμονιοκοκκικής πνευμονίας (άνδρας 73 ετών με σοβαρές συννοσηρότητες: βαρύς καπνιστής, παλιός εμφραγματίας), ο ασθενής ανέπτυξε διάχυτη ενδαγγειακή πήξη (DIC) και σήψη και απεβίωσε σε 18 ώρες. Στη νεκροτομή ο κάτω λοβός του αριστερού πνεύμονα βρισκόταν σε φάση ερυθράς ηπάτωσης, ενώ ιστολογικά αναδείχθηκαν ευρήματα DIC στον πνεύμονα, στα νεφρικά σωληνάρια/σπειράματα και στα ηπατικά κολποειδή.",
+      "wrong": {
+        "a": "Αντίφαση με την ταχεία θανατηφόρο πορεία: ο πνεύμονας βρισκόταν σε φάση ερυθράς ηπάτωσης (όχι λύσης), και υπήρχε εκτεταμένη DIC σε πνεύμονα, νεφρούς και ήπαρ.",
+        "c": "Εσφαλμένη εντόπιση και φάση: η νεκροτομή αφορούσε τον κάτω λοβό του αριστερού πνεύμονα σε φάση ερυθράς ηπάτωσης (όχι δεξιό άνω λοβό σε φαιά ηπάτωση).",
+        "d": "Αντίφαση με το ιστορικό: επρόκειτο για οξεία καλπάζουσα πνευμονία με σήψη και DIC (όχι χρόνια ουλοποίηση χωρίς οξεία φλεγμονή)."
+      },
+      "takeaway": "Σε ασθενείς με βαριές συννοσηρότητες, η πνευμονιοκοκκική πνευμονία μπορεί να εξελιχθεί καλπάζοντως σε σήψη και DIC (μικροθρόμβοι σε πνεύμονα, νεφρούς, ήπαρ) και θάνατο ήδη στη φάση της ερυθράς ηπάτωσης.",
+      "source": "Διαφάνειες 38 & 39 — Καλπάζουσα πνευμονία (Naito R, et al. BMJ Case Rep 2014)"
+    },
+    "coverage": ["S038-K001", "S038-K002", "S039-K001"]
+  },
+  {
+    "id": 32,
+    "slide": [23, 37],
+    "topic": "Βρογχοπνευμονία & Αποστήματα",
+    "type": "negative",
+    "difficulty": "intermediate",
+    "question": "Συγκρίνοντας τη λοβώδη πνευμονία και τη βρογχοπνευμονία με βάση το διδακτικό υλικό, ποια από τις παρακάτω προτάσεις είναι ΛΑΝΘΑΣΜΕΝΗ;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Η βρογχοπνευμονία μπορεί να συνοδεύεται από σχηματισμό αποστημάτων στο πνευμονικό παρέγχυμα."
+      },
+      {
+        "id": "b",
+        "text": "Στη βρογχοπνευμονία η καταστροφή του κυψελιδικού ικριώματος οδηγεί σε σχηματισμό ουλής."
+      },
+      {
+        "id": "c",
+        "text": "Στη λοβώδη πνευμονία η διατήρηση του ικριώματος των κυψελίδων καθιστά πιθανή την αποκατάσταση χωρίς ουλή."
+      },
+      {
+        "id": "d",
+        "text": "Η λοβώδης πνευμονία οδηγεί υποχρεωτικά σε πλήρη αποκατάσταση ανεξάρτητα από την ύπαρξη συννοσηροτήτων ή ανοσοκαταστολής."
+      }
+    ],
+    "correctId": "d",
+    "rationale": {
+      "correct": "Η πρόταση αυτή είναι επιστημονικά ΛΑΝΘΑΣΜΕΝΗ: η αποκατάσταση χωρίς ουλή στη λοβώδη πνευμονία αποτελεί τον κανόνα σε κατά τα άλλα υγιή άτομα (χωρίς συννοσηρότητες), ενώ η παρουσία συννοσηροτήτων ή ανοσοκαταστολής μπορεί να οδηγήσει σε σοβαρές ή θανατηφόρες επιπλοκές (όπως καλπάζουσα πνευμονία με σήψη και DIC).",
+      "wrong": {
+        "a": "Η πρόταση είναι ΣΩΣΤΗ: η διαφάνεια 23 παρουσιάζει μακροσκοπικά και μικροσκοπικά αποστήματα σε βρογχοπνευμονία.",
+        "b": "Η πρόταση είναι ΣΩΣΤΗ: στη βρογχοπνευμονία συμβαίνει καταστροφή του ικριώματος των κυψελίδων που οδηγεί σε ουλή.",
+        "c": "Η πρόταση είναι ΣΩΣΤΗ: στη λοβώδη πνευμονία διατηρείται το ινοδικτυωτό ικρίωμα των κυψελίδων, καθιστώντας πιθανή την αποκατάσταση."
+      },
+      "takeaway": "Λοβώδης πνευμονία: αποκατάσταση χωρίς ουλή είναι ο κανόνας σε υγιή άτομα (όχι σε βαριές συννοσηρότητες/ανοσοκαταστολή). Βρογχοπνευμονία: αποστήματα & καταστροφή ικριώματος → ουλή.",
+      "source": "Διαφάνειες 23 & 37 — Αποστήματα σε βρογχοπνευμονία & Έκβαση πνευμονιών"
+    },
+    "coverage": ["S023-K001", "S037-K001", "S037-K002"]
+  },
+      {
+    "id": 33,
+    "slide": [40, 42],
+    "topic": "Οξεία Σκωληκοειδίτιδα — Κλινική Εικόνα & Φυσιολογική Ιστολογία",
+    "type": "histology",
+    "difficulty": "basic",
+    "question": "Σε ασθενή με πόνο στον δεξιό λαγόνιο βόθρο, η αξονική τομογραφία αναδεικνύει σωληνώδη παχυτοιχωματική δομή με τυφλό άκρο. Ποια είναι η φυσιολογική σειρά των χιτώνων της σκωληκοειδούς απόφυσης από τον αυλό προς τα έξω;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Αυλός → βλεννογόνος → υποβλεννογόνος → έσω κυκλοτερής μυϊκός χιτώνας → έξω επιμήκης μυϊκός χιτώνας → ορογόνος."
+      },
+      {
+        "id": "b",
+        "text": "Αυλός → υποβλεννογόνος → βλεννογόνος → έξω επιμήκης μυϊκός χιτώνας → έσω κυκλοτερής μυϊκός χιτώνας → ορογόνος."
+      },
+      {
+        "id": "c",
+        "text": "Αυλός → ορογόνος → έσω κυκλοτερής μυϊκός χιτώνας → έξω επιμήκης μυϊκός χιτώνας → υποβλεννογόνος → βλεννογόνος."
+      },
+      {
+        "id": "d",
+        "text": "Αυλός → βλεννογόνος → έσω κυκλοτερής μυϊκός χιτώνας → υποβλεννογόνος → ορογόνος → έξω επιμήκης μυϊκός χιτώνας."
+      }
+    ],
+    "correctId": "a",
+    "rationale": {
+      "correct": "Η φυσιολογική αρχιτεκτονική του τοιχώματος της σκωληκοειδούς απόφυσης από μέσα (αυλός) προς τα έξω ακολουθεί τη σειρά: Αυλός → Βλεννογόνος (Β) → Υποβλεννογόνος (ΥΒ) → Έσω κυκλοτερής μυϊκός χιτώνας (ΜΧ_ΕΚ) → Έξω επιμήκης μυϊκός χιτώνας (ΜΧ_ΕΕ) → Ορογόνος (Ο).",
+      "wrong": {
+        "b": "Αντιστροφή στιβάδων: ο βλεννογόνος επενδύει άμεσα τον αυλό (πριν τον υποβλεννογόνο), και ο έσω κυκλοτερής μυϊκός χιτώνας προηγείται του έξω επιμήκους.",
+        "c": "Πλήρης αναστροφή σειράς: ο ορογόνος είναι ο εξώτερος χιτώνας του οργάνου, όχι ο εσώτερος προς τον αυλό.",
+        "d": "Εσφαλμένη διάταξη χιτώνων: ο υποβλεννογόνος βρίσκεται μεταξύ βλεννογόνου και μυϊκού χιτώνα, ενώ ο ορογόνος καλύπτει εξωτερικά τον έξω επιμήκη μυϊκό χιτώνα."
+      },
+      "takeaway": "Φυσιολογική σκωληκοειδής (έσω → έξω): Αυλός – Βλεννογόνος – Υποβλεννογόνος – ΜΧ έσω κυκλοτερής – ΜΧ έξω επιμήκης – Ορογόνος. Κλινικά στην οξεία σκωληκοειδίτιδα: πόνος στον δεξιό λαγόνιο βόθρο & παχυτοιχωματική σωληνώδης δομή με τυφλό άκρο στην CT.",
+      "source": "Διαφάνειες 40 & 42 — Οξεία σκωληκοειδίτιδα & Φυσιολογική σκωληκοειδής απόφυση"
+    },
+    "coverage": ["S040-K001", "S042-K001"]
+  },
+  {
+    "id": 34,
+    "slide": [45, 46, 47],
+    "topic": "Οξεία Σκωληκοειδίτιδα — Μικροσκοπικά Ευρήματα Αυλού & Βλεννογόνου",
+    "type": "histology",
+    "difficulty": "intermediate",
+    "question": "Ποιος συνδυασμός ιστολογικών ευρημάτων στον αυλό και τον βλεννογόνο χαρακτηρίζει τη φλεγμαίνουσα σκωληκοειδή απόφυση;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Καθαρός αυλός χωρίς κυτταρικό περιεχόμενο, άθικτο επιθήλιο σε όλη την περίμετρο και άφθονα ώριμα λεμφοζίδια."
+      },
+      {
+        "id": "b",
+        "text": "Ρυπαρό/πυώδες περιεχόμενο στον αυλό με υπολείμματα κατεστραμμένων αδένων, καταστροφή επιθηλίου και άφθονα ουδετερόφιλα."
+      },
+      {
+        "id": "c",
+        "text": "Ορώδες εξίδρωμα φτωχό σε κύτταρα εντός του αυλού, απουσία ουδετεροφίλων και διατήρηση όλων των βλεννογονικών αδένων."
+      },
+      {
+        "id": "d",
+        "text": "Πυώδες περιεχόμενο αποτελούμενο αποκλειστικά από πλασμοκύτταρα και ινοβλάστες, χωρίς βλάβη του επιθηλίου."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Στη φλεγμαίνουσα σκωληκοειδή απόφυση παρατηρούνται ρυπαρό/πυώδες περιεχόμενο στον αυλό (με υπολείμματα κατεστραμμένων αδένων), καταστροφή του επιθηλίου (δεν αναγνωρίζεται σε πολλές θέσεις), ελάχιστα ώριμα λεμφοζίδια και άφθονα κύτταρα φλεγμονής — κυρίως ουδετερόφιλα.",
+      "wrong": {
+        "a": "Περιγραφή φυσιολογικής (όχι φλεγμαίνουσας) σκωληκοειδούς: στην οξεία σκωληκοειδίτιδα ο αυλός έχει ρυπαρό/πυώδες περιεχόμενο, το επιθήλιο καταστρέφεται και τα ώριμα λεμφοζίδια είναι ελάχιστα.",
+        "c": "Εσφαλμένος τύπος φλεγμονής: η οξεία σκωληκοειδίτιδα είναι διαπυητική (πυώδης) φλεγμονή με άφθονα ουδετερόφιλα και καταστροφή αδένων, όχι ορώδης.",
+        "d": "Εσφαλμένος κυτταρικός πληθυσμός και ακεραιότητα επιθηλίου: κυριαρχούν τα ουδετερόφιλα (όχι πλασμοκύτταρα/ινοβλάστες) και υπάρχει σαφής καταστροφή του επιθηλίου."
+      },
+      "takeaway": "Οξεία σκωληκοειδίτιδα (αυλός/βλεννογόνος): πυώδες/ρυπαρό περιεχόμενο με υπολείμματα κατεστραμμένων αδένων, καταστροφή επιθηλίου, ελάχιστα ώριμα λεμφοζίδια, άφθονα ουδετερόφιλα.",
+      "source": "Διαφάνειες 45, 46 & 47 — Φλεγμαίνουσα σκωληκοειδής απόφυση"
+    },
+    "coverage": ["S045-K001", "S046-K001", "S047-K001"]
+  },
+  {
+    "id": 35,
+    "slide": [48, 49, 50, 51],
+    "topic": "Οξεία Σκωληκοειδίτιδα — Διατοιχωματική Επέκταση & Αγγειακές Μεταβολές",
+    "type": "histology",
+    "difficulty": "hard",
+    "question": "Πώς εκδηλώνεται η επέκταση της οξείας φλεγμονής στα βαθύτερα στρώματα και στον ορογόνο της σκωληκοειδούς απόφυσης;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Η φλεγμονώδης διήθηση περιορίζεται αυστηρά στον βλεννογόνο χωρίς προσβολή των μυϊκών χιτώνων ή του ορογόνου."
+      },
+      {
+        "id": "b",
+        "text": "Διήθηση υποβλεννογόνου, μυϊκών χιτώνων και ορογόνου με διατεταμένα αγγεία στον ορογόνο και περιφερικά, όπου φαίνονται περιθωριοποίηση, προσκόλληση, μετανάστευση και χημειοταξία."
+      },
+      {
+        "id": "c",
+        "text": "Αγγειοσύσπαση των αγγείων του ορογόνου που εμποδίζει την περιθωριοποίηση και μετανάστευση των λευκοκυττάρων εκτός του οργάνου."
+      },
+      {
+        "id": "d",
+        "text": "Διήθηση μόνο των αγγείων εξωτερικά του ορογόνου χωρίς καμία παρουσία φλεγμονωδών κυττάρων στον υποβλεννογόνο και τους μυϊκούς χιτώνες."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Στην κλασική οξεία σκωληκοειδίτιδα η φλεγμονή καταλαμβάνει όλο το τοίχωμα (υποβλεννογόνο, μυϊκούς χιτώνες και ορογόνο). Στα διατεταμένα αγγεία του ορογόνου —καθώς και σε αγγεία περιφερικά, εξωτερικά του ορογόνου— αναγνωρίζονται τα στάδια της επιστράτευσης λευκοκυττάρων: περιθωριοποίηση, προσκόλληση, μετανάστευση και χημειοταξία.",
+      "wrong": {
+        "a": "Εσφαλμένη έκταση προσβολής: η φλεγμονή είναι διατοιχωματική, καταλαμβάνοντας υποβλεννογόνο, μυϊκούς χιτώνες και ορογόνο.",
+        "c": "Αντιστροφή αγγειακού φαινομένου: τα αγγεία του ορογόνου είναι διατεταμένα (όχι σε αγγειοσύσπαση) και παρουσιάζουν έντονη επιστράτευση λευκοκυττάρων.",
+        "d": "Εσφαλμένος αποκλεισμός χιτώνων: η φλεγμονώδης διήθηση αφορά ολόκληρο το τοίχωμα (συμπεριλαμβανομένων υποβλεννογόνου και μυϊκών χιτώνων), όχι μόνο την περιφέρεια."
+      },
+      "takeaway": "Οξεία σκωληκοειδίτιδα: διατοιχωματική διήθηση (υποβλεννογόνος, μυϊκοί χιτώνες, ορογόνος) + διατεταμένα αγγεία στον ορογόνο και περιφερικά με περιθωριοποίηση, προσκόλληση, μετανάστευση και χημειοταξία.",
+      "source": "Διαφάνειες 48, 49, 50 & 51 — Διήθηση τοιχώματος & επιστράτευση λευκοκυττάρων"
+    },
+    "coverage": ["S048-K001", "S049-K001", "S050-K001", "S051-K001"]
+  },
+  {
+    "id": 36,
+    "slide": [52, 53, 54, 55],
+    "topic": "Επιπλοκές & Ειδικά Ιστολογικά Ευρήματα στη Σκωληκοειδεκτομή",
+    "type": "clinical",
+    "difficulty": "hard",
+    "question": "Ποια από τις παρακάτω συσχετίσεις κλινικοπαθολογικών ευρημάτων σε παρασκευάσματα σκωληκοειδεκτομής είναι ορθή;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Η παραμελημένη οξεία σκωληκοειδίτιδα εξελίσσεται σε ρευστοποιό νέκρωση όλων των χιτώνων με διάτρηση, ενώ οξύς πόνος μπορεί να συνοδεύεται από οξύουρο (Enterobius vermicularis) με άφθονα ηωσινόφιλα ή ξένο σώμα (φλούδα ντομάτας)."
+      },
+      {
+        "id": "b",
+        "text": "Η παραμελημένη οξεία σκωληκοειδίτιδα οδηγεί σε πηκτική νέκρωση χωρίς κίνδυνο διάτρησης, ενώ η παρουσία οξύουρου προκαλεί αποκλειστικά ουδετεροφιλική διήθηση."
+      },
+      {
+        "id": "c",
+        "text": "Ο οξύς κοιλιακός πόνος στο σημείο McBurney αντιστοιχεί πάντα σε διαπυητική βακτηριακή σκωληκοειδίτιδα, αποκλείοντας παρασιτικά αίτια ή λεμφοϋπερπλασία."
+      },
+      {
+        "id": "d",
+        "text": "Η φλούδα ντομάτας στον αυλό προκαλεί άμεση ρευστοποιό νέκρωση και διάτρηση με πλήρη απουσία λεμφοϋπερπλασίας."
+      }
+    ],
+    "correctId": "a",
+    "rationale": {
+      "correct": "Αν παραμεληθεί η οξεία σκωληκοειδίτιδα, μπορεί να επέλθει ρευστοποιός νέκρωση με καταστροφή όλων των χιτώνων και διάτρηση. Επιπλέον, ο οξύς κοιλιακός πόνος που οδηγεί σε σκωληκοειδεκτομή δεν αντιστοιχεί πάντα σε κλασική βακτηριακή φλεγμονή: ιστολογικά μπορεί να ανευρεθεί οξύουρος (Enterobius vermicularis — αυγά ή παράσιτο στο τοίχωμα) με άφθονα ηωσινόφιλα, ή ξένο σώμα όπως φλούδα ντομάτας με έντονη λεμφοϋπερπλασία, μικρή βλάβη επιθηλίου και αραιές διηθήσεις.",
+      "wrong": {
+        "b": "Διπλό σφάλμα: η νέκρωση στη διάτρηση είναι ρευστοποιός (όχι πηκτική), και ο οξύουρος συνοδεύεται από άφθονα ηωσινόφιλα (παρασιτική αντίδραση), όχι αποκλειστικά ουδετερόφιλα.",
+        "c": "Εσφαλμένη απόλυτη συσχέτιση: τα περιστατικά με οξύουρο και φλούδα ντομάτας καταδεικνύουν ακριβώς ότι ο οξύς πόνος δεν αντιστοιχεί πάντα σε κλασική βακτηριακή σκωληκοειδίτιδα.",
+        "d": "Αντίφαση με το περιστατικό της διαφάνειας 55: η φλούδα ντομάτας συνοδευόταν από έντονη λεμφοϋπερπλασία, μικρή βλάβη στο επιθήλιο και αραιές διηθήσεις (όχι διάτρηση)."
+      },
+      "takeaway": "Παραμελημένη οξεία σκωληκοειδίτιδα → ρευστοποιός νέκρωση όλων των χιτώνων & διάτρηση. Διαφορική σε σκωληκοειδεκτομή: Enterobius vermicularis (οξύουρος, άφθονα ηωσινόφιλα) ή ξένο σώμα (φλούδα ντομάτας, έντονη λεμφοϋπερπλασία).",
+      "source": "Διαφάνειες 52, 53, 54 & 55 — Διάτρηση, Οξύουρος & Ξένο σώμα"
+    },
+    "coverage": ["S052-K001", "S053-K001", "S054-K001", "S055-K001"]
+  },
+  {
+    "id": 37,
+    "slide": [59],
+    "topic": "Μορφολογική Εκτίμηση — Οξεία vs Χρόνια Φλεγμονή & Αναζωπύρωση",
+    "type": "histology",
+    "difficulty": "intermediate",
+    "question": "Σε ιστολογικό παρασκεύασμα ανευρίσκονται πλασμοκύτταρα και λεμφοκύτταρα, ενώ ταυτόχρονα συνυπάρχουν και ουδετερόφιλα. Πώς ερμηνεύεται μορφολογικά το εύρημα αυτό;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Αποκλειστικά πρώιμη οξεία φλεγμονή χωρίς καμία προηγούμενη ανοσολογική αντίδραση του οργανισμού."
+      },
+      {
+        "id": "b",
+        "text": "Αναζωπύρωση χρόνιας φλεγμονής, δηλαδή κατάστασης στην οποία έχει ήδη προηγηθεί αντίδραση του οργανισμού."
+      },
+      {
+        "id": "c",
+        "text": "Πλήρης λύση της φλεγμονής με επικείμενη επαναφορά του ιστού στο φυσιολογικό χωρίς ουλή."
+      },
+      {
+        "id": "d",
+        "text": "Αποκλειστικά χρόνια φλεγμονή σε ύφεση, καθώς τα ουδετερόφιλα δεν σχετίζονται με οξείες εξάρσεις."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Στη μορφολογική εκτίμηση, τα ουδετερόφιλα υποδηλώνουν οξεία φλεγμονή (συχνά αναζωπύρωση χρόνιας), ενώ τα πλασμοκύτταρα μαζί με λεμφοκύτταρα υποδηλώνουν χρόνια φλεγμονή. Όταν συνυπάρχουν πλασμοκύτταρα/λεμφοκύτταρα και ουδετερόφιλα, σημαίνει ότι πρόκειται για αναζωπύρωση κατάστασης στην οποία έχει προηγηθεί αντίδραση του οργανισμού.",
+      "wrong": {
+        "a": "Εσφαλμένη ερμηνεία των πλασμοκυττάρων: η παρουσία πλασμοκυττάρων και λεμφοκυττάρων τεκμηριώνει προηγηθείσα (χρόνια) αντίδραση, όχι αμιγώς πρώιμη οξεία φλεγμονή.",
+        "c": "Εσφαλμένη προγνωστική εκτίμηση: η συνύπαρξη ουδετεροφίλων με πλασμοκύτταρα δείχνει ενεργό αναζωπύρωση χρόνιας φλεγμονής, όχι λύση.",
+        "d": "Αντιστροφή ρόλου ουδετεροφίλων: τα ουδετερόφιλα αποτελούν ακριβώς τον μορφολογικό δείκτη οξείας φλεγμονής ή αναζωπύρωσης χρόνιας."
+      },
+      "takeaway": "Ουδετερόφιλα → οξεία φλεγμονή. Πλασμοκύτταρα + λεμφοκύτταρα → χρόνια φλεγμονή. Συνύπαρξη και των δύο → αναζωπύρωση χρόνιας φλεγμονής (προηγηθείσα αντίδραση).",
+      "source": "Διαφάνεια 59 — Οξεία ή χρόνια φλεγμονή; Μορφολογική εκτίμηση"
+    },
+    "coverage": ["S059-K001", "S059-K002", "S059-K003"]
+  },
+  {
+    "id": 38,
+    "slide": [60],
+    "topic": "Οξεία Φλεγμονώδης Αντίδραση — Φύση, Στόχος & Καρδινάλια Σημεία",
+    "type": "negative",
+    "difficulty": "hard",
+    "question": "Όσον αφορά τη φύση και τους μηχανισμούς της οξείας φλεγμονώδους αντίδρασης (ΟΦΑ), ποια από τις παρακάτω προτάσεις είναι ΛΑΝΘΑΣΜΕΝΗ;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Είναι μη ειδική αντίδραση που συμβαίνει πάντα ως απάντηση σε ιστική ή κυτταρική βλάβη, είτε την αντιλαμβανόμαστε είτε όχι."
+      },
+      {
+        "id": "b",
+        "text": "Στις καταστάσεις υπερευαισθησίας και στα αυτοάνοσα νοσήματα παθολογική είναι η ίδια η οξεία φλεγμονώδης αντίδραση και όχι η επιμόρφωση των ανοσοκυττάρων."
+      },
+      {
+        "id": "c",
+        "text": "Οι ενδογενείς και εξωγενείς μεσολαβητές προκαλούν αγγειοδιαστολή και αυξημένη διαπερατότητα, οδηγώντας σε οίδημα (εξίδρωμα), ενεργοποίηση πήξης/θρομβογένεσης και επιστράτευση λευκοκυττάρων."
+      },
+      {
+        "id": "d",
+        "text": "Εκδηλώνεται κλινικά με τα σημεία Rubor, Tumor, Calor και Dolor, ενώ η άμεση ανταπόκριση της φυσικής ανοσίας οδηγεί σε ενεργοποίηση της επίκτητης ανοσίας."
+      }
+    ],
+    "correctId": "b",
+    "rationale": {
+      "correct": "Η πρόταση αυτή είναι επιστημονικά ΛΑΝΘΑΣΜΕΝΗ: όπως επισημαίνεται ρητά, σε καταστάσεις υπερευαισθησίας και αυτοάνοσα νοσήματα παθολογική ΔΕΝ είναι η ίδια η φλεγμονώδης αντίδραση, αλλά η επιμόρφωση των κυττάρων του ανοσοποιητικού συστήματος.",
+      "wrong": {
+        "a": "Η πρόταση είναι ΣΩΣΤΗ: η ΟΦΑ είναι μη ειδική αντίδραση που συμβαίνει πάντα ως απάντηση σε ιστική/κυτταρική βλάβη, ανεξαρτήτως αν γίνεται αντιληπτή.",
+        "c": "Η πρόταση είναι ΣΩΣΤΗ: οι ενδογενείς και εξωγενείς μεσολαβητές προκαλούν αγγειοδιαστολή και ↑ διαπερατότητας μικροκυκλοφορίας με 3 συνέπειες: οίδημα (εξίδρωμα), ενεργοποίηση πήξης/θρομβογένεσης και επιστράτευση λευκοκυττάρων.",
+        "d": "Η πρόταση είναι ΣΩΣΤΗ: τα κλασικά σημεία είναι Rubor, Tumor, Calor, Dolor και η φυσική ανοσία (άμεση ανταπόκριση) οδηγεί στην ενεργοποίηση της επίκτητης ανοσίας."
+      },
+      "takeaway": "Η ΟΦΑ είναι φυσιολογική, μη ειδική αντίδραση που συμβαίνει ΠΑΝΤΑ σε βλάβη· σε υπερευαισθησία/αυτοάνοσα παθολογική δεν είναι η αντίδραση, αλλά η επιμόρφωση των ανοσοκυττάρων.",
+      "source": "Διαφάνεια 60 — Οξεία φλεγμονώδης απόκριση ή αντίδραση"
+    },
+    "coverage": ["S060-K001", "S060-K002", "S060-K003", "S060-K004"]
+  },
+  {
+    "id": 39,
+    "slide": [61],
+    "topic": "Σύγκριση Οξείας & Χρόνιας Φλεγμονής — Χαρακτηριστικά & Έκβαση",
+    "type": "comparison",
+    "difficulty": "hard",
+    "question": "Ποια από τις παρακάτω προτάσεις συγκρίνει με ακρίβεια την οξεία και τη χρόνια φλεγμονή ως προς την παθολογικότητα, την ανοσία και την αποκατάσταση;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Η οξεία μπορεί να μην είναι παθολογική και να λυθεί (φυσική ανοσία, λεπτά–ημέρες), ενώ η χρόνια είναι πάντα παθολογική χωρίς αποκατάσταση (επίκτητη και έμφυτη ανοσία, μήνες–χρόνια)."
+      },
+      {
+        "id": "b",
+        "text": "Η χρόνια φλεγμονή ακολουθεί πάντα την οξεία, εμπλέκει αποκλειστικά την επίκτητη ανοσία χωρίς την έμφυτη και μπορεί να λυθεί με πλήρη αποκατάσταση."
+      },
+      {
+        "id": "c",
+        "text": "Η οξεία φλεγμονή είναι πάντα παθολογική με μόνιμη ιστική βλάβη, ενώ η χρόνια φλεγμονή διαρκεί λίγες ημέρες και χαρακτηρίζεται από εξίδρωμα ουδετεροφίλων."
+      },
+      {
+        "id": "d",
+        "text": "Στην κλινική πράξη τα όρια μεταξύ οξείας και χρόνιας φλεγμονής είναι πάντα απολύτως σαφή και οι δύο καταστάσεις δεν συνυπάρχουν ποτέ."
+      }
+    ],
+    "correctId": "a",
+    "rationale": {
+      "correct": "Η οξεία φλεγμονή συμβαίνει πάντα για αντιμετώπιση βλάβης, μπορεί να μην είναι παθολογική, μπορεί να λυθεί (αποκατάσταση στο φυσιολογικό), βασίζεται στη φυσική ανοσία και έχει βραχεία διάρκεια (λίγα λεπτά–λίγες ημέρες). Η χρόνια φλεγμονή (συχνά, αλλά όχι πάντα μετά την οξεία) είναι πάντα παθολογική, δεν οδηγεί σε αποκατάσταση (μόνιμη ιστική βλάβη), εμπλέκει επίκτητη αλλά και έμφυτη ανοσία παράλληλα, και διαρκεί μήνες ή χρόνια.",
+      "wrong": {
+        "b": "Τριπλό σφάλμα: η χρόνια φλεγμονή ακολουθεί συχνά αλλά ΟΧΙ πάντα την οξεία, εμπλέκει επίκτητη ΚΑΙ έμφυτη ανοσία παράλληλα, και ΔΕΝ συμβαίνει αποκατάσταση (προκαλεί μόνιμη ιστική βλάβη).",
+        "c": "Πλήρης αντιστροφή των δύο οντοτήτων: η μόνιμη ιστική βλάβη και ο πάντοτε παθολογικός χαρακτήρας αφορούν τη χρόνια, ενώ η βραχεία διάρκεια και το εξίδρωμα ουδετεροφίλων αφορούν την οξεία.",
+        "d": "Αντίφαση με την κλινική πράξη: στην πράξη τα όρια μεταξύ οξείας και χρόνιας φλεγμονής είναι συχνά ασαφή και οι δύο καταστάσεις ΣΥΝΥΠΑΡΧΟΥΝ."
+      },
+      "takeaway": "Οξεία: μπορεί να μην είναι παθολογική, λύεται, φυσική ανοσία, λεπτά–ημέρες. Χρόνια: πάντα παθολογική, μόνιμη βλάβη (αποτυχία οξείας), επίκτητη + έμφυτη ανοσία, μήνες–χρόνια· στην πράξη συχνά συνυπάρχουν.",
+      "source": "Διαφάνεια 61 — Σύγκριση Οξείας και Χρόνιας Φλεγμονής"
+    },
+    "coverage": ["S061-K001", "S061-K002", "S061-K003", "S061-K004"]
+  },
+  {
+    "id": 40,
+    "slide": [61],
+    "topic": "Κυτταρικοί Πληθυσμοί Οξείας & Χρόνιας Φλεγμονής",
+    "type": "negative",
+    "difficulty": "very-hard",
+    "question": "Σχετικά με τα κύτταρα που εμπλέκονται στην οξεία και τη χρόνια φλεγμονή, καθώς και τις ιδιότητες της φυσικής ανοσίας, ποια από τις παρακάτω προτάσεις είναι ΛΑΝΘΑΣΜΕΝΗ;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Στην οξεία φλεγμονή εμπλέκονται ουδετερόφιλα, μακροφάγα, κύτταρα ΝΚ, APC και λεμφοκύτταρα, με κυτταρικό εξίδρωμα πλούσιο σε ουδετερόφιλα."
+      },
+      {
+        "id": "b",
+        "text": "Στη χρόνια φλεγμονή εμπλέκονται μακροφάγα, λεμφοκύτταρα, πλασματοκύτταρα και APC, ενώ ουδετερόφιλα και κύτταρα ΝΚ συμμετέχουν σε αναζωπυρώσεις."
+      },
+      {
+        "id": "c",
+        "text": "Η φυσική ανοσία έχει διαφορετική ειδικότητα και μνήμη από ό,τι η επίκτητη ανοσία."
+      },
+      {
+        "id": "d",
+        "text": "Τα πλασματοκύτταρα αποτελούν βασικό κυτταρικό στοιχείο της οξείας φλεγμονής, ενώ τα ουδετερόφιλα δεν ανευρίσκονται ποτέ στη χρόνια φλεγμονή."
+      }
+    ],
+    "correctId": "d",
+    "rationale": {
+      "correct": "Η πρόταση αυτή είναι επιστημονικά ΛΑΝΘΑΣΜΕΝΗ: τα πλασματοκύτταρα αποτελούν χαρακτηριστικό κυτταρικό πληθυσμό της χρόνιας (όχι της οξείας) φλεγμονής, ενώ τα ουδετερόφιλα (μαζί με τα κύτταρα ΝΚ) ανευρίσκονται και στη χρόνια φλεγμονή κατά τις αναζωπυρώσεις.",
+      "wrong": {
+        "a": "Η πρόταση είναι ΣΩΣΤΗ: στον πίνακα της διαφάνειας 61 τα εμπλεκόμενα κύτταρα της οξείας φλεγμονής είναι ουδετερόφιλα, μακροφάγα, κύτταρα ΝΚ, APC και λεμφοκύτταρα, με εξίδρωμα πλούσιο σε ουδετερόφιλα.",
+        "b": "Η πρόταση είναι ΣΩΣΤΗ: η χρόνια φλεγμονή περιλαμβάνει μακροφάγα, λεμφοκύτταρα, πλασματοκύτταρα, APC, καθώς και ουδετερόφιλα και ΝΚ στις αναζωπυρώσεις.",
+        "c": "Η πρόταση είναι ΣΩΣΤΗ: η διαφάνεια επισημαίνει ρητά (σημείωση αστερίσκου) ότι η φυσική ανοσία έχει διαφορετική ειδικότητα και μνήμη από ό,τι η επίκτητη."
+      },
+      "takeaway": "Οξεία: ουδετερόφιλα, μακροφάγα, ΝΚ, APC, λεμφοκύτταρα (ΟΧΙ πλασματοκύτταρα). Χρόνια: μακροφάγα, λεμφοκύτταρα, πλασματοκύτταρα, APC + ουδετερόφιλα/ΝΚ σε αναζωπυρώσεις. Φυσική ανοσία: διαφορετική ειδικότητα & μνήμη από την επίκτητη.",
+      "source": "Διαφάνεια 61 — Κύτταρα οξείας και χρόνιας φλεγμονής"
+    },
+    "coverage": ["S061-K005", "S061-K006", "S061-K007"]
+  }
+];
+
+    // === PASTE FUTURE BATCHES BELOW OR USE "+ Εισαγωγή Batch" IN UI ===
+    const extraBatches = [];
+
+    // =========================================================
+    // 2. STATE & STORAGE
+    // =========================================================
+    const STORAGE_KEY = "pathology_active_recall_flegmoni3_v1";
+    const LABELS = ["Α", "Β", "Γ", "Δ"];
+    const TYPE_MAP = {
+      definition: "Ορισμός",
+      morphology: "Μορφολογία",
+      histology: "Ιστολογία",
+      mechanism: "Μηχανισμός",
+      comparison: "Σύγκριση",
+      negative: "Αρνητική",
+      exception: "Εξαίρεση",
+      molecular: "Μοριακή",
+      sequence: "Αλληλουχία",
+      clinical: "Κλινικοπαθολογική",
+      numerical: "Αριθμητική",
+      integrative: "Συνδυαστική"
+    };
+
+    let savedState = loadState();
+    let allQuestions = mergeQuestions();
+    let currentMode = "serial";
+    let currentDifficulty = "all";
+    let deck = [];
+    let currentIndex = 0;
+    let shuffledOptionsMap = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { answers: {}, bookmarks: [], imported: [] };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+      } catch (e) {}
+    }
+
+    function mergeQuestions() {
+      const map = new Map();
+      [...baseMcqData, ...extraBatches, ...(savedState.imported || [])].forEach(q => {
+        if (q && typeof q.id !== "undefined") map.set(q.id, q);
+      });
+      return Array.from(map.values()).sort((a, b) => a.id - b.id);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getShuffledOptions(q) {
+      if (!shuffledOptionsMap[q.id]) {
+        shuffledOptionsMap[q.id] = shuffleArray(q.options);
+      }
+      return shuffledOptionsMap[q.id];
+    }
+
+    function rebuildDeck() {
+      let filtered = [...allQuestions];
+      if (currentDifficulty !== "all") {
+        filtered = filtered.filter(q => q.difficulty === currentDifficulty);
+      }
+      if (currentMode === "wrong") {
+        filtered = filtered.filter(q => savedState.answers[q.id] && savedState.answers[q.id] !== q.correctId);
+      } else if (currentMode === "bookmarked") {
+        filtered = filtered.filter(q => savedState.bookmarks.includes(q.id));
+      } else if (currentMode === "shuffle") {
+        filtered = shuffleArray(filtered);
+      }
+      deck = filtered;
+      currentIndex = 0;
+      render();
+    }
+
+    function updateHeader() {
+      document.getElementById("courseName").textContent = quizConfig.course;
+      document.getElementById("moduleTitle").textContent = quizConfig.module;
+      document.getElementById("moduleSub").textContent = `Τράπεζα Ερωτήσεων: ${allQuestions.length} ερωτήσεις • Διαφάνειες ${quizConfig.coveredSlides}`;
+
+      const answeredIds = Object.keys(savedState.answers).filter(id => allQuestions.some(q => String(q.id) === String(id)));
+      const correctCount = answeredIds.filter(id => {
+        const q = allQuestions.find(item => String(item.id) === String(id));
+        return q && savedState.answers[id] === q.correctId;
+      }).length;
+
+      document.getElementById("statProgress").textContent = `${answeredIds.length}/${allQuestions.length}`;
+      document.getElementById("statAccuracy").textContent = answeredIds.length ? `${Math.round((correctCount / answeredIds.length) * 100)}%` : "—";
+      document.getElementById("statBookmarks").textContent = savedState.bookmarks.length;
+
+      const pct = allQuestions.length ? (answeredIds.length / allQuestions.length) * 100 : 0;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function render() {
+      updateHeader();
+      const container = document.getElementById("quizContent");
+
+      if (!deck.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>Δεν βρέθηκαν ερωτήσεις με τα επιλεγμένα φίλτρα.</h3>
+            <p style="margin-top:8px;">Άλλαξε λειτουργία μελέτης ή φίλτρο δυσκολίας για να συνεχίσεις.</p>
+          </div>`;
+        return;
+      }
+
+      const q = deck[currentIndex];
+      const opts = getShuffledOptions(q);
+      const userChoice = savedState.answers[q.id];
+      const isAnswered = Boolean(userChoice);
+      const isCorrect = userChoice === q.correctId;
+      const isBookmarked = savedState.bookmarks.includes(q.id);
+      const slidesText = Array.isArray(q.slide) ? q.slide.join(", ") : q.slide;
+
+      let optionsHtml = opts.map((opt, idx) => {
+        let cls = "option-btn";
+        if (isAnswered) {
+          if (opt.id === q.correctId) cls += " correct";
+          else if (opt.id === userChoice) cls += " wrong";
+          else cls += " dimmed";
+        }
+        return `
+          <button class="${cls}" data-opt-id="${opt.id}" ${isAnswered ? "disabled" : ""}>
+            <span class="option-key">${LABELS[idx]}</span>
+            <span class="option-text">${opt.text}</span>
+          </button>`;
+      }).join("");
+
+      let wrongRationalesHtml = "";
+      if (isAnswered) {
+        wrongRationalesHtml = opts
+          .filter(opt => opt.id !== q.correctId)
+          .map(opt => `
+            <div class="wrong-item">
+              <div class="wrong-item-quote">«${opt.text}»</div>
+              <div class="wrong-item-exp">${q.rationale.wrong[opt.id] || ""}</div>
+            </div>
+          `).join("");
+      }
+
+      const akuHtml = (q.coverage || []).map(k => `<span class="aku-tag">${k}</span>`).join("");
+
+      container.innerHTML = `
+        <div class="meta-row">
+          <div class="badges">
+            <span class="badge slide">Διαφάνεια ${slidesText}</span>
+            <span class="badge">${q.topic}</span>
+            <span class="badge">${TYPE_MAP[q.type] || q.type}</span>
+            <span class="badge diff-${q.difficulty}">${q.difficulty}</span>
+          </div>
+          <button class="bookmark-btn ${isBookmarked ? "active" : ""}" id="bookmarkBtn">
+            ${isBookmarked ? "★ Αποθηκευμένη" : "☆ Σελιδοδείκτης"}
+          </button>
+        </div>
+
+        <div class="question-text">${currentIndex + 1}/${deck.length} — ${q.question}</div>
+
+        <div class="options-list" id="optionsList">${optionsHtml}</div>
+
+        <div class="feedback-panel ${isAnswered ? "visible" : ""}">
+          <div class="verdict-banner ${isCorrect ? "ok" : "err"}">
+            <span>${isCorrect ? "✓ Σωστή Απάντηση" : "✕ Λανθασμένη Απάντηση"}</span>
+            <span style="font-size:12px; opacity:0.85;">Ερώτηση #${q.id}</span>
+          </div>
+
+          <div class="study-box">
+            <h4>Αιτιολόγηση Σωστής Επιλογής</h4>
+            <p>${q.rationale.correct}</p>
+          </div>
+
+          <div class="study-box">
+            <h4>${q.type === "negative" ? "Γιατί οι υπόλοιπες 3 προτάσεις είναι επιστημονικά ΣΩΣΤΕΣ" : "Ανάλυση Παγίδων (Λανθασμένες Επιλογές)"}</h4>
+            ${wrongRationalesHtml}
+          </div>
+
+          <div class="takeaway-box">
+            <h4>High-Yield Takeaway</h4>
+            <p>${q.rationale.takeaway}</p>
+          </div>
+
+          <div class="source-footer">
+            <span><strong>Πηγή:</strong> ${q.rationale.source}</span>
+            <div class="aku-list">${akuHtml}</div>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn" id="prevBtn" ${currentIndex === 0 ? "disabled style='opacity:0.4;cursor:not-allowed'" : ""}>← Προηγούμενη</button>
+          <span class="nav-hint">Συντομεύσεις: 1–4 επιλογή • ←/→ πλοήγηση • B σελιδοδείκτης</span>
+          <button class="btn btn-primary" id="nextBtn" ${currentIndex === deck.length - 1 ? "disabled style='opacity:0.4;cursor:not-allowed'" : ""}>Επόμενη →</button>
+        </div>
+      `;
+
+      // Bind Option Clicks
+      container.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (savedState.answers[q.id]) return;
+          savedState.answers[q.id] = btn.dataset.optId;
+          saveState();
+          render();
+        });
+      });
+
+      // Bind Bookmark
+      document.getElementById("bookmarkBtn").addEventListener("click", () => toggleBookmark(q.id));
+      document.getElementById("prevBtn").addEventListener("click", () => goDelta(-1));
+      document.getElementById("nextBtn").addEventListener("click", () => goDelta(1));
+    }
+
+    function toggleBookmark(id) {
+      const idx = savedState.bookmarks.indexOf(id);
+      if (idx === -1) savedState.bookmarks.push(id);
+      else savedState.bookmarks.splice(idx, 1);
+      saveState();
+      render();
+    }
+
+    function goDelta(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < deck.length) {
+        currentIndex = next;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    // Mode & Filter Events
+    document.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        rebuildDeck();
+      });
+    });
+
+    document.getElementById("difficultyFilter").addEventListener("change", (e) => {
+      currentDifficulty = e.target.value;
+      rebuildDeck();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("Να διαγραφούν οι απαντήσεις και η πρόοδός σου; (Οι εισαγμένες ερωτήσεις διατηρούνται)")) {
+        savedState.answers = {};
+        shuffledOptionsMap = {};
+        saveState();
+        rebuildDeck();
+      }
+    });
+
+    // Import Modal
+    const modal = document.getElementById("importModal");
+    document.getElementById("openImportBtn").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("closeImportBtn").addEventListener("click", () => modal.classList.remove("open"));
+    document.getElementById("confirmImportBtn").addEventListener("click", () => {
+      const raw = document.getElementById("importTextarea").value.trim();
+      if (!raw) return;
+      try {
+        const parsed = Function('"use strict"; return (' + raw + ')')();
+        const items = Array.isArray(parsed) ? parsed : [parsed];
+        const valid = items.filter(it => it && it.id && it.question && Array.isArray(it.options));
+        if (!valid.length) throw new Error("Δεν βρέθηκαν έγκυρα αντικείμενα mcqData.");
+        savedState.imported = [...(savedState.imported || []), ...valid];
+        saveState();
+        allQuestions = mergeQuestions();
+        document.getElementById("importTextarea").value = "";
+        modal.classList.remove("open");
+        rebuildDeck();
+        alert(`Προστέθηκαν ${valid.length} νέες ερωτήσεις!`);
+      } catch (err) {
+        alert("Σφάλμα ανάγνωσης: " + err.message);
+      }
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (modal.classList.contains("open")) return;
+      if (!deck.length) return;
+      const q = deck[currentIndex];
+      if (["1", "2", "3", "4"].includes(e.key) && !savedState.answers[q.id]) {
+        const opts = getShuffledOptions(q);
+        const chosen = opts[Number(e.key) - 1];
+        if (chosen) {
+          savedState.answers[q.id] = chosen.id;
+          saveState();
+          render();
+        }
+      } else if (e.key === "ArrowRight") {
+        goDelta(1);
+      } else if (e.key === "ArrowLeft") {
+        goDelta(-1);
+      } else if (e.key.toLowerCase() === "b") {
+        toggleBookmark(q.id);
+      }
+    });
+
+    // Init
+    rebuildDeck();
+  </script>
+</body>
+</html>
