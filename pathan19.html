@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Διάγνωση γενετικών διαταραχών — Active Recall</title>
+  <style>
+    :root {
+      --bg-base: #07090f;
+      --bg-mesh-1: rgba(56, 189, 248, 0.16);
+      --bg-mesh-2: rgba(139, 92, 246, 0.16);
+      --bg-mesh-3: rgba(16, 185, 129, 0.10);
+      --glass-bg: rgba(24, 28, 40, 0.62);
+      --glass-bg-strong: rgba(20, 24, 36, 0.84);
+      --glass-bg-hover: rgba(38, 45, 64, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-border-strong: rgba(255, 255, 255, 0.22);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --text-primary: #f3f6fc;
+      --text-secondary: #a8b3cf;
+      --text-muted: #7c88a6;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-border: rgba(56, 189, 248, 0.45);
+      --correct: #34d399;
+      --correct-bg: rgba(16, 185, 129, 0.16);
+      --correct-border: rgba(52, 211, 153, 0.55);
+      --wrong: #fb7185;
+      --wrong-bg: rgba(244, 63, 94, 0.16);
+      --wrong-border: rgba(251, 113, 133, 0.55);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.45);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-glass: 0 18px 42px rgba(0, 0, 0, 0.45);
+      --blur: blur(22px) saturate(160%);
+      --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--bg-mesh-1), transparent 42%),
+        radial-gradient(circle at 88% 18%, var(--bg-mesh-2), transparent 45%),
+        radial-gradient(circle at 50% 92%, var(--bg-mesh-3), transparent 48%);
+      background-attachment: fixed;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(28px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-glass), var(--glass-highlight);
+    }
+
+    /* Header */
+    .header {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .course-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--glass-border-strong);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #e0f2fe;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.26);
+    }
+
+    .btn-danger {
+      color: #fecdd3;
+      border-color: rgba(251, 113, 133, 0.32);
+      background: rgba(244, 63, 94, 0.10);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(244, 63, 94, 0.20);
+      border-color: var(--wrong-border);
+    }
+
+    .btn-icon {
+      min-width: 44px;
+      padding: 0 12px;
+    }
+
+    .btn-star.active {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+
+    /* Stats & Progress */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .progress-track {
+      height: 6px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #818cf8);
+      border-radius: 999px;
+      transition: width 260ms ease;
+    }
+
+    /* Controls Panel */
+    .controls {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-tab {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .mode-tab:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text-primary);
+    }
+
+    .mode-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #e0f2fe;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .filter-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: rgba(14, 18, 28, 0.85);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .controls-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Question Map */
+    .q-map-wrap {
+      padding: 12px 16px;
+    }
+
+    .q-map {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .q-dot {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      position: relative;
+      transition: all var(--transition);
+    }
+
+    .q-dot:hover {
+      background: rgba(255, 255, 255, 0.11);
+      color: var(--text-primary);
+    }
+
+    .q-dot.current {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28);
+      color: #ffffff;
+    }
+
+    .q-dot.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: #d1fae5;
+    }
+
+    .q-dot.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: #ffe4e6;
+    }
+
+    .q-dot.starred::after {
+      content: "★";
+      position: absolute;
+      top: 2px;
+      right: 4px;
+      font-size: 0.65rem;
+      color: var(--warn);
+    }
+
+    /* Question Card */
+    .quiz-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      color: var(--text-secondary);
+    }
+
+    .badge-slide {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #bae6fd;
+    }
+
+    .badge-diff-basic { color: #86efac; border-color: rgba(134, 239, 172, 0.35); }
+    .badge-diff-intermediate { color: #7dd3fc; border-color: rgba(125, 211, 252, 0.35); }
+    .badge-diff-hard { color: #fcd34d; border-color: rgba(252, 211, 77, 0.35); }
+    .badge-diff-very-hard { color: #fda4af; border-color: rgba(253, 164, 175, 0.40); }
+
+    .question-text {
+      margin: 0;
+      font-size: clamp(1.06rem, 2.1vw, 1.22rem);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 16px;
+      text-align: left;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      line-height: 1.48;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.992);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .option-btn.opt-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .option-btn.opt-correct .option-key {
+      background: rgba(52, 211, 153, 0.26);
+      border-color: var(--correct-border);
+      color: #ecfdf5;
+    }
+
+    .option-btn.opt-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .option-btn.opt-wrong .option-key {
+      background: rgba(251, 113, 133, 0.26);
+      border-color: var(--wrong-border);
+      color: #fff1f2;
+    }
+
+    .option-btn.opt-dim {
+      opacity: 0.62;
+    }
+
+    /* Feedback Area */
+    .feedback-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .feedback-panel.visible {
+      display: flex;
+    }
+
+    .fb-block {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fb-block.fb-correct {
+      background: rgba(16, 185, 129, 0.11);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .fb-block.fb-wrong {
+      background: rgba(244, 63, 94, 0.11);
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+
+    .fb-block.fb-takeaway {
+      background: rgba(56, 189, 248, 0.10);
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+
+    .fb-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .fb-correct .fb-title { color: var(--correct); }
+    .fb-wrong .fb-title { color: var(--wrong); }
+    .fb-takeaway .fb-title { color: var(--accent); }
+
+    .fb-text {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--text-primary);
+    }
+
+    .fb-source {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .fb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .all-wrong-list {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .all-wrong-list.visible {
+      display: flex;
+    }
+
+    .wrong-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wrong-item-opt {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fda4af;
+    }
+
+    .wrong-item-exp {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    /* Contextual Glossary Box (post-answer only) */
+    .context-glossary {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: rgba(139, 92, 246, 0.10);
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .context-glossary-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .context-glossary-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: #c4b5fd;
+    }
+
+    .context-glossary-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .context-glossary-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cg-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(12, 15, 24, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .cg-term {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .cg-slides {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-left: 8px;
+      font-weight: 500;
+    }
+
+    .cg-def {
+      margin: 4px 0 0;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    /* Card Navigation */
+    .card-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .kbd-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .empty-state {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Glossary Drawer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .glossary-modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--glass-bg-strong);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), var(--glass-highlight);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-sub {
+      padding: 10px 20px;
+      background: rgba(139, 92, 246, 0.10);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.82rem;
+      color: #ddd6fe;
+    }
+
+    .modal-search-wrap {
+      padding: 12px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .modal-search {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border-strong);
+      background: rgba(10, 14, 24, 0.8);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+
+    .modal-search:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .glossary-list {
+      padding: 14px 20px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .glossary-entry {
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .glossary-entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .glossary-entry-term {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .glossary-entry-slides {
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #bae6fd;
+      font-weight: 600;
+    }
+
+    .glossary-entry-def {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 720px) {
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .filters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .quiz-card {
+        padding: 16px;
+      }
+      .kbd-hint {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="glass-panel header">
+      <div class="header-top">
+        <div class="title-group">
+          <span class="course-label" id="courseLabel"></span>
+          <h1 class="chapter-title" id="chapterTitle"></h1>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-accent" id="openGlossaryBtn"></button>
+          <button type="button" class="btn btn-danger" id="resetProgressBtn">Επαναφορά</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-pill">
+          <span class="stat-label">Πρόοδος</span>
+          <span class="stat-value" id="statProgress">0 / 0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Σκορ</span>
+          <span class="stat-value" id="statScore">0 / 0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Επιτυχία</span>
+          <span class="stat-value" id="statPercent">0%</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Σημειωμένες ★</span>
+          <span class="stat-value" id="statStarred">0</span>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <section class="glass-panel controls" aria-label="Φίλτρα και λειτουργίες μελέτης">
+      <div class="mode-tabs" role="tablist">
+        <button type="button" class="mode-tab active" data-mode="all">Όλες</button>
+        <button type="button" class="mode-tab" data-mode="unanswered">Αναπάντητες</button>
+        <button type="button" class="mode-tab" data-mode="wrong">Επανάληψη λαθών</button>
+        <button type="button" class="mode-tab" data-mode="starred">★</button>
+      </div>
+
+      <div class="filters-grid">
+        <select id="filterTopic" class="filter-select" aria-label="Φίλτρο θεματικής ενότητας"></select>
+        <select id="filterDifficulty" class="filter-select" aria-label="Φίλτρο δυσκολίας"></select>
+        <select id="filterType" class="filter-select" aria-label="Φίλτρο τύπου ερώτησης"></select>
+        <select id="filterSlide" class="filter-select" aria-label="Φίλτρο μονάδας"></select>
+      </div>
+
+      <div class="controls-footer">
+        <label class="toggle-label">
+          <input type="checkbox" id="shuffleQuestionsToggle">
+          <span>Ανακάτεμα ερωτήσεων</span>
+        </label>
+        <span class="stat-label" id="filteredCountLabel"></span>
+      </div>
+    </section>
+
+    <nav class="glass-panel q-map-wrap" aria-label="Πλοήγηση ερωτήσεων">
+      <div class="q-map" id="questionMap"></div>
+    </nav>
+
+    <main class="glass-panel quiz-card" id="quizCard"></main>
+  </div>
+
+  <!-- Glossary Modal -->
+  <div class="modal-backdrop" id="glossaryBackdrop" role="dialog" aria-modal="true" aria-labelledby="glossaryModalTitle">
+    <div class="glossary-modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="glossaryModalTitle">📖 Γλωσσάρι όρων</h2>
+        <button type="button" class="btn btn-icon" id="closeGlossaryBtn" aria-label="Κλείσιμο γλωσσαρίου">✕</button>
+      </div>
+      <div class="modal-sub">Συμπληρωματικές επεξηγήσεις — δεν είναι κείμενο της πηγής</div>
+      <div class="modal-search-wrap">
+        <input type="search" id="glossarySearch" class="modal-search" placeholder="Αναζήτηση όρου ή επεξήγησης (χωρίς τόνους)..." autocomplete="off">
+      </div>
+      <div class="glossary-list" id="glossaryList"></div>
+    </div>
+  </div>
+
+  <script>
+    // === DATA START ===
+    const quizConfig = {
+      course: "Γενική Παθολογία & Παθολογική Ανατομική",
+      chapter: "Διάγνωση γενετικών διαταραχών",
+      storageKey: "patho-diagnosi-genetikon-diatarachon-v1"
+    };
+
+    const mcqData = [
+      {
+        id: 1,
+        slide: [5],
+        topic: "Μοριακή βάση νοσημάτων",
+        type: "numerical",
+        difficulty: "basic",
+        question: "Ποιος συνδυασμός περιγράφει ορθά τα βασικά ποσοτικά χαρακτηριστικά του ανθρώπινου γονιδιώματος;",
+        options: [
+          { id: "a", text: "Περίπου 3 δισεκατομμύρια ζεύγη βάσεων, ομολογία 99,9% και >20% κωδικοποιό για πρωτεΐνες" },
+          { id: "b", text: "Περίπου 3 δισεκατομμύρια ζεύγη βάσεων, ομολογία 99,9% και <2% κωδικοποιό για πρωτεΐνες" },
+          { id: "c", text: "Περίπου 3 εκατομμύρια ζεύγη βάσεων, ομολογία 99,9% και <2% κωδικοποιό για πρωτεΐνες" },
+          { id: "d", text: "Περίπου 3 δισεκατομμύρια ζεύγη βάσεων, ομολογία 90,9% και <2% κωδικοποιό για πρωτεΐνες" }
+        ],
+        correctId: "b",
+        rationale: {
+          correct: "Το ανθρώπινο γονιδίωμα περιλαμβάνει περίπου 3.000.000.000 ζεύγη βάσεων, εμφανίζει ομολογία 99,9% στους ανθρώπους, ενώ μόνο <2% αυτού κωδικοποιεί πρωτεΐνες.",
+          wrong: {
+            a: "Εσφαλμένο το ποσοστό >20%: το τμήμα του γονιδιώματος που κωδικοποιεί πρωτεΐνες είναι <2%, δηλαδή μικρό κλάσμα του συνόλου (παγίδα υπερεκτίμησης κωδικοποιού DNA).",
+            c: "Εσφαλμένη η τάξη μεγέθους των 3 εκατομμυρίων: το ανθρώπινο γονιδίωμα αποτελείται από ~3.000.000.000 (3 δισεκατομμύρια) ζεύγη βάσεων (παγίδα μονάδας/μεγέθους).",
+            d: "Εσφαλμένη η ομολογία 90,9%: η γενετική ομολογία μεταξύ των ανθρώπων ανέρχεται στο 99,9% (παγίδα υποεκτίμησης ομοιότητας)."
+          },
+          takeaway: "Ανθρώπινο γονιδίωμα: ~3 δισ. ζεύγη βάσεων, 99,9% ομολογία, <2% κωδικοποιό για πρωτεΐνες.",
+          source: "Διαφάνεια 5 — Human Genome Project"
+        },
+        coverage: ["S005-K001", "S005-K002", "S005-K003"]
+      },
+      {
+        id: 2,
+        slide: [6],
+        topic: "Μοριακή βάση νοσημάτων",
+        type: "molecular",
+        difficulty: "intermediate",
+        question: "Ποια πρόταση αποδίδει ορθά το πολυεπίπεδο μοντέλο ερμηνείας νόσων με παράδειγμα τη δρεπανοκυτταρική αναιμία;",
+        options: [
+          { id: "a", text: "Η μεταβολή CTT σε CAT στο DNA αντικαθιστά τη βαλίνη με γλουταμινικό, προκαλώντας νόσο στα άτομα" },
+          { id: "b", text: "Η μελέτη των νόσων περιορίζεται σε γονίδια και μόρια, χωρίς αναγκαιότητα διερεύνησης σε ιστούς ή πληθυσμούς" },
+          { id: "c", text: "Η αντικατάσταση θυμίνης από αδενίνη στο DNA αλλάζει το mRNA από GUA σε GAA στην αλληλουχία" },
+          { id: "d", text: "Η αλλαγή CTT σε CAT στο DNA μετατρέπει το γλουταμινικό σε βαλίνη και ερμηνεύει γεωγραφικές κατανομές" }
+        ],
+        correctId: "d",
+        rationale: {
+          correct: "Στη δρεπανοκυτταρική αναιμία, η μονήρης αντικατάσταση θυμίνης από αδενίνη (DNA: CTT → CAT, mRNA: GAA → GUA) μετατρέπει το γλουταμινικό οξύ (glu) σε βαλίνη (val). Αυτή η μεμονωμένη μοριακή αλλαγή εκδηλώνεται ως νόσος στα άτομα και ερμηνεύει γεωγραφικές κατανομές (συσχέτιση συχνότητας HbS με ενδημικότητα ελονοσίας) ή επάγει ανθρώπινες συμπεριφορές.",
+          wrong: {
+            a: "Αντίστροφη κατεύθυνση αντικατάστασης αμινοξέων: στη δρεπανοκυτταρική αναιμία το φυσιολογικό γλουταμινικό (glu) αντικαθίσταται από βαλίνη (val), όχι η βαλίνη από γλουταμινικό (παγίδα αντιστροφής).",
+            b: "Αντίθετο προς το πολυεπίπεδο μοντέλο: η επιστημονική μελέτη των νόσων είναι δυνατή και απαραίτητη σε όλα τα επίπεδα (γονίδια, μόρια, οργανίδια, κύτταρα, ιστοί, όργανα, άτομα και πληθυσμοί).",
+            c: "Αντίστροφη φορά μεταβολής του mRNA: το φυσιολογικό κωδικόνιο GAA (γλουταμινικό) μετατρέπεται σε GUA (βαλίνη) στα δρεπανοκύτταρα, όχι από GUA σε GAA (παγίδα αντιστροφής φυσιολογικού-παθολογικού)."
+          },
+          takeaway: "Δρεπανοκυτταρική αναιμία: DNA CTT → CAT (T→A) → mRNA GAA → GUA → πρωτεΐνη glu → val, με αντίκτυπο από το μόριο έως τη γεωγραφική κατανομή (ενδημικότητα ελονοσίας).",
+          source: "Διαφάνεια 6 — Μοντέλα ερμηνείας νόσων & διάγραμμα δρεπανοκυτταρικής αναιμίας"
+        },
+        coverage: ["S006-K001", "S006-K002", "S006-K003"]
+      },
+      {
+        id: 3,
+        slide: [8],
+        topic: "Γενετική διερεύνηση νοσημάτων",
+        type: "negative",
+        difficulty: "intermediate",
+        question: "Σχετικά με τις ενδείξεις και τους στόχους της γενετικής διερεύνησης νοσημάτων, ποια πρόταση είναι ΛΑΝΘΑΣΜΕΝΗ;",
+        options: [
+          { id: "a", text: "Η γενετική διερεύνηση επίκτητων νοσημάτων, όπως ο καρκίνος, διενεργείται αποκλειστικά κατά τον προγεννητικό έλεγχο εμβρύων" },
+          { id: "b", text: "Ο προγεννητικός έλεγχος εμβρύων περιλαμβάνει τόσο κληρονομικά νοσήματα, όπως κυστική ίνωση, όσο και συγγενή σύνδρομα" },
+          { id: "c", text: "Η έγκαιρη διάγνωση κληρονομικών νοσημάτων επιτρέπει άμεση παρέμβαση, όπως διατροφικό αποκλεισμό φαινυλαλανίνης στη φαινυλκετονουρία" },
+          { id: "d", text: "Στους στόχους της διερεύνησης ανήκουν η πληροφόρηση συγγενών φορέων και οι αποφάσεις για συνέχιση κύησης" }
+        ],
+        correctId: "a",
+        rationale: {
+          correct: "Η πρόταση είναι ΛΑΝΘΑΣΜΕΝΗ, διότι η γενετική διερεύνηση επίκτητων νοσημάτων (κυρίως μοριακή διερεύνηση καρκίνου), καθώς και κληρονομικών νοσημάτων όπως η β-θαλασσαιμία και η δρεπανοκυτταρική αναιμία, διενεργείται σε οποιαδήποτε ηλικία — όχι αποκλειστικά προγεννητικά.",
+          wrong: {
+            b: "Είναι ΣΩΣΤΗ πρόταση: στα έμβρυα η προγεννητική διάγνωση αφορά κληρονομικά νοσήματα (π.χ. κυστική ίνωση, φαινυλκετονουρία) και συγγενή σύνδρομα (π.χ. σύνδρομο Down).",
+            c: "Είναι ΣΩΣΤΗ πρόταση: η έγκαιρη διάγνωση κληρονομικών νοσημάτων αποσκοπεί στην έγκαιρη παρέμβαση, με χαρακτηριστικό παράδειγμα τον αποκλεισμό της φαινυλαλανίνης από τη δίαιτα στη φαινυλκετονουρία.",
+            d: "Είναι ΣΩΣΤΗ πρόταση: στους τέσσερις βασικούς στόχους της γενετικής διερεύνησης περιλαμβάνονται η λήψη αποφάσεων για τη συνέχιση της κύησης και η πληροφόρηση μελών οικογένειας για το εάν είναι φορείς (μαζί με την έγκαιρη παρέμβαση και τη διάγνωση/θεραπεία καρκίνου)."
+          },
+          takeaway: "Προγεννητικά (έμβρυα): κληρονομικά & συγγενή σύνδρομα (π.χ. Down) · Σε κάθε ηλικία: κληρονομικά (β-θαλασσαιμία, δρεπανοκυτταρική) & επίκτητα (καρκίνος).",
+          source: "Διαφάνεια 8 — Πότε προβαίνουμε σε γενετική διερεύνηση;"
+        },
+        coverage: ["S008-K001", "S008-K002", "S008-K003"]
+      },
+      {
+        id: 4,
+        slide: [8],
+        topic: "Γενετική διερεύνηση νοσημάτων",
+        type: "comparison",
+        difficulty: "hard",
+        question: "Ποια σύγκριση μεταξύ κυστικής ίνωσης και φαινυλκετονουρίας αποδίδει ορθά τη συχνότητα, τον μηχανισμό και την κλινική τους εικόνα;",
+        options: [
+          { id: "a", text: "Και οι δύο είναι αυτοσωματικές επικρατείς· η κυστική ίνωση (1:3000) προσβάλλει δίαυλο ιόντων, ενώ η φαινυλκετονουρία (1:12000) υδροξυλάση" },
+          { id: "b", text: "Και οι δύο είναι αυτοσωματικές υπολειπόμενες· η κυστική ίνωση (1:12000) προκαλεί πυκνές εκκρίσεις, ενώ η φαινυλκετονουρία (1:3000) τοξικότητα ΚΝΣ" },
+          { id: "c", text: "Και οι δύο είναι αυτοσωματικές υπολειπόμενες· η κυστική ίνωση (1:3000) προσβάλλει CFTR, ενώ η φαινυλκετονουρία (1:12000) υδροξυλάση φαινυλαλανίνης" },
+          { id: "d", text: "Και οι δύο είναι αυτοσωματικές υπολειπόμενες· η φαινυλκετονουρία προκαλεί παγκρεατική ανεπάρκεια και υπογονιμότητα, ενώ η κυστική ίνωση τοξικότητα ΚΝΣ" }
+        ],
+        correctId: "c",
+        rationale: {
+          correct: "Τόσο η κυστική ίνωση όσο και η φαινυλκετονουρία κληρονομούνται με αυτοσωματικό υπολειπόμενο τρόπο. Η κυστική ίνωση (1:3000 γεννήσεις) οφείλεται σε μεταλλάξεις του διαμεμβρανικού διαύλου ιόντων CFTR (προκαλώντας πυκνές εκκρίσεις, λοιμώξεις αναπνευστικού, παγκρεατική ανεπάρκεια και υπογονιμότητα), ενώ η φαινυλκετονουρία (1:12000 γεννήσεις) οφείλεται σε ανεπάρκεια της υδροξυλάσης φαινυλαλανίνης (συσσώρευση φαινυλαλανίνης → τοξικότητα κυρίως στο ΚΝΣ).",
+          wrong: {
+            a: "Εσφαλμένος τρόπος κληρονομικότητας: και τα δύο νοσήματα είναι αυτοσωματικά υπολειπόμενα, όχι αυτοσωματικά επικρατή (παγίδα αλλαγής προτύπου κληρονομικότητας).",
+            b: "Αντιμετάθεση συχνοτήτων: η κυστική ίνωση είναι συχνότερη (1:3000 γεννήσεις), ενώ η φαινυλκετονουρία εμφανίζεται σε 1:12000 γεννήσεις (παγίδα ανταλλαγής αριθμών).",
+            d: "Αντιμετάθεση κλινικών εκδηλώσεων: οι λοιμώξεις αναπνευστικού, η παγκρεατική ανεπάρκεια και η υπογονιμότητα χαρακτηρίζουν την κυστική ίνωση (λόγω πυκνών εκκρίσεων), ενώ η τοξικότητα στο ΚΝΣ χαρακτηρίζει τη φαινυλκετονουρία."
+          },
+          takeaway: "Αυτοσωματικά υπολειπόμενα: Κυστική ίνωση (1:3000) = CFTR → πυκνές εκκρίσεις · Φαινυλκετονουρία (1:12000) = υδροξυλάση φαινυλαλανίνης → τοξικότητα ΚΝΣ.",
+          source: "Διαφάνεια 8 — Πλαίσια κυστικής ίνωσης & φαινυλκετονουρίας"
+        },
+        coverage: ["S008-K004", "S008-K005"]
+      },
+      {
+        id: 5,
+        slide: [9],
+        topic: "Επίπεδα οργάνωσης του γονιδιώματος",
+        type: "morphology",
+        difficulty: "intermediate",
+        question: "Κατά τη δομική οργάνωση του γονιδιώματος στον πυρήνα και στα χρωμοσώματα, ποιος χαρακτηρισμός είναι ακριβής;",
+        options: [
+          { id: "a", text: "Η ετεροχρωματίνη είναι χαλαρή και ενεργή, ενώ η ευχρωματίνη είναι πυκνή και ανενεργή στον κυτταρικό πυρήνα" },
+          { id: "b", text: "Η ευχρωματίνη είναι διεσπαρμένη και ενεργή, ενώ το χρωμόσωμα φέρει βραχύ σκέλος P, μακρό Q και τελομερή" },
+          { id: "c", text: "Το κεντρομερίδιο εντοπίζεται στα άκρα του χρωμοσώματος, ενώ τα τελομερή χωρίζουν τα σκέλη P και Q" },
+          { id: "d", text: "Τα νουκλεοσώματα σχηματίζονται αποκλειστικά στην ανενεργή ετεροχρωματίνη και απουσιάζουν πλήρως από τη διεσπαρμένη ευχρωματίνη του πυρήνα" }
+        ],
+        correctId: "b",
+        rationale: {
+          correct: "Στον πυρήνα, η ευχρωματίνη είναι διεσπαρμένη/χαλαρή και μεταγραφικά ενεργή (ενώ η ετεροχρωματίνη είναι πυκνή και ανενεργή). Στη δομή του χρωμοσώματος διακρίνονται το βραχύ σκέλος (P arm), το μακρό σκέλος (Q arm), το κεντρομερίδιο στο σημείο σύσφιξης και τα τελομερή στα άκρα.",
+          wrong: {
+            a: "Αντιμετάθεση ορισμών χρωματίνης: η ετεροχρωματίνη είναι πυκνή και ανενεργή (dense, inactive), ενώ η ευχρωματίνη είναι διεσπαρμένη και ενεργή (disperse, active).",
+            c: "Αντιμετάθεση ανατομικών δομών χρωμοσώματος: τα τελομερή βρίσκονται στα άκρα του χρωμοσώματος, ενώ το κεντρομερίδιο βρίσκεται κεντρικότερα, χωρίζοντας τα σκέλη P και Q.",
+            d: "Εσφαλμένος αποκλεισμός: το DNA τυλίγεται γύρω από νουκλεοσώματα τόσο στην ετεροχρωματίνη (πυκνά διατεταγμένα) όσο και στην ευχρωματίνη (πιο χαλαρά διατεταγμένα)."
+          },
+          takeaway: "Ευχρωματίνη = χαλαρή/ενεργή · Ετεροχρωματίνη = πυκνή/ανενεργή · Χρωμόσωμα = σκέλη P/Q, κεντρομερίδιο (σύσφιξη), τελομερή (άκρα).",
+          source: "Διαφάνεια 9 — Επίπεδα οργάνωσης του γονιδιώματος (Robbins & Cotran)"
+        },
+        coverage: ["S009-K001", "S009-K002"]
+      },
+      {
+        id: 6,
+        slide: [9],
+        topic: "Επίπεδα οργάνωσης του γονιδιώματος",
+        type: "sequence",
+        difficulty: "intermediate",
+        question: "Ποια ακολουθία περιγράφει ορθά τα στάδια και τα δομικά στοιχεία της γονιδιακής έκφρασης από το DNA έως την πρωτεΐνη;",
+        options: [
+          { id: "a", text: "Μεταγραφή σε pre-mRNA με εξώνια και εσώνια → μάτισμα σε ώριμο mRNA με 5' UTR, ORF, 3' UTR → μετάφραση" },
+          { id: "b", text: "Μεταγραφή σε ώριμο mRNA με εξώνια και εσώνια → μάτισμα σε pre-mRNA με 5' UTR, ORF, 3' UTR → μετάφραση" },
+          { id: "c", text: "Μετάφραση σε pre-mRNA με προαγωγέα και ενισχυτή → μάτισμα σε ώριμο mRNA με εξώνια και εσώνια → τελική μεταγραφή" },
+          { id: "d", text: "Μεταγραφή σε pre-mRNA χωρίς εσώνια → μάτισμα με απομάκρυνση εξωνίων και διατήρηση 5' UTR, ORF, 3' UTR → μετάφραση" }
+        ],
+        correctId: "a",
+        rationale: {
+          correct: "Με τη ρύθμιση προαγωγέα (promoter) και ενισχυτή (enhancer), το DNA μεταγράφεται αρχικά σε πρόδρομο mRNA (pre-mRNA) που περιέχει εξώνια και εσώνια. Ακολουθεί μάτισμα (splicing) με απομάκρυνση των εσωνίων, παράγοντας το ώριμο mRNA (5' UTR, ανοικτό πλαίσιο ανάγνωσης/ORF και 3' UTR), το οποίο μεταφράζεται σε πρωτεΐνη.",
+          wrong: {
+            b: "Αντιμετάθεση σταδίων: η μεταγραφή παράγει αρχικά pre-mRNA (με εξώνια και εσώνια) και κατόπιν το μάτισμα το μετατρέπει σε ώριμο mRNA (χωρίς εσώνια), όχι αντίστροφα.",
+            c: "Αντιμετάθεση μεταγραφής-μετάφρασης και εσφαλμένο περιεχόμενο ώριμου mRNA: η μεταγραφή προηγείται της μετάφρασης, ενώ το ώριμο mRNA δεν διατηρεί τα εσώνια μετά το μάτισμα.",
+            d: "Εσφαλμένη διάκριση εξωνίων-εσωνίων: το pre-mRNA περιέχει εσώνια, τα οποία απομακρύνονται κατά το μάτισμα, ενώ τα εξώνια διατηρούνται και ενώνονται στο ώριμο mRNA."
+          },
+          takeaway: "DNA (Promoter/Enhancer) → Μεταγραφή → pre-mRNA (εξώνια + εσώνια) → Μάτισμα → Ώριμο mRNA (5' UTR – ORF – 3' UTR) → Μετάφραση → Πρωτεΐνη.",
+          source: "Διαφάνεια 9 — Διάγραμμα μεταγραφής, ματίσματος και μετάφρασης"
+        },
+        coverage: ["S009-K003", "S009-K004"]
+      },
+      {
+        id: 7,
+        slide: [10],
+        topic: "Βασικές έννοιες γενετικής",
+        type: "comparison",
+        difficulty: "hard",
+        question: "Ποια διάκριση μεταξύ μετάλλαξης και πολυμορφισμού (όπως SNP) είναι επιστημονικά ορθή;",
+        options: [
+          { id: "a", text: "Η μετάλλαξη δεν αλλάζει την αλληλουχία βάσεων, ενώ ο πολυμορφισμός έχει σχέση 1-1 με νόσο" },
+          { id: "b", text: "Η TP53 (Li-Fraumeni) επάγει συνεχή ενεργοποίηση, ενώ η BRAF V600E προκαλεί απώλεια λειτουργικότητας της πρωτεΐνης" },
+          { id: "c", text: "Ο πολυμορφισμός έχει συχνότητα >1% χωρίς σχέση 1-1 με νόσο, όπως τα HLA-DQ2/HLA-DQ8 στην κοιλιοκάκη" },
+          { id: "d", text: "Η BRAF V600E αποτελεί ουδέτερο πολυμορφισμό >1%, ενώ τα HLA-DQ2/HLA-DQ8 προκαλούν υποχρεωτικά συμπαγείς όγκους θυρεοειδούς" }
+        ],
+        correctId: "c",
+        rationale: {
+          correct: "Ο πολυμορφισμός (π.χ. SNP) αποτελεί μεν αλλαγή αλληλουχίας βάσεων με τον αυστηρό ορισμό, αλλά είναι πολύ συχνός στον πληθυσμό (>1%), δεν εμφανίζει σχέση 1-1 με εκδήλωση νόσου και είναι ουδέτερος ή δυνητικά επιβλαβής (όπως τα HLA-DQ2 και HLA-DQ8 στην κοιλιοκάκη). Αντίθετα, η μετάλλαξη είναι κατά κανόνα επιβλαβής.",
+          wrong: {
+            a: "Διπλή ανατροπή ορισμών: η μετάλλαξη εξ ορισμού αλλάζει την αλληλουχία βάσεων του DNA (αυτή που δεν την αλλάζει είναι η επιγενετική αλλαγή), ενώ ο πολυμορφισμός ΔΕΝ έχει σχέση 1-1 με νόσο.",
+            b: "Αντιμετάθεση λειτουργικής συνέπειας γονιδίων: η μετάλλαξη TP53 (σύνδρομο Li-Fraumeni) προκαλεί απώλεια λειτουργικότητας πρωτεΐνης, ενώ η BRAF V600E (μελάνωμα, καρκινώματα θυρεοειδούς) προκαλεί συνεχή ενεργοποίηση / νέα λειτουργία.",
+            d: "Αντιμετάθεση οντοτήτων: η BRAF V600E είναι επιβλαβής μετάλλαξη συνεχούς ενεργοποίησης σε συμπαγείς όγκους (μελάνωμα, θυρεοειδής), ενώ τα HLA-DQ2/HLA-DQ8 είναι πολυμορφισμοί συνδεδεμένοι με την κοιλιοκάκη."
+          },
+          takeaway: "Μετάλλαξη: κατά κανόνα επιβλαβής (TP53 = απώλεια λειτουργίας · BRAF V600E = συνεχής ενεργοποίηση) · Πολυμορφισμός (SNP): >1%, όχι σχέση 1-1 με νόσο (HLA-DQ2/DQ8).",
+          source: "Διαφάνεια 10 — Βασικές έννοιες (Μετάλλαξη & Πολυμορφισμός)"
+        },
+        coverage: ["S010-K001", "S010-K002", "S010-K003"]
+      },
+      {
+        id: 8,
+        slide: [10],
+        topic: "Βασικές έννοιες γενετικής",
+        type: "mechanism",
+        difficulty: "hard",
+        question: "Ποια πρόταση διαφοροποιεί ορθά τις αλλαγές αριθμού αντιγράφων (CNV) από τις επιγενετικές αλλαγές;",
+        options: [
+          { id: "a", text: "Οι CNV μεταβάλλουν την ποσότητα γονιδιώματος εκτός 2n, με τη μονοσωμία X (Turner) να αντιστοιχεί σε >2 αντίγραφα" },
+          { id: "b", text: "Οι επιγενετικές αλλαγές τροποποιούν την αλληλουχία των βάσεων μέσω ακετυλίωσης ιστονών, μεθυλίωσης προαγωγέων και δράσης microRNAs" },
+          { id: "c", text: "Η τρισωμία 21 (σύνδρομο Down) αποτελεί επιγενετική αλλαγή με <2 αντίγραφα, ενώ η μεθυλίωση προαγωγέων αποτελεί CNV" },
+          { id: "d", text: "Οι επιγενετικές αλλαγές (ιστόνες, μεθυλίωση προαγωγέων, microRNAs) διατηρούν την αλληλουχία βάσεων, ενώ οι CNV αποκλίνουν από 2n" }
+        ],
+        correctId: "d",
+        rationale: {
+          correct: "Οι επιγενετικές αλλαγές (ακετυλίωση ιστονών, μεθυλίωση προαγωγέων γονιδίων, microRNAs) ρυθμίζουν τη γονιδιακή έκφραση χωρίς να αλλάζουν την αλληλουχία των βάσεων του DNA. Αντίθετα, οι αλλαγές αριθμού αντιγράφων (CNV) αφορούν περιοχές του γονιδιώματος σε ποσότητα διαφορετική του διπλοειδούς 2n (<2 αντίγραφα όπως η μονοσωμία X στο σύνδρομο Turner σε θήλεις, ή >2 αντίγραφα όπως η τρισωμία 21 στο σύνδρομο Down).",
+          wrong: {
+            a: "Εσφαλμένη κατεύθυνση αντιγράφων: η μονοσωμία X (σύνδρομο Turner) αντιστοιχεί σε 1 αντίγραφο (<2 αντίγραφα), ενώ >2 αντίγραφα (3 αντίγραφα) παρατηρούνται στις τρισωμίες (π.χ. σύνδρομο Down).",
+            b: "Εσφαλμένος θεμελιώδης ορισμός: οι επιγενετικές αλλαγές χαρακτηρίζονται ακριβώς από το ότι ΔΕΝ τροποποιούν την αλληλουχία των βάσεων του DNA.",
+            c: "Διπλή σύγχυση κατηγοριών και αριθμού: η τρισωμία 21 είναι CNV με >2 (3) αντίγραφα, ενώ η μεθυλίωση προαγωγέων γονιδίων είναι επιγενετική αλλαγή."
+          },
+          takeaway: "CNV ≠ 2n (<2: μονοσωμία X/Turner · >2: τρισωμία 21/Down) · Επιγενετική = αμετάβλητη αλληλουχία βάσεων (ακετυλίωση ιστονών, μεθυλίωση προαγωγέων, microRNAs).",
+          source: "Διαφάνεια 10 — Βασικές έννοιες (CNV & Επιγενετική αλλαγή)"
+        },
+        coverage: ["S010-K004", "S010-K005"]
+      },
+      {
+        id: 9,
+        slide: [11],
+        topic: "Μέθοδοι μοριακής διερεύνησης",
+        type: "comparison",
+        difficulty: "basic",
+        question: "Ποια ομαδοποίηση κατατάσσει ορθά τις μεθόδους διερεύνησης γενετικών νοσημάτων στις τρεις βασικές κατηγορίες (κυτταρογενετική, μοριακές μέθοδοι, προσδιορισμός πρωτεϊνών);",
+        options: [
+          { id: "a", text: "Κυτταρογενετική: καρυότυπος και SNP arrays· Μοριακές: FISH και PCR· Πρωτεΐνες: ηλεκτροφόρηση και ανοσοϊστοχημεία" },
+          { id: "b", text: "Κυτταρογενετική: καρυότυπος και FISH· Μοριακές: aCGH, PCR και NGS· Πρωτεΐνες: ηλεκτροφόρηση και ανοσοϊστοχημεία" },
+          { id: "c", text: "Κυτταρογενετική: καρυότυπος και FISH· Μοριακές: περιοριστικά ένζυμα και ανοσοκυτταροχημεία· Πρωτεΐνες: Sanger και βιοχημικός προσδιορισμός" },
+          { id: "d", text: "Κυτταρογενετική: καρυότυπος και pyrosequencing· Μοριακές: FISH και περιοριστικά ένζυμα· Πρωτεΐνες: βιοχημικός προσδιορισμός και ηλεκτροφόρηση" }
+        ],
+        correctId: "b",
+        rationale: {
+          correct: "Η κυτταρογενετική περιλαμβάνει την κλασική (καρυότυπος) και τη μοριακή με μικροσκόπιο (FISH). Οι μοριακές μέθοδοι σε εκχυλίσματα νουκλεϊκών οξέων περιλαμβάνουν περιοριστικά ένζυμα, SNP arrays/aCGH, PCR, ανάλυση αλληλουχίας (Sanger/pyrosequencing) και NGS. Ο προσδιορισμός πρωτεϊνών περιλαμβάνει ηλεκτροφόρηση πρωτεϊνών, βιοχημικό προσδιορισμό στον ορό και ανοσοϊστοχημεία/ανοσοκυτταροχημεία.",
+          wrong: {
+            a: "Λανθασμένη αντιμετάθεση FISH και SNP arrays: η FISH υπάγεται στη μοριακή κυτταρογενετική (μικροσκόπιο), ενώ οι SNP arrays (DNA microarrays) ανήκουν στις μοριακές μεθόδους εκχυλισμάτων νουκλεϊκών οξέων.",
+            c: "Λανθασμένη αντιμετάθεση ανοσοκυτταροχημείας και Sanger: η ανοσοκυτταροχημεία ανήκει στον προσδιορισμό πρωτεϊνών, ενώ η αλληλούχιση Sanger ανήκει στις μοριακές μεθόδους νουκλεϊκών οξέων.",
+            d: "Λανθασμένη αντιμετάθεση pyrosequencing και FISH: το pyrosequencing είναι μέθοδος ανάλυσης αλληλουχίας (μοριακές μέθοδοι), ενώ η FISH κατατάσσεται στην κυτταρογενετική."
+          },
+          takeaway: "Κυτταρογενετική (καρυότυπος, FISH) ≠ Μοριακές εκχυλισμάτων DNA/RNA (περιοριστικά ένζυμα, SNP arrays/aCGH, PCR, Sanger/pyrosequencing, NGS) ≠ Πρωτεΐνες (ηλεκτροφόρηση, βιοχημικός ορού, IHC/ICC).",
+          source: "Διαφάνεια 11 — Μέθοδοι μοριακής διερεύνησης"
+        },
+        coverage: ["S011-K001", "S011-K002", "S011-K003"]
+      },
+      {
+        id: 10,
+        slide: [13],
+        topic: "Κυτταρογενετική",
+        type: "morphology",
+        difficulty: "very-hard",
+        question: "Κατά την ανάλυση ενός καρυότυπου και την ερμηνεία της χρωμοσωμικής περιοχής Xp22.3, ποιος συνδυασμός ισχύει;",
+        options: [
+          { id: "a", text: "Απαιτείται κυτταροκαλλιέργεια για μεταφασικά χρωμοσώματα· στο Xp22.3 το p δηλώνει περιοχή, το πρώτο 2 ζώνη και το .3 υποζώνη" },
+          { id: "b", text: "Δεν απαιτείται κυτταροκαλλιέργεια· όλα τα χρωμοσώματα, μαζί με τα φυλετικά, κατατάσσονται αυστηρά κατά μέγεθος σε 46,XY ή 46,XX" },
+          { id: "c", text: "Απαιτείται κυτταροκαλλιέργεια για μεταφασικά χρωμοσώματα· τα φυλετικά μπαίνουν τελευταία, ενώ στο Xp22.3 το .3 δηλώνει υποζώνη της ζώνης 2" },
+          { id: "d", text: "Φωτογραφίζονται μεταφασικά χρωμοσώματα (46,XY ή 46,XX)· στο Xp22.3 το p είναι σκέλος, το πρώτο 2 ζώνη και το δεύτερο περιοχή" }
+        ],
+        correctId: "c",
+        rationale: {
+          correct: "Ο καρυότυπος βασίζεται στη φωτογράφιση μεταφασικών χρωμοσωμάτων (άρα απαιτεί κυτταροκαλλιέργεια) και στην κατάταξή τους κατά σειρά μεγέθους, με εξαίρεση τα φυλετικά χρωμοσώματα που τοποθετούνται στο τέλος (φυσιολογικός τύπος: 46,XY ή 46,XX). Στον συμβολισμό Xp22.3: X = χρωμόσωμα, p = σκέλος (arm), πρώτο 2 = περιοχή (region), δεύτερο 2 = ζώνη (band), .3 = υποζώνη (subband).",
+          wrong: {
+            a: "Εσφαλμένη αντιστοίχιση συμβόλων: το p δηλώνει το βραχύ σκέλος (arm) και όχι την περιοχή, ενώ το πρώτο ψηφίο 2 δηλώνει την περιοχή (region) και όχι τη ζώνη.",
+            b: "Διπλό λάθος στη μεθοδολογία καρυότυπου: ο κλασικός καρυότυπος απαιτεί υποχρεωτικά κυτταροκαλλιέργεια (για λήψη μεταφασικών χρωμοσωμάτων), ενώ τα φυλετικά χρωμοσώματα εξαιρούνται από την κατάταξη μεγέθους και μπαίνουν στο τέλος.",
+            d: "Αντιμετάθεση περιοχής και ζώνης: στον κωδικό Xp22.3 το πρώτο ψηφίο 2 αντιστοιχεί στην περιοχή (region) και το δεύτερο ψηφίο 2 στη ζώνη (band), πριν την υποζώνη .3."
+          },
+          takeaway: "Καρυότυπος = κυτταροκαλλιέργεια + μεταφασικά χρωμοσώματα κατά μέγεθος (φυλετικά τελευταία) · Xp22.3 = Χρωμόσωμα (X) → Σκέλος (p) → Περιοχή (2) → Ζώνη (2) → Υποζώνη (.3).",
+          source: "Διαφάνεια 13 — Καρυότυπος & παράδειγμα Xp22.3"
+        },
+        coverage: ["S013-K001", "S013-K002", "S013-K003"]
+      },
+      {
+        id: 11,
+        slide: [14],
+        topic: "Κυτταρογενετική",
+        type: "morphology",
+        difficulty: "basic",
+        question: "Κατά την ανάγνωση παθολογικών καρυοτύπων, ποια αντιστοίχιση συμβολισμού και χρωμοσωμικής διαταραχής είναι ακριβής;",
+        options: [
+          { id: "a", text: "Ο καρυότυπος 47,XY,+18 δηλώνει θήλυ άτομο με τρία αντίγραφα του αυτοσωμικού χρωμοσώματος 18" },
+          { id: "b", text: "Ο καρυότυπος 45,X δηλώνει άτομο με απώλεια ενός αυτοσωμικού χρωμοσώματος και δύο φυλετικά" },
+          { id: "c", text: "Ο καρυότυπος 47,XX,+21 δηλώνει άρρεν άτομο με τρία αντίγραφα του αυτοσωμικού χρωμοσώματος 21" },
+          { id: "d", text: "Ο καρυότυπος 47,XXY δηλώνει άτομο με δύο χρωμοσώματα X και ένα χρωμόσωμα Y" }
+        ],
+        correctId: "d",
+        rationale: {
+          correct: "Στον συμβολισμό καρυοτύπου αναγράφεται πρώτα ο συνολικός αριθμός χρωμοσωμάτων, ακολουθούν τα φυλετικά χρωμοσώματα και έπειτα τυχόν επιπλέον (+) ή ελλείποντα (-) χρωμοσώματα. Έτσι, το 47,XXY αντιστοιχεί σε συνολικά 47 χρωμοσώματα με δύο Χ και ένα Υ. Επεξήγηση όρου: Ο καρυότυπος 47,XXY αντιστοιχεί κλινικά στο σύνδρομο Klinefelter.",
+          wrong: {
+            a: "Εσφαλμένο φύλο: ο συνδυασμός φυλετικών χρωμοσωμάτων XY αντιστοιχεί σε άρρεν άτομο (47,XY,+18 = τρισωμία 18 σε άρρεν), όχι σε θήλυ (παγίδα αντιστροφής XX/XY).",
+            b: "Εσφαλμένο χρωμόσωμα απώλειας: ο καρυότυπος 45,X αντιπροσωπεύει μονοσωμία του φυλετικού χρωμοσώματος X (ένα μόνο φυλετικό χρωμόσωμα, σύνδρομο Turner), όχι απώλεια αυτοσωμικού χρωμοσώματος.",
+            c: "Εσφαλμένο φύλο: ο συνδυασμός XX αντιστοιχεί σε θήλυ άτομο (47,XX,+21 = τρισωμία 21 σε θήλυ), όχι σε άρρεν (παγίδα αντιστροφής XX/XY)."
+          },
+          takeaway: "Κανόνας ανάγνωσης καρυοτύπου: [Σύνολο], [Φυλετικά], [+/- χρωμόσωμα] · 47,XX,+21 (θήλυ, +21), 47,XY,+18 (άρρεν, +18), 47,XXY (2 X + 1 Y), 45,X (μονοσωμία X).",
+          source: "Διαφάνεια 14 — Παθολογικοί καρυότυποι (συνδυαστικά με Διαφ. 10 & 13)"
+        },
+        coverage: ["S014-K001", "S014-K002"]
+      },
+      {
+        id: 12,
+        slide: [15],
+        topic: "Κυτταρογενετική",
+        type: "comparison",
+        difficulty: "hard",
+        question: "Σχετικά με τους τύπους χρωμοσωμικών διαμεταθέσεων και τον συμβολισμό τους, ποια πρόταση είναι ακριβής;",
+        options: [
+          { id: "a", text: "Η Robertsonian διαμετάθεση αφορά τα ακροκεντρικά χρωμοσώματα 13, 14, 15, 21, 22, όπως η 45,XY,der(13;14)(q10;q10)" },
+          { id: "b", text: "Η ισόρροπη διαμετάθεση, όπως η t(4;20)(q28;q12), συνοδεύεται από απώλεια ή προσθήκη γενετικού υλικού στα χρωμοσώματα" },
+          { id: "c", text: "Η ανισόρροπη διαμετάθεση πραγματοποιείται χωρίς απώλεια ή προσθήκη γενετικού υλικού μεταξύ των δύο εμπλεκόμενων χρωμοσωμάτων" },
+          { id: "d", text: "Η Robertsonian διαμετάθεση παρατηρείται στα χρωμοσώματα 4 και 20, όπως αποτυπώνεται στον τύπο t(4;20)(q28;q12)" }
+        ],
+        correctId: "a",
+        rationale: {
+          correct: "Η Robertsonian διαμετάθεση παρατηρείται στα πέντε ακροκεντρικά χρωμοσώματα του ανθρώπου (13, 14, 15, 21, 22), όπως στο παράδειγμα 45,XY,der(13;14)(q10;q10) όπου δύο ακροκεντρικά συνενώνονται σε ένα παράγωγο χρωμόσωμα. Επεξήγηση όρου: Το σύμβολο «der» (derivative) δηλώνει παράγωγο χρωμόσωμα που προέκυψε από δομική αναδιάταξη.",
+          wrong: {
+            b: "Αντιμετάθεση ορισμού ισόρροπης-ανισόρροπης: η ισόρροπη διαμετάθεση (balanced translocation), όπως η t(4;20)(q28;q12), συμβαίνει ΧΩΡΙΣ απώλεια ή προσθήκη γενετικού υλικού.",
+            c: "Αντιμετάθεση ορισμού ανισόρροπης-ισόρροπης: η ανισόρροπη διαμετάθεση (unbalanced translocation) ορίζεται ακριβώς από την απώλεια ή προσθήκη γενετικού υλικού.",
+            d: "Εσφαλμένη κατηγοριοποίηση παραδείγματος: η t(4;20)(q28;q12) αποτελεί ισόρροπη αμοιβαία διαμετάθεση μεταξύ μη ακροκεντρικών χρωμοσωμάτων (4 και 20), όχι Robertsonian διαμετάθεση."
+          },
+          takeaway: "Ισόρροπη = χωρίς απώλεια/προσθήκη (π.χ. t(4;20)(q28;q12)) · Ανισόρροπη = με απώλεια/προσθήκη · Robertsonian = μόνο ακροκεντρικά (13, 14, 15, 21, 22 · π.χ. 45,XY,der(13;14)(q10;q10)).",
+          source: "Διαφάνεια 15 — Διαμετάθεση (translocation)"
+        },
+        coverage: ["S015-K001", "S015-K002", "S015-K003"]
+      },
+      {
+        id: 13,
+        slide: [16],
+        topic: "Κυτταρογενετική",
+        type: "negative",
+        difficulty: "intermediate",
+        question: "Σχετικά με τον φθορίζοντα in situ υβριδισμό (FISH), ποια από τις παρακάτω προτάσεις είναι ΛΑΝΘΑΣΜΕΝΗ;",
+        options: [
+          { id: "a", text: "Βασίζεται στον υβριδισμό νουκλεϊκών οξέων με ανιχνευτές σημασμένους με φθορίζον μόριο για συγκεκριμένη περιοχή" },
+          { id: "b", text: "Εφαρμόζεται και σε ιστολογικό ή κυτταρολογικό υλικό αρχείου χωρίς να απαιτούνται μεταφασικά χρωμοσώματα" },
+          { id: "c", text: "Απαιτεί κυτταροκαλλιέργεια για μεταφασικά χρωμοσώματα και εντοπίζει άγνωστες ανωμαλίες χωρίς χρήση στοχευμένων φθοριζόντων ανιχνευτών" },
+          { id: "d", text: "Προϋποθέτει γνώση του στόχου ενδιαφέροντος, όπως ανιχνευτές X και Y για διάγνωση 47,XXY" }
+        ],
+        correctId: "c",
+        rationale: {
+          correct: "Η πρόταση είναι ΛΑΝΘΑΣΜΕΝΗ, διότι στη FISH ΔΕΝ απαιτείται κυτταροκαλλιέργεια ούτε μεταφασικά χρωμοσώματα (αυτά αποτελούν απαιτήσεις του κλασικού καρυοτύπου), ενώ επιπλέον δεν εντοπίζει τυφλά άγνωστες ανωμαλίες: ο εξεταστής πρέπει να γνωρίζει τι ψάχνει ώστε να επιλέξει τους κατάλληλους ανιχνευτές (probes).",
+          wrong: {
+            a: "Είναι ΣΩΣΤΗ πρόταση: η FISH βασίζεται στον υβριδισμό νουκλεϊκών οξέων με τη χρήση ανιχνευτών (probes) σημασμένων με φθορίζον μόριο για τη χρωμοσωμική περιοχή ενδιαφέροντος.",
+            b: "Είναι ΣΩΣΤΗ πρόταση: σημαντικό πλεονέκτημα της FISH είναι ότι δεν απαιτεί μεταφασικά χρωμοσώματα και μπορεί να εφαρμοστεί και σε ιστολογικό ή κυτταρολογικό υλικό αρχείου.",
+            d: "Είναι ΣΩΣΤΗ πρόταση: η FISH είναι στοχευμένη μέθοδος που απαιτεί προηγούμενη γνώση της αναζητούμενης περιοχής, όπως οι φθορίζοντες ανιχνευτές για τα χρωμοσώματα X (2 σήματα) και Y (1 σήμα) στον καρυότυπο 47,XXY."
+          },
+          takeaway: "FISH = φθορίζοντες probes + υβριδισμός νουκλεϊκών οξέων · Όχι κυτταροκαλλιέργεια, όχι μεταφασικά χρωμοσώματα, κατάλληλη για υλικό αρχείου · Περιορισμός: πρέπει να ξέρεις τι ψάχνεις.",
+          source: "Διαφάνεια 16 — Φθορίζων in situ υβριδισμός (FISH) (συνδυαστικά με Διαφ. 13)"
+        },
+        coverage: ["S016-K001", "S016-K002", "S016-K003", "S016-K004"]
+      },
+      {
+        id: 14,
+        slide: [17],
+        topic: "Κυτταρογενετική",
+        type: "comparison",
+        difficulty: "intermediate",
+        question: "Κατά τη σύγκριση της κλινικής πορείας και των κύριων εκδηλώσεων των τρισωμιών 21, 18 και 13, ποια πρόταση είναι ορθή;",
+        options: [
+          { id: "a", text: "Η τρισωμία 18 έχει προσδόκιμο επιβίωσης 50–60 έτη, ενώ η τρισωμία 21 παρουσιάζει θνησιμότητα 80–90% τον πρώτο χρόνο" },
+          { id: "b", text: "Και οι τρεις συνοδεύονται από πνευματική υστέρηση και συγγενείς καρδιοπάθειες, ενώ η τρισωμία 13 εμφανίζει ολοπροσεγκεφαλία και μηνιγκομυελοκήλη" },
+          { id: "c", text: "Η τρισωμία 13 συνοδεύεται από αυξημένο κίνδυνο λευχαιμίας και προσδόκιμο επιβίωσης 50–60 έτη, χωρίς ανατομικές διαμαρτίες του ΚΝΣ" },
+          { id: "d", text: "Η τρισωμία 21 αποτελεί τη σπανιότερη εκ των τριών και χαρακτηρίζεται από θνησιμότητα 90% κατά το πρώτο έτος ζωής" }
+        ],
+        correctId: "b",
+        rationale: {
+          correct: "Και οι τρεις αυτοσωμικές τρισωμίες (Down 21, Edwards 18, Patau 13) εκδηλώνουν κοινώς πνευματική υστέρηση και συγγενείς καρδιοπάθειες. Επιπλέον, η τρισωμία 13 (σύνδρομο Patau) χαρακτηρίζεται ειδικά από βαριές ανατομικές διαμαρτίες του ΚΝΣ (ολοπροσεγκεφαλία – μηνιγκομυελοκήλη) και θνησιμότητα 90% τον πρώτο χρόνο ζωής.",
+          wrong: {
+            a: "Αντιμετάθεση πρόγνωσης Down και Edwards: το προσδόκιμο επιβίωσης 50–60 ετών αφορά την τρισωμία 21 (σύνδρομο Down), ενώ η θνησιμότητα 80–90% τον πρώτο χρόνο ζωής αφορά την τρισωμία 18 (σύνδρομο Edwards).",
+            c: "Αντιμετάθεση χαρακτηριστικών Down και Patau: ο αυξημένος κίνδυνος λευχαιμίας και το προσδόκιμο 50–60 ετών ανήκουν στην τρισωμία 21, ενώ η τρισωμία 13 έχει βαριές ανατομικές διαμαρτίες ΚΝΣ και θνησιμότητα 90% το 1ο έτος.",
+            d: "Αντιστροφή συχνότητας και πρόγνωσης: η τρισωμία 21 είναι η συχνότερη από τις τρεις (όχι η σπανιότερη, που είναι η τρισωμία 13) και έχει προσδόκιμο 50–60 έτη, ενώ η θνησιμότητα 90% το 1ο έτος ανήκει στην τρισωμία 13."
+          },
+          takeaway: "Κοινά (21, 18, 13): πνευματική υστέρηση + συγγενείς καρδιοπάθειες · Down (21): λευχαιμία, επιβίωση 50–60 έτη · Edwards (18): θνησιμότητα 80–90% (1ο έτος) · Patau (13): ολοπροσεγκεφαλία/μηνιγκομυελοκήλη, θνησιμότητα 90% (1ο έτος).",
+          source: "Διαφάνεια 17 — Βασικά χαρακτηριστικά τρισωμιών"
+        },
+        coverage: ["S017-K001", "S017-K002", "S017-K003"]
+      },
+      {
+        id: 15,
+        slide: [17],
+        topic: "Κυτταρογενετική",
+        type: "clinical",
+        difficulty: "very-hard",
+        question: "Με βάση τα επιμέρους φαινοτυπικά χαρακτηριστικά και τους τύπους καρυοτύπων των τρισωμιών 21, 18 και 13, ποια διαπίστωση είναι ακριβής;",
+        options: [
+          { id: "a", text: "Ο επίκανθος, η μονήρης παλαμιαία πτυχή και η εντερική στένωση χαρακτηρίζουν το σύνδρομο Edwards, μαζί με αλληλοεπικαλυπτόμενα δάκτυλα" },
+          { id: "b", text: "Η μικροφθαλμία, η πολυδακτυλία και το λαγώχειλο με λυκόστομα χαρακτηρίζουν το σύνδρομο Down, μαζί με κυρτά πέλματα rocker-bottom" },
+          { id: "c", text: "Τύπος διαμετάθεσης με 46 χρωμοσώματα καταγράφεται χαρακτηριστικά στην τρισωμία 18, ενώ μωσαϊκισμός απουσιάζει από τα σύνδρομα Down και Patau" },
+          { id: "d", text: "Μωσαϊκισμός απαντάται και στα τρία σύνδρομα, ενώ τύπος Robertsonian διαμετάθεσης καταγράφεται στα σύνδρομα Down (14;21) και Patau (13;14)" }
+        ],
+        correctId: "d",
+        rationale: {
+          correct: "Και οι τρεις τρισωμίες εμφανίζουν κλασικό τύπο (47 χρωμοσώματα) και μωσαϊκό τύπο (46/47). Τύπος Robertsonian διαμετάθεσης με 46 χρωμοσώματα καταγράφεται στα σύνδρομα Down — der(14;21)(q10;q10),+21 — και Patau — +13,der(13;14)(q10;q10) — καθώς τα χρωμοσώματα 21 και 13 είναι ακροκεντρικά.",
+          wrong: {
+            a: "Μείξη ευρημάτων Down και Edwards: ο επίκανθος, το επίπεδο προσωπικό προφίλ, η παλαμιαία πτυχή, η εντερική στένωση και η υποτονία ανήκουν στο σύνδρομο Down· το σύνδρομο Edwards χαρακτηρίζεται από αλληλοεπικαλυπτόμενα δάκτυλα, μικρογναθία, προέχον ινίο, χαμηλά ώτα, νεφρικές δυσπλασίες και rocker-bottom feet.",
+            b: "Μεταφορά ευρημάτων Patau στο Down: η μικροφθαλμία, η πολυδακτυλία, η μικροκεφαλία και το λαγώχειλο/λυκόστομα χαρακτηρίζουν το σύνδρομο Patau (τρισωμία 13), ενώ τα πέλματα rocker-bottom απαντώνται στις τρισωμίες 13 και 18 (όχι στο Down).",
+            c: "Διπλό σφάλμα καρυοτύπων: στην τρισωμία 18 αναφέρονται ο κλασικός τύπος (47,XX,+18) και ο μωσαϊκός (46,XX/47,XX,+18) — όχι διαμετάθεση — ενώ μωσαϊκισμός απαντάται και στα σύνδρομα Down και Patau."
+          },
+          takeaway: "Down: επίκανθος, παλαμιαία πτυχή, εντερική στένωση, διαμετάθεση (14;21) · Edwards: αλληλοεπικαλυπτόμενα δάκτυλα, μικρογναθία, προέχον ινίο, rocker-bottom feet · Patau: μικροφθαλμία, πολυδακτυλία, λαγώχειλο/λυκόστομα, rocker-bottom feet, διαμετάθεση (13;14).",
+          source: "Διαφάνεια 17 — Διάγραμμα τρισωμιών 21, 18 και 13 (Robbins & Cotran)"
+        },
+        coverage: ["S017-K004", "S017-K005"]
+      },
+      {
+        id: 16,
+        slide: [19],
+        topic: "Μοριακή διαγνωστική",
+        type: "molecular",
+        difficulty: "hard",
+        question: "Όσον αφορά την ονοματολογία μεταλλάξεων και τον μηχανισμό της σημειακής μετάλλαξης BRAF c.1799T>A (p.V600E), ποια πρόταση είναι ακριβής;",
+        options: [
+          { id: "a", text: "Τα γονίδια γράφονται πλάγια (ERBB2), οι πρωτεΐνες όρθια (HER2), ενώ η παρανοηματική V600E εισάγει γλουταμινικό με φωσφομιμητική δράση" },
+          { id: "b", text: "Τα γονίδια γράφονται όρθια (TP53), οι πρωτεΐνες πλάγια (P53), ενώ η V600E αντικαθιστά γλουταμινικό με βαλίνη στο κωδικόνιο 600" },
+          { id: "c", text: "Η BRAF είναι κινάση τυροσίνης όπου η V600E αποτελεί μη νοηματική μετάλλαξη που καταργεί τη φωσφομιμητική δράση στο κωδικόνιο 600" },
+          { id: "d", text: "Η c.1799T>A μετατρέπει τη θρεονίνη του κωδικονίου 599 σε σερίνη, αφήνοντας αμετάβλητη τη βαλίνη στο κωδικόνιο 600 της BRAF" }
+        ],
+        correctId: "a",
+        rationale: {
+          correct: "Στη μοριακή ονοματολογία, τα γονίδια γράφονται με πλάγια γραφή (italics: BRAF, EGFR, KRAS, TP53, ERBB2) και οι πρωτεΐνες με όρθια (regular: BRAF, EGFR, KRAS, P53, HER2). Η BRAF c.1799T>A (p.V600E) είναι σημειακή παρανοηματική (missense) μετάλλαξη στην κινάση σερίνης-θρεονίνης BRAF, όπου η βαλίνη στο κωδικόνιο 600 αντικαθίσταται από γλουταμινικό οξύ, ασκώντας φωσφομιμητική δράση (συνεχής ενεργοποίηση).",
+          wrong: {
+            b: "Διπλή αντιστροφή: τα γονίδια γράφονται πλάγια και οι πρωτεΐνες όρθια (όχι αντίστροφα), ενώ στη V600E η βαλίνη (V) αντικαθίσταται από γλουταμινικό (E), όχι το γλουταμινικό από βαλίνη.",
+            c: "Τριπλό σφάλμα: η BRAF είναι κινάση σερίνης-θρεονίνης (όχι τυροσίνης), η V600E είναι παρανοηματική/missense (όχι μη νοηματική/nonsense) και ασκεί — δεν καταργεί — φωσφομιμητική δράση.",
+            d: "Εσφαλμένο κωδικόνιο και αμινοξύ: το κωδικόνιο 599 φέρει θρεονίνη και το 602 σερίνη, αλλά η μετάλλαξη c.1799T>A προσβάλλει το κωδικόνιο 600, αντικαθιστώντας τη βαλίνη με γλουταμινικό."
+          },
+          takeaway: "Γονίδιο = italics (TP53, ERBB2) · Πρωτεΐνη = regular (P53, HER2) · BRAF (κινάση σερίνης-θρεονίνης) c.1799T>A / p.V600E = missense (Val600 → Glu600, ανάμεσα σε Thr599 & Ser602) → φωσφομιμητική δράση.",
+          source: "Διαφάνεια 19 — Ονοματολογία μεταλλάξεων (BRAF p.V600E)"
+        },
+        coverage: ["S019-K001", "S019-K002", "S019-K003"]
+      },
+      {
+        id: 17,
+        slide: [20],
+        topic: "Μοριακή διαγνωστική",
+        type: "comparison",
+        difficulty: "hard",
+        question: "Ποια σύγκριση μεταξύ της μη νοηματικής μετάλλαξης (π.χ. p53 S33*) και της μετάλλαξης αλλαγής πλαισίου ανάγνωσης (MSH3 K383Rfs*20) είναι ακριβής;",
+        options: [
+          { id: "a", text: "Η p53 S33* προκαλεί σύνδρομο Lynch λόγω απαλοιφής δύο νουκλεοτιδίων, ενώ η MSH3 K383Rfs*20 συνδέεται με σύνδρομο Li-Fraumeni" },
+          { id: "b", text: "Η MSH3 c.1148_1149del αντιστοιχεί σε αντικατάσταση μίας βάσης με άμεσο κωδικόνιο λήξης στο κωδικόνιο 383 χωρίς μεταβολή πλαισίου" },
+          { id: "c", text: "Η p53 S33* παράγει κολοβωμένη πρωτεΐνη (Li-Fraumeni), ενώ η MSH3 K383Rfs*20 αλλάζει λυσίνη σε αργινίνη και λήγει στο 383+20" },
+          { id: "d", text: "Η MSH3 K383Rfs*20 αντικαθιστά αργινίνη με λυσίνη στο κωδικόνιο 20, ακολουθούμενη από 383 αμινοξέα έως το πρόωρο κωδικόνιο λήξης" }
+        ],
+        correctId: "c",
+        rationale: {
+          correct: "Η p53 S33* αποτελεί μη νοηματική μετάλλαξη (nonsense), όπου μια αντικατάσταση βάσης εισάγει κωδικόνιο λήξης (*) οδηγώντας σε κολοβωμένη πρωτεΐνη (συγγενής μετάλλαξη: σύνδρομο Li-Fraumeni). Αντίθετα, η MSH3 c.1148_1149del (K383Rfs*20) είναι frameshift μετάλλαξη από απαλοιφή 2 νουκλεοτιδίων, με αλλαγή λυσίνης (K) σε αργινίνη (R) στο κωδικόνιο 383, μετατόπιση πλαισίου για τα επόμενα 19 αμινοξέα και λήξη στο κωδικόνιο 383+20 (σύνδρομο Lynch).",
+          wrong: {
+            a: "Αντιμετάθεση συνδρόμων και μηχανισμού: η p53 S33* είναι αντικατάσταση βάσης (nonsense) που προκαλεί σύνδρομο Li-Fraumeni, ενώ η MSH3 K383Rfs*20 οφείλεται σε απαλοιφή 2 νουκλεοτιδίων και προκαλεί σύνδρομο Lynch.",
+            b: "Σύγχυση deletion/frameshift με nonsense: το «c.1148_1149del» δηλώνει απαλοιφή 2 νουκλεοτιδίων με αλλαγή πλαισίου ανάγνωσης (frameshift), με το κωδικόνιο λήξης να εμφανίζεται 20 θέσεις μετά (383+20) και όχι άμεσα στο 383.",
+            d: "Αντιστροφή αμινοξέων και θέσεων: στο K383Rfs*20 η λυσίνη (K) αλλάζει σε αργινίνη (R) στο κωδικόνιο 383 (όχι στο 20), ακολουθούν 19 διαφορετικά αμινοξέα και κωδικόνιο λήξης στη θέση 383+20."
+          },
+          takeaway: "Nonsense (p53 S33*): αντικατάσταση → κωδικόνιο λήξης → κολοβωμένη πρωτεΐνη (Li-Fraumeni) · Frameshift (MSH3 c.1148_1149del / K383Rfs*20): απαλοιφή 2 nt → Lys383→Arg + 19 αμινοξέα → λήξη στο 383+20 (Lynch).",
+          source: "Διαφάνεια 20 — Ονοματολογία μεταλλάξεων (nonsense & frameshift)"
+        },
+        coverage: ["S020-K001", "S020-K002"]
+      },
+      {
+        id: 18,
+        slide: [20],
+        topic: "Μοριακή διαγνωστική",
+        type: "numerical",
+        difficulty: "very-hard",
+        question: "Γιατί οι μεταλλάξεις αλλαγής πλαισίου ανάγνωσης (frameshift) οδηγούν κατά κανόνα σύντομα σε πρόωρο κωδικόνιο λήξης, σύμφωνα με την πιθανότητα τυχαίας αλληλουχίας;",
+        options: [
+          { id: "a", text: "Διότι η πιθανότητα απουσίας κωδικονίου λήξης πέφτει από 95% στο 1ο κωδικόνιο σε 51% στο 48ο και 1% στο 64ο" },
+          { id: "b", text: "Διότι η πιθανότητα απουσίας κωδικονίου λήξης πέφτει από 95% στο 1ο κωδικόνιο σε 51% στο 15ο και 1% στο 96ο" },
+          { id: "c", text: "Διότι η πιθανότητα απουσίας κωδικονίου λήξης πέφτει από 95% στο 1ο κωδικόνιο σε 25% στο 15ο και 10% στο 96ο" },
+          { id: "d", text: "Διότι η πιθανότητα απουσίας κωδικονίου λήξης παραμένει 51% έως το 30ό κωδικόνιο και μειώνεται στο 25% μόλις στο 64ο" }
+        ],
+        correctId: "b",
+        rationale: {
+          correct: "Επειδή στον γενετικό κώδικα υπάρχουν 3 κωδικόνια λήξης (UAA, UAG, UGA) στα 64 συνολικά, η πιθανότητα μια τυχαία μετατοπισμένη αλληλουχία να ΜΗΝ συναντήσει κωδικόνιο λήξης πέφτει ταχέως: 95% στο 1ο κωδικόνιο, 51% στο 15ο, 25% στο 30ό, 10% στο 48ο, 5% στο 64ο και μόλις 1% στο 96ο κωδικόνιο.",
+          wrong: {
+            a: "Εσφαλμένη αντιστοίχιση κωδικονίων-ποσοστών: το 51% αντιστοιχεί στο 15ο κωδικόνιο (στο 48ο η πιθανότητα είναι ήδη 10%) και το 1% αντιστοιχεί στο 96ο κωδικόνιο (στο 64ο είναι 5%).",
+            c: "Εσφαλμένα ποσοστά για 15ο και 96ο κωδικόνιο: στο 15ο κωδικόνιο η πιθανότητα είναι 51% (το 25% αφορά το 30ό), ενώ στο 96ο είναι 1% (το 10% αφορά το 48ο).",
+            d: "Εσφαλμένη μετατόπιση ορίων: στο 30ό κωδικόνιο η πιθανότητα απουσίας κωδικονίου λήξης έχει ήδη πέσει στο 25% (όχι 51%), ενώ στο 64ο κωδικόνιο ανέρχεται στο 5% (όχι 25%)."
+          },
+          takeaway: "Τυχαία αλληλουχία χωρίς stop codon (UAA/UAG/UGA): 1ο = 95% · 15ο = 51% · 30ό = 25% · 48ο = 10% · 64ο = 5% · 96ο = 1% → οι frameshift λήγουν σύντομα.",
+          source: "Διαφάνεια 20 — Πίνακας γενετικού κώδικα & πιθανότητα τυχαίας αλληλουχίας"
+        },
+        coverage: ["S020-K003"]
+      },
+      {
+        id: 19,
+        slide: [21],
+        topic: "Μοριακή διαγνωστική",
+        type: "mechanism",
+        difficulty: "hard",
+        question: "Κατά τη διάγνωση της δρεπανοκυτταρικής αναιμίας με την περιοριστική ενδονουκλεάση MstII (αναγνώριση CCTNAGG), ποιο ηλεκτροφορητικό αποτέλεσμα αναμένεται;",
+        options: [
+          { id: "a", text: "Η μετάλλαξη CCTGAGG σε CCTGTGG δημιουργεί νέα θέση κοπής MstII, δίνοντας δύο μικρές ζώνες στον νοσούντα (βS/βS)" },
+          { id: "b", text: "Ο φυσιολογικός (βA/βA) στερείται θέσης αναγνώρισης MstII και εμφανίζει μία μεγάλη ζώνη, ενώ ο φορέας (βA/βS) δύο" },
+          { id: "c", text: "Ο φορέας (βA/βS) εμφανίζει μόνο μία μεγάλη ζώνη στην ηλεκτροφόρηση, καθώς το αλληλόμορφο βS αναστέλλει την πέψη του βA" },
+          { id: "d", text: "Η μετάλλαξη CCTGAGG σε CCTGTGG καταργεί θέση κοπής MstII, δίνοντας μία μεγάλη ζώνη στον νοσούντα και τρεις στον φορέα" }
+        ],
+        correctId: "d",
+        rationale: {
+          correct: "Η ενδονουκλεάση MstII αναγνωρίζει την αλληλουχία CCTNAGG. Στη δρεπανοκυτταρική αναιμία, η μετάλλαξη CCTGAGG → CCTGTGG (GAG → GTG) προκαλεί απώλεια της εσωτερικής θέσης αναγνώρισης της MstII. Έτσι, στην ηλεκτροφόρηση ο φυσιολογικός (βA/βA) δίνει 2 μικρότερες ζώνες (κοπή), ο νοσών (βS/βS) δίνει 1 μεγαλύτερη ζώνη (άκοπο θραύσμα) και ο φορέας (βA/βS) δίνει 3 ζώνες (1 μεγάλη + 2 μικρές).",
+          wrong: {
+            a: "Αντίστροφη κατεύθυνση μηχανισμού: η μετάλλαξη CCTGAGG → CCTGTGG ΚΑΤΑΡΓΕΙ (δεν δημιουργεί) τη θέση κοπής της MstII, γι' αυτό ο νοσών βS/βS εμφανίζει 1 μεγάλη ζώνη (οι 2 μικρές ανήκουν στον φυσιολογικό βA/βA).",
+            b: "Αντιστροφή φυσιολογικού-νοσούντα και σφάλμα φορέα: ο φυσιολογικός βA/βA διατηρεί τη θέση κοπής και δίνει 2 μικρές ζώνες (όχι 1 μεγάλη), ενώ ο φορέας βA/βS εμφανίζει 3 ζώνες (όχι 2).",
+            c: "Εσφαλμένη ερμηνεία ετεροζυγωτίας: στον φορέα βA/βS το κάθε αλληλόμορφο υφίσταται ανεξάρτητα τη δράση της MstII (το βA κόβεται σε 2 μικρές ζώνες, το βS μένει 1 μεγάλη), αποδίδοντας συνολικά 3 ζώνες."
+          },
+          takeaway: "MstII (CCTNAGG): CCTGAGG → CCTGTGG = απώλεια θέσης κοπής · Ηλεκτροφόρηση: Φυσιολογικός (βA/βA) = 2 μικρές ζώνες · Νοσών (βS/βS) = 1 μεγάλη · Φορέας (βA/βS) = 3 ζώνες.",
+          source: "Διαφάνεια 21 — Τεστ με περιοριστικές ενδονουκλεάσες (Δρεπανοκυτταρική αναιμία)"
+        },
+        coverage: ["S021-K001", "S021-K002"]
+      },
+      {
+        id: 20,
+        slide: [22],
+        topic: "Μοριακή διαγνωστική",
+        type: "mechanism",
+        difficulty: "intermediate",
+        question: "Ποια πρόταση αποδίδει ορθά τις αρχές, τις εφαρμογές και τους περιορισμούς της PCR και της real-time PCR (RTQ-PCR);",
+        options: [
+          { id: "a", text: "Οι εκκινητές ορίζουν το amplicon, η προσθήκη ανιχνευτή στη RTQ-PCR αυξάνει την ειδικότητα, ενώ άγνωστοι στόχοι δίνουν ψευδώς αρνητικά" },
+          { id: "b", text: "Η PCR ανιχνεύει μεταλλάξεις και DNA μικροοργανισμών, αλλά δεν δύναται να ανιχνεύσει RNA μικροοργανισμών ή γονιδιακές χίμαιρες (fusions)" },
+          { id: "c", text: "Η προσθήκη ανιχνευτή (probe) στη real-time PCR καταργεί την ανάγκη εκκινητών και αποτρέπει τα ψευδώς αρνητικά σε άγνωστους στόχους" },
+          { id: "d", text: "Η απλή PCR χαρακτηρίζεται από χαμηλή ευαισθησία, ενώ η επιλογή στόχων εκτός εκκινητών προκαλεί κυρίως ψευδώς θετικά αποτελέσματα" }
+        ],
+        correctId: "a",
+        rationale: {
+          correct: "Η PCR παράγει «μοριακά φωτοαντίγραφα» ενός στόχου (amplicon) που ορίζεται από τους εκκινητές (Forward & Reverse primers), με μεγάλη ευαισθησία και ειδικότητα. Στη real-time PCR (RTQ-PCR), η προσθήκη ανιχνευτή (π.χ. TaqMan MGB probe) αυξάνει περαιτέρω την ειδικότητα. Βασικός περιορισμός είναι ότι πρέπει να γνωρίζουμε ακριβώς τι ψάχνουμε, αλλιώς στόχοι διαφορετικοί από αυτούς των εκκινητών οδηγούν σε ψευδώς αρνητικά αποτελέσματα.",
+          wrong: {
+            b: "Εσφαλμένος περιορισμός εφαρμογών: οι μέθοδοι με βάση την PCR εφαρμόζονται ρητά τόσο για ανίχνευση μεταλλάξεων, όσο και για ανίχνευση DNA/RNA μικροοργανισμών και γονιδιακών χιμαιρών (fusions).",
+            c: "Διπλό μεθοδολογικό σφάλμα: η RTQ-PCR εξακολουθεί να χρησιμοποιεί Forward και Reverse primers (όπως φαίνεται στο σχήμα), ενώ παραμένει στοχευμένη μέθοδος ευάλωτη σε ψευδώς αρνητικά εάν ο στόχος διαφέρει.",
+            d: "Διπλή ανατροπή χαρακτηριστικών: οι μέθοδοι PCR διακρίνονται για μεγάλη ευαισθησία και ειδικότητα, ενώ η απόκλιση στόχου από τους εκκινητές προκαλεί ψευδώς ΑΡΝΗΤΙΚΑ (όχι ψευδώς θετικά) αποτελέσματα."
+          },
+          takeaway: "PCR = μοριακά φωτοαντίγραφα (amplicon από primers) για μεταλλάξεις, DNA/RNA μικροοργανισμών & fusions · RTQ-PCR = + probe (↑ ειδικότητα) · Περιορισμός: άγνωστοι στόχοι → ψευδώς αρνητικά.",
+          source: "Διαφάνεια 22 — Μέθοδοι με βάση την PCR"
+        },
+        coverage: ["S022-K001", "S022-K002", "S022-K003"]
+      },
+      {
+        id: 21,
+        slide: [23],
+        topic: "Μοριακή διαγνωστική",
+        type: "mechanism",
+        difficulty: "intermediate",
+        question: "Ποια πρόταση περιγράφει ορθά τις δυνατότητες και τις κλινικές εφαρμογές των μονονουκλεοτιδικών μικροσυστοιχιών (SNP arrays);",
+        options: [
+          { id: "a", text: "Απαιτούν κυτταροκαλλιέργεια μεταφασικών κυττάρων, στοχεύοντας μία μόνο περιοχή αποκλειστικά σε προϊόντα αποβολής" },
+          { id: "b", text: "Επιτρέπουν τυφλή ανίχνευση σημειακών μεταλλάξεων, χωρίς όμως δυνατότητα εντοπισμού τμηματικών διπλασιασμών όπως το 19q" },
+          { id: "c", text: "Λειτουργούν ως εικονικός καρυότυπος σε χιλιάδες περιοχές του γονιδιώματος, χρήσιμος σε αποβολές και καρκίνο" },
+          { id: "d", text: "Ανιχνεύουν μόνο ισόρροπες χρωμοσωμικές διαμεταθέσεις χωρίς δυνατότητα εκτίμησης αριθμητικών αλλαγών με προγνωστική σημασία" }
+        ],
+        correctId: "c",
+        rationale: {
+          correct: "Οι μονονουκλεοτιδικές μικροσυστοιχίες (SNP arrays) στοχεύουν χιλιάδες περιοχές καθ' όλη την έκταση του γονιδιώματος, λειτουργώντας ως «εικονικός» καρυότυπος. Επιτρέπουν την εκτίμηση αριθμητικών αλλαγών με διαγνωστική και προγνωστική σημασία (όπως τρισωμία 13 ή τμηματικός διπλασιασμός 19q) και είναι ιδιαίτερα χρήσιμες σε προϊόντα κύησης (αποβολής) και στη διερεύνηση καρκίνου.",
+          wrong: {
+            a: "Τριπλό σφάλμα: οι SNP arrays διενεργούνται σε εκχυλίσματα νουκλεϊκών οξέων (όχι κυτταροκαλλιέργεια μεταφασικών κυττάρων), στοχεύουν χιλιάδες περιοχές σε όλο το γονιδίωμα και εφαρμόζονται τόσο σε προϊόντα αποβολής όσο και στον καρκίνο.",
+            b: "Αντίθετο προς τα δεδομένα της μεθόδου: οι SNP arrays ανιχνεύουν ρητά αριθμητικές αλλαγές και τμηματικούς διπλασιασμούς (όπως ο τμηματικός διπλασιασμός 19q που απεικονίζεται στο σχήμα), ενώ δεν αποτελούν μέθοδο τυφλής αλληλούχισης σημειακών μεταλλάξεων.",
+            d: "Ανατροπή του κύριου ρόλου της μεθόδου: η βασική αξία των SNP arrays έγκειται ακριβώς στην εκτίμηση αριθμητικών αλλαγών (απώλειες/διπλασιασμοί) με διαγνωστική και προγνωστική σημασία."
+          },
+          takeaway: "SNP arrays = «εικονικός» καρυότυπος σε χιλιάδες περιοχές του γονιδιώματος → εκτίμηση αριθμητικών αλλαγών (π.χ. τρισωμία 13, διπλασιασμός 19q) με διαγνωστική/προγνωστική αξία σε αποβολές & καρκίνο.",
+          source: "Διαφάνεια 23 — Μονονουκλεοτιδικές μικροσυστοιχίες (SNP arrays)"
+        },
+        coverage: ["S023-K001", "S023-K002", "S023-K003"]
+      },
+      {
+        id: 22,
+        slide: [24],
+        topic: "Μοριακή διαγνωστική",
+        type: "mechanism",
+        difficulty: "hard",
+        question: "Κατά την κλασική αλληλούχιση Sanger, ποιος συνδυασμός αποδίδει ορθά τον μηχανισμό τερματισμού αλυσίδας, την ανίχνευση και τους περιορισμούς της μεθόδου;",
+        options: [
+          { id: "a", text: "Τα φυσιολογικά dNTPs τερματίζουν την επιμήκυνση της αλυσίδας· η ανίχνευση γίνεται μικροσκοπικά με χαμηλό κόστος" },
+          { id: "b", text: "Τα φθορίζοντα ddNTPs τερματίζουν την επιμήκυνση· ακολουθεί τριχοειδής ηλεκτροφόρηση, με περιορισμό το κατακερματισμένο DNA" },
+          { id: "c", text: "Τα φθορίζοντα ddNTPs επιταχύνουν την επιμήκυνση· η μέθοδος αλληλουχεί μεγάλα τμήματα DNA με χαμηλό κόστος" },
+          { id: "d", text: "Η DNA πολυμεράση δρα χωρίς εκκινητές· το κατακερματισμένο DNA μονιμοποιημένου ιστού βελτιώνει την τελική ανακατασκευή" }
+        ],
+        correctId: "b",
+        rationale: {
+          correct: "Η κλασική αλληλούχιση Sanger χρησιμοποιεί DNA μήτρας (template), εκκινητές (primers), DNA πολυμεράση, φυσιολογικά dNTPs και φθορίζοντα διδεοξυνουκλεοτίδια (ddATP, ddTTP, ddGTP, ddCTP), η ενσωμάτωση των οποίων τερματίζει την επιμήκυνση της αλυσίδας. Τα φθορίζοντα θραύσματα διαχωρίζονται με τριχοειδή ηλεκτροφόρηση πηκτής και ανιχνεύονται με laser για ανακατασκευή της αλληλουχίας. Στους περιορισμούς περιλαμβάνονται η αλληλούχιση μόνο μικρού τμήματος DNA, το κατακερματισμένο DNA/RNA μονιμοποιημένου ιστολογικού υλικού και το υψηλό κόστος.",
+          wrong: {
+            a: "Τριπλό σφάλμα: τον τερματισμό προκαλούν τα τροποποιημένα ddNTPs (όχι τα κανονικά dNTPs), η ανίχνευση γίνεται με τριχοειδή ηλεκτροφόρηση και laser (όχι μικροσκοπικά) και το κόστος είναι υψηλό.",
+            c: "Τριπλό σφάλμα: τα ddNTPs διακόπτουν — δεν επιταχύνουν — την επιμήκυνση της αλυσίδας, η Sanger αλληλουχεί μικρό τμήμα DNA και χαρακτηρίζεται από υψηλό κόστος.",
+            d: "Διπλό σφάλμα: η μέθοδος απαιτεί εκκινητές (primer annealing) για έναρξη της επιμήκυνσης, ενώ το κατακερματισμένο DNA/RNA μονιμοποιημένου ιστολογικού υλικού συνιστά επιπλέον περιορισμό και όχι πλεονέκτημα."
+          },
+          takeaway: "Sanger: primers + πολυμεράση + dNTPs + φθορίζοντα ddNTPs (τερματισμός αλυσίδας) → τριχοειδής ηλεκτροφόρηση & laser → ανακατασκευή · Περιορισμοί: μικρό τμήμα DNA, κατακερματισμένο μονιμοποιημένο υλικό, υψηλό κόστος.",
+          source: "Διαφάνεια 24 — Κλασική αλληλούχιση Sanger"
+        },
+        coverage: ["S024-K001", "S024-K002", "S024-K003"]
+      },
+      {
+        id: 23,
+        slide: [25],
+        topic: "Μοριακή διαγνωστική",
+        type: "sequence",
+        difficulty: "intermediate",
+        question: "Ποια αλληλουχία σταδίων περιγράφει ορθά τη ροή εργασίας της Αλληλούχισης Νέας Γενιάς (NGS);",
+        options: [
+          { id: "a", text: "Αντιστοίχηση με γονιδίωμα αναφοράς → προετοιμασία βιβλιοθήκης με PCR → αλληλούχιση με φως → ανίχνευση παραλλαγών" },
+          { id: "b", text: "Προετοιμασία βιβλιοθήκης χωρίς PCR → τριχοειδής ηλεκτροφόρηση με laser → αντιστοίχηση με αναφορά → ανίχνευση παραλλαγών" },
+          { id: "c", text: "Προετοιμασία βιβλιοθήκης με PCR → προσθήκη νουκλεοτιδίων με φως → ανίχνευση παραλλαγών → αντιστοίχηση με γονιδίωμα αναφοράς" },
+          { id: "d", text: "Προετοιμασία βιβλιοθήκης με PCR → αλληλούχιση (pH ή φως) → αντιστοίχηση με αναφορά → ανίχνευση παραλλαγών" }
+        ],
+        correctId: "d",
+        rationale: {
+          correct: "Η ροή της NGS περιλαμβάνει διαδοχικά τέσσερα στάδια: (1) προετοιμασία βιβλιοθήκης με βάση την PCR (πολλαπλά «φωτοαντίγραφα» των περιοχών ενδιαφέροντος), (2) αλληλούχιση με προσθήκη νουκλεοτιδίων και καταγραφή αλλαγής στο pH ή εκπομπής φωτεινού σήματος (με κυκλική απεικόνιση, αποκοπή χρωστικής/ομάδας τερματισμού και επανάληψη), (3) αντιστοίχηση των προϊόντων με το γονιδίωμα αναφοράς και (4) ανίχνευση των παραλλαγών ως αλλαγών σε σχέση με την αναφορά.",
+          wrong: {
+            a: "Εσφαλμένη χρονική σειρά: η αντιστοίχηση με το γονιδίωμα αναφοράς έπεται — δεν προηγείται — της προετοιμασίας βιβλιοθήκης και της αλληλούχισης.",
+            b: "Μείξη μεθόδων και λάθος προετοιμασίας: η βιβλιοθήκη της NGS βασίζεται στην PCR, ενώ η τριχοειδής ηλεκτροφόρηση με laser ανήκει στην κλασική αλληλούχιση Sanger και όχι στη NGS.",
+            c: "Αντιμετάθεση των δύο τελευταίων σταδίων: η ανίχνευση παραλλαγών προκύπτει από τη σύγκριση με το γονιδίωμα αναφοράς, άρα η αντιστοίχηση προηγείται υποχρεωτικά της ανίχνευσης παραλλαγών."
+          },
+          takeaway: "NGS σε 4 βήματα: Βιβλιοθήκη (PCR) → Αλληλούχιση (προσθήκη νουκλεοτιδίων → μεταβολή pH ή φωτεινό σήμα) → Αντιστοίχηση με γονιδίωμα αναφοράς → Ανίχνευση παραλλαγών.",
+          source: "Διαφάνεια 25 — Αλληλούχιση Νέας Γενιάς (NGS)"
+        },
+        coverage: ["S025-K001", "S025-K002"]
+      },
+      {
+        id: 24,
+        slide: [26],
+        topic: "Μοριακή διαγνωστική",
+        type: "comparison",
+        difficulty: "intermediate",
+        question: "Σχετικά με τη στοχευμένη Αλληλούχιση Νέας Γενιάς (panel NGS) στην κλινική διαγνωστική, ποια πρόταση είναι ακριβής;",
+        options: [
+          { id: "a", text: "Ελέγχει δεκάδες έως εκατοντάδες νοσήματα με λίγο DNA, ανιχνεύοντας αριθμητικές, σημειακές, απαλοιφές και προσθήκες" },
+          { id: "b", text: "Ανιχνεύει αποκλειστικά σημειακές μεταλλάξεις, αδυνατώντας να αναγνωρίσει αριθμητικές ανωμαλίες, απαλοιφές ή προσθήκες στην ίδια δοκιμασία" },
+          { id: "c", text: "Απαιτεί μεγάλη ποσότητα κυτταροκαλλιέργειας και περιορίζεται μόνο σε ενήλικες, χωρίς εφαρμογές σε έμβρυα ή νεογνά" },
+          { id: "d", text: "Διακρίνεται για εξαιρετικά χαμηλό αρχικό κόστος, χωρίς ανάγκη υλικοτεχνικού εξοπλισμού ή εκπαιδευμένου προσωπικού στη διαγνωστική ρουτίνα" }
+        ],
+        correctId: "a",
+        rationale: {
+          correct: "Η στοχευμένη NGS (panel NGS) αποτελεί πλέον διαγνωστική ρουτίνας: εξετάζει δεκάδες ή και εκατοντάδες γενετικά νοσήματα στην ίδια δοκιμασία χρησιμοποιώντας μικρή ποσότητα υποστρώματος (κυρίως DNA), ενώ αναγνωρίζει τόσο αριθμητικές ανωμαλίες όσο και σημειακές μεταλλάξεις, απαλοιφές ή προσθήκες. Έχει εφαρμογές στην προγεννητική διάγνωση εμβρύων και σε νεογνά, με υψηλό μεν κόστος αλλά μεγάλη αποδοτικότητα ως προς πόρους και χρόνο.",
+          wrong: {
+            b: "Εσφαλμένος περιορισμός εύρους ανίχνευσης: η NGS αναγνωρίζει ταυτόχρονα αριθμητικές ανωμαλίες, σημειακές μεταλλάξεις, απαλοιφές και προσθήκες στην ίδια δοκιμασία.",
+            c: "Διπλό σφάλμα: η NGS εκτελείται σε μικρή ποσότητα υποστρώματος (κυρίως DNA, χωρίς κυτταροκαλλιέργεια) και έχει ρητές εφαρμογές τόσο στην προγεννητική διάγνωση εμβρύων όσο και σε νεογνά.",
+            d: "Διπλή ανατροπή απαιτήσεων: η NGS έχει υψηλό κόστος (με μεγάλη όμως αποδοτικότητα σε πόρους και χρόνο) και απαιτεί κατάλληλο υλικοτεχνικό εξοπλισμό και εκπαιδευμένο προσωπικό."
+          },
+          takeaway: "Panel NGS (ρουτίνα): δεκάδες-εκατοντάδες νοσήματα σε 1 τεστ από λίγο DNA · Ανιχνεύει αριθμητικές, σημειακές, απαλοιφές & προσθήκες · Υψηλό κόστος & απαιτήσεις εξοπλισμού/προσωπικού, αλλά υψηλή αποδοτικότητα.",
+          source: "Διαφάνεια 26 — Αλληλούχιση Νέας Γενιάς (κλινικές εφαρμογές)"
+        },
+        coverage: ["S026-K001", "S026-K002", "S026-K003"]
+      },
+      {
+        id: 25,
+        slide: [27],
+        topic: "Κλινικές εφαρμογές & Έλεγχος",
+        type: "clinical",
+        difficulty: "basic",
+        question: "Ποια περιγραφή αποδίδει ορθά το πρωτόκολλο, τη δειγματοληψία και τις μεθόδους του ελέγχου νεογνών για γενετικά νοσήματα;",
+        options: [
+          { id: "a", text: "Λαμβάνονται σταγόνες αίματος από την πτέρνα 48 ημέρες μετά τη γέννηση για έλεγχο περίπου 500 νοσημάτων" },
+          { id: "b", text: "Ο γενικός έλεγχος περιλαμβάνει μόνο ομάδα αίματος και χολερυθρίνη, ενώ ο γενετικός διενεργείται αποκλειστικά με καρυότυπο" },
+          { id: "c", text: "Λαμβάνεται αίμα από την πτέρνα στις 48 ώρες, με γενικό έλεγχο και μοριακό ~50 μονογονιδιακών νοσημάτων" },
+          { id: "d", text: "Οι φαινότυποι γενετικών συνδρόμων ταυτοποιούνται μόνο βιοχημικά στον ορό, χωρίς χρήση κυτταρογενετικής ή μεθόδων multiplex PCR" }
+        ],
+        correctId: "c",
+        rationale: {
+          correct: "Στον νεογνικό έλεγχο συλλέγονται σταγόνες αίματος από την πτέρνα 48 ώρες μετά τη γέννηση. Περιλαμβάνει γενικό έλεγχο (φαινότυπος, λειτουργίες, ομάδα αίματος, χολερυθρίνη), ταυτοποίηση φαινοτύπων γενετικών συνδρόμων (κυτταρογενετική ή μοριακές μέθοδοι) και γενετικό έλεγχο για ~50 μονογονιδιακά κληρονομικά νοσήματα (με multiplex PCR, NGS ή συνδυασμό μεθόδων).",
+          wrong: {
+            a: "Διπλό αριθμητικό σφάλμα: η αιμοληψία από την πτέρνα γίνεται στις 48 ώρες (όχι 48 ημέρες) μετά τη γέννηση, και ο γενετικός έλεγχος αφορά ~50 (όχι 500) μονογονιδιακά νοσήματα (παγίδα μονάδας/τάξης μεγέθους).",
+            b: "Διπλή ανακρίβεια: ο γενικός έλεγχος περιλαμβάνει επιπλέον φαινότυπο και λειτουργίες, ενώ ο έλεγχος των ~50 μονογονιδιακών νοσημάτων γίνεται με multiplex PCR, NGS ή συνδυασμό μεθόδων (όχι μόνο καρυότυπο).",
+            d: "Εσφαλμένη επιλογή μεθόδων: οι φαινότυποι γενετικών συνδρόμων ταυτοποιούνται με κυτταρογενετική ή μοριακές μεθόδους (όχι μόνο βιοχημικά στον ορό), ενώ η multiplex PCR και η NGS αποτελούν βασικά εργαλεία του νεογνικού ελέγχου."
+          },
+          takeaway: "Νεογνικός έλεγχος: αίμα πτέρνας στις 48 ώρες · Γενικός (φαινότυπος, λειτουργίες, ομάδα αίματος, χολερυθρίνη) · Σύνδρομα (κυτταρογενετική/μοριακές) · ~50 μονογονιδιακά (multiplex PCR, NGS ή συνδυασμός).",
+          source: "Διαφάνεια 27 — Έλεγχος νεογνών για γενετικά νοσήματα"
+        },
+        coverage: ["S027-K001", "S027-K002"]
+      },
+      {
+        id: 26,
+        slide: [27],
+        topic: "Κλινικές εφαρμογές & Έλεγχος",
+        type: "comparison",
+        difficulty: "hard",
+        question: "Ποια αντιστοίχιση κατηγοριών και παραδειγμάτων μονογονιδιακών κληρονομικών νοσημάτων στον γενετικό έλεγχο νεογνών είναι ακριβής;",
+        options: [
+          { id: "a", text: "Διαταραχές μεταβολισμού: εύθραυστο Χ και ωτοσκλήρυνση· Αιμοσφαιρινοπάθειες: φαινυλκετονουρία, κυστική ίνωση και ανεπάρκεια G6PD" },
+          { id: "b", text: "Διαταραχές μεταβολισμού: φαινυλκετονουρία, κυστική ίνωση, ανεπάρκεια G6PD· Νοητική υστέρηση: εύθραυστο Χ· Κώφωση: ωτοσκλήρυνση" },
+          { id: "c", text: "Νοητική υστέρηση: ανεπάρκεια G6PD και κυστική ίνωση· Κώφωση: κληρονομική συνδυασμένη ανοσοανεπάρκεια και θαλασσαιμίες" },
+          { id: "d", text: "Αιμοσφαιρινοπάθειες: φαινυλκετονουρία και κυστική ίνωση· Διαταραχές μεταβολισμού: δρεπανοκυτταρική αναιμία, θαλασσαιμίες και συνδυασμένη ανοσοανεπάρκεια" }
+        ],
+        correctId: "b",
+        rationale: {
+          correct: "Στον νεογνικό γενετικό έλεγχο (~50 μονογονιδιακά νοσήματα) οι πέντε κύριες κατηγορίες περιλαμβάνουν: διαταραχές μεταβολισμού (φαινυλκετονουρία, κυστική ίνωση, ανεπάρκεια G6PD), νοητική υστέρηση (εύθραυστο Χ), κώφωση (ωτοσκλήρυνση), κληρονομική συνδυασμένη ανοσοανεπάρκεια και αιμοσφαιρινοπάθειες (δρεπανοκυτταρική αναιμία, θαλασσαιμίες).",
+          wrong: {
+            a: "Πλήρης αντιμετάθεση κατηγοριών: το εύθραυστο Χ υπάγεται στη νοητική υστέρηση και η ωτοσκλήρυνση στην κώφωση, ενώ φαινυλκετονουρία, κυστική ίνωση και ανεπάρκεια G6PD είναι διαταραχές μεταβολισμού (όχι αιμοσφαιρινοπάθειες).",
+            c: "Μείξη κατηγοριών: η ανεπάρκεια G6PD και η κυστική ίνωση είναι διαταραχές μεταβολισμού, η κληρονομική συνδυασμένη ανοσοανεπάρκεια αποτελεί ξεχωριστή κατηγορία και οι θαλασσαιμίες ανήκουν στις αιμοσφαιρινοπάθειες.",
+            d: "Αντιμετάθεση αιμοσφαιρινοπαθειών και μεταβολισμού: οι αιμοσφαιρινοπάθειες περιλαμβάνουν δρεπανοκυτταρική αναιμία και θαλασσαιμίες, ενώ φαινυλκετονουρία και κυστική ίνωση ανήκουν στις διαταραχές μεταβολισμού."
+          },
+          takeaway: "Νεογνικός έλεγχος (~50 μονογονιδιακά): Μεταβολισμός (PKU, CF, G6PD) · Νοητική υστέρηση (εύθραυστο Χ) · Κώφωση (ωτοσκλήρυνση) · Κληρονομική συνδυασμένη ανοσοανεπάρκεια · Αιμοσφαιρινοπάθειες (δρεπανοκυτταρική, θαλασσαιμίες).",
+          source: "Διαφάνεια 27 — Κατηγορίες μονογονιδιακών νοσημάτων νεογνικού ελέγχου"
+        },
+        coverage: ["S027-K003"]
+      },
+      {
+        id: 27,
+        slide: [28],
+        topic: "Κλινικές εφαρμογές & Έλεγχος",
+        type: "clinical",
+        difficulty: "intermediate",
+        question: "Όσον αφορά τις ενδείξεις και τις μεθόδους του μοριακού προγεννητικού ελέγχου εμβρύου, ποια πρόταση είναι ακριβής;",
+        options: [
+          { id: "a", text: "Ενδείκνυται σε ηλικία μητέρας >35 ετών ή φορέα ισόρροπης διαμετάθεσης· οι NIPT/NIPD ελέγχουν εμβρυϊκό DNA στο μητρικό αίμα" },
+          { id: "b", text: "Η αμνιοκέντηση και η λήψη χοριακών λαχνών αποτελούν μη επεμβατικές μεθόδους (NIPT), βασισμένες αποκλειστικά σε αίμα της μητέρας" },
+          { id: "c", text: "Ο καθορισμός φύλου δεν αποτελεί ένδειξη σε φυλοσύνδετη αλλαγή, ενώ η αυχενική διαφάνεια δεν σχετίζεται με σύνδρομο Down" },
+          { id: "d", text: "Η ηλικία μητέρας >35 ετών και γενετικό νόσημα σε προηγούμενο παιδί αποτελούν αντενδείξεις για επεμβατικό ή μη επεμβατικό έλεγχο" }
+        ],
+        correctId: "a",
+        rationale: {
+          correct: "Οι ενδείξεις μοριακού προγεννητικού ελέγχου περιλαμβάνουν: κύηση σε γυναίκα >35 ετών, επιβεβαιωμένο φορέα ισόρροπης διαμετάθεσης, υπερηχογραφικές/αιματολογικές ενδείξεις μητέρας (π.χ. αυχενική διαφάνεια – σύνδρομο Down), χρωμοσωμική ανωμαλία/γενετικό νόσημα σε προηγούμενο παιδί και καθορισμό φύλου όταν ο ένας γονέας είναι φορέας φυλοσύνδετης γενετικής αλλαγής. Οι μη επεμβατικές μέθοδοι (NIPT/NIPD) αναλύουν εμβρυϊκά κύτταρα και DNA που κυκλοφορούν στο αίμα της μητέρας.",
+          wrong: {
+            b: "Αντιμετάθεση επεμβατικών και μη επεμβατικών μεθόδων: η αμνιοκέντηση και η λήψη χοριακών λαχνών αποτελούν ΕΠΕΜΒΑΤΙΚΕΣ μεθόδους, ενώ οι μη επεμβατικές (NIPT/NIPD) αξιοποιούν το αίμα της μητέρας.",
+            c: "Διπλή άρνηση ισχυουσών ενδείξεων: τόσο ο καθορισμός φύλου σε γονέα φορέα φυλοσύνδετης αλλαγής όσο και τα υπερηχογραφικά ευρήματα (αυχενική διαφάνεια για σύνδρομο Down) αποτελούν βασικές ενδείξεις ελέγχου.",
+            d: "Αντιστροφή ένδειξης σε αντένδειξη: η ηλικία μητέρας >35 ετών και το ιστορικό χρωμοσωμικής ανωμαλίας ή γενετικού νοσήματος σε προηγούμενο παιδί αποτελούν σαφείς ΕΝΔΕΙΞΕΙΣ — όχι αντενδείξεις — προγεννητικού ελέγχου."
+          },
+          takeaway: "Προγεννητικός έλεγχος — Ενδείξεις: >35 ετών, φορέας ισόρροπης διαμετάθεσης, υπερηχογράφημα/αίμα μητέρας (αυχενική διαφάνεια–Down), προηγούμενο πάσχον παιδί, φύλο σε φυλοσύνδετη αλλαγή · Μέθοδοι: NIPT/NIPD (μητρικό αίμα) vs Επεμβατικές (αμνιοκέντηση, χοριακές λάχνες).",
+          source: "Διαφάνεια 28 — Μοριακός προγεννητικός έλεγχος εμβρύου"
+        },
+        coverage: ["S028-K001", "S028-K002"]
+      },
+      {
+        id: 28,
+        slide: [29, 30],
+        topic: "Βιοηθική & Κλινική σημασία",
+        type: "negative",
+        difficulty: "intermediate",
+        question: "Σχετικά με τα ζητήματα βιοηθικής και τη συνολική σημασία της μοριακής διάγνωσης γενετικών νοσημάτων, ποια πρόταση είναι ΛΑΝΘΑΣΜΕΝΗ;",
+        options: [
+          { id: "a", text: "Σημαντικά ζητήματα βιοηθικής αφορούν τις αποφάσεις βάσει γενετικών πληροφοριών και τη διαχείριση, αποθήκευση και μελλοντική τους χρήση" },
+          { id: "b", text: "Η μοριακή διάγνωση συμβάλλει στην προφύλαξη, στην πρόληψη βαριάς μορφής, στην αναγνώριση κινδύνων και στην εξατομικευμένη φαρμακευτική θεραπεία" },
+          { id: "c", text: "Απαραίτητα στοιχεία αποτελούν η αναγνώριση των περιορισμών κάθε μεθόδου και ο σεβασμός του δικαιώματος του ατόμου να μη γνωρίζει" },
+          { id: "d", text: "Η γενετική εξέταση επιβάλλει υποχρεωτική γνωστοποίηση στο άτομο και δεν συμβάλλει στην κατανόηση δομής και λειτουργίας του γενετικού υλικού" }
+        ],
+        correctId: "d",
+        rationale: {
+          correct: "Η πρόταση είναι ΛΑΝΘΑΣΜΕΝΗ για δύο λόγους: πρώτον, βασική αρχή βιοηθικής στη γενετική διάγνωση είναι ο σεβασμός του δικαιώματος των ατόμων να ΜΗ γνωρίζουν (άρα δεν επιβάλλεται υποχρεωτική γνωστοποίηση), και δεύτερον, η μοριακή διάγνωση συμβάλλει ρητά στην κατανόηση της δομής και της λειτουργίας του γενετικού μας υλικού.",
+          wrong: {
+            a: "Είναι ΣΩΣΤΗ πρόταση: στα βασικά ζητήματα βιοηθικής συγκαταλέγονται το ποιες αποφάσεις μπορούμε να λάβουμε βάσει των γενετικών εξετάσεων, καθώς και η διαχείριση, αποθήκευση και μελλοντική χρήση της γενετικής πληροφορίας.",
+            b: "Είναι ΣΩΣΤΗ πρόταση: η μοριακή διάγνωση γενετικών νοσημάτων είναι σημαντική για την προφύλαξη από εμφάνιση νόσου, την πρόληψη βαριάς μορφής, την αναγνώριση κινδύνων εμφάνισης νόσου, την ανάπτυξη εξειδικευμένων φαρμάκων και την εξατομικευμένη θεραπεία.",
+            c: "Είναι ΣΩΣΤΗ πρόταση: τόσο η αναγνώριση των περιορισμών κάθε διαγνωστικής μεθόδου όσο και ο σεβασμός του δικαιώματος των ατόμων να μη γνωρίζουν αποτελούν κεντρικά ζητήματα βιοηθικής."
+          },
+          takeaway: "Βιοηθική: αποφάσεις, περιορισμοί μεθόδων, δικαίωμα μη γνώσης, διαχείριση/αποθήκευση/μελλοντική χρήση · Σημασία μοριακής διάγνωσης: προφύλαξη, πρόληψη βαριάς μορφής, εξειδικευμένα φάρμακα/εξατομικευμένη θεραπεία, αναγνώριση κινδύνων, κατανόηση γενετικού υλικού.",
+          source: "Διαφάνειες 29–30 — Προβληματικές περιοχές & Συμπερασματικά"
+        },
+        coverage: ["S029-K001", "S030-K001"]
+      }
+      // ↑ Επικόλλησε τυχόν νέες ερωτήσεις ΠΑΝΩ από αυτή τη γραμμή, με κόμμα μετά το προηγούμενο «}».
+    ];
+
+    // === GLOSSARY START ===
+    const glossary = [
+      {
+        term: "47,XXY (Σύνδρομο Klinefelter)",
+        keys: ["47 xxy", "klinefelter"],
+        slides: "14, 16",
+        def: "Χρωμοσωμική ανωμαλία σε άρρενες λόγω παρουσίας ενός επιπλέον χρωμοσώματος Χ (τρισωμία φυλετικών χρωμοσωμάτων). Συνδέεται συχνά με υπογοναδισμό, υπογονιμότητα και ψηλό ανάστημα."
+      },
+      {
+        term: "5' UTR & 3' UTR",
+        keys: ["utr"],
+        slides: "9",
+        def: "Αμετάφραστες περιοχές (Untranslated Regions) στα δύο άκρα του ώριμου mRNA που πλαισιώνουν το ανοικτό πλαίσιο ανάγνωσης. Δεν κωδικοποιούν αμινοξέα, αλλά ρυθμίζουν τη σταθερότητα και την αποτελεσματικότητα μετάφρασης του mRNA."
+      },
+      {
+        term: "aCGH (array-based Comparative Genomic Hybridization)",
+        keys: ["acgh", "comparative genomic"],
+        slides: "11",
+        def: "Συγκριτικός γενωμικός υβριδισμός σε μικροσυστοιχίες: μοριακή μέθοδος που συγκρίνει το DNA του εξεταζόμενου με φυσιολογικό DNA αναφοράς για την ανίχνευση ελλείψεων και διπλασιασμών (CNVs) σε υψηλή ανάλυση."
+      },
+      {
+        term: "BRAF (V600E)",
+        keys: ["braf", "v600e"],
+        slides: "10, 19",
+        def: "Πρωτο-ογκογονίδιο που κωδικοποιεί μια κυτταροπλασματική κινάση σερίνης-θρεονίνης του μονοπατιού κυτταρικού πολλαπλασιασμού MAPK/ERK. Η σημειακή μετάλλαξη V600E την καθιστά διαρκώς ενεργή ανεξάρτητα από εξωκυττάρια σήματα."
+      },
+      {
+        term: "CFTR",
+        keys: ["cftr", "ctfr"],
+        slides: "8",
+        def: "Διαμεμβρανική πρωτεΐνη (Cystic Fibrosis Transmembrane Conductance Regulator) που λειτουργεί ως δίαυλος ιόντων χλωρίου στα επιθηλιακά κύτταρα. Η δυσλειτουργία της προκαλεί αφυδατωμένες, παχύρρευστες εκκρίσεις στην κυστική ίνωση."
+      },
+      {
+        term: "ddNTPs (Διδεοξυνουκλεοτίδια)",
+        keys: ["ddntp", "ddatp", "ddttp", "ddgtp", "ddctp"],
+        slides: "24",
+        def: "Τροποποιημένα νουκλεοτίδια της αλληλούχισης Sanger που στερούνται την 3'-OH ομάδα. Όταν ενσωματωθούν από τη DNA πολυμεράση, εμποδίζουν τον σχηματισμό νέου δεσμού και τερματίζουν την επιμήκυνση της αλυσίδας."
+      },
+      {
+        term: "ERBB2 / HER2",
+        keys: ["erbb2", "her2"],
+        slides: "19",
+        def: "Πρωτο-ογκογονίδιο (ERBB2) που κωδικοποιεί τον διαμεμβρανικό υποδοχέα αυξητικού παράγοντα HER2. Η ενίσχυση ή υπερέκφρασή του αποτελεί κρίσιμο προγνωστικό δείκτη και στόχο στοχευμένης θεραπείας (π.χ. στον καρκίνο του μαστού)."
+      },
+      {
+        term: "HLA-DQ2 / HLA-DQ8 & Κοιλιοκάκη",
+        keys: ["hla dq", "κοιλιοκακ"],
+        slides: "10",
+        def: "Μόρια ιστοσυμβατότητας τάξης ΙΙ που παρουσιάζουν πεπτίδια γλουτένης στα Τ-λεμφοκύτταρα. Αποτελούν απαραίτητο παράγοντα προδιάθεσης για την κοιλιοκάκη (αυτοάνοση εντεροπάθεια στη γλουτένη), χωρίς όμως να αρκούν από μόνα τους για εκδήλωση νόσου."
+      },
+      {
+        term: "microRNAs (miRNAs)",
+        keys: ["microrna", "mirna"],
+        slides: "10",
+        def: "Μικρά, μονόκλωνα, μη κωδικοποιά μόρια RNA που προσδένονται σε συμπληρωματικά mRNA, προκαλώντας την αποδόμησή τους ή την αναστολή της μετάφρασής τους. Αποτελούν μηχανισμό επιγενετικής (μετα-μεταγραφικής) ρύθμισης."
+      },
+      {
+        term: "Multiplex PCR",
+        keys: ["multiplex pcr"],
+        slides: "27",
+        def: "Παραλλαγή της PCR κατά την οποία χρησιμοποιούνται ταυτόχρονα πολλαπλά ζεύγη εκκινητών στον ίδιο σωλήνα αντίδρασης, επιτρέποντας την παράλληλη ανίχνευση πολλών διαφορετικών γονιδιακών στόχων."
+      },
+      {
+        term: "NIPT / NIPD",
+        keys: ["nipt", "nipd"],
+        slides: "28",
+        def: "Μη επεμβατικός προγεννητικός έλεγχος (Non-Invasive Prenatal Testing — screening) ή διάγνωση (Diagnosis) μέσω ανάλυσης ελεύθερου εμβρυϊκού DNA (cell-free fetal DNA) και κυττάρων στο περιφερικό αίμα της εγκύου, χωρίς κίνδυνο επεμβατικής λήψης."
+      },
+      {
+        term: "SNP (Single Nucleotide Polymorphism)",
+        keys: ["snp"],
+        slides: "10, 11, 23",
+        def: "Μονονουκλεοτιδικός πολυμορφισμός, δηλαδή παραλλαγή μιας μόνο βάσης DNA που απαντάται σε συχνότητα >1% στον πληθυσμό. Αξιοποιείται τόσο σε μελέτες γενετικής προδιάθεσης όσο και στις μικροσυστοιχίες SNP arrays."
+      },
+      {
+        term: "TaqMan MGB probe",
+        keys: ["taqman", "mgb"],
+        slides: "22",
+        def: "Εξειδικευμένος φθορίζων ανιχνευτής υδρόλυσης για real-time PCR με μόριο-αναφορέα (R) και αποσβεστήρα (NFQ). Εκπέμπει φθορισμό μόνο όταν υβριδιστεί στην ακριβή αλληλουχία-στόχο και διασπαστεί από τη DNA πολυμεράση."
+      },
+      {
+        term: "TP53 / p53",
+        keys: ["tp53", "p53"],
+        slides: "10, 19, 20",
+        def: "Κύριο ογκοκατασταλτικό γονίδιο (TP53) που κωδικοποιεί την πρωτεΐνη p53, η οποία επάγει διακοπή κυτταρικού κύκλου, επιδιόρθωση DNA ή απόπτωση επί γενετικής βλάβης. Η απώλεια λειτουργίας του προδιαθέτει ισχυρά σε κακοήθειες."
+      },
+      {
+        term: "Ακροκεντρικά χρωμοσώματα",
+        keys: ["ακροκεντρικ"],
+        slides: "15",
+        def: "Χρωμοσώματα (στον άνθρωπο τα 13, 14, 15, 21 και 22) των οποίων το κεντρομερίδιο βρίσκεται πολύ κοντά στο ένα άκρο, με εξαιρετικά βραχύ p σκέλος. Συμμετέχουν χαρακτηριστικά στις Robertsonian διαμεταθέσεις."
+      },
+      {
+        term: "Αμνιοκέντηση & Λήψη χοριακών λαχνών",
+        keys: ["αμνιοκεντ", "χοριακ"],
+        slides: "28",
+        def: "Επεμβατικές μέθοδοι προγεννητικού ελέγχου για λήψη εμβρυϊκού γενετικού υλικού: η αμνιοκέντηση λαμβάνει αμνιακό υγρό, ενώ η λήψη χοριακών λαχνών λαμβάνει τροφοβλαστικό ιστό από τον πλακούντα σε πρωιμότερο στάδιο κύησης."
+      },
+      {
+        term: "Ανεπάρκεια G6PD",
+        keys: ["g6pd"],
+        slides: "27",
+        def: "Φυλοσύνδετη κληρονομική ενζυμοπάθεια (έλλειψη αφυδρογονάσης της 6-φωσφορικής γλυκόζης) που καθιστά τα ερυθροκύτταρα ευάλωτα στο οξειδωτικό στρες, προκαλώντας επεισόδια οξείας αιμόλυσης μετά από ορισμένα φάρμακα, λοιμώξεις ή κουκιά."
+      },
+      {
+        term: "Ανοικτό πλαίσιο ανάγνωσης (ORF)",
+        keys: ["πλαισιο αναγνωσ", "open reading frame", "orf"],
+        slides: "9, 20",
+        def: "Το συνεχές τμήμα του ώριμου mRNA από το κωδικόνιο έναρξης έως το κωδικόνιο λήξης που μεταφράζεται ανά τριάδες βάσεων (κωδικόνια) σε αλληλουχία αμινοξέων. Εισαγωγή ή απαλοιφή βάσεων μη πολλαπλάσιων του 3 μετατοπίζει το πλαίσιο (frameshift)."
+      },
+      {
+        term: "Ανοσοϊστοχημεία / Ανοσοκυτταροχημεία",
+        keys: ["ανοσοιστοχημ", "ανοσοκυτταροχημ"],
+        slides: "11",
+        def: "Τεχνικές που αξιοποιούν ειδικά αντισώματα για την ανίχνευση και μικροσκοπική εντόπιση συγκεκριμένων πρωτεϊνών σε τομές ιστών (ανοσοϊστοχημεία) ή σε κυτταρολογικά παρασκευάσματα (ανοσοκυτταροχημεία)."
+      },
+      {
+        term: "Αυχενική διαφάνεια",
+        keys: ["αυχενικη διαφαν"],
+        slides: "28",
+        def: "Υπερηχογραφική μέτρηση του υποδόριου υγρού στον αυχένα του εμβρύου στο 1ο τρίμηνο κύησης. Η αύξησή της αποτελεί ισχυρό δείκτη αυξημένου κινδύνου για χρωμοσωμικές ανωμαλίες (ιδίως σύνδρομο Down)."
+      },
+      {
+        term: "Αυτοσωματικό υπολειπόμενο",
+        keys: ["αυτοσωματικ", "υπολειπομεν"],
+        slides: "8",
+        def: "Πρότυπο κληρονομικότητας κατά το οποίο η νόσος εκδηλώνεται μόνο όταν υπάρχουν μεταλλάξεις και στα δύο αλληλόμορφα ενός γονιδίου σε μη φυλετικό (αυτοσωματικό) χρωμόσωμα. Οι ετεροζυγώτες είναι κατά κανόνα ασυμπτωματικοί φορείς."
+      },
+      {
+        term: "β-θαλασσαιμία",
+        keys: ["θαλασσαιμ"],
+        slides: "8, 27",
+        def: "Κληρονομική αιμοσφαιρινοπάθεια που οφείλεται σε μειωμένη ή απούσα σύνθεση των β-αλυσίδων της αιμοσφαιρίνης, οδηγώντας σε μικροκυτταρική, υπόχρωμη αναιμία και αναποτελεσματική ερυθροποίηση."
+      },
+      {
+        term: "Βιβλιοθήκη αλληλούχισης & Γονιδίωμα αναφοράς",
+        keys: ["βιβλιοθηκ", "γονιδιωμα αναφορ"],
+        slides: "25",
+        def: "Η βιβλιοθήκη (library) είναι συλλογή κατακερματισμένων και ενισχυμένων με PCR τμημάτων DNA κατάλληλων για αλληλούχιση NGS. Το γονιδίωμα αναφοράς είναι μια πρότυπη, πλήρως αλληλουχημένη ανθρώπινη αλληλουχία με την οποία συγκρίνονται τα δεδομένα για εντοπισμό παραλλαγών."
+      },
+      {
+        term: "Δρεπανοκυτταρική αναιμία / HbS",
+        keys: ["δρεπανοκυτταρ", "hbs"],
+        slides: "6, 8, 21, 27",
+        def: "Κληρονομική αιμοσφαιρινοπάθεια λόγω σημειακής μετάλλαξης στο γονίδιο της β-σφαιρίνης που παράγει την παθολογική αιμοσφαιρίνη HbS. Υπό υποξία η HbS πολυμερίζεται, παραμορφώνοντας τα ερυθρά αιμοσφαίρια σε δρεπανοειδές σχήμα."
+      },
+      {
+        term: "Εκκινητές (Primers) & Amplicon",
+        keys: ["εκκινητ", "primer", "amplicon"],
+        slides: "22, 24",
+        def: "Οι εκκινητές είναι βραχείες συνθετικές αλληλουχίες DNA που προσδένονται στα όρια της περιοχής-στόχου ώστε να ξεκινήσει η σύνθεση από τη DNA πολυμεράση. Το amplicon είναι το τμήμα DNA που πολλαπλασιάζεται μεταξύ των εκκινητών."
+      },
+      {
+        term: "Ελονοσία (Malaria)",
+        keys: ["ελονοσ", "malaria"],
+        slides: "6",
+        def: "Παρασιτική λοίμωξη των ερυθροκυττάρων από πρωτόζωα του γένους Plasmodium. Οι ετεροζυγώτες φορείς του αλληλίου HbS εμφανίζουν σχετική προστασία από βαριά ελονοσία, γεγονός που διατηρεί υψηλή τη συχνότητα του αλληλίου σε ενδημικές περιοχές."
+      },
+      {
+        term: "Εξώνια & Εσώνια (Exons / Introns)",
+        keys: ["εξωνι", "εσωνι", "exon", "intron"],
+        slides: "9",
+        def: "Τα εξώνια είναι τα τμήματα ενός γονιδίου που διατηρούνται και συνενώνονται στο ώριμο mRNA, ενώ τα εσώνια είναι παρεμβαλλόμενες μη κωδικοποιές αλληλουχίες που απομακρύνονται κατά τη διαδικασία του ματίσματος (splicing)."
+      },
+      {
+        term: "Επίκανθος & Rocker-bottom feet",
+        keys: ["επικανθ", "epicanthic", "rocker bottom"],
+        slides: "17",
+        def: "Δυσμορφικά κλινικά σημεία χρωμοσωμικών συνδρόμων: ο επίκανθος είναι δερματική πτυχή στον έσω κανθό του οφθαλμού (σύνδρομο Down), ενώ τα rocker-bottom feet είναι κυρτά πέλματα δίκην κουνιστής πολυθρόνας (τρισωμίες 18 και 13)."
+      },
+      {
+        term: "Ευαισθησία & Ειδικότητα (διαγνωστικής δοκιμασίας)",
+        keys: ["ευαισθησ", "ειδικοτ"],
+        slides: "22",
+        def: "Η ευαισθησία εκφράζει την ικανότητα μιας εξέτασης να ανιχνεύει σωστά τα αληθώς θετικά περιστατικά (περιορίζοντας τα ψευδώς αρνητικά), ενώ η ειδικότητα την ικανότητά της να αποκλείει σωστά τα αληθώς αρνητικά (περιορίζοντας τα ψευδώς θετικά)."
+      },
+      {
+        term: "Ηλεκτροφόρηση",
+        keys: ["ηλεκτροφορ"],
+        slides: "11, 21, 24",
+        def: "Εργαστηριακή τεχνική διαχωρισμού φορτισμένων μορίων (θραυσμάτων DNA ή πρωτεϊνών) μέσα σε πηκτή (gel) υπό την επίδραση ηλεκτρικού πεδίου, κυρίως με βάση το μέγεθος και το φορτίο τους."
+      },
+      {
+        term: "Ιστόνες",
+        keys: ["ιστον"],
+        slides: "9, 10",
+        def: "Βασικές πυρηνικές πρωτεΐνες γύρω από τις οποίες περιτυλίγεται το DNA σχηματίζοντας τα νουκλεοσώματα. Η ακετυλίωση ιστονών χαλαρώνει τη χρωματίνη (ευχρωματίνη) και ευνοεί τη μεταγραφή των γονιδίων."
+      },
+      {
+        term: "Κεντρομερίδιο (Centromere)",
+        keys: ["κεντρομεριδ", "centromere"],
+        slides: "9, 13, 15",
+        def: "Η πρωτογενής σύσφιξη του χρωμοσώματος που διαχωρίζει το βραχύ σκέλος (p) από το μακρό σκέλος (q) και λειτουργεί ως σημείο πρόσδεσης της μιτωτικής ατράκτου κατά την κυτταρική διαίρεση."
+      },
+      {
+        term: "Κινάση σερίνης-θρεονίνης",
+        keys: ["κινασ"],
+        slides: "19",
+        def: "Ένζυμο που καταλύει τη μεταφορά φωσφορικής ομάδας (φωσφορυλίωση) σε κατάλοιπα σερίνης ή θρεονίνης άλλων πρωτεϊνών-στόχων, ενεργοποιώντας ή απενεργοποιώντας ενδοκυττάρια μονοπάτια σηματοδότησης."
+      },
+      {
+        term: "Κληρονομική συνδυασμένη ανοσοανεπάρκεια",
+        keys: ["ανοσοανεπαρκ"],
+        slides: "27",
+        def: "Ομάδα σπάνιων γενετικών διαταραχών (π.χ. SCID) με σοβαρή δυσλειτουργία τόσο της κυτταρικής (Τ-λεμφοκύτταρα) όσο και της χυμικής (Β-λεμφοκύτταρα) ανοσίας, που εκδηλώνεται από τη βρεφική ηλικία με βαριές λοιμώξεις."
+      },
+      {
+        term: "Μεταφασικά χρωμοσώματα",
+        keys: ["μεταφασικ"],
+        slides: "13, 16",
+        def: "Χρωμοσώματα στο στάδιο της μετάφασης της μίτωσης, όπου παρουσιάζουν τη μέγιστη συμπύκνωση και διακρίνονται μεμονωμένα στο φωτονικό μικροσκόπιο. Είναι απαραίτητα για τον κλασικό καρυότυπο, όχι όμως για τη FISH."
+      },
+      {
+        term: "Μονιμοποιημένο ιστολογικό υλικό",
+        keys: ["μονιμοποιημεν"],
+        slides: "24",
+        def: "Ιστολογικά δείγματα που έχουν υποστεί μονιμοποίηση (συνήθως σε φορμόλη) και εγκλεισμό σε παραφίνη (FFPE) για μικροσκοπική εξέταση. Η διαδικασία προκαλεί χημικές τροποποιήσεις και κατακερματισμό του DNA/RNA, δυσχεραίνοντας την αλληλούχιση μεγάλων θραυσμάτων."
+      },
+      {
+        term: "Μωσαϊκισμός (Mosaicism)",
+        keys: ["μωσαικ", "mosaic"],
+        slides: "17",
+        def: "Συνύπαρξη δύο ή περισσότερων γενετικά διακριτών κυτταρικών γραμμών στον ίδιο οργανισμό (π.χ. 46,XX/47,XX,+21) που προέρχονται από το ίδιο ζυγωτό. Συχνά συνοδεύεται από ηπιότερο φαινότυπο."
+      },
+      {
+        term: "Νουκλεόσωμα (Nucleosome)",
+        keys: ["νουκλεοσωμ", "nucleosome"],
+        slides: "9",
+        def: "Η θεμελιώδης δομική μονάδα οργάνωσης της χρωματίνης, αποτελούμενη από τμήμα DNA περιτυλιγμένο γύρω από ένα οκταμερές πρωτεϊνών ιστονών."
+      },
+      {
+        term: "Ολοπροσεγκεφαλία & Μηνιγκομυελοκήλη",
+        keys: ["ολοπροσεγκεφαλ", "μηνιγκομυελοκηλ"],
+        slides: "17",
+        def: "Βαριές συγγενείς ανατομικές διαμαρτίες του ΚΝΣ που απαντώνται στην τρισωμία 13: η ολοπροσεγκεφαλία είναι ατελής διαχωρισμός του πρόσθιου εγκεφάλου σε δύο ημισφαίρια, ενώ η μηνιγκομυελοκήλη είναι πρόπτωση μηνίγγων και νωτιαίου μυελού."
+      },
+      {
+        term: "Παράγωγο χρωμόσωμα (der)",
+        keys: ["der 13", "der 14", "der18"],
+        slides: "15, 16, 17",
+        def: "Δομικά αναδιαταγμένο χρωμόσωμα (derivative chromosome) που προκύπτει από ένωση τμημάτων δύο ή περισσότερων χρωμοσωμάτων, όπως στις Robertsonian διαμεταθέσεις π.χ. der(13;14) και der(14;21)."
+      },
+      {
+        term: "Περιοριστικές ενδονουκλεάσες (MstII)",
+        keys: ["ενδονουκλεασ", "περιοριστικα ενζυμ", "περιοριστικων ενζυμ", "mstii"],
+        slides: "11, 21",
+        def: "Βακτηριακά ένζυμα που αναγνωρίζουν συγκεκριμένες σύντομες αλληλουχίες DNA και τέμνουν τον διπλό κλώνο στο σημείο αυτό. Μεταλλάξεις που καταργούν τη θέση αναγνώρισης (π.χ. της MstII στη δρεπανοκυτταρική αναιμία) μεταβάλλουν το μέγεθος των παραγόμενων θραυσμάτων."
+      },
+      {
+        term: "Προαγωγέας & Ενισχυτής (Promoter / Enhancer)",
+        keys: ["προαγωγ", "ενισχυτ", "promoter", "enhancer"],
+        slides: "9, 10",
+        def: "Ρυθμιστικές αλληλουχίες DNA που ελέγχουν τη μεταγραφή: ο προαγωγέας βρίσκεται ακριβώς πριν την έναρξη του γονιδίου (θέση πρόσδεσης RNA πολυμεράσης), ενώ ο ενισχυτής μπορεί να δρα από απόσταση αυξάνοντας τον ρυθμό μεταγραφής."
+      },
+      {
+        term: "Σύνδρομο εύθραυστου Χ (Fragile X)",
+        keys: ["ευθραυστ"],
+        slides: "27",
+        def: "Η συχνότερη κληρονομική αιτία νοητικής υστέρησης, συνδεόμενη με επέκταση τρινουκλεοτιδικών επαναλήψεων στο χρωμόσωμα Χ που προκαλεί υπερμεθυλίωση και σίγηση του γονιδίου FMR1."
+      },
+      {
+        term: "Σύνδρομο Li-Fraumeni",
+        keys: ["li fraumeni"],
+        slides: "10, 20",
+        def: "Σπάνιο αυτοσωματικό επικρατές σύνδρομο κληρονομικής προδιάθεσης σε καρκίνο που οφείλεται σε γαμετικές μεταλλάξεις απώλειας λειτουργίας του γονιδίου TP53, οδηγώντας σε πολλαπλές κακοήθειες από νεαρή ηλικία."
+      },
+      {
+        term: "Σύνδρομο Lynch / MSH3",
+        keys: ["lynch", "msh3"],
+        slides: "20",
+        def: "Κληρονομικό σύνδρομο προδιάθεσης σε καρκίνο (κυρίως παχέος εντέρου και ενδομητρίου) λόγω μεταλλάξεων σε γονίδια επιδιόρθωσης αταίριαστων βάσεων του DNA (mismatch repair, όπως το MSH3)."
+      },
+      {
+        term: "Τελομερή (Telomeres)",
+        keys: ["τελομερ", "telomere"],
+        slides: "9",
+        def: "Επαναλαμβανόμενες μη κωδικοποιές αλληλουχίες DNA στα άκρα των ευκαρυωτικών χρωμοσωμάτων. Προστατεύουν το γενετικό υλικό από αποδόμηση και ακατάλληλες συντήξεις μεταξύ χρωμοσωμάτων."
+      },
+      {
+        term: "Τριχοειδής ηλεκτροφόρηση (Capillary gel electrophoresis)",
+        keys: ["τριχοειδ"],
+        slides: "24",
+        def: "Υψηλής ευκρίνειας μορφή ηλεκτροφόρησης μέσα σε εξαιρετικά λεπτό τριχοειδή σωλήνα, ικανή να διαχωρίσει θραύσματα DNA της αλληλούχισης Sanger που διαφέρουν σε μήκος ακόμη και κατά ένα μόνο νουκλεοτίδιο."
+      },
+      {
+        term: "Υβριδισμός νουκλεϊκών οξέων",
+        keys: ["υβριδισμ"],
+        slides: "11, 16",
+        def: "Η ειδική σύνδεση (ζευγάρωμα βάσεων) δύο συμπληρωματικών μονόκλωνων αλληλουχιών DNA ή RNA. Αποτελεί τη φυσικοχημική βάση μεθόδων όπως η FISH και οι μικροσυστοιχίες."
+      },
+      {
+        term: "Φυλοσύνδετη κληρονομικότητα",
+        keys: ["φυλοσυνδετ"],
+        slides: "28",
+        def: "Κληρονομικότητα γονιδίων που εντοπίζονται στα φυλετικά χρωμοσώματα (κυρίως στο Χ). Στα Χ-φυλοσύνδετα υπολειπόμενα νοσήματα προσβάλλονται κατά κανόνα οι άρρενες (ΧΥ), γι' αυτό ο καθορισμός φύλου του εμβρύου έχει κλινική σημασία."
+      },
+      {
+        term: "Φωσφομιμητική δράση",
+        keys: ["φωσφομιμητ"],
+        slides: "19",
+        def: "Ιδιότητα ενός αρνητικά φορτισμένου αμινοξέος (όπως το γλουταμινικό στη θέση 600 της BRAF V600E) να μιμείται δομικά και ηλεκτροστατικά μια φωσφορική ομάδα, ενεργοποιώντας μόνιμα την κινάση χωρίς πραγματική φωσφορυλίωση."
+      },
+      {
+        term: "Χίμαιρες / Γονιδιακές συντήξεις (Fusions)",
+        keys: ["χιμαιρ", "fusion"],
+        slides: "22",
+        def: "Παθολογικά υβριδικά γονίδια που προκύπτουν από συνένωση τμημάτων δύο διαφορετικών γονιδίων (συνήθως λόγω χρωμοσωμικής διαμετάθεσης ή έλλειψης), οδηγώντας συχνά σε ογκογόνο δράση."
+      },
+      {
+        term: "Ωτοσκλήρυνση",
+        keys: ["ωτοσκληρυν"],
+        slides: "27",
+        def: "Κληρονομική διαταραχή παθολογικής οστικής αναδιαμόρφωσης στην οστέινη κάψα του έσω ωτός (ιδίως γύρω από τον αναβολέα), η οποία προκαλεί προοδευτική βαρηκοΐα ή κώφωση."
+      }
+      // ↑ Επικόλλησε τυχόν νέα λήμματα γλωσσαρίου ΠΑΝΩ από αυτή τη γραμμή, με κόμμα μετά το προηγούμενο «}».
+    ];
+    // === GLOSSARY END ===
+    // === DATA END ===
+
+    (function () {
+      "use strict";
+
+      const TYPE_LABELS = {
+        definition: "Ορισμός",
+        morphology: "Μορφολογία",
+        histology: "Ιστολογία",
+        mechanism: "Μηχανισμός",
+        comparison: "Σύγκριση",
+        negative: "Αρνητική",
+        exception: "Εξαίρεση",
+        molecular: "Μοριακή",
+        sequence: "Αλληλουχία",
+        clinical: "Κλινική",
+        numerical: "Αριθμητική",
+        integrative: "Συνδυαστική"
+      };
+
+      const DIFF_LABELS = {
+        basic: "Βασική",
+        intermediate: "Μέτρια",
+        hard: "Δύσκολη",
+        "very-hard": "Πολύ δύσκολη"
+      };
+
+      const state = {
+        answers: {},
+        bookmarks: {},
+        mode: "all",
+        topic: "all",
+        difficulty: "all",
+        type: "all",
+        slide: "all",
+        shuffleQuestions: false,
+        filteredIds: [],
+        currentIndex: 0,
+        optionOrderCache: {},
+        showAllWrong: false
+      };
+
+      const els = {
+        courseLabel: document.getElementById("courseLabel"),
+        chapterTitle: document.getElementById("chapterTitle"),
+        openGlossaryBtn: document.getElementById("openGlossaryBtn"),
+        resetProgressBtn: document.getElementById("resetProgressBtn"),
+        statProgress: document.getElementById("statProgress"),
+        statScore: document.getElementById("statScore"),
+        statPercent: document.getElementById("statPercent"),
+        statStarred: document.getElementById("statStarred"),
+        progressFill: document.getElementById("progressFill"),
+        modeTabs: document.querySelectorAll(".mode-tab"),
+        filterTopic: document.getElementById("filterTopic"),
+        filterDifficulty: document.getElementById("filterDifficulty"),
+        filterType: document.getElementById("filterType"),
+        filterSlide: document.getElementById("filterSlide"),
+        shuffleQuestionsToggle: document.getElementById("shuffleQuestionsToggle"),
+        filteredCountLabel: document.getElementById("filteredCountLabel"),
+        questionMap: document.getElementById("questionMap"),
+        quizCard: document.getElementById("quizCard"),
+        glossaryBackdrop: document.getElementById("glossaryBackdrop"),
+        closeGlossaryBtn: document.getElementById("closeGlossaryBtn"),
+        glossarySearch: document.getElementById("glossarySearch"),
+        glossaryList: document.getElementById("glossaryList")
+      };
+
+      function normalizeForMatch(str) {
+        return String(str || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/ς/g, "σ")
+          .replace(/[^a-z0-9α-ω]+/g, " ")
+          .trim();
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(quizConfig.storageKey);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (parsed.answers && typeof parsed.answers === "object") {
+              state.answers = parsed.answers;
+            }
+            if (parsed.bookmarks && typeof parsed.bookmarks === "object") {
+              state.bookmarks = parsed.bookmarks;
+            }
+            if (typeof parsed.shuffleQuestions === "boolean") {
+              state.shuffleQuestions = parsed.shuffleQuestions;
+            }
+          }
+        } catch (e) {
+          // Graceful fallback without storage
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(quizConfig.storageKey, JSON.stringify({
+            answers: state.answers,
+            bookmarks: state.bookmarks,
+            shuffleQuestions: state.shuffleQuestions
+          }));
+        } catch (e) {
+          // Ignore storage write errors
+        }
+      }
+
+      function getQuestionById(id) {
+        return mcqData.find(function (q) { return q.id === id; }) || null;
+      }
+
+      function getShuffledOptions(q, forceReshuffle) {
+        if (forceReshuffle || !state.optionOrderCache[q.id]) {
+          state.optionOrderCache[q.id] = shuffleArray(q.options.map(function (o) { return o.id; }));
+        }
+        return state.optionOrderCache[q.id].map(function (optId) {
+          return q.options.find(function (o) { return o.id === optId; });
+        });
+      }
+
+      function populateFilters() {
+        const topics = Array.from(new Set(mcqData.map(function (q) { return q.topic; })));
+        const diffs = ["basic", "intermediate", "hard", "very-hard"].filter(function (d) {
+          return mcqData.some(function (q) { return q.difficulty === d; });
+        });
+        const types = Array.from(new Set(mcqData.map(function (q) { return q.type; })));
+        const slideSet = new Set();
+        mcqData.forEach(function (q) {
+          (q.slide || []).forEach(function (s) { slideSet.add(s); });
+        });
+        const slides = Array.from(slideSet).sort(function (a, b) { return a - b; });
+
+        fillSelect(els.filterTopic, "Όλες οι ενότητες", topics.map(function (t) {
+          return { value: t, label: t };
+        }));
+        fillSelect(els.filterDifficulty, "Όλες οι δυσκολίες", diffs.map(function (d) {
+          return { value: d, label: DIFF_LABELS[d] || d };
+        }));
+        fillSelect(els.filterType, "Όλοι οι τύποι", types.map(function (t) {
+          return { value: t, label: TYPE_LABELS[t] || t };
+        }));
+        fillSelect(els.filterSlide, "Όλες οι διαφάνειες", slides.map(function (s) {
+          return { value: String(s), label: "Διαφάνεια " + s };
+        }));
+      }
+
+      function fillSelect(selectEl, defaultLabel, items) {
+        selectEl.textContent = "";
+        const defOpt = document.createElement("option");
+        defOpt.value = "all";
+        defOpt.textContent = defaultLabel;
+        selectEl.appendChild(defOpt);
+        items.forEach(function (item) {
+          const opt = document.createElement("option");
+          opt.value = item.value;
+          opt.textContent = item.label;
+          selectEl.appendChild(opt);
+        });
+      }
+
+      function applyFilters(preserveCurrentId) {
+        const prevId = preserveCurrentId && state.filteredIds[state.currentIndex];
+        let list = mcqData.filter(function (q) {
+          if (state.topic !== "all" && q.topic !== state.topic) return false;
+          if (state.difficulty !== "all" && q.difficulty !== state.difficulty) return false;
+          if (state.type !== "all" && q.type !== state.type) return false;
+          if (state.slide !== "all" && !(q.slide || []).map(String).includes(state.slide)) return false;
+
+          const ans = state.answers[q.id];
+          if (state.mode === "unanswered" && ans) return false;
+          if (state.mode === "wrong" && (!ans || ans === q.correctId)) return false;
+          if (state.mode === "starred" && !state.bookmarks[q.id]) return false;
+          return true;
+        }).map(function (q) { return q.id; });
+
+        if (state.shuffleQuestions) {
+          list = shuffleArray(list);
+        }
+
+        state.filteredIds = list;
+        if (prevId && list.includes(prevId)) {
+          state.currentIndex = list.indexOf(prevId);
+        } else {
+          state.currentIndex = 0;
+        }
+        state.showAllWrong = false;
+        renderAll();
+      }
+
+      function updateStats() {
+        const total = mcqData.length;
+        let answered = 0;
+        let correct = 0;
+        let starred = 0;
+
+        mcqData.forEach(function (q) {
+          if (state.bookmarks[q.id]) starred++;
+          const ans = state.answers[q.id];
+          if (ans) {
+            answered++;
+            if (ans === q.correctId) correct++;
+          }
+        });
+
+        const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+        const progPct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+        els.statProgress.textContent = answered + " / " + total;
+        els.statScore.textContent = correct + " / " + answered;
+        els.statPercent.textContent = pct + "%";
+        els.statStarred.textContent = String(starred);
+        els.progressFill.style.width = progPct + "%";
+        els.filteredCountLabel.textContent = "Εμφανίζονται " + state.filteredIds.length + " από " + total + " ερωτήσεις";
+      }
+
+      function renderQuestionMap() {
+        els.questionMap.textContent = "";
+        state.filteredIds.forEach(function (qId, idx) {
+          const q = getQuestionById(qId);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-dot";
+          btn.textContent = String(q.id);
+          btn.setAttribute("aria-label", "Ερώτηση " + q.id);
+
+          if (idx === state.currentIndex) btn.classList.add("current");
+          const ans = state.answers[q.id];
+          if (ans) {
+            btn.classList.add(ans === q.correctId ? "is-correct" : "is-wrong");
+          }
+          if (state.bookmarks[q.id]) btn.classList.add("starred");
+
+          btn.addEventListener("click", function () {
+            state.currentIndex = idx;
+            state.showAllWrong = false;
+            delete state.optionOrderCache[q.id];
+            renderQuestionMap();
+            renderQuestionCard();
+          });
+          els.questionMap.appendChild(btn);
+        });
+      }
+
+      function findMatchingGlossaryTerms(q) {
+        const parts = [
+          q.question,
+          q.rationale.correct,
+          q.rationale.takeaway
+        ];
+        q.options.forEach(function (o) { parts.push(o.text); });
+        Object.keys(q.rationale.wrong || {}).forEach(function (k) {
+          parts.push(q.rationale.wrong[k]);
+        });
+
+        const padded = " " + normalizeForMatch(parts.join(" ")) + " ";
+        const matches = glossary.filter(function (entry) {
+          return (entry.keys || []).some(function (rawKey) {
+            const normKey = normalizeForMatch(rawKey);
+            if (!normKey) return false;
+            return padded.includes(" " + normKey);
+          });
+        });
+
+        matches.sort(function (a, b) {
+          return a.term.localeCompare(b.term, "el");
+        });
+        return matches;
+      }
+
+      function renderQuestionCard() {
+        els.quizCard.textContent = "";
+
+        if (state.filteredIds.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+
+          const msg = document.createElement("p");
+          msg.textContent = "Δεν υπάρχουν ερωτήσεις που να αντιστοιχούν στα επιλεγμένα φίλτρα.";
+          empty.appendChild(msg);
+
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.className = "btn btn-accent";
+          clearBtn.textContent = "Εμφάνιση όλων των ερωτήσεων";
+          clearBtn.addEventListener("click", function () {
+            state.mode = "all";
+            state.topic = "all";
+            state.difficulty = "all";
+            state.type = "all";
+            state.slide = "all";
+            els.filterTopic.value = "all";
+            els.filterDifficulty.value = "all";
+            els.filterType.value = "all";
+            els.filterSlide.value = "all";
+            els.modeTabs.forEach(function (t) {
+              t.classList.toggle("active", t.dataset.mode === "all");
+            });
+            applyFilters(false);
+          });
+          empty.appendChild(clearBtn);
+          els.quizCard.appendChild(empty);
+          return;
+        }
+
+        const q = getQuestionById(state.filteredIds[state.currentIndex]);
+        const selectedId = state.answers[q.id] || null;
+        const isAnswered = Boolean(selectedId);
+        const displayedOptions = getShuffledOptions(q, false);
+
+        // Meta Bar
+        const metaBar = document.createElement("div");
+        metaBar.className = "card-meta-bar";
+
+        const badges = document.createElement("div");
+        badges.className = "badges";
+
+        const numBadge = document.createElement("span");
+        numBadge.className = "badge";
+        numBadge.textContent = "Ερώτηση " + (state.currentIndex + 1) + " / " + state.filteredIds.length + " (#" + q.id + ")";
+        badges.appendChild(numBadge);
+
+        const slideBadge = document.createElement("span");
+        slideBadge.className = "badge badge-slide";
+        slideBadge.textContent = "Διαφ. " + (q.slide || []).join(", ");
+        badges.appendChild(slideBadge);
+
+        const topicBadge = document.createElement("span");
+        topicBadge.className = "badge";
+        topicBadge.textContent = q.topic;
+        badges.appendChild(topicBadge);
+
+        const typeBadge = document.createElement("span");
+        typeBadge.className = "badge";
+        typeBadge.textContent = TYPE_LABELS[q.type] || q.type;
+        badges.appendChild(typeBadge);
+
+        const diffBadge = document.createElement("span");
+        diffBadge.className = "badge badge-diff-" + q.difficulty;
+        diffBadge.textContent = DIFF_LABELS[q.difficulty] || q.difficulty;
+        badges.appendChild(diffBadge);
+
+        metaBar.appendChild(badges);
+
+        const starBtn = document.createElement("button");
+        starBtn.type = "button";
+        starBtn.className = "btn btn-icon btn-star" + (state.bookmarks[q.id] ? " active" : "");
+        starBtn.textContent = state.bookmarks[q.id] ? "★" : "☆";
+        starBtn.setAttribute("aria-label", state.bookmarks[q.id] ? "Αφαίρεση από σημειωμένες" : "Προσθήκη στις σημειωμένες");
+        starBtn.addEventListener("click", function () {
+          if (state.bookmarks[q.id]) {
+            delete state.bookmarks[q.id];
+          } else {
+            state.bookmarks[q.id] = true;
+          }
+          saveState();
+          updateStats();
+          if (state.mode === "starred" && !state.bookmarks[q.id]) {
+            applyFilters(false);
+          } else {
+            renderQuestionMap();
+            renderQuestionCard();
+          }
+        });
+        metaBar.appendChild(starBtn);
+        els.quizCard.appendChild(metaBar);
+
+        // Question text
+        const qHeading = document.createElement("h2");
+        qHeading.className = "question-text";
+        qHeading.textContent = q.question;
+        els.quizCard.appendChild(qHeading);
+
+        // Options
+        const optionsList = document.createElement("div");
+        optionsList.className = "options-list";
+
+        displayedOptions.forEach(function (opt, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.disabled = isAnswered;
+
+          if (isAnswered) {
+            if (opt.id === q.correctId) {
+              btn.classList.add("opt-correct");
+            } else if (opt.id === selectedId) {
+              btn.classList.add("opt-wrong");
+            } else {
+              btn.classList.add("opt-dim");
+            }
+          }
+
+          const keySpan = document.createElement("span");
+          keySpan.className = "option-key";
+          keySpan.textContent = String(idx + 1);
+          btn.appendChild(keySpan);
+
+          const textSpan = document.createElement("span");
+          textSpan.textContent = opt.text;
+          btn.appendChild(textSpan);
+
+          btn.addEventListener("click", function () {
+            selectOption(q.id, opt.id);
+          });
+
+          optionsList.appendChild(btn);
+        });
+        els.quizCard.appendChild(optionsList);
+
+        // Feedback Panel (only after answering)
+        const feedback = document.createElement("div");
+        feedback.className = "feedback-panel" + (isAnswered ? " visible" : "");
+
+        if (isAnswered) {
+          const isCorrect = selectedId === q.correctId;
+
+          if (!isCorrect && q.rationale.wrong && q.rationale.wrong[selectedId]) {
+            const wrongBlock = document.createElement("div");
+            wrongBlock.className = "fb-block fb-wrong";
+
+            const wTitle = document.createElement("div");
+            wTitle.className = "fb-title";
+            wTitle.textContent = "Γιατί η επιλογή σου είναι λανθασμένη";
+            wrongBlock.appendChild(wTitle);
+
+            const wText = document.createElement("p");
+            wText.className = "fb-text";
+            wText.textContent = q.rationale.wrong[selectedId];
+            wrongBlock.appendChild(wText);
+
+            feedback.appendChild(wrongBlock);
+          }
+
+          const correctBlock = document.createElement("div");
+          correctBlock.className = "fb-block fb-correct";
+
+          const cTitle = document.createElement("div");
+          cTitle.className = "fb-title";
+          cTitle.textContent = isCorrect ? "Σωστή απάντηση — Επεξήγηση" : "Ορθή απάντηση — Επεξήγηση";
+          correctBlock.appendChild(cTitle);
+
+          const cText = document.createElement("p");
+          cText.className = "fb-text";
+          cText.textContent = q.rationale.correct;
+          correctBlock.appendChild(cText);
+
+          feedback.appendChild(correctBlock);
+
+          const takeBlock = document.createElement("div");
+          takeBlock.className = "fb-block fb-takeaway";
+
+          const tTitle = document.createElement("div");
+          tTitle.className = "fb-title";
+          tTitle.textContent = "High-Yield Takeaway";
+          takeBlock.appendChild(tTitle);
+
+          const tText = document.createElement("p");
+          tText.className = "fb-text";
+          tText.textContent = q.rationale.takeaway;
+          takeBlock.appendChild(tText);
+
+          const src = document.createElement("div");
+          src.className = "fb-source";
+          src.textContent = "Πηγή: " + q.rationale.source;
+          takeBlock.appendChild(src);
+
+          feedback.appendChild(takeBlock);
+
+          // Feedback Action Buttons
+          const fbActions = document.createElement("div");
+          fbActions.className = "fb-actions";
+
+          const toggleWrongBtn = document.createElement("button");
+          toggleWrongBtn.type = "button";
+          toggleWrongBtn.className = "btn";
+          toggleWrongBtn.textContent = state.showAllWrong ? "Απόκρυψη λοιπών εξηγήσεων" : "Δες όλες τις εξηγήσεις";
+          toggleWrongBtn.addEventListener("click", function () {
+            state.showAllWrong = !state.showAllWrong;
+            renderQuestionCard();
+          });
+          fbActions.appendChild(toggleWrongBtn);
+
+          const retryBtn = document.createElement("button");
+          retryBtn.type = "button";
+          retryBtn.className = "btn";
+          retryBtn.textContent = "Ξανά";
+          retryBtn.addEventListener("click", function () {
+            delete state.answers[q.id];
+            delete state.optionOrderCache[q.id];
+            state.showAllWrong = false;
+            saveState();
+            updateStats();
+            renderQuestionMap();
+            renderQuestionCard();
+          });
+          fbActions.appendChild(retryBtn);
+
+          feedback.appendChild(fbActions);
+
+          // All wrong rationales collapsible
+          const allWrongBox = document.createElement("div");
+          allWrongBox.className = "all-wrong-list" + (state.showAllWrong ? " visible" : "");
+          if (state.showAllWrong) {
+            displayedOptions.forEach(function (opt) {
+              if (opt.id === q.correctId) return;
+              const exp = q.rationale.wrong && q.rationale.wrong[opt.id];
+              if (!exp) return;
+
+              const item = document.createElement("div");
+              item.className = "wrong-item";
+
+              const optLabel = document.createElement("div");
+              optLabel.className = "wrong-item-opt";
+              optLabel.textContent = "«" + opt.text + "»";
+              item.appendChild(optLabel);
+
+              const expEl = document.createElement("div");
+              expEl.className = "wrong-item-exp";
+              expEl.textContent = exp;
+              item.appendChild(expEl);
+
+              allWrongBox.appendChild(item);
+            });
+          }
+          feedback.appendChild(allWrongBox);
+
+          // Post-answer Contextual Glossary
+          const matchedTerms = findMatchingGlossaryTerms(q);
+          if (matchedTerms.length > 0) {
+            const cgBox = document.createElement("div");
+            cgBox.className = "context-glossary";
+
+            const cgHeader = document.createElement("div");
+            cgHeader.className = "context-glossary-header";
+
+            const cgTitle = document.createElement("span");
+            cgTitle.className = "context-glossary-title";
+            cgTitle.textContent = "Όροι σε αυτή την ερώτηση (" + matchedTerms.length + ")";
+            cgHeader.appendChild(cgTitle);
+
+            const cgNote = document.createElement("span");
+            cgNote.className = "context-glossary-note";
+            cgNote.textContent = "Συμπληρωματικές επεξηγήσεις";
+            cgHeader.appendChild(cgNote);
+
+            cgBox.appendChild(cgHeader);
+
+            const cgItems = document.createElement("div");
+            cgItems.className = "context-glossary-items";
+
+            matchedTerms.forEach(function (entry) {
+              const row = document.createElement("div");
+              row.className = "cg-item";
+
+              const head = document.createElement("div");
+              const termSpan = document.createElement("span");
+              termSpan.className = "cg-term";
+              termSpan.textContent = entry.term;
+              head.appendChild(termSpan);
+
+              const slSpan = document.createElement("span");
+              slSpan.className = "cg-slides";
+              slSpan.textContent = "Διαφ. " + entry.slides;
+              head.appendChild(slSpan);
+              row.appendChild(head);
+
+              const defP = document.createElement("p");
+              defP.className = "cg-def";
+              defP.textContent = entry.def;
+              row.appendChild(defP);
+
+              cgItems.appendChild(row);
+            });
+
+            cgBox.appendChild(cgItems);
+            feedback.appendChild(cgBox);
+          }
+        }
+        els.quizCard.appendChild(feedback);
+
+        // Navigation footer
+        const nav = document.createElement("div");
+        nav.className = "card-nav";
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "btn";
+        prevBtn.textContent = "← Προηγούμενη";
+        prevBtn.disabled = state.currentIndex <= 0;
+        prevBtn.addEventListener("click", function () {
+          navigate(-1);
+        });
+        nav.appendChild(prevBtn);
+
+        const kbd = document.createElement("span");
+        kbd.className = "kbd-hint";
+        kbd.textContent = "Πλήκτρα: 1–4 επιλογή · ← / → ή Enter πλοήγηση";
+        nav.appendChild(kbd);
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "btn btn-accent";
+        nextBtn.textContent = "Επόμενη →";
+        nextBtn.disabled = state.currentIndex >= state.filteredIds.length - 1;
+        nextBtn.addEventListener("click", function () {
+          navigate(1);
+        });
+        nav.appendChild(nextBtn);
+
+        els.quizCard.appendChild(nav);
+      }
+
+      function selectOption(qId, optId) {
+        if (state.answers[qId]) return;
+        state.answers[qId] = optId;
+        state.showAllWrong = false;
+        saveState();
+        updateStats();
+        renderQuestionMap();
+        renderQuestionCard();
+      }
+
+      function navigate(delta) {
+        const nextIdx = state.currentIndex + delta;
+        if (nextIdx < 0 || nextIdx >= state.filteredIds.length) return;
+        state.currentIndex = nextIdx;
+        state.showAllWrong = false;
+        const nextId = state.filteredIds[state.currentIndex];
+        delete state.optionOrderCache[nextId];
+        renderQuestionMap();
+        renderQuestionCard();
+      }
+
+      function renderGlossaryList(query) {
+        const normQuery = normalizeForMatch(query || "");
+        const sorted = glossary.slice().sort(function (a, b) {
+          return a.term.localeCompare(b.term, "el");
+        });
+
+        const filtered = sorted.filter(function (item) {
+          if (!normQuery) return true;
+          const hay = normalizeForMatch(item.term + " " + item.def + " " + (item.keys || []).join(" "));
+          return hay.includes(normQuery);
+        });
+
+        els.glossaryList.textContent = "";
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "Δεν βρέθηκαν όροι για αυτή την αναζήτηση.";
+          els.glossaryList.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(function (item) {
+          const card = document.createElement("article");
+          card.className = "glossary-entry";
+
+          const head = document.createElement("div");
+          head.className = "glossary-entry-head";
+
+          const term = document.createElement("span");
+          term.className = "glossary-entry-term";
+          term.textContent = item.term;
+          head.appendChild(term);
+
+          const slides = document.createElement("span");
+          slides.className = "glossary-entry-slides";
+          slides.textContent = "Διαφ. " + item.slides;
+          head.appendChild(slides);
+
+          card.appendChild(head);
+
+          const def = document.createElement("p");
+          def.className = "glossary-entry-def";
+          def.textContent = item.def;
+          card.appendChild(def);
+
+          els.glossaryList.appendChild(card);
+        });
+      }
+
+      function openGlossary() {
+        els.glossaryBackdrop.classList.add("open");
+        els.glossarySearch.value = "";
+        renderGlossaryList("");
+        els.glossarySearch.focus();
+      }
+
+      function closeGlossary() {
+        els.glossaryBackdrop.classList.remove("open");
+      }
+
+      function renderAll() {
+        updateStats();
+        renderQuestionMap();
+        renderQuestionCard();
+      }
+
+      function bindEvents() {
+        els.modeTabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            state.mode = tab.dataset.mode;
+            els.modeTabs.forEach(function (t) {
+              t.classList.toggle("active", t === tab);
+            });
+            applyFilters(false);
+          });
+        });
+
+        els.filterTopic.addEventListener("change", function () {
+          state.topic = els.filterTopic.value;
+          applyFilters(false);
+        });
+
+        els.filterDifficulty.addEventListener("change", function () {
+          state.difficulty = els.filterDifficulty.value;
+          applyFilters(false);
+        });
+
+        els.filterType.addEventListener("change", function () {
+          state.type = els.filterType.value;
+          applyFilters(false);
+        });
+
+        els.filterSlide.addEventListener("change", function () {
+          state.slide = els.filterSlide.value;
+          applyFilters(false);
+        });
+
+        els.shuffleQuestionsToggle.addEventListener("change", function () {
+          state.shuffleQuestions = els.shuffleQuestionsToggle.checked;
+          saveState();
+          applyFilters(false);
+        });
+
+        els.resetProgressBtn.addEventListener("click", function () {
+          if (!window.confirm("Επαναφορά όλων των απαντήσεων και των σημειωμένων ερωτήσεων;")) return;
+          state.answers = {};
+          state.bookmarks = {};
+          state.optionOrderCache = {};
+          state.showAllWrong = false;
+          saveState();
+          applyFilters(false);
+        });
+
+        els.openGlossaryBtn.addEventListener("click", openGlossary);
+        els.closeGlossaryBtn.addEventListener("click", closeGlossary);
+        els.glossaryBackdrop.addEventListener("click", function (e) {
+          if (e.target === els.glossaryBackdrop) closeGlossary();
+        });
+        els.glossarySearch.addEventListener("input", function () {
+          renderGlossaryList(els.glossarySearch.value);
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && els.glossaryBackdrop.classList.contains("open")) {
+            closeGlossary();
+            return;
+          }
+
+          const tag = document.activeElement && document.activeElement.tagName;
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+          if (els.glossaryBackdrop.classList.contains("open")) return;
+          if (state.filteredIds.length === 0) return;
+
+          const q = getQuestionById(state.filteredIds[state.currentIndex]);
+          if (!q) return;
+
+          if (e.key >= "1" && e.key <= "4") {
+            if (state.answers[q.id]) return;
+            const opts = getShuffledOptions(q, false);
+            const chosen = opts[Number(e.key) - 1];
+            if (chosen) {
+              e.preventDefault();
+              selectOption(q.id, chosen.id);
+            }
+          } else if (e.key === "ArrowRight" || e.key === "Enter") {
+            if (state.currentIndex < state.filteredIds.length - 1) {
+              e.preventDefault();
+              navigate(1);
+            }
+          } else if (e.key === "ArrowLeft") {
+            if (state.currentIndex > 0) {
+              e.preventDefault();
+              navigate(-1);
+            }
+          }
+        });
+      }
+
+      function init() {
+        loadState();
+        els.courseLabel.textContent = quizConfig.course;
+        els.chapterTitle.textContent = quizConfig.chapter;
+        els.openGlossaryBtn.textContent = "📖 Γλωσσάρι όρων (" + glossary.length + ")";
+        els.shuffleQuestionsToggle.checked = state.shuffleQuestions;
+        populateFilters();
+        bindEvents();
+        applyFilters(false);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
