@@ -1,0 +1,3293 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Κακοήθη Νεοπλάσματα — Active Recall &amp; Exam Mastery</title>
+<style>
+  :root {
+    --bg-base: #070a12;
+    --bg-grad-1: rgba(56, 130, 246, 0.16);
+    --bg-grad-2: rgba(139, 92, 246, 0.14);
+    --bg-grad-3: rgba(16, 185, 129, 0.10);
+    --glass-bg: rgba(22, 27, 42, 0.62);
+    --glass-bg-strong: rgba(28, 34, 52, 0.78);
+    --glass-bg-subtle: rgba(255, 255, 255, 0.045);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-border-strong: rgba(255, 255, 255, 0.22);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --text-primary: #f3f6fc;
+    --text-secondary: #b7c2d9;
+    --text-muted: #8492ae;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.18);
+    --accent-border: rgba(96, 165, 250, 0.45);
+    --correct: #34d399;
+    --correct-bg: rgba(16, 185, 129, 0.16);
+    --correct-border: rgba(52, 211, 153, 0.55);
+    --wrong: #fb7185;
+    --wrong-bg: rgba(244, 63, 94, 0.16);
+    --wrong-border: rgba(251, 113, 133, 0.55);
+    --warn: #fbbf24;
+    --warn-bg: rgba(251, 191, 36, 0.15);
+    --warn-border: rgba(251, 191, 36, 0.45);
+    --radius-lg: 22px;
+    --radius-md: 15px;
+    --radius-sm: 11px;
+    --shadow-glass: 0 14px 40px rgba(0, 0, 0, 0.42);
+    --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 12% 10%, var(--bg-grad-1), transparent 42%),
+      radial-gradient(circle at 86% 14%, var(--bg-grad-2), transparent 45%),
+      radial-gradient(circle at 50% 92%, var(--bg-grad-3), transparent 48%);
+    background-attachment: fixed;
+    padding:
+      max(16px, env(safe-area-inset-top))
+      max(14px, env(safe-area-inset-right))
+      max(28px, env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
+  }
+
+  .app-shell {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    box-shadow: var(--shadow-glass), var(--glass-highlight);
+  }
+
+  /* Header */
+  .header-card {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .course-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  h1.chapter-title {
+    margin: 0;
+    font-size: clamp(1.18rem, 2.5vw, 1.52rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* Buttons */
+  button, select, input {
+    font: inherit;
+    color: inherit;
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg-subtle);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    user-select: none;
+  }
+
+  .btn:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: var(--glass-border-strong);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: #dbeafe;
+  }
+
+  .btn-primary:hover {
+    background: rgba(96, 165, 250, 0.28);
+  }
+
+  .btn-danger {
+    background: rgba(244, 63, 94, 0.12);
+    border-color: rgba(251, 113, 133, 0.35);
+    color: #fecdd3;
+  }
+
+  .btn-danger:hover {
+    background: rgba(244, 63, 94, 0.22);
+  }
+
+  .btn-active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: #eaf2ff;
+  }
+
+  .btn-star.starred {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: var(--warn);
+  }
+
+  .btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Progress & stats */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-box {
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-label {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .stat-value {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3b82f6, #34d399);
+    transition: width 260ms ease;
+  }
+
+  /* Controls & Filters */
+  .controls-card {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mode-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filters-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .filter-field label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .filter-field select {
+    min-height: 44px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border);
+    background: rgba(15, 20, 34, 0.85);
+    color: var(--text-primary);
+    font-size: 0.88rem;
+  }
+
+  /* Question Navigator */
+  .nav-grid-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding-top: 2px;
+  }
+
+  .q-chip {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg-subtle);
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    transition: background var(--transition), border-color var(--transition), transform var(--transition);
+  }
+
+  .q-chip:hover {
+    background: rgba(255, 255, 255, 0.11);
+  }
+
+  .q-chip.current {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25);
+  }
+
+  .q-chip.is-correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: #a7f3d0;
+  }
+
+  .q-chip.is-wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: #fecdd3;
+  }
+
+  .q-chip.is-starred::after {
+    content: "★";
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 0.62rem;
+    color: var(--warn);
+  }
+
+  /* Question Card */
+  .question-card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .q-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .q-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .badge {
+    font-size: 0.77rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg-subtle);
+    color: var(--text-secondary);
+  }
+
+  .badge-diff-basic { color: #a7f3d0; border-color: rgba(52, 211, 153, 0.35); background: rgba(16, 185, 129, 0.12); }
+  .badge-diff-intermediate { color: #bfdbfe; border-color: rgba(96, 165, 250, 0.35); background: rgba(59, 130, 246, 0.12); }
+  .badge-diff-hard { color: #fde68a; border-color: rgba(251, 191, 36, 0.38); background: rgba(245, 158, 11, 0.12); }
+  .badge-diff-very-hard { color: #fecdd3; border-color: rgba(251, 113, 133, 0.42); background: rgba(244, 63, 94, 0.14); }
+
+  .q-text {
+    margin: 0;
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    width: 100%;
+    min-height: 52px;
+    text-align: left;
+    padding: 13px 15px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg-subtle);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.48;
+    font-size: 0.96rem;
+    transition: background var(--transition), border-color var(--transition), transform var(--transition);
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--glass-border-strong);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .option-num {
+    flex: 0 0 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--glass-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-top: 1px;
+  }
+
+  .option-btn.opt-correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+  }
+
+  .option-btn.opt-correct .option-num {
+    background: rgba(16, 185, 129, 0.35);
+    border-color: var(--correct-border);
+    color: #ecfdf5;
+  }
+
+  .option-btn.opt-wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+  }
+
+  .option-btn.opt-wrong .option-num {
+    background: rgba(244, 63, 94, 0.35);
+    border-color: var(--wrong-border);
+    color: #fff1f2;
+  }
+
+  .option-btn.opt-dim {
+    opacity: 0.62;
+  }
+
+  /* Feedback */
+  .feedback-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 4px;
+  }
+
+  .fb-box {
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .fb-box.fb-correct {
+    background: rgba(16, 185, 129, 0.11);
+    border-color: rgba(52, 211, 153, 0.42);
+  }
+
+  .fb-box.fb-wrong {
+    background: rgba(244, 63, 94, 0.11);
+    border-color: rgba(251, 113, 133, 0.42);
+  }
+
+  .fb-box.fb-takeaway {
+    background: rgba(96, 165, 250, 0.11);
+    border-color: rgba(96, 165, 250, 0.36);
+  }
+
+  .fb-box.fb-terms {
+    background: rgba(139, 92, 246, 0.10);
+    border-color: rgba(167, 139, 250, 0.35);
+  }
+
+  .fb-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 6px 0;
+    color: var(--text-secondary);
+  }
+
+  .fb-correct .fb-title { color: #6ee7b7; }
+  .fb-wrong .fb-title { color: #fda4af; }
+  .fb-takeaway .fb-title { color: #93c5fd; }
+  .fb-terms .fb-title { color: #c4b5fd; }
+
+  .fb-body {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--text-primary);
+    line-height: 1.56;
+  }
+
+  .fb-source {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .fb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .all-wrong-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wrong-item {
+    padding: 11px 13px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--glass-border);
+  }
+
+  .wrong-item-quote {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin: 0 0 4px 0;
+  }
+
+  .wrong-item-text {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .term-chip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .term-inline-item {
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: rgba(15, 20, 34, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .term-inline-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+
+  .term-inline-name {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #ddd6fe;
+  }
+
+  .term-inline-slides {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .term-inline-def {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .terms-note {
+    margin: 0 0 8px 0;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* Footer nav */
+  .q-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 6px;
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .kbd-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .empty-state {
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+  }
+
+  /* Glossary Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 7, 14, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding:
+      max(14px, env(safe-area-inset-top))
+      max(14px, env(safe-area-inset-right))
+      max(14px, env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
+    z-index: 100;
+  }
+
+  .modal-backdrop.hidden {
+    display: none;
+  }
+
+  .modal-panel {
+    width: 100%;
+    max-width: 740px;
+    max-height: 86vh;
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border-strong);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(26px) saturate(150%);
+    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), var(--glass-highlight);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .modal-head {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .modal-disclaimer {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #fde68a;
+    background: rgba(251, 191, 36, 0.11);
+    border: 1px solid rgba(251, 191, 36, 0.30);
+    padding: 7px 11px;
+    border-radius: 10px;
+  }
+
+  .search-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border);
+    background: rgba(10, 14, 24, 0.85);
+    color: var(--text-primary);
+    font-size: 0.94rem;
+  }
+
+  .modal-body {
+    padding: 16px 20px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .glossary-card {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .glossary-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .glossary-term {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: #dbeafe;
+  }
+
+  .glossary-slides {
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .glossary-def {
+    margin: 0;
+    font-size: 0.91rem;
+    color: var(--text-secondary);
+    line-height: 1.52;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (max-width: 720px) {
+    .stats-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .filters-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .question-card, .header-card {
+      padding: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="glass-card header-card">
+    <div class="header-top">
+      <div>
+        <div class="course-pill" id="courseName"></div>
+        <h1 class="chapter-title" id="chapterTitle"></h1>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="openGlossaryBtn"></button>
+        <button type="button" class="btn btn-danger" id="resetProgressBtn">Επαναφορά προόδου</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <span class="stat-label">Πρόοδος</span>
+        <span class="stat-value" id="statProgress">0 / 0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Σκορ</span>
+        <span class="stat-value" id="statScore">0 / 0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Επιτυχία</span>
+        <span class="stat-value" id="statAccuracy">0%</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Φιλτραρισμένες</span>
+        <span class="stat-value" id="statFiltered">0</span>
+      </div>
+    </div>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <section class="glass-card controls-card" aria-label="Φίλτρα και λειτουργίες μελέτης">
+    <div class="mode-bar">
+      <div class="mode-group" id="studyModes">
+        <button type="button" class="btn btn-active" data-mode="all">Όλες</button>
+        <button type="button" class="btn" data-mode="unanswered">Αναπάντητες</button>
+        <button type="button" class="btn" data-mode="wrong">Επανάληψη λαθών</button>
+        <button type="button" class="btn" data-mode="starred">★</button>
+      </div>
+      <button type="button" class="btn" id="shuffleQuestionsBtn" aria-pressed="false">🔀 Τυχαία σειρά: Όχι</button>
+    </div>
+
+    <div class="filters-grid">
+      <div class="filter-field">
+        <label for="filterTopic">Θεματική ενότητα</label>
+        <select id="filterTopic"></select>
+      </div>
+      <div class="filter-field">
+        <label for="filterDifficulty">Δυσκολία</label>
+        <select id="filterDifficulty"></select>
+      </div>
+      <div class="filter-field">
+        <label for="filterType">Τύπος ερώτησης</label>
+        <select id="filterType"></select>
+      </div>
+      <div class="filter-field">
+        <label for="filterSlide">Μονάδα (Διαφάνεια)</label>
+        <select id="filterSlide"></select>
+      </div>
+    </div>
+
+    <div class="nav-grid-wrap" id="questionNavGrid" aria-label="Πλοήγηση ερωτήσεων"></div>
+  </section>
+
+  <main class="glass-card question-card" id="questionArea"></main>
+</div>
+
+<!-- Glossary Modal -->
+<div class="modal-backdrop hidden" id="glossaryModal" role="dialog" aria-modal="true" aria-labelledby="glossaryModalTitle">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div class="modal-title-row">
+        <h2 class="modal-title" id="glossaryModalTitle">📖 Γλωσσάρι όρων</h2>
+        <button type="button" class="btn" id="closeGlossaryBtn" aria-label="Κλείσιμο γλωσσαρίου">✕ Κλείσιμο</button>
+      </div>
+      <p class="modal-disclaimer">Συμπληρωματικές επεξηγήσεις — δεν είναι κείμενο της πηγής</p>
+      <input type="search" id="glossarySearchInput" class="search-input" placeholder="Αναζήτηση όρου (χωρίς τόνους)..." autocomplete="off">
+    </div>
+    <div class="modal-body" id="glossaryList"></div>
+  </div>
+</div>
+
+<script>
+// === DATA START ===
+const quizConfig = {
+  "course": "Γενική Παθολογία & Παθολογική Ανατομική",
+  "chapter": "Κακοήθη Νεοπλάσματα: Ιστολογικά χαρακτηριστικά – Ιστολογική διαβάθμιση – Σταδιοποίηση",
+  "storageKey": "patho-kakoithi-neoplasmata-v1"
+};
+
+const mcqData = [
+{
+  "id": 1,
+  "slide": [
+    2
+  ],
+  "topic": "Γενικά Χαρακτηριστικά Κακοήθων Νεοπλασμάτων",
+  "type": "definition",
+  "difficulty": "basic",
+  "question": "Ποιος συνδυασμός περιγράφει ορθά τις βιολογικές ιδιότητες και τις κλινικές επιπτώσεις των κακοήθων νεοπλασμάτων;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Ανεξέλεγκτος πολλαπλασιασμός, περιορισμός χωρίς διήθηση, απουσία μεταστατικής ικανότητας, τοπικά προβλήματα, καχεξία και ενίοτε παρανεοπλασματικά σύνδρομα."
+    },
+    {
+      "id": "b",
+      "text": "Ανεξέλεγκτος πολλαπλασιασμός, ικανότητα διήθησης και μετάστασης, τοπικά ή μεταστατικά προβλήματα, καχεξία και ενίοτε παρανεοπλασματικά σύνδρομα."
+    },
+    {
+      "id": "c",
+      "text": "Ανεξέλεγκτος πολλαπλασιασμός, ικανότητα διήθησης και μετάστασης, τοπικά προβλήματα, αδυναμία πρόκλησης καχεξίας και καθολικές ενδοκρινικές εκδηλώσεις."
+    },
+    {
+      "id": "d",
+      "text": "Ρυθμιζόμενος πολλαπλασιασμός, ικανότητα διήθησης και μετάστασης, αποκλειστικά μεταστατικά προβλήματα, καχεξία και ενίοτε παρανεοπλασματικά σύνδρομα."
+    }
+  ],
+  "correctId": "b",
+  "rationale": {
+    "correct": "Τα κακοήθη νεοπλάσματα αποτελούνται από κύτταρα με ανεξέλεγκτο πολλαπλασιασμό που διαθέτουν ικανότητα διήθησης και μετάστασης. Κλινικά προκαλούν τόσο τοπικά προβλήματα όσο και προβλήματα από τις μεταστάσεις τους, μπορούν να οδηγήσουν σε καχεξία, ενώ μερικά προκαλούν ενδοκρινικές εκδηλώσεις ή παρανεοπλασματικά σύνδρομα. Επεξήγηση όρου: Καχεξία είναι η προοδευτική απώλεια μυϊκής μάζας και βάρους σε προχωρημένη κακοήθεια, ενώ παρανεοπλασματικά σύνδρομα είναι απομακρυσμένες εκδηλώσεις που δεν εξηγούνται άμεσα από τη μάζα ή τις μεταστάσεις του όγκου.",
+    "wrong": {
+      "a": "Λανθασμένα αποδίδει περιορισμό χωρίς διήθηση και απουσία μεταστατικής ικανότητας· η ικανότητα διήθησης και μετάστασης είναι θεμελιώδης ιδιότητα των κακοήθων νεοπλασμάτων (παγίδα σύγχυσης με καλοήθη νεοπλάσματα).",
+      "c": "Λανθασμένα αναφέρει αδυναμία πρόκλησης καχεξίας και καθολικές ενδοκρινικές εκδηλώσεις· τα κακοήθη νεοπλάσματα μπορούν να προκαλέσουν καχεξία, ενώ μόνο μερικά προκαλούν ενδοκρινικές εκδηλώσεις ή παρανεοπλασματικά σύνδρομα.",
+      "d": "Λανθασμένα αναφέρει ρυθμιζόμενο πολλαπλασιασμό και αποκλειστικά μεταστατικά προβλήματα· ο πολλαπλασιασμός είναι ανεξέλεγκτος και οι όγκοι προκαλούν τόσο τοπικά προβλήματα όσο και προβλήματα από τις μεταστάσεις τους."
+    },
+    "takeaway": "Κακόηθες νεόπλασμα = ανεξέλεγκτος πολλαπλασιασμός + διήθηση + μετάσταση → τοπικά & μεταστατικά προβλήματα, πιθανή καχεξία και ενίοτε ενδοκρινικές/παρανεοπλασματικές εκδηλώσεις.",
+    "source": "Διαφάνεια 2 — Κακοήθη νεοπλάσματα"
+  },
+  "coverage": [
+    "S002-K001",
+    "S002-K002",
+    "S002-K003",
+    "S002-K004",
+    "S002-K005"
+  ]
+},
+{
+  "id": 2,
+  "slide": [
+    5
+  ],
+  "topic": "Ιστολογικά Χαρακτηριστικά Κακοήθειας",
+  "type": "histology",
+  "difficulty": "intermediate",
+  "question": "Κατά τη μικροσκοπική σύγκριση ενός κακοήθους νεοπλάσματος με τον φυσιολογικό ιστό προέλευσής του, ποιο σύνολο κυτταρικών και πυρηνικών μεταβολών χαρακτηρίζει τα κακοήθη κύτταρα;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Μειωμένη πυρηνοκυτταροπλασματική αναλογία, πυρηνική υποχρωμασία, κυτταρική και πυρηνική πολυμορφία, μεγάλα πυρήνια, απώλεια πολικότητας και εξειδίκευσης."
+    },
+    {
+      "id": "b",
+      "text": "Αυξημένη πυρηνοκυτταροπλασματική αναλογία, πυρηνική υπερχρωμασία, κυτταρική και πυρηνική πολυμορφία, δυσδιάκριτα πυρήνια, διατήρηση πολικότητας και εξειδίκευσης."
+    },
+    {
+      "id": "c",
+      "text": "Αυξημένη πυρηνοκυτταροπλασματική αναλογία, πυρηνική υπερχρωμασία, κυτταρική και πυρηνική ομοιομορφία, μεγάλα πυρήνια, διατήρηση πολικότητας και εξειδίκευσης."
+    },
+    {
+      "id": "d",
+      "text": "Αυξημένη πυρηνοκυτταροπλασματική αναλογία, πυρηνική υπερχρωμασία, κυτταρική και πυρηνική πολυμορφία, μεγάλα πυρήνια, απώλεια πολικότητας και εξειδίκευσης."
+    }
+  ],
+  "correctId": "d",
+  "rationale": {
+    "correct": "Σε σύγκριση με τον ιστό προέλευσής τους, τα κύτταρα των κακοήθων νεοπλασμάτων εμφανίζουν κυτταρική πολυμορφία, αυξημένη πυρηνοκυτταροπλασματική αναλογία, υπερχρωμασία και πολυμορφία των πυρήνων, απώλεια πολικότητας των πυρήνων, μεγάλα πυρήνια και απώλεια χαρακτηριστικών εξειδίκευσης. Επεξήγηση όρου: Η αυξημένη πυρηνοκυτταροπλασματική αναλογία αντανακλά δυσανάλογη διόγκωση του πυρήνα έναντι του κυτταροπλάσματος, ενώ η υπερχρωμασία οφείλεται σε αυξημένη και αδρή συσσώρευση χρωματίνης.",
+    "wrong": {
+      "a": "Αντιστρέφει δύο θεμελιώδη πυρηνικά κριτήρια: στα κακοήθη κύτταρα η πυρηνοκυτταροπλασματική αναλογία είναι αυξημένη (όχι μειωμένη) και οι πυρήνες εμφανίζουν υπερχρωμασία (όχι υποχρωμασία).",
+      "b": "Λανθασμένα αναφέρει δυσδιάκριτα πυρήνια και διατήρηση πολικότητας και εξειδίκευσης· στην κακοήθεια τα πυρήνια είναι μεγάλα, ενώ παρατηρείται απώλεια της πολικότητας των πυρήνων και απώλεια χαρακτηριστικών εξειδίκευσης.",
+      "c": "Λανθασμένα αναφέρει κυτταρική και πυρηνική ομοιομορφία καθώς και διατήρηση πολικότητας και εξειδίκευσης· η κακοήθεια χαρακτηρίζεται από κυτταρική και πυρηνική πολυμορφία (ποικιλία μεγέθους και σχήματος) με απώλεια πολικότητας και εξειδίκευσης."
+    },
+    "takeaway": "Κυτταρική ατυπία κακοήθειας: ↑ N:C αναλογία + υπερχρωμασία + κυτταρική/πυρηνική πολυμορφία + μεγάλα πυρήνια + απώλεια πολικότητας & εξειδίκευσης.",
+    "source": "Διαφάνεια 5 — Διαφορές ανάμεσα στα κακοήθη νεοπλάσματα και τους ιστούς προέλευσής τους"
+  },
+  "coverage": [
+    "S005-K002",
+    "S005-K003",
+    "S005-K004",
+    "S005-K005",
+    "S005-K006",
+    "S005-K007"
+  ]
+},
+{
+  "id": 3,
+  "slide": [
+    5
+  ],
+  "topic": "Ιστολογικά Χαρακτηριστικά Κακοήθειας",
+  "type": "histology",
+  "difficulty": "hard",
+  "question": "Ποια ομάδα ιστολογικών χαρακτηριστικών αντανακλά τόσο τη διαταραγμένη οργάνωση όσο και την παθολογική κυτταρική διαίρεση ενός κακοήθους νεοπλάσματος;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Διαταραγμένο πρότυπο ανάπτυξης, διαταραχή προσανατολισμού κυττάρων, αυξημένη μιτωτική δραστηριότητα και παρουσία ανώμαλων πυρηνοκινησιών."
+    },
+    {
+      "id": "b",
+      "text": "Διατηρημένη αρχιτεκτονική ιστού, διαταραγμένος προσανατολισμός κυττάρων, αυξημένη μιτωτική δραστηριότητα και απουσία ανώμαλων πυρηνοκινησιών."
+    },
+    {
+      "id": "c",
+      "text": "Διαταραγμένο πρότυπο ανάπτυξης, διατηρημένος προσανατολισμός κυττάρων, ελαττωμένη μιτωτική δραστηριότητα και παρουσία ανώμαλων πυρηνοκινησιών."
+    },
+    {
+      "id": "d",
+      "text": "Διαταραγμένο πρότυπο ανάπτυξης, διαταραχή προσανατολισμού κυττάρων, ελαττωμένη μιτωτική δραστηριότητα και απουσία ανώμαλων πυρηνοκινησιών."
+    }
+  ],
+  "correctId": "a",
+  "rationale": {
+    "correct": "Τα κακοήθη νεοπλάσματα διαφοροποιούνται από τον ιστό προέλευσής τους μέσω διαταραχής της αρχιτεκτονικής (που ισοδυναμεί με διαταραγμένο πρότυπο ανάπτυξης), διαταραχής του προσανατολισμού των κυττάρων, αυξημένης μιτωτικής δραστηριότητας και παρουσίας ανώμαλων πυρηνοκινησιών. Επεξήγηση όρου: Ανώμαλες πυρηνοκινησίες είναι παθολογικές μιτώσεις (π.χ. τριπολικές ή πολυπολικές) που υποδηλώνουν ανώμαλη κατανομή χρωμοσωμάτων.",
+    "wrong": {
+      "b": "Λανθασμένα αναφέρει διατηρημένη αρχιτεκτονική ιστού και απουσία ανώμαλων πυρηνοκινησιών· στα κακοήθη νεοπλάσματα η αρχιτεκτονική διαταράσσεται και παρατηρούνται ανώμαλες πυρηνοκινησίες.",
+      "c": "Λανθασμένα αναφέρει διατηρημένο προσανατολισμό κυττάρων και ελαττωμένη μιτωτική δραστηριότητα· στην κακοήθεια ο προσανατολισμός των κυττάρων διαταράσσεται και η μιτωτική δραστηριότητα είναι αυξημένη.",
+      "d": "Αντιστρέφει πλήρως τα χαρακτηριστικά κυτταρικής διαίρεσης: η μιτωτική δραστηριότητα είναι αυξημένη (όχι ελαττωμένη) και συνοδεύεται από παρουσία ανώμαλων πυρηνοκινησιών."
+    },
+    "takeaway": "Ιστική οργάνωση & πολλαπλασιασμός στην κακοήθεια: διαταραχή αρχιτεκτονικής + διαταραχή προσανατολισμού + ↑ μιτώσεις + ανώμαλες πυρηνοκινησίες.",
+    "source": "Διαφάνεια 5 — Διαφορές ανάμεσα στα κακοήθη νεοπλάσματα και τους ιστούς προέλευσής τους"
+  },
+  "coverage": [
+    "S005-K001",
+    "S005-K008",
+    "S005-K009",
+    "S005-K010"
+  ]
+},
+{
+  "id": 4,
+  "slide": [
+    5,
+    6,
+    9,
+    10
+  ],
+  "topic": "Διηθητική Ανάπτυξη & Εξάπλωση",
+  "type": "negative",
+  "difficulty": "intermediate",
+  "question": "Αναφορικά με τη διηθητική ανάπτυξη και την εξάπλωση των κακοήθων νεοπλασμάτων (όπως το αδενοκαρκίνωμα παχέος εντέρου), ποια από τις παρακάτω προτάσεις είναι ΛΑΝΘΑΣΜΕΝΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Η διηθητική ανάπτυξη του αδενοκαρκινώματος στον γύρω ιστό συνοδεύεται από δεσμοπλαστική αντίδραση του στρώματος."
+    },
+    {
+      "id": "b",
+      "text": "Το αδενοκαρκίνωμα παχέος εντέρου μπορεί να διηθήσει τον μυϊκό χιτώνα και τον περικολικό ινολιπώδη ιστό."
+    },
+    {
+      "id": "c",
+      "text": "Η επέκταση των κακοήθων νεοπλασμάτων πραγματοποιείται με διήθηση, χωρίς δυνατότητα διασποράς σε κοιλότητες ή μεταστάσεων."
+    },
+    {
+      "id": "d",
+      "text": "Τα κακοήθη νεοπλάσματα δύνανται να διηθούν λεμφαγγεία, αιμοφόρα αγγεία, καθώς και νεύρα ή περινευρικούς χώρους."
+    }
+  ],
+  "correctId": "c",
+  "rationale": {
+    "correct": "Η πρόταση είναι ΛΑΝΘΑΣΜΕΝΗ επειδή τα κακοήθη νεοπλάσματα δεν περιορίζονται στη διήθηση του στρώματος και παρακείμενων δομών, αλλά χαρακτηρίζονται ρητά τόσο από δυνατότητα διασποράς σε κοιλότητες όσο και από ικανότητα πρόκλησης μεταστάσεων (π.χ. λεμφαδενικών). Επεξήγηση όρου: Διασπορά σε κοιλότητες σημαίνει εμφύτευση νεοπλασματικών κυττάρων σε επιφάνειες σωματικών κοιλοτήτων (όπως το περιτόναιο) όταν ο όγκος διασπάσει το τοίχωμα του οργάνου.",
+    "wrong": {
+      "a": "Η πρόταση είναι ΣΩΣΤΗ: όπως τεκμηριώνεται στο αδενοκαρκίνωμα παχέος εντέρου, η διηθητική ανάπτυξη στο στρώμα συνοδεύεται από δεσμοπλαστική αντίδραση (αντιδραστική ίνωση) του στρώματος.",
+      "b": "Η πρόταση είναι ΣΩΣΤΗ: η διήθηση παρακείμενων δομών στο αδενοκαρκίνωμα παχέος εντέρου περιλαμβάνει την επέκταση στον μυϊκό χιτώνα και στον περικολικό ινολιπώδη ιστό.",
+      "d": "Η πρόταση είναι ΣΩΣΤΗ: στα χαρακτηριστικά διήθησης των κακοήθων νεοπλασμάτων περιλαμβάνονται η διήθηση λεμφαγγείων/αιμοφόρων αγγείων και η διήθηση περινευρικών χώρων/νεύρων."
+    },
+    "takeaway": "Διηθητική εξάπλωση: στρώμα (δεσμοπλαστική αντίδραση) → παρακείμενες δομές (μυϊκός χιτώνας, περικολικό λίπος) → αγγεία/λεμφαγγεία & νεύρα → κοιλότητες & μεταστάσεις.",
+    "source": "Διαφάνειες 5, 6, 9, 10 — Διηθητική ανάπτυξη και εξάπλωση"
+  },
+  "coverage": [
+    "S005-K011",
+    "S005-K012",
+    "S005-K013",
+    "S005-K014",
+    "S005-K015",
+    "S009-K001",
+    "S010-K001"
+  ]
+},
+{
+  "id": 5,
+  "slide": [
+    13
+  ],
+  "topic": "Διαφοροποίηση & Αναπλασία",
+  "type": "definition",
+  "difficulty": "hard",
+  "question": "Πώς ορίζεται η διαφοροποίηση ενός νεοπλάσματος και με ποιον τρόπο εκτιμώνται οι δύο συνιστώσες της στην παθολογική ανατομική;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Μορφολογική και λειτουργική ομοιότητα με το στρώμα του ιστού, με τη μορφολογική να εκτιμάται μικροσκοπικά και τη λειτουργική μέσω ανοσοϊστοχημείας."
+    },
+    {
+      "id": "b",
+      "text": "Μορφολογική και λειτουργική ομοιότητα με τα κύτταρα προέλευσης, με αμφότερες να συνάγονται από την αρχιτεκτονική στο μικροσκόπιο χωρίς ανάγκη ανοσοϊστοχημείας."
+    },
+    {
+      "id": "c",
+      "text": "Μορφολογική και λειτουργική ομοιότητα με τα κύτταρα προέλευσης, με τη λειτουργική να φαίνεται άμεσα μικροσκοπικά και τη μορφολογική από εκφραζόμενες πρωτεΐνες."
+    },
+    {
+      "id": "d",
+      "text": "Μορφολογική και λειτουργική ομοιότητα με τα κύτταρα προέλευσης, με τη μορφολογική να φαίνεται μικροσκοπικά και τη λειτουργική μέσω ανοσοϊστοχημείας πρωτεϊνών."
+    }
+  ],
+  "correctId": "d",
+  "rationale": {
+    "correct": "Διαφοροποίηση είναι ο βαθμός μορφολογικής και λειτουργικής ομοιότητας των νεοπλασματικών κυττάρων με τα κύτταρα προέλευσής τους. Η μορφολογική ομοιότητα φαίνεται κατά την εξέταση στο μικροσκόπιο, ενώ η λειτουργική ομοιότητα συνάγεται από τις πρωτεΐνες που εκφράζονται στα κύτταρα, γεγονός που αναδεικνύει τη χρησιμότητα της ανοσοϊστοχημείας. Επεξήγηση όρου: Η ανοσοϊστοχημεία χρησιμοποιεί ειδικά αντισώματα για την οπτική ανίχνευση συγκεκριμένων πρωτεϊνών σε ιστολογικές τομές.",
+    "wrong": {
+      "a": "Παγίδα σημείου αναφοράς: η ομοιότητα συγκρίνεται με τα φυσιολογικά κύτταρα προέλευσης του νεοπλάσματος και όχι με το υποστηρικτικό στρώμα του ιστού.",
+      "b": "Λανθασμένα περιορίζει την εκτίμηση αμφοτέρων των συνιστωσών στην αρχιτεκτονική του μικροσκοπίου· η λειτουργική ομοιότητα συνάγεται από τις εκφραζόμενες πρωτεΐνες μέσω ανοσοϊστοχημείας.",
+      "c": "Αντιστρέφει τις δύο μεθόδους εκτίμησης: στο μικροσκόπιο φαίνεται η μορφολογική ομοιότητα, ενώ οι εκφραζόμενες πρωτεΐνες αναδεικνύουν τη λειτουργική ομοιότητα."
+    },
+    "takeaway": "Διαφοροποίηση = ομοιότητα με τα κύτταρα προέλευσης: Μορφολογική → μικροσκόπιο | Λειτουργική → εκφραζόμενες πρωτεΐνες (ανοσοϊστοχημεία).",
+    "source": "Διαφάνεια 13 — Διαφοροποίηση και αναπλασία"
+  },
+  "coverage": [
+    "S013-K001",
+    "S013-K002",
+    "S013-K003",
+    "S013-K004"
+  ]
+},
+{
+  "id": 6,
+  "slide": [
+    13,
+    14,
+    15
+  ],
+  "topic": "Διαφοροποίηση & Αναπλασία",
+  "type": "mechanism",
+  "difficulty": "hard",
+  "question": "Τι υποδηλώνει ο όρος αναπλασία σε ένα κακόηθες νεόπλασμα και σε ποιους μηχανισμούς μπορεί να οφείλεται;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Χαμηλή ή μέτρια διαφοροποίηση, η οποία μπορεί να οφείλεται σε αποδιαφοροποίηση ή σε προέλευση από αρχέγονα κύτταρα."
+    },
+    {
+      "id": "b",
+      "text": "Απουσία διαφοροποίησης, η οποία μπορεί να οφείλεται σε αποδιαφοροποίηση ή σε προέλευση του νεοπλάσματος από αρχέγονα κύτταρα."
+    },
+    {
+      "id": "c",
+      "text": "Απουσία διαφοροποίησης, η οποία μπορεί να οφείλεται σε ενίσχυση χαρακτηριστικών εξειδίκευσης ή σε δεσμοπλαστική αντίδραση του στρώματος."
+    },
+    {
+      "id": "d",
+      "text": "Χαμηλή ή μέτρια διαφοροποίηση, η οποία μπορεί να οφείλεται σε ενίσχυση χαρακτηριστικών εξειδίκευσης ή σε δεσμοπλαστική αντίδραση."
+    }
+  ],
+  "correctId": "b",
+  "rationale": {
+    "correct": "Η αναπλασία ορίζεται ως απουσία διαφοροποίησης (πέρα από τους βαθμούς καλής, μέτριας και χαμηλής διαφοροποίησης) και μπορεί να οφείλεται σε δύο μηχανισμούς: είτε σε αποδιαφοροποίηση είτε σε προέλευση του νεοπλάσματος από αρχέγονα κύτταρα. Επεξήγηση όρου: Αποδιαφοροποίηση είναι η απώλεια εξειδικευμένων γνωρισμάτων από ώριμα κύτταρα, ενώ αρχέγονα κύτταρα είναι αδιαφοροποίητα βλαστοκύτταρα ικανά για πολλαπλασιασμό.",
+    "wrong": {
+      "a": "Λανθασμένα ταυτίζει την αναπλασία με τη χαμηλή ή μέτρια διαφοροποίηση· η αναπλασία δηλώνει πλήρη απουσία διαφοροποίησης, αν και οι δύο μηχανισμοί που αναφέρονται είναι σωστοί.",
+      "c": "Δίνει ορθά τον ορισμό (απουσία διαφοροποίησης), αλλά λανθασμένους μηχανισμούς: η κακοήθεια συνοδεύεται από απώλεια (όχι ενίσχυση) εξειδίκευσης, ενώ η δεσμοπλαστική αντίδραση αφορά το στρώμα και δεν προκαλεί αναπλασία.",
+      "d": "Είναι διπλά λανθασμένη: η αναπλασία είναι απουσία (όχι χαμηλή ή μέτρια) διαφοροποίησης και οφείλεται σε αποδιαφοροποίηση ή προέλευση από αρχέγονα κύτταρα."
+    },
+    "takeaway": "Διαφοροποίηση (καλή / μέτρια / χαμηλή) ≠ Αναπλασία (απουσία διαφοροποίησης → αποδιαφοροποίηση ή προέλευση από αρχέγονα κύτταρα).",
+    "source": "Διαφάνειες 13–15 — Αναπλασία και βαθμοί διαφοροποίησης"
+  },
+  "coverage": [
+    "S013-K005",
+    "S013-K006",
+    "S013-K007",
+    "S014-K001"
+  ]
+},
+{
+  "id": 7,
+  "slide": [
+    17,
+    19,
+    21
+  ],
+  "topic": "Ιστολογικά Παραδείγματα Κακοήθων Νεοπλασμάτων",
+  "type": "morphology",
+  "difficulty": "intermediate",
+  "question": "Με βάση τις αρχές διαφοροποίησης και τα ιστολογικά παραδείγματα κακοήθων νεοπλασμάτων, ποια πρόταση είναι επιστημονικά ΟΡΘΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Το ηπατοκυτταρικό καρκίνωμα χαμηλής διαφοροποίησης μπορεί να εμφανίζει νεκρώσεις και διηθήσεις φλεβών, ενώ το οστεοσάρκωμα αναπλαστικούς χαρακτήρες."
+    },
+    {
+      "id": "b",
+      "text": "Ένα καρκίνωμα πλακώδους επιθηλίου καλής διαφοροποίησης χαρακτηρίζεται από πλήρη απουσία μορφολογικής ομοιότητας με το πολύστιβο πλακώδες επιθήλιο."
+    },
+    {
+      "id": "c",
+      "text": "Ένα οστεοσάρκωμα με αναπλαστικούς χαρακτήρες διατηρεί υψηλό βαθμό μορφολογικής και λειτουργικής ομοιότητας με τους φυσιολογικούς οστεοβλάστες."
+    },
+    {
+      "id": "d",
+      "text": "Το ηπατοκυτταρικό καρκίνωμα χαμηλής διαφοροποίησης αναπτύσσεται χωρίς νεκρώσεις και χωρίς ικανότητα διήθησης των φλεβικών αγγείων του ήπατος."
+    }
+  ],
+  "correctId": "a",
+  "rationale": {
+    "correct": "Στα ιστοπαθολογικά παραδείγματα της ύλης τεκμηριώνεται ότι το ηπατοκυτταρικό καρκίνωμα χαμηλής διαφοροποίησης μπορεί να παρουσιάζει εκτεταμένες νεκρώσεις και διηθήσεις φλεβών, ενώ το οστεοσάρκωμα μπορεί να εμφανίζει αναπλαστικούς χαρακτήρες σε αντιπαραβολή με τους φυσιολογικούς οστεοβλάστες. Επεξήγηση όρου: Οι νεκρώσεις σε ταχέως αναπτυσσόμενους όγκους χαμηλής διαφοροποίησης οφείλονται συνήθως σε ανεπαρκή αιμάτωση (ισχαιμία) των καρκινικών κυττάρων.",
+    "wrong": {
+      "b": "Αντίφαση ορισμού: ένα καρκίνωμα πλακώδους επιθηλίου καλής διαφοροποίησης (όπως του λάρυγγα) διατηρεί υψηλή μορφολογική ομοιότητα με το παρακείμενο πολύστιβο πλακώδες επιθήλιο· η απουσία ομοιότητας ορίζει την αναπλασία.",
+      "c": "Αντίφαση ορισμού: οι αναπλαστικοί χαρακτήρες στο οστεοσάρκωμα δηλώνουν απουσία διαφοροποίησης, δηλαδή έντονη απόκλιση (όχι υψηλή ομοιότητα) από τους φυσιολογικούς οστεοβλάστες.",
+      "d": "Διαψεύδεται ευθέως τόσο από τη γενική ικανότητα αγγειακής διήθησης των κακοήθων νεοπλασμάτων όσο και από το ιστολογικό παράδειγμα ηπατοκυτταρικού καρκινώματος χαμηλής διαφοροποίησης με νεκρώσεις και διηθήσεις φλεβών."
+    },
+    "takeaway": "Καλής διαφοροποίησης πλακώδες καρκίνωμα ≈ πολύστιβο πλακώδες επιθήλιο | Χαμηλής διαφοροποίησης ηπατοκυτταρικό καρκίνωμα → νεκρώσεις & διηθήσεις φλεβών | Αναπλαστικό οστεοσάρκωμα ≠ φυσιολογικοί οστεοβλάστες.",
+    "source": "Διαφάνειες 17, 19, 21 — Ιστολογικά παραδείγματα διαφοροποίησης και αναπλασίας"
+  },
+  "coverage": [
+    "S017-K001",
+    "S019-K001",
+    "S021-K001"
+  ]
+},
+{
+  "id": 8,
+  "slide": [
+    22,
+    23
+  ],
+  "topic": "Ιστολογικά Παραδείγματα Κακοήθων Νεοπλασμάτων",
+  "type": "comparison",
+  "difficulty": "basic",
+  "question": "Ποια διαφορά διακρίνει ένα καλοήθες λίπωμα από το αντίστοιχο κακόηθες λιποσάρκωμα με βάση τα μακροσκοπικά και ιστολογικά χαρακτηριστικά των νεοπλασμάτων;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Το λιποσάρκωμα περιβάλλεται από σαφή κάψα που περιορίζει το λίπος, ενώ το λίπωμα εμφανίζει διηθητική ανάπτυξη."
+    },
+    {
+      "id": "b",
+      "text": "Τόσο το λίπωμα όσο και το λιποσάρκωμα περιβάλλονται από κάψα χωρίς κυτταρική πολυμορφία ή διηθητική ανάπτυξη."
+    },
+    {
+      "id": "c",
+      "text": "Το λίπωμα περιβάλλεται από κάψα γύρω από το λίπος, ενώ το λιποσάρκωμα εμφανίζει κακοήθη διηθητική ανάπτυξη."
+    },
+    {
+      "id": "d",
+      "text": "Το λίπωμα στερείται κάψας και δίνει μεταστάσεις, ενώ το λιποσάρκωμα αποτελείται από ώριμο λίπος εντός κάψας."
+    }
+  ],
+  "correctId": "c",
+  "rationale": {
+    "correct": "Το λίπωμα είναι καλοήθες νεόπλασμα λιπώδους ιστού που αποτελείται από λίπος σαφώς περιβαλλόμενο από ινώδη κάψα, ενώ το λιποσάρκωμα ως κακόηθες νεόπλασμα εμφανίζει διηθητική ανάπτυξη και κυτταρικά γνωρίσματα κακοήθειας. Επεξήγηση όρου: Η ινώδης κάψα οριοθετεί πολλά καλοήθη νεοπλάσματα από τους γύρω ιστούς, διευκολύνοντας την πλήρη χειρουργική αφαίρεσή τους.",
+    "wrong": {
+      "a": "Αντιστρέφει πλήρως τις δύο οντότητες: το καλοήθες λίπωμα (όχι το λιποσάρκωμα) περιβάλλεται από κάψα, ενώ το λιποσάρκωμα εμφανίζει διηθητική ανάπτυξη.",
+      "b": "Λανθασμένα εξισώνει το κακόηθες λιποσάρκωμα με το καλοήθες λίπωμα· το λιποσάρκωμα είναι κακόηθες νεόπλασμα και χαρακτηρίζεται από διηθητική ανάπτυξη και κυτταρική ατυπία.",
+      "d": "Αποδίδει κακοήθη χαρακτηριστικά (απουσία κάψας, μεταστάσεις) στο καλοήθες λίπωμα και καλοήθη χαρακτηριστικά (ώριμο λίπος εντός κάψας) στο κακόηθες λιποσάρκωμα."
+    },
+    "takeaway": "Λίπωμα (καλοήθες) = λίπος + ινώδης κάψα | Λιποσάρκωμα (κακόηθες) = διηθητική ανάπτυξη & κακοήθης κυτταρομορφολογία.",
+    "source": "Διαφάνειες 22–23 — Λιποσάρκωμα και λίπωμα"
+  },
+  "coverage": [
+    "S022-K001",
+    "S023-K001"
+  ]
+},
+{
+  "id": 9,
+  "slide": [
+    13,
+    24,
+    25
+  ],
+  "topic": "Ανοσοϊστοχημεία & Λειτουργική Διαφοροποίηση",
+  "type": "molecular",
+  "difficulty": "hard",
+  "question": "Κατά την ανοσοϊστοχημική διερεύνηση ενός σαρκώματος για την ανάδειξη της λειτουργικής του διαφοροποίησης, η θετική έκφραση των πρωτεϊνών α-SMA και καλδεσμόνης τεκμηριώνει τη διάγνωση ποιας οντότητας;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Οστεοσαρκώματος, επιβεβαιώνοντας τη λειτουργική ομοιότητα των νεοπλασματικών κυττάρων με τους φυσιολογικούς οστεοβλάστες."
+    },
+    {
+      "id": "b",
+      "text": "Λειομυοσαρκώματος, επιβεβαιώνοντας τη λειτουργική ομοιότητα με τα κύτταρα προέλευσης μέσω των εκφραζόμενων πρωτεϊνών."
+    },
+    {
+      "id": "c",
+      "text": "Λιποσαρκώματος, επιβεβαιώνοντας τη λειτουργική διαφοροποίηση των νεοπλασματικών κυττάρων προς ώριμο περιγεγραμμένο λιπώδη ιστό."
+    },
+    {
+      "id": "d",
+      "text": "Καρκινώματος πλακώδους επιθηλίου, επιβεβαιώνοντας τη λειτουργική ομοιότητα με το παρακείμενο πολύστιβο πλακώδες επιθήλιο."
+    }
+  ],
+  "correctId": "b",
+  "rationale": {
+    "correct": "Η θετική ανοσοϊστοχημική χρώση για τις πρωτεΐνες α-SMA και καλδεσμόνη αποτελεί το παράδειγμα επιβεβαίωσης του λειομυοσαρκώματος στην ύλη, αναδεικνύοντας τη λειτουργική ομοιότητα των νεοπλασματικών κυττάρων με τα κύτταρα προέλευσής τους. Επεξήγηση όρου: Η α-SMA (α-ακτίνη λείων μυών) και η καλδεσμόνη είναι συσταλτικές πρωτεΐνες που εκφράζονται χαρακτηριστικά στον λείο μυϊκό ιστό.",
+    "wrong": {
+      "a": "Λανθασμένη οντότητα: το οστεοσάρκωμα σχετίζεται με τους οστεοβλάστες και όχι με τους λειομυϊκούς ανοσοϊστοχημικούς δείκτες α-SMA και καλδεσμόνη.",
+      "c": "Λανθασμένη οντότητα: το λιποσάρκωμα αφορά διαφοροποίηση λιπώδους ιστού (και δεν αποτελεί περιγεγραμμένο ώριμο ιστό), ενώ η α-SMA και η καλδεσμόνη χαρακτηρίζουν το λειομυοσάρκωμα.",
+      "d": "Λανθασμένη οντότητα και κατηγορία: το καρκίνωμα πλακώδους επιθηλίου είναι επιθηλιακό καρκίνωμα (όχι σάρκωμα) και δεν ταυτοποιείται με τους λειομυϊκούς δείκτες α-SMA και καλδεσμόνη."
+    },
+    "takeaway": "Λειομυοσάρκωμα → θετική ΑΙΧ για α-SMA & καλδεσμόνη (πρακτική εφαρμογή ανάδειξης λειτουργικής ομοιότητας).",
+    "source": "Διαφάνειες 13, 24–25 — Λειομυοσάρκωμα (α-SMA και καλδεσμόνη)"
+  },
+  "coverage": [
+    "S025-K001"
+  ]
+},
+{
+  "id": 10,
+  "slide": [
+    26
+  ],
+  "topic": "Καρκινώματα vs Σαρκώματα",
+  "type": "comparison",
+  "difficulty": "intermediate",
+  "question": "Ποια σύγκριση αποδίδει με ακρίβεια τη σχετική συχνότητα και τις κύριες οδούς μετάστασης ανάμεσα στα καρκινώματα και στα σαρκώματα;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Τα σαρκώματα είναι πολύ συχνότερα με λεμφική και αιματική μετάσταση (πρώτα επιχώριοι λεμφαδένες), ενώ τα καρκινώματα μεθίστανται κυρίως αιματικά."
+    },
+    {
+      "id": "b",
+      "text": "Τα καρκινώματα είναι πολύ συχνότερα δίχως αιματική διασπορά, ενώ τα σαρκώματα μεθίστανται συνήθως λεμφικά σε επιχώριους λεμφαδένες και σπανιότερα αιματικά."
+    },
+    {
+      "id": "c",
+      "text": "Τα καρκινώματα είναι πολύ συχνότερα με λεμφική και αιματική μετάσταση (πρώτα επιχώριοι λεμφαδένες), ενώ τα σαρκώματα συνήθως αιματικά, σπανιότερα λεμφικά."
+    },
+    {
+      "id": "d",
+      "text": "Τα καρκινώματα είναι πολύ συχνότερα με κύρια αιματική μετάσταση και σπάνια λεμφική, ενώ τα σαρκώματα προσβάλλουν πρώτα τους επιχώριους λεμφαδένες."
+    }
+  ],
+  "correctId": "c",
+  "rationale": {
+    "correct": "Τα καρκινώματα είναι πολύ συχνότερα από τα σαρκώματα και δίνουν μεταστάσεις τόσο με τη λεμφική όσο και με την αιματική οδό, με τις πρώτες μεταστάσεις τους να αφορούν συνήθως τους επιχώριους λεμφαδένες. Αντίθετα, τα σαρκώματα δίνουν συνήθως μεταστάσεις με την αιματική οδό και σπανιότερα με τη λεμφική οδό. Επεξήγηση όρου: Επιχώριοι λεμφαδένες είναι οι ανατομικά πλησιέστεροι λεμφαδένες που παροχετεύουν τη λέμφο της περιοχής του πρωτοπαθούς όγκου.",
+    "wrong": {
+      "a": "Αντιστρέφει πλήρως τόσο τη συχνότητα όσο και τις οδούς μετάστασης: τα καρκινώματα (όχι τα σαρκώματα) είναι πολύ συχνότερα και μεθίστανται πρώτα στους επιχώριους λεμφαδένες.",
+      "b": "Λανθασμένα αποκλείει την αιματική διασπορά από τα καρκινώματα (μεθίστανται τόσο λεμφικά όσο και αιματικά) και αντιστρέφει την κύρια οδό των σαρκωμάτων (συνήθως αιματική, σπανιότερα λεμφική).",
+      "d": "Δίνει ορθά τη μεγαλύτερη συχνότητα των καρκινωμάτων, αλλά αντιμεταθέτει τις χαρακτηριστικές οδούς μετάστασης ανάμεσα σε καρκινώματα και σαρκώματα."
+    },
+    "takeaway": "Καρκινώματα: πολύ συχνότερα, λεμφική + αιματική οδός (πρώτα επιχώριοι λεμφαδένες) | Σαρκώματα: σπανιότερα, κυρίως αιματική οδός (σπανιότερα λεμφική).",
+    "source": "Διαφάνεια 26 — Σύγκριση καρκινωμάτων και σαρκωμάτων"
+  },
+  "coverage": [
+    "S026-K001",
+    "S026-K002",
+    "S026-K003",
+    "S026-K004"
+  ]
+},
+{
+  "id": 11,
+  "slide": [
+    27
+  ],
+  "topic": "Προδιηθητική Φάση: Δυσπλασία & Καρκίνωμα in situ",
+  "type": "definition",
+  "difficulty": "basic",
+  "question": "Τι δηλώνει ο όρος καρκίνωμα in situ, ποιο αποτελεί χαρακτηριστικό παράδειγμα στην επιδερμίδα και ποια είναι η έκβαση μετά από πλήρη εξαίρεσή του;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Ήπιες δυσπλαστικές αλλοιώσεις στα κατώτερα στρώματα του επιθηλίου, παράδειγμα η νόσος Bowen, με πλήρη εξαίρεση να δίνει 100% ίαση."
+    },
+    {
+      "id": "b",
+      "text": "Βαριές δυσπλαστικές αλλοιώσεις σε ολόκληρο το πάχος του επιθηλίου, παράδειγμα η νόσος Bowen, με πλήρη εξαίρεση να δίνει 100% ίαση."
+    },
+    {
+      "id": "c",
+      "text": "Βαριές δυσπλαστικές αλλοιώσεις σε ολόκληρο το πάχος του επιθηλίου, παράδειγμα το πλακώδες καρκίνωμα λάρυγγα, με αδυναμία πλήρους ίασης μετά εξαίρεση."
+    },
+    {
+      "id": "d",
+      "text": "Βαριές δυσπλαστικές αλλοιώσεις με αρχόμενη διήθηση του υποκείμενου στρώματος, παράδειγμα η νόσος Bowen, με πλήρη εξαίρεση να δίνει 100% ίαση."
+    }
+  ],
+  "correctId": "b",
+  "rationale": {
+    "correct": "Ορισμένα νεοπλάσματα ανιχνεύονται στην προδιηθητική φάση (δυσπλασία, καρκίνωμα in situ). Ο όρος «καρκίνωμα in situ» υποδηλώνει ότι οι δυσπλαστικές αλλοιώσεις είναι βαριές και αφορούν ολόκληρο το πάχος του επιθηλίου, χωρίς διήθηση. Χαρακτηριστικό παράδειγμα ενδοεπιθηλιακού (in situ) καρκινώματος της επιδερμίδας είναι η νόσος Bowen, και στη φάση αυτή η πλήρης εξαίρεση εξασφαλίζει 100% ίαση. Επεξήγηση όρου: Επειδή η βασική μεμβράνη παραμένει άθικτη και τα κύτταρα δεν έχουν πρόσβαση σε αγγεία ή λεμφαγγεία του στρώματος, δεν υπάρχει κίνδυνος μετάστασης και η ριζική αφαίρεση θεραπεύει οριστικά τη νόσο.",
+    "wrong": {
+      "a": "Παγίδα βαθμού και έκτασης: το καρκίνωμα in situ δεν αφορά ήπιες αλλοιώσεις στα κατώτερα στρώματα, αλλά βαριές δυσπλαστικές αλλοιώσεις που καταλαμβάνουν ολόκληρο το πάχος του επιθηλίου.",
+      "c": "Διπλό σφάλμα: το πλακώδες καρκίνωμα λάρυγγα στις προηγούμενες ενότητες παρουσιάστηκε ως διηθητικό καρκίνωμα (όχι ως παράδειγμα in situ επιδερμίδας, που είναι η νόσος Bowen), ενώ στην προδιηθητική φάση η πλήρης εξαίρεση επιτυγχάνει 100% ίαση.",
+      "d": "Κρίσιμη παγίδα ορισμού: αν υπάρχει διήθηση του υποκείμενου στρώματος, το νεόπλασμα παύει να είναι προδιηθητικό / in situ και χαρακτηρίζεται πλέον διηθητικό καρκίνωμα."
+    },
+    "takeaway": "Καρκίνωμα in situ = βαριές δυσπλαστικές αλλοιώσεις σε ΟΛΟ το πάχος του επιθηλίου (χωρίς διήθηση) · Παράδειγμα επιδερμίδας: νόσος Bowen · Πλήρης εξαίρεση → 100% ίαση.",
+    "source": "Διαφάνεια 27 — Προδιηθητική φάση και νόσος Bowen"
+  },
+  "coverage": [
+    "S027-K001",
+    "S027-K002",
+    "S027-K003",
+    "S027-K004"
+  ]
+},
+{
+  "id": 12,
+  "slide": [
+    28
+  ],
+  "topic": "Προδιηθητική Φάση: Δυσπλασία & Καρκίνωμα in situ",
+  "type": "clinical",
+  "difficulty": "basic",
+  "question": "Σε ποιο όργανο έχει καθιερωθεί η ορολογία CIN (CIN I, CIN II, CIN III) για τις δυσπλαστικές αλλοιώσεις και ποια εξέταση αποτελεί τη βάση πρόληψης του διηθητικού καρκινώματος εκεί;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Στον μαστό, όπου η διερεύνηση των ενδοεπιθηλιακών αλλοιώσεων με ανοσοϊστοχημεία οιστρογονικών υποδοχέων προλαμβάνει το διηθητικό καρκίνωμα των πόρων."
+    },
+    {
+      "id": "b",
+      "text": "Στον προστάτη αδένα, όπου η διερεύνηση των προδιηθητικών αλλοιώσεων με βιοψία βελόνης αποτελεί τη βάση πρόληψης του διηθητικού καρκινώματος."
+    },
+    {
+      "id": "c",
+      "text": "Στην επιδερμίδα, όπου η διερεύνηση της νόσου Bowen με φθορίζοντα υβριδισμό in situ αποτελεί τη βάση πρόληψης του διηθητικού καρκινώματος."
+    },
+    {
+      "id": "d",
+      "text": "Στον τράχηλο της μήτρας, όπου η διερεύνηση τέτοιων αλλοιώσεων με το τεστ Παπανικολάου αποτελεί τη βάση πρόληψης του διηθητικού καρκινώματος."
+    }
+  ],
+  "correctId": "d",
+  "rationale": {
+    "correct": "Οι δυσπλαστικές αλλοιώσεις και το καρκίνωμα in situ έχουν μελετηθεί εκτενώς στον τράχηλο της μήτρας, όπου καθιερώθηκε η ορολογία CIN (Cervical Intraepithelial Neoplasia: CIN I, CIN II, CIN III). Η ανίχνευσή τους μέσω του τεστ Παπανικολάου αποτελεί τη βάση της πρόληψης του διηθητικού καρκινώματος του τραχήλου, καθώς επιτρέπει την αντιμετώπιση στην προδιηθητική φάση. Επεξήγηση όρου: Οι βαθμοί CIN I, II και III αντιστοιχούν προοδευτικά σε επέκταση των δυσπλαστικών κυττάρων από το κατώτερο τριτημόριο έως ολόκληρο το πάχος του πλακώδους επιθηλίου του τραχήλου.",
+    "wrong": {
+      "a": "Λανθασμένο όργανο και εξέταση: η ορολογία CIN αφορά τον τράχηλο της μήτρας (Cervical), ενώ η ΑΙΧ οιστρογονικών υποδοχέων στον μαστό είναι προγνωστικός/προβλεπτικός δείκτης θεραπείας και όχι μέθοδος πληθυσμιακής πρόληψης.",
+      "b": "Λανθασμένο όργανο και εξέταση: η βιοψία με βελόνη στον προστάτη θέτει τη διάγνωση του αδενοκαρκινώματος και δεν σχετίζεται με το σύστημα CIN.",
+      "c": "Λανθασμένο όργανο και εξέταση: στην επιδερμίδα το in situ καρκίνωμα ονομάζεται νόσος Bowen (όχι CIN), ενώ η τεχνική FISH χρησιμοποιείται για γονιδιακή ενίσχυση όπως του HER2."
+    },
+    "takeaway": "Τράχηλος μήτρας → φάσμα CIN I → CIN II → CIN III (Cervical Intraepithelial Neoplasia) · Τεστ Παπανικολάου = βάση πρόληψης του διηθητικού καρκινώματος.",
+    "source": "Διαφάνεια 28 — Δυσπλασία, CIN και τεστ Παπανικολάου"
+  },
+  "coverage": [
+    "S028-K001",
+    "S028-K002"
+  ]
+},
+{
+  "id": 13,
+  "slide": [
+    28
+  ],
+  "topic": "Προδιηθητική Φάση: Δυσπλασία & Καρκίνωμα in situ",
+  "type": "histology",
+  "difficulty": "hard",
+  "question": "Ποιος συνδυασμός μικροσκοπικών γνωρισμάτων περιγράφει με ακρίβεια τα δυσπλαστικά κύτταρα και τη θεμελιώδη βιολογική τους διαφορά από τα διηθητικά κακοήθη κύτταρα;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Αυξημένη πυρηνοκυτταροπλασματική αναλογία, πυρηνική υπερχρωμασία, ανωμαλίες πυρηνικού περιγράμματος, διαταραχή αξονικού προσανατολισμού, αυξημένες μιτώσεις, αλλά απουσία διηθητικής ικανότητας."
+    },
+    {
+      "id": "b",
+      "text": "Αυξημένη πυρηνοκυτταροπλασματική αναλογία, πυρηνική υπερχρωμασία, ανωμαλίες πυρηνικού περιγράμματος, διατήρηση αξονικού προσανατολισμού, αυξημένες μιτώσεις, αλλά απουσία διηθητικής ικανότητας."
+    },
+    {
+      "id": "c",
+      "text": "Μειωμένη πυρηνοκυτταροπλασματική αναλογία, πυρηνική υπερχρωμασία, ανωμαλίες πυρηνικού περιγράμματος, διαταραχή αξονικού προσανατολισμού, ελαττωμένες μιτώσεις, αλλά απουσία διηθητικής ικανότητας."
+    },
+    {
+      "id": "d",
+      "text": "Αυξημένη πυρηνοκυτταροπλασματική αναλογία, πυρηνική υπερχρωμασία, ανωμαλίες πυρηνικού περιγράμματος, διαταραχή αξονικού προσανατολισμού, αυξημένες μιτώσεις και αρχόμενη διηθητική ικανότητα."
+    }
+  ],
+  "correctId": "a",
+  "rationale": {
+    "correct": "Τα δυσπλαστικά κύτταρα μοιράζονται πολλά κυτταρομορφολογικά γνωρίσματα κακοήθειας: αυξημένη πυρηνοκυτταροπλασματική αναλογία, πυρηνική υπερχρωμασία, ανωμαλίες του πυρηνικού περιγράμματος, διαταραχή του αξονικού προσανατολισμού και αυξημένη μιτωτική δραστηριότητα. Ωστόσο, το καθοριστικό στοιχείο που τα διακρίνει από το διηθητικό καρκίνωμα είναι ότι ΔΕΝ διαθέτουν διηθητική ικανότητα. Επεξήγηση όρου: Ανωμαλίες πυρηνικού περιγράμματος είναι οι ακανόνιστες εντομές, πτυχώσεις ή γωνιώσεις της πυρηνικής μεμβράνης αντί του ομαλού ωοειδούς σχήματος των φυσιολογικών πυρήνων.",
+    "wrong": {
+      "b": "Λεπτή παγίδα ιστολογίας: τα δυσπλαστικά κύτταρα παρουσιάζουν διαταραχή (όχι διατήρηση) του αξονικού προσανατολισμού, καθώς χάνουν τη φυσιολογική τους διάταξη ως προς τη βασική μεμβράνη.",
+      "c": "Αντιστρέφει δύο θεμελιώδη χαρακτηριστικά: στη δυσπλασία η πυρηνοκυτταροπλασματική αναλογία είναι αυξημένη (όχι μειωμένη) και η μιτωτική δραστηριότητα είναι αυξημένη (όχι ελαττωμένη).",
+      "d": "Παγίδα σύγχυσης με διηθητικό καρκίνωμα: όλα τα κυτταρικά γνωρίσματα είναι ορθά, αλλά τα δυσπλαστικά κύτταρα ρητά ΔΕΝ διαθέτουν διηθητική ικανότητα."
+    },
+    "takeaway": "Δυσπλαστικά κύτταρα = ↑ N:C + υπερχρωμασία + ανωμαλίες πυρηνικού περιγράμματος + διαταραχή αξονικού προσανατολισμού + ↑ μιτώσεις, ΧΩΡΙΣ διηθητική ικανότητα.",
+    "source": "Διαφάνεια 28 — Μορφολογικά χαρακτηριστικά δυσπλαστικών κυττάρων"
+  },
+  "coverage": [
+    "S028-K003",
+    "S028-K004"
+  ]
+},
+{
+  "id": 14,
+  "slide": [
+    27,
+    29,
+    30
+  ],
+  "topic": "Προδιηθητική Φάση: Δυσπλασία & Καρκίνωμα in situ",
+  "type": "integrative",
+  "difficulty": "intermediate",
+  "question": "Στη μικροσκοπική εξέταση βιοψίας μαστού ανευρίσκεται ενδοεπιθηλιακό (in situ) καρκίνωμα των πόρων σε συνύπαρξη με εστίες διηθητικού καρκινώματος των πόρων. Ποια ερμηνεία είναι ΟΡΘΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Η συνύπαρξη των δύο μορφών αποκλείει τη διηθητική ικανότητα, καθιστώντας τη βλάβη αμιγώς προδιηθητική με 100% ίαση."
+    },
+    {
+      "id": "b",
+      "text": "Το ενδοεπιθηλιακό καρκίνωμα αντιστοιχεί στη διήθηση του στρώματος, ενώ το διηθητικό καρκίνωμα περιορίζεται εντός των φυσιολογικών πόρων."
+    },
+    {
+      "id": "c",
+      "text": "Η βλάβη έχει υπερβεί την αμιγώς προδιηθητική φάση των πόρων, οπότε δεν ισχύει πλέον η εγγύηση 100% ίασης."
+    },
+    {
+      "id": "d",
+      "text": "Το ενδοεπιθηλιακό καρκίνωμα των πόρων εμφανίζεται αποκλειστικά μεμονωμένα στον μαστό και δεν δύναται να συνυπάρχει με διηθητικό."
+    }
+  ],
+  "correctId": "c",
+  "rationale": {
+    "correct": "Στον μαστό το ενδοεπιθηλιακό (in situ) καρκίνωμα των πόρων αντιπροσωπεύει την προδιηθητική φάση εντός των πόρων, αλλά μπορεί να συνυπάρχει με διηθητικό καρκίνωμα των πόρων. Από τη στιγμή που υπάρχουν εστίες διηθητικού καρκινώματος, το νεόπλασμα έχει υπερβεί την αμιγώς προδιηθητική φάση (όπου η πλήρης εξαίρεση δίνει 100% ίαση) και διαθέτει πλέον ικανότητα διήθησης και δυνητικής μετάστασης. Επεξήγηση όρου: Το ενδοεπιθηλιακό καρκίνωμα των πόρων (DCIS) περιορίζεται εντός της βασικής μεμβράνης και των μυοεπιθηλιακών κυττάρων του πόρου, ενώ η διάσπασή τους σηματοδοτεί τη μετάβαση σε διηθητικό πορογενές καρκίνωμα.",
+    "wrong": {
+      "a": "Η παρουσία διηθητικών εστιών σημαίνει ακριβώς ότι το νεόπλασμα έχει αποκτήσει διηθητική ικανότητα· η εγγύηση 100% ίασης με απλή πλήρη εξαίρεση αφορά την προδιηθητική φάση.",
+      "b": "Αντιστρέφει πλήρως τους δύο όρους: το ενδοεπιθηλιακό (in situ) περιορίζεται εντός των πόρων, ενώ το διηθητικό καρκίνωμα είναι εκείνο που διηθεί το γύρω στρώμα.",
+      "d": "Διαψεύδεται ευθέως από την ιστολογική τεκμηρίωση της ύλης, όπου παρουσιάζεται ρητά «in situ και διηθητικό καρκίνωμα των πόρων» στο ίδιο ιστολογικό πεδίο."
+    },
+    "takeaway": "Μαστός: το in situ καρκίνωμα των πόρων μπορεί να συνυπάρχει με διηθητικό καρκίνωμα · η εγγύηση 100% ίασης ισχύει μόνο όσο η νόσος παραμένει αμιγώς in situ.",
+    "source": "Διαφάνειες 27, 29–30 — Ενδοεπιθηλιακό (in situ) και διηθητικό καρκίνωμα των πόρων"
+  },
+  "coverage": [
+    "S029-K001",
+    "S030-K001"
+  ]
+},
+{
+  "id": 15,
+  "slide": [
+    31
+  ],
+  "topic": "Προγνωστικοί Παράγοντες: Διαβάθμιση & Σταδιοποίηση",
+  "type": "comparison",
+  "difficulty": "intermediate",
+  "question": "Αναφορικά με τους τέσσερις κύριους προγνωστικούς παράγοντες των κακοήθων νεοπλασμάτων, ποια διάκριση μεταξύ διαβάθμισης (grade) και σταδίου (stage) είναι ΟΡΘΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Η διαβάθμιση εκφράζει την έκταση της νόσου κατά το σύστημα TNM, ενώ το στάδιο αφορά τη διαφοροποίηση και τη μιτωτική δραστηριότητα."
+    },
+    {
+      "id": "b",
+      "text": "Η διαβάθμιση βασίζεται σε παραμέτρους διαφοροποίησης και πρόσθετες παραμέτρους όπως οι μιτώσεις, ενώ το στάδιο εκφράζει την έκταση κατά TNM."
+    },
+    {
+      "id": "c",
+      "text": "Η διαβάθμιση αξιολογεί αποκλειστικά τους δείκτες πρόβλεψης απάντησης σε θεραπεία, ενώ το στάδιο εκφράζει αποκλειστικά τον ιστολογικό τύπο του όγκου."
+    },
+    {
+      "id": "d",
+      "text": "Τόσο η διαβάθμιση όσο και το στάδιο εκτιμούν την έκταση της νόσου κατά TNM, χωρίς να λαμβάνουν υπόψη τη διαφοροποίηση."
+    }
+  ],
+  "correctId": "b",
+  "rationale": {
+    "correct": "Οι τέσσερις κύριοι προγνωστικοί παράγοντες είναι: (1) ο ιστολογικός τύπος, (2) η διαβάθμιση (grade), η οποία περιλαμβάνει παραμέτρους σχετικές με τη διαφοροποίηση συν πρόσθετες παραμέτρους όπως η μιτωτική δραστηριότητα, (3) το στάδιο (stage), που εκφράζει την ανατομική έκταση της νόσου σύμφωνα με το σύστημα TNM (tumor – lymph nodes – metastases), και (4) οι δείκτες βιολογικής συμπεριφοράς / πρόβλεψης απάντησης σε θεραπεία. Επεξήγηση όρου: Κλινικά, το στάδιο (TNM) αποτελεί κατά κανόνα τον ισχυρότερο προγνωστικό παράγοντα, αλλά η διαβάθμιση και οι μοριακοί δείκτες καθορίζουν τη βιολογική επιθετικότητα και τη θεραπευτική επιλογή.",
+    "wrong": {
+      "a": "Κλασική παγίδα αντιστροφής grade ↔ stage: το στάδιο (stage) εκφράζει την έκταση της νόσου κατά TNM, ενώ η διαβάθμιση (grade) αφορά τη διαφοροποίηση και τη μιτωτική δραστηριότητα.",
+      "c": "Συγχέει τους τέσσερις διακριτούς προγνωστικούς παράγοντες: ο ιστολογικός τύπος και οι δείκτες πρόβλεψης απάντησης σε θεραπεία αποτελούν ξεχωριστούς παράγοντες από το grade και το stage.",
+      "d": "Λανθασμένα εξισώνει το grade με το TNM και αποκλείει τη διαφοροποίηση, η οποία αποτελεί τον πυρήνα της ιστολογικής διαβάθμισης."
+    },
+    "takeaway": "4 Προγνωστικοί παράγοντες: (1) Ιστολογικός τύπος · (2) Grade = διαφοροποίηση + πρόσθετες (π.χ. μιτώσεις) · (3) Stage = έκταση νόσου (TNM) · (4) Δείκτες συμπεριφοράς/θεραπείας.",
+    "source": "Διαφάνεια 31 — Προγνωστικοί παράγοντες κακοήθων νεοπλασμάτων"
+  },
+  "coverage": [
+    "S031-K001",
+    "S031-K002",
+    "S031-K003",
+    "S031-K004"
+  ]
+},
+{
+  "id": 16,
+  "slide": [
+    32
+  ],
+  "topic": "Ιστολογική Διαβάθμιση Καρκινώματος Μαστού",
+  "type": "definition",
+  "difficulty": "intermediate",
+  "question": "Ποια τρία ιστολογικά κριτήρια βαθμολογούνται από 1 έως 3 στο σύστημα διαβάθμισης του καρκινώματος μαστού και ποια τεχνική λεπτομέρεια αφορά την καταμέτρηση μιτώσεων;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Μέγεθος πρωτοπαθούς όγκου, πυρηνική πολυμορφία και καταμέτρηση μιτώσεων ανά 10 πεδία μεγάλης μεγέθυνσης, ανεξάρτητα από τον τύπο του φακού."
+    },
+    {
+      "id": "b",
+      "text": "Σχηματισμός σωληναρίων, δεσμοπλαστική αντίδραση και καταμέτρηση μιτώσεων ανά 10 πεδία μεγάλης μεγέθυνσης, η οποία ποικίλλει ανάλογα με τον φακό."
+    },
+    {
+      "id": "c",
+      "text": "Σχηματισμός σωληναρίων, διήθηση λεμφαδένων και καταμέτρηση μιτώσεων ανά 10 πεδία μεγάλης μεγέθυνσης, η οποία ποικίλλει ανάλογα με τον φακό."
+    },
+    {
+      "id": "d",
+      "text": "Σχηματισμός σωληναρίων, πυρηνική πολυμορφία και καταμέτρηση μιτώσεων ανά 10 πεδία μεγάλης μεγέθυνσης, η οποία ποικίλλει ανάλογα με τον φακό."
+    }
+  ],
+  "correctId": "d",
+  "rationale": {
+    "correct": "Η διαβάθμιση του καρκινώματος μαστού (Πίνακας 11.1) βασίζεται στην εκτίμηση τριών κριτηρίων που βαθμολογούνται από 1 έως 3 το καθένα: (1) ανάπτυξη σωληνωδών σχηματισμών (σχηματισμός σωληναρίων), (2) πυρηνική πολυμορφία και (3) καταμέτρηση μιτώσεων ανά 10 πεδία μεγάλης μεγέθυνσης. Σημαντική τεχνική λεπτομέρεια είναι ότι τα αριθμητικά όρια των μιτώσεων ποικίλλουν ανάλογα με τον τύπο του φακού του μικροσκοπίου. Επεξήγηση όρου: Αυτό συμβαίνει επειδή διαφορετικοί αντικειμενικοί φακοί 40× έχουν διαφορετική διάμετρο οπτικού πεδίου (mm²), οπότε τα κατώφλια προσαρμόζονται στην πραγματική επιφάνεια που εξετάζεται.",
+    "wrong": {
+      "a": "Διπλό σφάλμα: το μέγεθος του πρωτοπαθούς όγκου είναι παράμετρος σταδιοποίησης (T του TNM) και όχι διαβάθμισης, ενώ η καταμέτρηση μιτώσεων εξαρτάται (δεν είναι ανεξάρτητη) από τον τύπο του φακού.",
+      "b": "Λανθασμένο δεύτερο κριτήριο: η δεσμοπλαστική αντίδραση του στρώματος συνοδεύει τη διήθηση, αλλά δεν αποτελεί ένα από τα τρία κριτήρια του Πίνακα 11.1 (όπου το 2ο κριτήριο είναι η πυρηνική πολυμορφία).",
+      "c": "Λανθασμένο δεύτερο κριτήριο: η διήθηση λεμφαδένων ανήκει στη σταδιοποίηση (παράμετρος N του TNM) και όχι στα τρία μικροσκοπικά κριτήρια της ιστολογικής διαβάθμισης."
+    },
+    "takeaway": "Διαβάθμιση καρκινώματος μαστού (1–3 έκαστο): Σωληνάρια + Πυρηνική πολυμορφία + Μιτώσεις ανά 10 πεδία μεγάλης μεγέθυνσης (όρια ανάλογα με τον τύπο φακού).",
+    "source": "Διαφάνεια 32 — Πίνακας 11.1: Διαβάθμιση καρκινώματος μαστού"
+  },
+  "coverage": [
+    "S032-K001",
+    "S032-K004"
+  ]
+},
+{
+  "id": 17,
+  "slide": [
+    32
+  ],
+  "topic": "Ιστολογική Διαβάθμιση Καρκινώματος Μαστού",
+  "type": "numerical",
+  "difficulty": "very-hard",
+  "question": "Σε ιστολογική εξέταση διηθητικού καρκινώματος μαστού παρατηρείται σχηματισμός σωληναρίων στο 80% του όγκου, μέτρια πυρηνική πολυμορφία και 4 μιτώσεις ανά 10 πεδία μεγάλης μεγέθυνσης. Ποιο είναι το άθροισμα βαθμών και ο τελικός βαθμός κακοήθειας;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Άθροισμα 4 (1 + 2 + 1), το οποίο αντιστοιχεί σε βαθμό κακοήθειας 1."
+    },
+    {
+      "id": "b",
+      "text": "Άθροισμα 5 (2 + 2 + 1), το οποίο αντιστοιχεί σε βαθμό κακοήθειας 2."
+    },
+    {
+      "id": "c",
+      "text": "Άθροισμα 6 (1 + 2 + 3), το οποίο αντιστοιχεί σε βαθμό κακοήθειας 2."
+    },
+    {
+      "id": "d",
+      "text": "Άθροισμα 4 (1 + 2 + 1), το οποίο αντιστοιχεί σε βαθμό κακοήθειας 2."
+    }
+  ],
+  "correctId": "a",
+  "rationale": {
+    "correct": "Με βάση τον Πίνακα 11.1 της διαβάθμισης καρκινώματος μαστού: (1) σχηματισμός σωληναρίων 80% (>75%, δηλαδή στο μεγαλύτερο μέρος του όγκου) = βαθμός 1, (2) μέτρια πυρηνική πολυμορφία = βαθμός 2, (3) 4 μιτώσεις ανά 10 πεδία μεγάλης μεγέθυνσης (εύρος 0–5) = βαθμός 1. Το άθροισμα είναι 1 + 2 + 1 = 4, το οποίο εμπίπτει στο εύρος 3–5 και αντιστοιχεί σε βαθμό κακοήθειας 1 (χαμηλού βαθμού / καλά διαφοροποιημένο). Επεξήγηση όρου: Όσο περισσότερα σωληνάρια σχηματίζει ο όγκος (>75%), τόσο περισσότερο μοιάζει με φυσιολογικό μαστικό αδένα, άρα λαμβάνει τον χαμηλότερο (ευνοϊκότερο) βαθμό 1.",
+    "wrong": {
+      "b": "Διπλό σφάλμα: το 80% σωληναρίων ξεπερνά το όριο >75% άρα βαθμολογείται με 1 (όχι 2, που αφορά 10–75%), ενώ και το άθροισμα 5 ανήκει στον βαθμό κακοήθειας 1 (εύρος 3–5, όχι 2).",
+      "c": "Αντιστρέφει την κλίμακα μιτώσεων: 4 μιτώσεις εμπίπτουν στο εύρος 0–5 και λαμβάνουν βαθμό 1 (ενώ ο βαθμός 3 αφορά >11 μιτώσεις).",
+      "d": "Υπολογίζει ορθά το άθροισμα (4), αλλά το αντιστοιχίζει λανθασμένα στον βαθμό κακοήθειας 2· ο βαθμός κακοήθειας 2 απαιτεί άθροισμα 6–7, ενώ το εύρος 3–5 αντιστοιχεί στον βαθμό 1."
+    },
+    "takeaway": "Πίνακας 11.1 (χαμηλά όρια): Σωληνάρια >75% = 1 · Ήπια/Μέτρια πολυμορφία = 1/2 · Μιτώσεις 0–5 = 1 · Άθροισμα 3–5 → Βαθμός κακοήθειας 1.",
+    "source": "Διαφάνεια 32 — Πίνακας 11.1: Διαβάθμιση καρκινώματος μαστού"
+  },
+  "coverage": [
+    "S032-K002",
+    "S032-K003",
+    "S032-K004",
+    "S032-K005"
+  ]
+},
+{
+  "id": 18,
+  "slide": [
+    32
+  ],
+  "topic": "Ιστολογική Διαβάθμιση Καρκινώματος Μαστού",
+  "type": "numerical",
+  "difficulty": "very-hard",
+  "question": "Καρκίνωμα μαστού παρουσιάζει σχηματισμό σωληναρίων σε ποσοστό 5%, έντονη πυρηνική πολυμορφία και 8 μιτώσεις ανά 10 πεδία μεγάλης μεγέθυνσης. Ποια είναι η επιμέρους βαθμολόγηση και ο τελικός βαθμός κακοήθειας;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Βαθμοί 2 (σωληνάρια) + 3 (πολυμορφία) + 2 (μιτώσεις) = άθροισμα 7, άρα βαθμός κακοήθειας 2."
+    },
+    {
+      "id": "b",
+      "text": "Βαθμοί 3 (σωληνάρια) + 3 (πολυμορφία) + 1 (μιτώσεις) = άθροισμα 7, άρα βαθμός κακοήθειας 2."
+    },
+    {
+      "id": "c",
+      "text": "Βαθμοί 3 (σωληνάρια) + 3 (πολυμορφία) + 2 (μιτώσεις) = άθροισμα 8, άρα βαθμός κακοήθειας 3."
+    },
+    {
+      "id": "d",
+      "text": "Βαθμοί 3 (σωληνάρια) + 3 (πολυμορφία) + 2 (μιτώσεις) = άθροισμα 8, άρα βαθμός κακοήθειας 2."
+    }
+  ],
+  "correctId": "c",
+  "rationale": {
+    "correct": "Σύμφωνα με τον Πίνακα 11.1: (1) σχηματισμός σωληναρίων 5% (<10%, λίγο ή καθόλου) = βαθμός 3, (2) έντονη πυρηνική πολυμορφία = βαθμός 3, (3) 8 μιτώσεις ανά 10 πεδία μεγάλης μεγέθυνσης (εύρος 6–10) = βαθμός 2 (ο βαθμός 3 απαιτεί >11 μιτώσεις). Το άθροισμα είναι 3 + 3 + 2 = 8, το οποίο εμπίπτει στο εύρος 8–9 και δίνει τελικό βαθμό κακοήθειας 3. Επεξήγηση όρου: Ακόμη και όταν ένα από τα τρία κριτήρια δεν λαμβάνει τη μέγιστη τιμή 3 (εδώ οι μιτώσεις πήραν 2), το συνολικό άθροισμα 8 αρκεί για την κατάταξη στον υψηλότερο βαθμό κακοήθειας (Grade 3).",
+    "wrong": {
+      "a": "Λανθασμένος βαθμός στα σωληνάρια: ποσοστό 5% είναι <10% άρα βαθμολογείται με 3 (ο βαθμός 2 αντιστοιχεί σε μέτρια ποσότητα 10–75%).",
+      "b": "Λανθασμένος βαθμός στις μιτώσεις: 8 μιτώσεις ανήκουν στο εύρος 6–10 άρα λαμβάνουν βαθμό 2 (ο βαθμός 1 περιορίζεται σε 0–5 μιτώσεις).",
+      "d": "Ορθό άθροισμα (8), αλλά εσφαλμένη αντιστοίχιση βαθμού κακοήθειας: ο βαθμός 2 αντιστοιχεί στο άθροισμα 6–7, ενώ το άθροισμα 8–9 δίνει βαθμό κακοήθειας 3."
+    },
+    "takeaway": "Πίνακας 11.1 (υψηλά όρια): Σωληνάρια 10–75% = 2, <10% = 3 · Έντονη πολυμορφία = 3 · Μιτώσεις 6–10 = 2, >11 = 3 · Άθροισμα 6–7 → Βαθμός 2 | 8–9 → Βαθμός 3.",
+    "source": "Διαφάνεια 32 — Πίνακας 11.1: Διαβάθμιση καρκινώματος μαστού"
+  },
+  "coverage": [
+    "S032-K002",
+    "S032-K003",
+    "S032-K004",
+    "S032-K005"
+  ]
+},
+{
+  "id": 19,
+  "slide": [
+    31,
+    33,
+    34
+  ],
+  "topic": "Μοριακοί & Προβλεπτικοί Δείκτες (ER, PR, HER2)",
+  "type": "molecular",
+  "difficulty": "hard",
+  "question": "Στα καρκινώματα μαστού, ποιος είναι ο μοριακός μηχανισμός υπερέκφρασης της πρωτεΐνης HER2 και πώς συνδυάζονται η ανοσοϊστοχημεία (ΑΙΧ) και η τεχνική FISH στη διερεύνηση των δεικτών ER, PR και HER2;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Η υπερέκφραση HER2 οφείλεται σε ενίσχυση του γονιδίου της· η ΑΙΧ ανιχνεύει πρωτεΐνες (ER, HER2), ενώ η FISH ελέγχει ενίσχυση γονιδίου HER2."
+    },
+    {
+      "id": "b",
+      "text": "Η υπερέκφραση HER2 οφείλεται σε απώλεια του γονιδίου της· η ΑΙΧ ανιχνεύει το γονίδιο HER2, ενώ η FISH ελέγχει την πρωτεΐνη των ER."
+    },
+    {
+      "id": "c",
+      "text": "Η υπερέκφραση HER2 οφείλεται σε ενίσχυση του γονιδίου της· η FISH ανιχνεύει πρωτεΐνες (ER, HER2), ενώ η ΑΙΧ ελέγχει ενίσχυση γονιδίου HER2."
+    },
+    {
+      "id": "d",
+      "text": "Η υπερέκφραση HER2 οφείλεται σε διήθηση λεμφαδένων· τόσο η ΑΙΧ όσο και η FISH ανιχνεύουν αποκλειστικά τις πρωτεΐνες οιστρογονικών και προγεστερονικών υποδοχέων."
+    }
+  ],
+  "correctId": "a",
+  "rationale": {
+    "correct": "Στα καρκινώματα μαστού, βασικοί δείκτες βιολογικής συμπεριφοράς και πρόβλεψης απάντησης σε θεραπεία είναι η έκφραση οιστρογονικών (ER) και προγεστερονικών (PR) υποδοχέων, καθώς και η υπερέκφραση της πρωτεΐνης HER2, η οποία οφείλεται σε ενίσχυση του γονιδίου που την κωδικοποιεί. Εργαστηριακά, η ανοσοϊστοχημεία (ΑΙΧ) ανιχνεύει πρωτεΐνες (όπως την πρωτεΐνη των ER και την πρωτεΐνη HER2), ενώ η τεχνική FISH ελέγχει απευθείας την παρουσία ή απουσία ενίσχυσης του γονιδίου HER2. Επεξήγηση όρου: Στη διαγνωστική πράξη η FISH χρησιμοποιείται ιδιαίτερα όταν η ΑΙΧ για HER2 είναι αμφίβολη (2+), ώστε να επιβεβαιωθεί η γονιδιακή ενίσχυση πριν τη χορήγηση στοχευμένης αντι-HER2 θεραπείας.",
+    "wrong": {
+      "b": "Αντιστρέφει τόσο τον μηχανισμό (ενίσχυση, όχι απώλεια, του γονιδίου HER2) όσο και τον στόχο των δύο μεθόδων (η ΑΙΧ ανιχνεύει πρωτεΐνες, όχι γονίδια, και η FISH ανιχνεύει γονίδια DNA).",
+      "c": "Δίνει σωστά τον μηχανισμό ενίσχυσης του γονιδίου HER2, αλλά αντιμεταθέτει τις δύο μεθόδους: η ΑΙΧ στοχεύει πρωτεΐνες (ER, HER2) και η FISH στοχεύει το γονίδιο HER2.",
+      "d": "Λανθασμένος μηχανισμός (η υπερέκφραση HER2 οφείλεται σε ενίσχυση του γονιδίου, όχι σε λεμφαδενική διήθηση) και λανθασμένο πεδίο εφαρμογής της FISH (γονίδιο HER2, όχι πρωτεΐνες ER/PR)."
+    },
+    "takeaway": "Καρκίνωμα μαστού: Ενίσχυση γονιδίου HER2 (έλεγχος με FISH) → Υπερέκφραση πρωτεΐνης HER2 (έλεγχος με ΑΙΧ) | Πρωτεΐνη ER/PR → έλεγχος με ΑΙΧ.",
+    "source": "Διαφάνειες 31, 33–34 — Δείκτες ER/PR, HER2, ΑΙΧ και FISH"
+  },
+  "coverage": [
+    "S031-K005",
+    "S031-K006",
+    "S033-K001",
+    "S034-K001"
+  ]
+},
+{
+  "id": 20,
+  "slide": [
+    31,
+    33,
+    34
+  ],
+  "topic": "Μοριακοί & Προβλεπτικοί Δείκτες (ER, PR, HER2)",
+  "type": "negative",
+  "difficulty": "hard",
+  "question": "Σχετικά με την ανοσοϊστοχημική και μοριακή αξιολόγηση των προγνωστικών και προβλεπτικών δεικτών στον μαστό, ποια από τις παρακάτω προτάσεις είναι ΛΑΝΘΑΣΜΕΝΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Η ανοσοϊστοχημική χρώση για τους οιστρογονικούς υποδοχείς αναδεικνύει έκφραση και στον φυσιολογικό μαστό, όχι μόνο στο καρκίνωμα των πόρων."
+    },
+    {
+      "id": "b",
+      "text": "Η τεχνική FISH για το γονίδιο HER2 επιτρέπει τη διάκριση μεταξύ περιπτώσεων απουσίας και περιπτώσεων παρουσίας ενίσχυσης του γονιδίου HER2."
+    },
+    {
+      "id": "c",
+      "text": "Η έκφραση ER/PR και η υπερέκφραση HER2 χρησιμεύουν μόνο για την ιστολογική διαβάθμιση και όχι για πρόβλεψη θεραπευτικής απάντησης."
+    },
+    {
+      "id": "d",
+      "text": "Η ανοσοϊστοχημική εξέταση για την πρωτεΐνη HER2 συσχετίζεται με την κατάσταση ενίσχυσης του αντίστοιχου γονιδίου HER2 που εκτιμάται με FISH."
+    }
+  ],
+  "correctId": "c",
+  "rationale": {
+    "correct": "Η πρόταση είναι ΛΑΝΘΑΣΜΕΝΗ επειδή οι οιστρογονικοί/προγεστερονικοί υποδοχείς και η υπερέκφραση HER2 δεν αποτελούν κριτήρια της ιστολογικής διαβάθμισης (που βασίζεται σε σωληνάρια, πυρηνική πολυμορφία και μιτώσεις), αλλά αποτελούν χαρακτηριστικούς δείκτες βιολογικής συμπεριφοράς και δείκτες πρόβλεψης απάντησης σε θεραπεία. Επεξήγηση όρου: Οι προβλεπτικοί δείκτες (predictive markers) υποδεικνύουν ποιοι ασθενείς θα ωφεληθούν από συγκεκριμένη στοχευμένη θεραπεία (π.χ. ορμονοθεραπεία για ER/PR+ ή αντι-HER2 φάρμακα για HER2+).",
+    "wrong": {
+      "a": "Η πρόταση είναι ΣΩΣΤΗ: όπως προβάλλεται συγκριτικά στην ανοσοϊστοχημική χρώση της ύλης, η πρωτεΐνη των οιστρογονικών υποδοχέων εκφράζεται φυσιολογικά σε κύτταρα του φυσιολογικού μαστού καθώς και στο καρκίνωμα των πόρων.",
+      "b": "Η πρόταση είναι ΣΩΣΤΗ: η τεχνική FISH για το γονίδιο HER2 αντιπαραβάλλει άμεσα την απουσία με την παρουσία ενίσχυσης του γονιδίου HER2.",
+      "d": "Η πρόταση είναι ΣΩΣΤΗ: η υπερέκφραση της πρωτεΐνης HER2 (που εκτιμάται με ΑΙΧ) οφείλεται σε ενίσχυση του γονιδίου που την κωδικοποιεί (που επιβεβαιώνεται με FISH)."
+    },
+    "takeaway": "ER/PR & HER2 ≠ κριτήρια grade · είναι δείκτες βιολογικής συμπεριφοράς & πρόβλεψης απάντησης σε θεραπεία (και οι ER εκφράζονται φυσιολογικά και στον υγιή μαστό).",
+    "source": "Διαφάνειες 31, 33–34 — ER/PR και HER2 στον μαστό"
+  },
+  "coverage": [
+    "S031-K004",
+    "S033-K001",
+    "S034-K001"
+  ]
+},
+{
+  "id": 21,
+  "slide": [
+    18,
+    19,
+    35
+  ],
+  "topic": "Μεταστάσεις & Συστηματικά Νεοπλάσματα",
+  "type": "integrative",
+  "difficulty": "intermediate",
+  "question": "Σε ασθενή με πολλαπλές οζώδεις αλλοιώσεις στο ήπαρ, η ιστολογική εξέταση αποκαλύπτει μεταστάσεις αδενοκαρκινώματος παχέος εντέρου. Ποια θεμελιώδης αρχή της παθολογίας των μεταστάσεων επιτρέπει την αναγνώριση της προέλευσής τους;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Τα κύτταρα των μεταστάσεων διαφοροποιούνται εκ νέου προς κύτταρα του οργάνου υποδοχής, μιμούμενα τα φυσιολογικά ηπατοκύτταρα του ήπατος."
+    },
+    {
+      "id": "b",
+      "text": "Τα μεταστατικά κύτταρα στο ήπαρ προέρχονται από αποδιαφοροποίηση των φυσιολογικών ηπατοκυττάρων υπό την επίδραση παρανεοπλασματικών παραγόντων του εντέρου."
+    },
+    {
+      "id": "c",
+      "text": "Οι μεταστάσεις χάνουν πάντοτε κάθε μορφολογική και λειτουργική ομοιότητα με τον πρωτοπαθή όγκο, καθιστώντας τη διάκριση από ηπατοκυτταρικό καρκίνωμα αδύνατη."
+    },
+    {
+      "id": "d",
+      "text": "Οι μεταστάσεις αποτελούνται από κύτταρα που είναι παρόμοια με εκείνα του πρωτοπαθούς όγκου, διατηρώντας τον χαρακτήρα του αδενοκαρκινώματος παχέος εντέρου."
+    }
+  ],
+  "correctId": "d",
+  "rationale": {
+    "correct": "Θεμελιώδης αρχή της παθολογικής ανατομικής είναι ότι οι μεταστάσεις αποτελούνται από κύτταρα που είναι παρόμοια με εκείνα του πρωτοπαθούς όγκου. Έτσι, οι ηπατικές μεταστάσεις ενός αδενοκαρκινώματος παχέος εντέρου διατηρούν μορφολογικά χαρακτηριστικά εντερικού αδενοκαρκινώματος και διακρίνονται από το πρωτοπαθές ηπατοκυτταρικό καρκίνωμα. Επεξήγηση όρου: Αυτό επιτρέπει στον παθολογοανατόμο, συνδυάζοντας τη μικροσκοπική μορφολογία με ανοσοϊστοχημεία, να εντοπίσει το όργανο προέλευσης ακόμη και σε μεταστάσεις άγνωστου πρωτοπαθούς.",
+    "wrong": {
+      "a": "Αντιστρέφει την αρχή προέλευσης: τα μεταστατικά κύτταρα δεν μετατρέπονται σε ηπατοκύτταρα, αλλά διατηρούν ομοιότητα με τα κύτταρα του πρωτοπαθούς όγκου (εδώ παχέος εντέρου).",
+      "b": "Εσφαλμένος μηχανισμός: η μετάσταση προκύπτει από διασπορά και εγκατάσταση κυττάρων του πρωτοπαθούς όγκου σε απομακρυσμένο όργανο, όχι από μετατροπή ηπατοκυττάρων μέσω παρανεοπλασματικών παραγόντων.",
+      "c": "Υπερβολική και εσφαλμένη γενίκευση: οι μεταστάσεις μοιάζουν με τον πρωτοπαθή όγκο (όχι πάντοτε αναπλαστικές) και η διάκριση από πρωτοπαθές ηπατοκυτταρικό καρκίνωμα είναι εφικτή."
+    },
+    "takeaway": "Χρυσός κανόνας μεταστάσεων: τα μεταστατικά κύτταρα μοιάζουν με τα κύτταρα του πρωτοπαθούς όγκου (π.χ. εντερικό αδενοκαρκίνωμα στο ήπαρ ≠ πρωτοπαθές ηπατοκυτταρικό καρκίνωμα).",
+    "source": "Διαφάνεια 35 (σε συνδυασμό με Διαφ. 18–19) — Μεταστάσεις αδενοκαρκινώματος παχέος εντέρου στο ήπαρ"
+  },
+  "coverage": [
+    "S035-K001"
+  ]
+},
+{
+  "id": 22,
+  "slide": [
+    25,
+    36
+  ],
+  "topic": "Μεταστάσεις & Συστηματικά Νεοπλάσματα",
+  "type": "exception",
+  "difficulty": "hard",
+  "question": "Πώς χαρακτηρίζονται οι λευχαιμίες και τα λεμφώματα ως προς την εξάπλωσή τους κατά τη διάγνωση και ποιο ζεύγος ανοσοϊστοχημικών δεικτών προβάλλεται στο παράδειγμα της οξείας μυελογενούς λευχαιμίας;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Θεωρούνται αρχικά αμιγώς εντοπισμένα προδιηθητικά νοσήματα, με χαρακτηριστικό ζεύγος δεικτών στην οξεία μυελογενή λευχαιμία τα CD43 και CD56."
+    },
+    {
+      "id": "b",
+      "text": "Θεωρούνται εξαρχής συστηματικά νοσήματα, με χαρακτηριστικό ζεύγος δεικτών στην οξεία μυελογενή λευχαιμία την α-SMA και την καλδεσμόνη."
+    },
+    {
+      "id": "c",
+      "text": "Θεωρούνται εξαρχής συστηματικά νοσήματα, με χαρακτηριστικό ζεύγος δεικτών στην οξεία μυελογενή λευχαιμία τα CD43 και CD56."
+    },
+    {
+      "id": "d",
+      "text": "Θεωρούνται νοσήματα διασποράς μόνο σε κοιλότητες, με χαρακτηριστικό ζεύγος δεικτών στην οξεία μυελογενή λευχαιμία τα CD43 και CD56."
+    }
+  ],
+  "correctId": "c",
+  "rationale": {
+    "correct": "Σε διάκριση από τους συμπαγείς όγκους που εξαπλώνονται προοδευτικά τοπικά και κατόπιν δίνουν μεταστάσεις, οι λευχαιμίες και τα λεμφώματα θεωρούνται εξαρχής συστηματικά νοσήματα. Στο ιστολογικό παράδειγμα της οξείας μυελογενούς λευχαιμίας της ύλης αναδεικνύεται η ανοσοϊστοχημική έκφραση των δεικτών CD43 και CD56. Επεξήγηση όρου: Επειδή τα αιμοποιητικά και λεμφικά κύτταρα κυκλοφορούν φυσιολογικά στο αίμα, τον μυελό και το λεμφικό σύστημα, η κακοήθης εξαλλαγή τους αντιμετωπίζεται συστηματικά (π.χ. χημειοθεραπεία) και όχι με τοπική χειρουργική εξαίρεση.",
+    "wrong": {
+      "a": "Αντιστρέφει τη βιολογική φύση των αιματολογικών κακοηθειών: οι λευχαιμίες και τα λεμφώματα ΔΕΝ είναι εντοπισμένα προδιηθητικά νοσήματα, αλλά θεωρούνται εξαρχής συστηματικά νοσήματα.",
+      "b": "Παγίδα ανοσοϊστοχημικών δεικτών: η α-SMA και η καλδεσμόνη είναι δείκτες λειομυϊκής διαφοροποίησης (λειομυοσάρκωμα, Διαφ. 25), όχι της οξείας μυελογενούς λευχαιμίας.",
+      "d": "Λανθασμένος χαρακτηρισμός εξάπλωσης: η διασπορά σε κοιλότητες δεν αποτελεί τον ορισμό των λευχαιμιών/λεμφωμάτων, τα οποία θεωρούνται εξαρχής συστηματικά νοσήματα."
+    },
+    "takeaway": "Λευχαιμίες & λεμφώματα = εξαρχής συστηματικά νοσήματα | Οξεία μυελογενής λευχαιμία → θετικοί δείκτες ΑΙΧ CD43 & CD56.",
+    "source": "Διαφάνεια 36 — Οξεία μυελογενής λευχαιμία (CD43, CD56)"
+  },
+  "coverage": [
+    "S036-K001",
+    "S036-K002"
+  ]
+},
+{
+  "id": 23,
+  "slide": [
+    37,
+    38,
+    39
+  ],
+  "topic": "Σταδιοποίηση Καρκινώματος Προστάτη (TNM)",
+  "type": "negative",
+  "difficulty": "intermediate",
+  "question": "Αναφορικά με την παθολογοανατομική διερεύνηση και τις εκδηλώσεις επέκτασης του αδενοκαρκινώματος του προστάτη αδένα, ποια πρόταση είναι ΛΑΝΘΑΣΜΕΝΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "Η παθολογοανατομική αξιολόγηση του αδενοκαρκινώματος προστάτη πραγματοποιείται τόσο σε βιοψία με βελόνη όσο και σε παρασκεύασμα προστατεκτομής."
+    },
+    {
+      "id": "b",
+      "text": "Στα ιστολογικά ευρήματα τοπικής διήθησης του αδενοκαρκινώματος προστάτη περιλαμβάνονται οι περινευρικές διηθήσεις και η διήθηση του περιπροστατικού λίπους."
+    },
+    {
+      "id": "c",
+      "text": "Η μεταστατική εξάπλωση του αδενοκαρκινώματος προστάτη μπορεί να αφορά τόσο επιχώριους λεμφαδένες όσο και απομακρυσμένες οστικές μεταστάσεις."
+    },
+    {
+      "id": "d",
+      "text": "Η απουσία περινευρικών διηθήσεων και η αδυναμία πρόκλησης οστικών μεταστάσεων αποτελούν τυπικά γνωρίσματα του διηθητικού αδενοκαρκινώματος προστάτη."
+    }
+  ],
+  "correctId": "d",
+  "rationale": {
+    "correct": "Η πρόταση είναι ΛΑΝΘΑΣΜΕΝΗ επειδή στο αδενοκαρκίνωμα του προστάτη αδένα τεκμηριώνονται ρητά τόσο οι περινευρικές διηθήσεις (μαζί με τη διήθηση περιπροστατικού λίπους) όσο και η ικανότητα πρόκλησης οστικών και λεμφαδενικών μεταστάσεων. Επεξήγηση όρου: Οι περινευρικές διηθήσεις αποτελούν χαρακτηριστικό μονοπάτι εξάπλωσης του καρκινώματος του προστάτη προς τους περιπροστατικούς ιστούς, ενώ τα οστά (ιδίως της σπονδυλικής στήλης) είναι συχνή θέση απομακρυσμένων μεταστάσεων.",
+    "wrong": {
+      "a": "Η πρόταση είναι ΣΩΣΤΗ: το αδενοκαρκίνωμα προστάτη αξιολογείται ιστολογικά τόσο σε διαγνωστική βιοψία με βελόνη όσο και στο χειρουργικό παρασκεύασμα προστατεκτομής.",
+      "b": "Η πρόταση είναι ΣΩΣΤΗ: η διήθηση περιπροστατικού λίπους και οι περινευρικές διηθήσεις παρουσιάζονται ρητά ως χαρακτηριστικά ευρήματα διήθησης του αδενοκαρκινώματος προστάτη.",
+      "c": "Η πρόταση είναι ΣΩΣΤΗ: το αδενοκαρκίνωμα προστάτη μπορεί να δώσει τόσο λεμφαδενικές όσο και οστικές μεταστάσεις."
+    },
+    "takeaway": "Αδενοκαρκίνωμα προστάτη: Δείγματα (βιοψία βελόνης & προστατεκτομή) · Τοπικά (περιπροστατικό λίπος, περινευρικές διηθήσεις) · Μεταστάσεις (λεμφαδενικές & οστικές).",
+    "source": "Διαφάνειες 37–39 — Αδενοκαρκίνωμα προστάτη αδένα"
+  },
+  "coverage": [
+    "S037-K001",
+    "S038-K001",
+    "S039-K001"
+  ]
+},
+{
+  "id": 24,
+  "slide": [
+    40
+  ],
+  "topic": "Σταδιοποίηση Καρκινώματος Προστάτη (TNM)",
+  "type": "comparison",
+  "difficulty": "hard",
+  "question": "Στη σταδιοποίηση κατά TNM του καρκινώματος του προστάτη αδένα, ποια αντιστοίχιση των κατηγοριών του πρωτοπαθούς όγκου (T1–T4) είναι ΑΠΟΛΥΤΩΣ ΟΡΘΗ;",
+  "options": [
+    {
+      "id": "a",
+      "text": "T1: μη κλινικά εμφανές · T2: εντός προστάτη · T3a: διήθηση σπερματοδόχων ληκύθων · T3b: διήθηση λίπους · T4: επέκταση σε γειτονικά όργανα/στηρικτικές δομές."
+    },
+    {
+      "id": "b",
+      "text": "T1: μη κλινικά εμφανές · T2: εντός προστάτη · T3a: διήθηση λίπους · T3b: διήθηση σπερματοδόχων ληκύθων · T4: επέκταση σε γειτονικά όργανα/στηρικτικές δομές."
+    },
+    {
+      "id": "c",
+      "text": "T1: εντός προστάτη · T2: μη κλινικά εμφανές · T3a: διήθηση λίπους · T3b: διήθηση σπερματοδόχων ληκύθων · T4: επέκταση σε γειτονικά όργανα/στηρικτικές δομές."
+    },
+    {
+      "id": "d",
+      "text": "T1: μη κλινικά εμφανές · T2: εξωπροστατική επέκταση · T3a: διήθηση λίπους · T3b: διήθηση σπερματοδόχων ληκύθων · T4: απομακρυσμένες οστικές μεταστάσεις σε σπονδύλους."
+    }
+  ],
+  "correctId": "b",
+  "rationale": {
+    "correct": "Η ταξινόμηση T του καρκινώματος προστάτη έχει ως εξής: T1 = καρκίνωμα που δεν είναι κλινικά εμφανές (ούτε ψηλαφητικά ούτε απεικονιστικά), T2 = καρκίνωμα που δεν επεκτείνεται έξω από τον προστάτη αδένα, T3 = καρκίνωμα με τοπική εξωπροστατική επέκταση — υποδιαιρούμενο σε T3a (διήθηση λίπους) και T3b (διήθηση σπερματοδόχων ληκύθων), και T4 = καρκίνωμα με επέκταση σε γειτονικά όργανα ή στηρικτικές δομές. Επεξήγηση όρου: Το T1 ανιχνεύεται συνήθως τυχαία (π.χ. σε βιοψία λόγω αυξημένου PSA), ενώ η διάκριση T3a/T3b αντανακλά χειρότερη πρόγνωση όταν διηθούνται οι σπερματοδόχες λήκυθοι.",
+    "wrong": {
+      "a": "Αντιμεταθέτει τις δύο υποκατηγορίες του T3: το T3a αντιστοιχεί στη διήθηση του περιπροστατικού λίπους, ενώ το T3b αντιστοιχεί στη διήθηση των σπερματοδόχων ληκύθων.",
+      "c": "Αντιμεταθέτει τα T1 και T2: το T1 δεν είναι κλινικά εμφανές (ψηλαφητικά ή απεικονιστικά), ενώ το T2 είναι το καρκίνωμα που δεν επεκτείνεται έξω από τον προστάτη αδένα.",
+      "d": "Διπλό σφάλμα: το T2 περιορίζεται εντός του προστάτη (η εξωπροστατική επέκταση είναι T3), ενώ οι οστικές μεταστάσεις ταξινομούνται ως M1 (απομακρυσμένες μεταστάσεις), όχι ως T4."
+    },
+    "takeaway": "Προστάτης (T): T1 = κλινικά μη εμφανές · T2 = εντός προστάτη · T3a = λίπος · T3b = σπερματοδόχες λήκυθοι · T4 = γειτονικά όργανα/στηρικτικές δομές.",
+    "source": "Διαφάνεια 40 — Σταδιοποίηση καρκινώματος προστάτη αδένα κατά TNM"
+  },
+  "coverage": [
+    "S040-K001",
+    "S040-K002",
+    "S040-K003",
+    "S040-K004"
+  ]
+},
+{
+  "id": 25,
+  "slide": [
+    38,
+    39,
+    40
+  ],
+  "topic": "Σταδιοποίηση Καρκινώματος Προστάτη (TNM)",
+  "type": "clinical",
+  "difficulty": "hard",
+  "question": "Σε παρασκεύασμα προστατεκτομής και συνοδευτικές βιοψίες του ίδιου ασθενούς τεκμηριώνονται παθολογοανατομικά διήθηση περιπροστατικού λίπους (χωρίς διήθηση σπερματοδόχων ληκύθων ή γειτονικών οργάνων), μετάσταση σε επιχώριο λεμφαδένα και οστικές μεταστάσεις. Ποια είναι η ορθή ταξινόμηση TNM και τι δηλώνει το πρόθεμα «p»;",
+  "options": [
+    {
+      "id": "a",
+      "text": "pT3apN1pM1, όπου το πρόθεμα «p» δηλώνει σταδιοποίηση μέσω παθολογοανατομικής εξέτασης (by Pathology)."
+    },
+    {
+      "id": "b",
+      "text": "pT3bpN1pM1, όπου το πρόθεμα «p» δηλώνει σταδιοποίηση μέσω παθολογοανατομικής εξέτασης (by Pathology)."
+    },
+    {
+      "id": "c",
+      "text": "pT3apN1pM0, όπου το πρόθεμα «p» δηλώνει σταδιοποίηση μέσω παθολογοανατομικής εξέτασης (by Pathology)."
+    },
+    {
+      "id": "d",
+      "text": "pT3apN1pM1, όπου το πρόθεμα «p» δηλώνει προδιηθητικό στάδιο προστάτη (pre-invasive Prostate)."
+    }
+  ],
+  "correctId": "a",
+  "rationale": {
+    "correct": "Με βάση το σύστημα TNM για το καρκίνωμα προστάτη: η διήθηση περιπροστατικού λίπους (τοπική εξωπροστατική επέκταση χωρίς διήθηση σπερματοδόχων ληκύθων) = T3a, η παρουσία μετάστασης σε επιχώριο λεμφαδένα (N0 ή N1) = N1, και η παρουσία απομακρυσμένων οστικών μεταστάσεων (M0 ή M1) = M1. Επειδή όλα τεκμηριώνονται μέσω παθολογοανατομικής εξέτασης («p» = by Pathology), η πλήρης ταξινόμηση είναι pT3apN1pM1. Επεξήγηση όρου: Η παθολογοανατομική σταδιοποίηση (pTNM) είναι ακριβέστερη από την κλινική (cTNM), διότι βασίζεται σε άμεση μικροσκοπική επιβεβαίωση της διήθησης και των μεταστάσεων.",
+    "wrong": {
+      "b": "Λανθασμένη υποκατηγορία T3: το T3b απαιτεί διήθηση των σπερματοδόχων ληκύθων, ενώ εδώ υπάρχει διήθηση περιπροστατικού λίπους, που ταξινομείται ως T3a.",
+      "c": "Λανθασμένη κατηγορία M: οι οστικές μεταστάσεις αποτελούν απομακρυσμένες μεταστάσεις και ταξινομούνται ως M1 (το M0 σημαίνει απουσία απομακρυσμένων μεταστάσεων).",
+      "d": "Δίνει ορθά τον κωδικό pT3apN1pM1, αλλά παρερμηνεύει το πρόθεμα «p», το οποίο σημαίνει «by Pathology» (μέσω παθολογοανατομικής εξέτασης) και όχι προδιηθητικό στάδιο."
+    },
+    "takeaway": "Λίπος (T3a) + Επιχώριος λεμφαδένας (N1) + Οστικές μεταστάσεις (M1) + Παθολογοανατομική επιβεβαίωση (p = by Pathology) → pT3apN1pM1.",
+    "source": "Διαφάνειες 38–40 — Παράδειγμα ταξινόμησης κατά TNM (pT3apN1pM1)"
+  },
+  "coverage": [
+    "S040-K003",
+    "S040-K005",
+    "S040-K006",
+    "S040-K007"
+  ]
+}
+// ↑ Επικόλλησε τα νέα batches ΠΑΝΩ από αυτή τη γραμμή, με κόμμα μετά το προηγούμενο «}».
+];
+
+// === GLOSSARY START ===
+const glossary = [
+{
+  "term": "Αδενοκαρκίνωμα",
+  "keys": [
+    "αδενοκαρκινωμ"
+  ],
+  "slides": "3–4, 7–12, 35, 37",
+  "def": "Κακόηθες επιθηλιακό νεόπλασμα που προέρχεται από αδενικό επιθήλιο ή σχηματίζει αδενικούς σχηματισμούς (σωληνάρια). Αποτελεί τον συχνότερο τύπο κακοήθους όγκου σε όργανα όπως ο στόμαχος, το παχύ έντερο και ο προστάτης."
+},
+{
+  "term": "Αιματική οδός μετάστασης",
+  "keys": [
+    "αιματικ"
+  ],
+  "slides": "26",
+  "def": "Διασπορά κακοήθων κυττάρων μέσω του αιμοφόρου δικτύου (συνήθως φλεβιδίων και φλεβών, λόγω λεπτότερου τοιχώματος από τις αρτηρίες) προς απομακρυσμένα όργανα. Αποτελεί την κύρια οδό μετάστασης των σαρκωμάτων, αλλά χρησιμοποιείται και από τα καρκινώματα."
+},
+{
+  "term": "Ανοσοϊστοχημεία (ΑΙΧ)",
+  "keys": [
+    "ανοσοιστοχημ",
+    "αιχ"
+  ],
+  "slides": "13, 25, 33–34, 36",
+  "def": "Εργαστηριακή τεχνική που χρησιμοποιεί ειδικά αντισώματα για την οπτική ανίχνευση συγκεκριμένων πρωτεϊνών σε ιστολογικές τομές. Αναδεικνύει τη λειτουργική διαφοροποίηση (κυτταρική προέλευση) και προγνωστικούς/προβλεπτικούς δείκτες (π.χ. ER, HER2)."
+},
+{
+  "term": "Ανώμαλη πυρηνοκινησία",
+  "keys": [
+    "πυρηνοκινησ"
+  ],
+  "slides": "5",
+  "def": "Παθολογική μιτωτική διαίρεση με ανώμαλη διάταξη της μιτωτικής ατράκτου (π.χ. τριπολική ή πολυπολική μίτωση), που οδηγεί σε άνιση κατανομή χρωμοσωμάτων. Αποτελεί ισχυρό μικροσκοπικό δείκτη κακοήθειας."
+},
+{
+  "term": "Αξονικός προσανατολισμός & πολικότητα",
+  "keys": [
+    "αξονικ",
+    "πολικοτητ"
+  ],
+  "slides": "5, 28",
+  "def": "Η φυσιολογική διάταξη των επιθηλιακών κυττάρων και των πυρήνων τους σε σχέση με τη βασική μεμβράνη και τον αυλό. Η απώλειά της στη δυσπλασία και τα κακοήθη νεοπλάσματα μαρτυρά διαταραγμένη ωρίμανση και οργάνωση."
+},
+{
+  "term": "Αποδιαφοροποίηση",
+  "keys": [
+    "αποδιαφοροποιησ"
+  ],
+  "slides": "13",
+  "def": "Η απώλεια των εξειδικευμένων μορφολογικών και λειτουργικών χαρακτηριστικών από ήδη διαφοροποιημένα κύτταρα, ώστε να επανέρχονται σε πιο ανώριμη κατάσταση. Αποτελεί έναν από τους δύο μηχανισμούς εμφάνισης αναπλασίας."
+},
+{
+  "term": "Αρχέγονα κύτταρα (βλαστοκύτταρα)",
+  "keys": [
+    "αρχεγον"
+  ],
+  "slides": "13",
+  "def": "Αδιαφοροποίητα κύτταρα με ικανότητα αυτοανανέωσης και διαφοροποίησης σε διάφορες κυτταρικές σειρές. Η νεοπλασματική εξαλλαγή τους μπορεί να οδηγήσει εξαρχής σε αναπλαστικό (αδιαφοροποίητο) νεόπλασμα."
+},
+{
+  "term": "α-SMA (α-ακτίνη λείων μυών)",
+  "keys": [
+    "α sma"
+  ],
+  "slides": "25",
+  "def": "Πρωτεΐνη του συσταλτικού κυτταροσκελετού (alpha-Smooth Muscle Actin) που εκφράζεται χαρακτηριστικά στα λεία μυϊκά κύτταρα. Στην ανοσοϊστοχημεία χρησιμοποιείται για την επιβεβαίωση λειομυϊκής διαφοροποίησης, όπως στο λειομυοσάρκωμα."
+},
+{
+  "term": "Βιοψία με βελόνη",
+  "keys": [
+    "βιοψια με βελον"
+  ],
+  "slides": "37",
+  "def": "Διαγνωστική λήψη κυλινδρικού τμήματος ιστού (core needle biopsy) με ειδική βελόνη πριν από πιθανή χειρουργική επέμβαση. Θέτει την ιστολογική διάγνωση (π.χ. καρκίνωμα προστάτη), αλλά δεν αρκεί για πλήρη παθολογοανατομική σταδιοποίηση."
+},
+{
+  "term": "Δεσμοπλαστική αντίδραση (δεσμοπλασία)",
+  "keys": [
+    "δεσμοπλαστικ"
+  ],
+  "slides": "9",
+  "def": "Αντιδραστικός σχηματισμός πυκνού ινώδους συνδετικού ιστού (κολλαγόνου και ινοβλαστών) στο στρώμα γύρω από διηθητικά καρκινικά κύτταρα. Προσδίδει σκληρή σύσταση στον όγκο και αποτελεί βασικό ιστολογικό γνώρισμα διήθησης."
+},
+{
+  "term": "Διασπορά σε κοιλότητες",
+  "keys": [
+    "κοιλοτητ"
+  ],
+  "slides": "5",
+  "def": "Εξάπλωση κακοήθων κυττάρων στην επιφάνεια φυσικών σωματικών κοιλοτήτων (περιτοναϊκή, υπεζωκοτική, περικαρδιακή) χωρίς απαραίτητα μεσολάβηση αγγείων, όταν ο όγκος διασπάσει το τοίχωμα του οργάνου."
+},
+{
+  "term": "Διήθηση",
+  "keys": [
+    "διηθησ",
+    "διηθητικ"
+  ],
+  "slides": "2, 5–6, 9–10, 19, 28, 30, 38, 40",
+  "def": "Η ενεργός διείσδυση και καταστροφή παρακείμενων φυσιολογικών ιστών (βασικής μεμβράνης, στρώματος, αγγείων, νεύρων) από κακοήθη κύτταρα. Διακρίνει το διηθητικό καρκίνωμα από τη δυσπλασία και το καρκίνωμα in situ."
+},
+{
+  "term": "Δυσπλασία",
+  "keys": [
+    "δυσπλασι",
+    "δυσπλαστικ"
+  ],
+  "slides": "27–28",
+  "def": "Διαταραγμένη ανάπτυξη και ωρίμανση κυττάρων (συνήθως επιθηλιακών) με κυτταρική/πυρηνική ατυπία, αυξημένες μιτώσεις και απώλεια προσανατολισμού, χωρίς όμως διάσπαση βασικής μεμβράνης ή διηθητική ικανότητα. Θεωρείται προδιηθητική αλλοίωση."
+},
+{
+  "term": "Ενίσχυση γονιδίου (gene amplification)",
+  "keys": [
+    "ενισχυση του γονιδι",
+    "ενισχυση γονιδι",
+    "ενισχυσησ γονιδι"
+  ],
+  "slides": "31, 34",
+  "def": "Μοριακή αλλοίωση κατά την οποία δημιουργούνται πολλαπλά αντίγραφα ενός γονιδίου (π.χ. του HER2) στο DNA του καρκινικού κυττάρου. Οδηγεί σε υπερέκφραση της αντίστοιχης πρωτεΐνης και ανιχνεύεται με FISH."
+},
+{
+  "term": "Επιχώριοι λεμφαδένες",
+  "keys": [
+    "επιχωρι"
+  ],
+  "slides": "26, 40",
+  "def": "Οι ανατομικά πλησιέστεροι λεμφαδένες που παροχετεύουν τη λέμφο από την περιοχή του πρωτοπαθούς όγκου. Αποτελούν συνήθως τον πρώτο σταθμό μετάστασης των καρκινωμάτων και αντιστοιχούν στην παράμετρο N του TNM."
+},
+{
+  "term": "Ηπατοκυτταρικό καρκίνωμα",
+  "keys": [
+    "ηπατοκυτταρικ"
+  ],
+  "slides": "18–19",
+  "def": "Πρωτοπαθές κακόηθες επιθηλιακό νεόπλασμα του ήπατος προερχόμενο από ηπατοκύτταρα (≠ ηπατική μετάσταση από άλλο όργανο, όπως το παχύ έντερο). Έχει χαρακτηριστική τάση για διήθηση φλεβών."
+},
+{
+  "term": "Καλδεσμόνη",
+  "keys": [
+    "καλδεσμον"
+  ],
+  "slides": "25",
+  "def": "Πρωτεΐνη που συνδέεται με την ακτίνη και την καλμοδουλίνη και ρυθμίζει τη σύσπαση των λείων μυϊκών ινών. Χρησιμοποιείται ως ειδικός ανοσοϊστοχημικός δείκτης λειομυϊκής διαφοροποίησης (π.χ. στο λειομυοσάρκωμα)."
+},
+{
+  "term": "Καρκίνωμα",
+  "keys": [
+    "καρκινωμ"
+  ],
+  "slides": "16–19, 26–33, 40",
+  "def": "Κακόηθες νεόπλασμα επιθηλιακής προέλευσης (από καλυπτήριο ή αδενικό επιθήλιο). Διακρίνεται από το σάρκωμα (μεσεγχυματικής προέλευσης), καθώς είναι πολύ συχνότερο και μεθίσταται αρχικά κυρίως στους επιχώριους λεμφαδένες."
+},
+{
+  "term": "Καρκίνωμα πλακώδους επιθηλίου",
+  "keys": [
+    "πλακωδουσ"
+  ],
+  "slides": "16–17",
+  "def": "Κακόηθες επιθηλιακό νεόπλασμα με διαφοροποίηση προς πολύστιβο πλακώδες επιθήλιο (π.χ. λάρυγγα, δέρματος, τραχήλου μήτρας). Στις καλά διαφοροποιημένες μορφές διατηρεί έντονη ομοιότητα με το φυσιολογικό πλακώδες επιθήλιο."
+},
+{
+  "term": "Καχεξία",
+  "keys": [
+    "καχεξι"
+  ],
+  "slides": "2",
+  "def": "Πολυπαραγοντικό σύνδρομο σοβαρής, προοδευτικής απώλειας σωματικού βάρους, σκελετικής μυϊκής μάζας και λιπώδους ιστού σε ασθενείς με προχωρημένα κακοήθη νεοπλάσματα, το οποίο δεν αναστρέφεται πλήρως με απλή διατροφική υποστήριξη."
+},
+{
+  "term": "Κάψα (νεοπλάσματος)",
+  "keys": [
+    "καψ"
+  ],
+  "slides": "23",
+  "def": "Περίβλημα από ινώδη συνδετικό ιστό που διαχωρίζει σαφώς πολλά καλοήθη νεοπλάσματα (όπως το λίπωμα) από τον περιβάλλοντα φυσιολογικό ιστό. Συνήθως απουσιάζει στα διηθητικά κακοήθη νεοπλάσματα."
+},
+{
+  "term": "Κυτταρική / Πυρηνική πολυμορφία",
+  "keys": [
+    "πολυμορφι"
+  ],
+  "slides": "5, 32",
+  "def": "Έντονη ποικιλία στο μέγεθος και το σχήμα των κυττάρων ή των πυρήνων τους εντός του ίδιου όγκου (πλειομορφισμός). Αποτελεί βασικό μικροσκοπικό γνώρισμα κακοήθειας και κριτήριο ιστολογικής διαβάθμισης."
+},
+{
+  "term": "Λειομυοσάρκωμα",
+  "keys": [
+    "λειομυοσαρκωμ"
+  ],
+  "slides": "24–25",
+  "def": "Κακόηθες μεσεγχυματικό νεόπλασμα (σάρκωμα) με διαφοροποίηση προς λεία μυϊκά κύτταρα. Η ανοσοϊστοχημική του τεκμηρίωση βασίζεται σε δείκτες λείου μυός όπως η α-SMA και η καλδεσμόνη."
+},
+{
+  "term": "Λέμφωμα",
+  "keys": [
+    "λεμφωμ"
+  ],
+  "slides": "36",
+  "def": "Κακόηθες νεόπλασμα του λεμφικού ιστού (συνήθως από Β ή Τ λεμφοκύτταρα σε λεμφαδένες ή εξωλεμφαδενικά όργανα). Μαζί με τις λευχαιμίες θεωρείται εξαρχής συστηματικό νόσημα."
+},
+{
+  "term": "Λιποσάρκωμα",
+  "keys": [
+    "λιποσαρκωμ"
+  ],
+  "slides": "22",
+  "def": "Κακόηθες μεσεγχυματικό νεόπλασμα (σάρκωμα) με διαφοροποίηση προς λιπώδη ιστό. Σε αντίθεση με το καλοήθες λίπωμα, εμφανίζει διηθητική ανάπτυξη και μεταστατική ικανότητα."
+},
+{
+  "term": "Λίπωμα",
+  "keys": [
+    "λιπωμ"
+  ],
+  "slides": "23",
+  "def": "Συχνό καλοήθες μεσεγχυματικό νεόπλασμα αποτελούμενο από ώριμα λιποκύτταρα, σαφώς περιγεγραμμένο και συνήθως περιβαλλόμενο από ινώδη κάψα (≠ λιποσάρκωμα)."
+},
+{
+  "term": "Μετάσταση",
+  "keys": [
+    "μεταστασ",
+    "μεταστατικ"
+  ],
+  "slides": "2, 5–6, 12, 26, 31, 35, 39–40",
+  "def": "Η εγκατάσταση δευτεροπαθών νεοπλασματικών εστιών σε απόσταση από τον πρωτοπαθή όγκο, χωρίς ανατομική συνέχεια με αυτόν (μέσω λεμφικής οδού, αιματικής οδού ή κοιλοτήτων). Αποτελεί το πιο απόλυτο γνώρισμα κακοήθειας."
+},
+{
+  "term": "Μυϊκός χιτώνας",
+  "keys": [
+    "μυικου χιτων",
+    "μυικο χιτων"
+  ],
+  "slides": "10",
+  "def": "Η στιβάδα λείων μυϊκών ινών στο τοίχωμα κοίλων οργάνων του πεπτικού σωλήνα (π.χ. παχύ έντερο), κάτω από τον υποβλεννογόνιο χιτώνα. Η διήθησή του από ένα αδενοκαρκίνωμα σηματοδοτεί βαθύτερη τοπική επέκταση."
+},
+{
+  "term": "Νέκρωση",
+  "keys": [
+    "νεκρωσ"
+  ],
+  "slides": "19",
+  "def": "Κυτταρικός θάνατος ομάδων κυττάρων εντός ζωντανού ιστού. Στα ταχέως αναπτυσσόμενα κακοήθη νεοπλάσματα χαμηλής διαφοροποίησης (π.χ. ηπατοκυτταρικό καρκίνωμα) εμφανίζεται συχνά λόγω ανεπαρκούς αγγείωσης και ισχαιμίας."
+},
+{
+  "term": "Νόσος Bowen",
+  "keys": [
+    "bowen"
+  ],
+  "slides": "27",
+  "def": "Ενδοεπιθηλιακό (in situ) καρκίνωμα πλακώδους επιθηλίου της επιδερμίδας, με βαριές δυσπλαστικές αλλοιώσεις σε ολόκληρο το πάχος του επιθηλίου χωρίς διήθηση του χορίου. Η πλήρης εξαίρεσή της επιτυγχάνει 100% ίαση."
+},
+{
+  "term": "Οιστρογονικοί & προγεστερονικοί υποδοχείς (ER / PR)",
+  "keys": [
+    "οιστρογονικ",
+    "προγεστερονικ"
+  ],
+  "slides": "31, 33",
+  "def": "Ενδοπυρηνικές πρωτεΐνες-υποδοχείς που δεσμεύουν οιστρογόνα και προγεστερόνη. Η ανοσοϊστοχημική ανίχνευσή τους στο καρκίνωμα μαστού αποτελεί προγνωστικό δείκτη και προβλέπει την ανταπόκριση στην ορμονοθεραπεία."
+},
+{
+  "term": "Οξεία μυελογενής λευχαιμία (ΟΜΛ)",
+  "keys": [
+    "μυελογεν",
+    "λευχαιμι"
+  ],
+  "slides": "36",
+  "def": "Κακόηθες αιματολογικό νεόπλασμα με ανεξέλεγκτο πολλαπλασιασμό ανώριμων μυελικών βλαστών στον μυελό των οστών και το περιφερικό αίμα. Όπως όλες οι λευχαιμίες και τα λεμφώματα, θεωρείται εξαρχής συστηματικό νόσημα."
+},
+{
+  "term": "Οστεοβλάστες",
+  "keys": [
+    "οστεοβλαστ"
+  ],
+  "slides": "21",
+  "def": "Τα φυσιολογικά κύτταρα του οστίτη ιστού που συνθέτουν την οστική θεμέλια ουσία (οστεοειδές). Αποτελούν το φυσιολογικό κυτταρικό πρότυπο με το οποίο αντιπαραβάλλονται τα κακοήθη κύτταρα του οστεοσαρκώματος."
+},
+{
+  "term": "Οστεοσάρκωμα",
+  "keys": [
+    "οστεοσαρκωμ"
+  ],
+  "slides": "20–21",
+  "def": "Πρωτοπαθές κακόηθες μεσεγχυματικό νεόπλασμα των οστών, στο οποίο τα νεοπλασματικά κύτταρα παράγουν ανώριμο οστεοειδές και συχνά παρουσιάζουν έντονους αναπλαστικούς χαρακτήρες."
+},
+{
+  "term": "Παρανεοπλασματικά σύνδρομα",
+  "keys": [
+    "παρανεοπλασματικ"
+  ],
+  "slides": "2",
+  "def": "Κλινικές εκδηλώσεις σε ασθενείς με κακοήθη νεοπλάσματα που δεν εξηγούνται από την τοπική πίεση/διήθηση του όγκου ή από τις μεταστάσεις του, αλλά οφείλονται σε έκτοπη παραγωγή ορμονών ή ανοσολογικούς μηχανισμούς."
+},
+{
+  "term": "Πεδία μεγάλης μεγέθυνσης (HPF)",
+  "keys": [
+    "μεγαλησ μεγεθυνσ"
+  ],
+  "slides": "32",
+  "def": "Τυποποιημένη οπτική επιφάνεια στο μικροσκόπιο υπό τον φακό μεγάλης μεγέθυνσης (συνήθως 40×). Χρησιμοποιείται για την καταμέτρηση μιτώσεων (ανά 10 πεδία στο καρκίνωμα μαστού), με τα όρια να εξαρτώνται από τον τύπο του φακού."
+},
+{
+  "term": "Περικολικός ινολιπώδης ιστός",
+  "keys": [
+    "περικολικ",
+    "ινολιπωδ"
+  ],
+  "slides": "10",
+  "def": "Ο συνδετικός και λιπώδης ιστός που περιβάλλει εξωτερικά το τοίχωμα του παχέος εντέρου, πέρα από τον μυϊκό χιτώνα. Η διήθησή του από αδενοκαρκίνωμα υποδηλώνει προχωρημένη τοπική επέκταση."
+},
+{
+  "term": "Περινευρική διήθηση (περινευρικός χώρος)",
+  "keys": [
+    "περινευρικ"
+  ],
+  "slides": "5, 38",
+  "def": "Εξάπλωση κακοήθων κυττάρων στον χώρο γύρω από νευρικές ίνες (κατά μήκος του περινευρίου). Αποτελεί σημαντικό ιστολογικό τεκμήριο διηθητικής ανάπτυξης, συχνό στο αδενοκαρκίνωμα του προστάτη."
+},
+{
+  "term": "Πόροι μαστού (καρκίνωμα των πόρων)",
+  "keys": [
+    "των πορων",
+    "πορογεν"
+  ],
+  "slides": "29–30, 33",
+  "def": "Οι γαλακτοφόροι σωληνίσκοι του μαστικού αδένα. Ο περιορισμός της κακοήθους εξαλλαγής εντός τους συνιστά ενδοεπιθηλιακό (in situ) καρκίνωμα των πόρων, ενώ η διάσπαση της βασικής μεμβράνης οδηγεί σε διηθητικό καρκίνωμα."
+},
+{
+  "term": "Προστατεκτομή",
+  "keys": [
+    "προστατεκτομ"
+  ],
+  "slides": "37",
+  "def": "Χειρουργική εξαίρεση του προστάτη αδένα. Η παθολογοανατομική εξέταση ολόκληρου του παρασκευάσματος προστατεκτομής επιτρέπει την ακριβή παθολογοανατομική σταδιοποίηση (pTNM)."
+},
+{
+  "term": "Πρωτοπαθής όγκος",
+  "keys": [
+    "πρωτοπαθ"
+  ],
+  "slides": "35",
+  "def": "Το αρχικό νεόπλασμα στο όργανο από το οποίο ξεκίνησε η κακοήθης εξαλλαγή (αντίθετο των δευτεροπαθών μεταστάσεων). Τα κύτταρα των μεταστάσεων μοιάζουν με εκείνα του πρωτοπαθούς όγκου."
+},
+{
+  "term": "Πυρήνιο",
+  "keys": [
+    "πυρηνιο",
+    "πυρηνια",
+    "πυρηνιων"
+  ],
+  "slides": "5",
+  "def": "Πυκνή ενδοπυρηνική δομή υπεύθυνη για τη σύνθεση ριβοσωμικού RNA (≠ πυρήνας). Τα μεγάλα, προέχοντα πυρήνια στα κακοήθη κύτταρα αντανακλούν έντονη πρωτεϊνοσύνθεση και πολλαπλασιαστική δραστηριότητα."
+},
+{
+  "term": "Πυρηνοκυτταροπλασματική αναλογία",
+  "keys": [
+    "πυρηνοκυτταροπλασματικ"
+  ],
+  "slides": "5, 28",
+  "def": "Ο λόγος του μεγέθους του πυρήνα προς το κυτταρόπλασμα (N:C ratio). Στα δυσπλαστικά και κακοήθη κύτταρα αυξάνεται χαρακτηριστικά λόγω δυσανάλογης διόγκωσης του πυρήνα."
+},
+{
+  "term": "Σάρκωμα",
+  "keys": [
+    "σαρκωμ"
+  ],
+  "slides": "20–22, 24–26",
+  "def": "Κακόηθες νεόπλασμα μεσεγχυματικής προέλευσης (οστά, μύες, λιπώδης ή συνδετικός ιστός — π.χ. οστεοσάρκωμα, λιποσάρκωμα, λειομυοσάρκωμα). Είναι πολύ σπανιότερο από το καρκίνωμα και μεθίσταται κυρίως αιματικά."
+},
+{
+  "term": "Σπερματοδόχες λήκυθοι",
+  "keys": [
+    "σπερματοδοχ",
+    "ληκυθ"
+  ],
+  "slides": "40",
+  "def": "Ζεύγος επικουρικών γεννητικών αδένων οπισθίως της ουροδόχου κύστης και άνωθεν του προστάτη. Η διήθησή τους από καρκίνωμα προστάτη αντιστοιχεί στο στάδιο T3b (σε διάκριση από το T3a της διήθησης λίπους)."
+},
+{
+  "term": "Στρώμα (ιστού)",
+  "keys": [
+    "στρωμ"
+  ],
+  "slides": "5, 9",
+  "def": "Ο μη νεοπλασματικός υποστηρικτικός ιστός (συνδετικός ιστός, ινοβλάστες, αγγεία) που περιβάλλει τα νεοπλασματικά κύτταρα. Η διήθησή του (συχνά με δεσμοπλαστική αντίδραση) διακρίνει τα διηθητικά καρκινώματα από τα in situ."
+},
+{
+  "term": "Σωληνάρια / Σωληνώδεις σχηματισμοί",
+  "keys": [
+    "σωληναρι",
+    "σωληνωδ"
+  ],
+  "slides": "32",
+  "def": "Μικρές αδενικές δομές με κεντρικό αυλό που μιμούνται τους φυσιολογικούς πόρους του μαστού. Το ποσοστό του όγκου που σχηματίζει σωληνάρια αποτελεί το πρώτο από τα τρία κριτήρια διαβάθμισης του καρκινώματος μαστού."
+},
+{
+  "term": "Τεστ Παπανικολάου",
+  "keys": [
+    "παπανικολαου"
+  ],
+  "slides": "28",
+  "def": "Κυτταρολογική εξέταση επιχρίσματος αποφολιδωμένων κυττάρων από τον τράχηλο της μήτρας. Ανιχνεύει έγκαιρα δυσπλαστικές αλλοιώσεις (CIN) και καρκίνωμα in situ, αποτελώντας τη βάση πρόληψης του διηθητικού καρκινώματος τραχήλου."
+},
+{
+  "term": "Υπερχρωμασία (πυρήνων)",
+  "keys": [
+    "υπερχρωμασι"
+  ],
+  "slides": "5, 28",
+  "def": "Έντονη, σκούρα χρώση των πυρήνων στο μικροσκόπιο λόγω αυξημένης περιεκτικότητας και αδρής συσσώρευσης DNA/χρωματίνης. Απαντά τόσο στα δυσπλαστικά όσο και στα κακοήθη κύτταρα."
+},
+{
+  "term": "CD43 & CD56",
+  "keys": [
+    "cd43",
+    "cd56"
+  ],
+  "slides": "36",
+  "def": "Επιφανειακοί πρωτεϊνικοί δείκτες (Cluster of Differentiation) που ανιχνεύονται με ανοσοϊστοχημεία για την τυποποίηση αιματολογικών νεοπλασμάτων. Στο υλικό προβάλλονται ως θετικοί δείκτες σε οξεία μυελογενή λευχαιμία."
+},
+{
+  "term": "CIN (Cervical Intraepithelial Neoplasia)",
+  "keys": [
+    "cin"
+  ],
+  "slides": "28",
+  "def": "Ενδοεπιθηλιακή νεοπλασία του τραχήλου της μήτρας (CIN I, II, III), η οποία περιγράφει το φάσμα από ήπια δυσπλασία έως βαριά δυσπλασία / καρκίνωμα in situ χωρίς διηθητική ικανότητα."
+},
+{
+  "term": "FISH (Φθορίζων Υβριδισμός In Situ)",
+  "keys": [
+    "fish"
+  ],
+  "slides": "34",
+  "def": "Μοριακή κυτταρογενετική τεχνική (Fluorescence In Situ Hybridization) που χρησιμοποιεί φθορίζοντες ιχνηθέτες DNA για απευθείας απεικόνιση γονιδίων στον πυρήνα. Στον καρκίνο μαστού τεκμηριώνει την ενίσχυση του γονιδίου HER2."
+},
+{
+  "term": "HER2",
+  "keys": [
+    "her2"
+  ],
+  "slides": "31, 34",
+  "def": "Διαμεμβρανική πρωτεΐνη-υποδοχέας αυξητικού παράγοντα που προάγει τον κυτταρικό πολλαπλασιασμό. Στο καρκίνωμα μαστού, η υπερέκφρασή της (λόγω ενίσχυσης του γονιδίου HER2) αποτελεί δείκτη βιολογικής συμπεριφοράς και πρόβλεψης απάντησης σε στοχευμένη θεραπεία."
+},
+{
+  "term": "pTNM (πρόθεμα p)",
+  "keys": [
+    "ptnm",
+    "pt3a"
+  ],
+  "slides": "40",
+  "def": "Παθολογοανατομική σταδιοποίηση («p» = by Pathology) που βασίζεται στη μικροσκοπική εξέταση του χειρουργικού παρασκευάσματος (σε διάκριση από την κλινική σταδιοποίηση cTNM με φυσική εξέταση και απεικόνιση)."
+},
+{
+  "term": "Ανωμαλίες πυρηνικού περιγράμματος",
+  "keys": [
+    "πυρηνικου περιγραμμ",
+    "πυρηνικο περιγραμμ"
+  ],
+  "slides": "28",
+  "def": "Ακανόνιστες εντομές, πτυχώσεις ή γωνιώσεις της πυρηνικής μεμβράνης, σε αντίθεση με το ομαλό στρογγυλό ή ωοειδές περίγραμμα των φυσιολογικών πυρήνων. Χαρακτηρίζουν τόσο τα δυσπλαστικά όσο και τα κακοήθη κύτταρα."
+},
+{
+  "term": "Εξωπροστατική επέκταση & περιπροστατικό λίπος",
+  "keys": [
+    "εξωπροστατικ",
+    "περιπροστατικ"
+  ],
+  "slides": "38, 40",
+  "def": "Η έξοδος του καρκινώματος του προστάτη πέρα από τα όρια του αδένα προς τον γύρω λιπώδη ιστό (περιπροστατικό λίπος). Στο σύστημα TNM κατατάσσει τον όγκο στο στάδιο T3a."
+},
+{
+  "term": "Ιστολογικός τύπος",
+  "keys": [
+    "ιστολογικος τυπ",
+    "ιστολογικου τυπ",
+    "ιστολογικο τυπ"
+  ],
+  "slides": "31",
+  "def": "Η κατάταξη ενός νεοπλάσματος βάσει της κυτταρικής προέλευσης και αρχιτεκτονικής του (π.χ. αδενοκαρκίνωμα, πλακώδες καρκίνωμα, λειομυοσάρκωμα). Αποτελεί βασικό προγνωστικό παράγοντα, καθώς διαφορετικοί τύποι έχουν διαφορετική βιολογική συμπεριφορά."
+},
+{
+  "term": "Καρκίνωμα in situ (ενδοεπιθηλιακό)",
+  "keys": [
+    "in situ",
+    "ενδοεπιθηλιακ"
+  ],
+  "slides": "27–30",
+  "def": "Προδιηθητική κακοήθης αλλοίωση με βαριά δυσπλασία σε ολόκληρο το πάχος του επιθηλίου, χωρίς διάσπαση της βασικής μεμβράνης ή διήθηση του στρώματος. Επειδή δεν προσβάλλει αγγεία, δεν δίνει μεταστάσεις και η πλήρης εξαίρεσή του επιτυγχάνει 100% ίαση."
+},
+{
+  "term": "Οστικές μεταστάσεις",
+  "keys": [
+    "οστικεσ μεταστασ",
+    "οστικων μεταστασ"
+  ],
+  "slides": "39–40",
+  "def": "Εγκατάσταση δευτεροπαθών νεοπλασματικών εστιών στον οστίτη ιστό (συχνά στη σπονδυλική στήλη και τη λεκάνη), ιδιαίτερα συχνή στο προχωρημένο αδενοκαρκίνωμα του προστάτη. Στο TNM αντιστοιχούν στην κατηγορία M1."
+},
+{
+  "term": "Προγνωστικοί vs Προβλεπτικοί δείκτες",
+  "keys": [
+    "προγνωστικ",
+    "προβλεψησ απαντησησ",
+    "προβλεψη απαντησησ"
+  ],
+  "slides": "31",
+  "def": "Οι προγνωστικοί δείκτες εκτιμούν την πιθανή φυσική πορεία και επιβίωση της νόσου (π.χ. στάδιο TNM, grade), ενώ οι προβλεπτικοί δείκτες (δείκτες πρόβλεψης απάντησης σε θεραπεία, όπως ER/PR και HER2) υποδεικνύουν αν ο όγκος θα ανταποκριθεί σε συγκεκριμένη στοχευμένη θεραπεία."
+},
+{
+  "term": "Προδιηθητική φάση",
+  "keys": [
+    "προδιηθητικ"
+  ],
+  "slides": "27",
+  "def": "Το αρχικό στάδιο εξέλιξης επιθηλιακών νεοπλασμάτων (δυσπλασία και καρκίνωμα in situ), προτού τα κύτταρα αποκτήσουν ικανότητα διάσπασης της βασικής μεμβράνης και διήθησης του στρώματος. Η ανίχνευση σε αυτή τη φάση εξασφαλίζει 100% ίαση με πλήρη εξαίρεση."
+},
+{
+  "term": "Σύστημα TNM (Tumor – Nodes – Metastases)",
+  "keys": [
+    "tnm"
+  ],
+  "slides": "31, 40",
+  "def": "Διεθνές σύστημα σταδιοποίησης (stage) που αποτυπώνει την ανατομική έκταση ενός συμπαγούς κακοήθους όγκου: T = μέγεθος/τοπική επέκταση πρωτοπαθούς όγκου, N = προσβολή επιχώριων λεμφαδένων, M = απομακρυσμένες μεταστάσεις."
+}
+];
+// === GLOSSARY END ===
+// === DATA END ===
+
+(function() {
+  "use strict";
+
+  const DIFF_LABELS = {
+    "basic": "Βασική",
+    "intermediate": "Μέτρια",
+    "hard": "Δύσκολη",
+    "very-hard": "Πολύ δύσκολη"
+  };
+
+  const TYPE_LABELS = {
+    "definition": "Ορισμός",
+    "morphology": "Μορφολογία",
+    "histology": "Ιστολογία",
+    "mechanism": "Μηχανισμός",
+    "comparison": "Σύγκριση",
+    "negative": "Αρνητική",
+    "exception": "Εξαίρεση",
+    "molecular": "Μοριακή / ΑΙΧ",
+    "sequence": "Αλληλουχία",
+    "clinical": "Κλινικό σενάριο",
+    "numerical": "Αριθμητική",
+    "integrative": "Συνδυαστική"
+  };
+
+  const state = {
+    answers: {},          // { [qId]: { selectedId, isCorrect } }
+    starred: {},          // { [qId]: true }
+    mode: "all",           // all | unanswered | wrong | starred
+    topic: "all",
+    difficulty: "all",
+    type: "all",
+    slide: "all",
+    shuffleQuestions: false,
+    filteredIds: [],
+    currentIndex: 0,
+    optionOrders: {},     // { [qId]: [optionObj, ...] }
+    showAllWrong: {},     // { [qId]: boolean }
+    resetArmed: false
+  };
+
+  const el = {
+    courseName: document.getElementById("courseName"),
+    chapterTitle: document.getElementById("chapterTitle"),
+    openGlossaryBtn: document.getElementById("openGlossaryBtn"),
+    resetProgressBtn: document.getElementById("resetProgressBtn"),
+    statProgress: document.getElementById("statProgress"),
+    statScore: document.getElementById("statScore"),
+    statAccuracy: document.getElementById("statAccuracy"),
+    statFiltered: document.getElementById("statFiltered"),
+    progressFill: document.getElementById("progressFill"),
+    studyModes: document.getElementById("studyModes"),
+    shuffleQuestionsBtn: document.getElementById("shuffleQuestionsBtn"),
+    filterTopic: document.getElementById("filterTopic"),
+    filterDifficulty: document.getElementById("filterDifficulty"),
+    filterType: document.getElementById("filterType"),
+    filterSlide: document.getElementById("filterSlide"),
+    questionNavGrid: document.getElementById("questionNavGrid"),
+    questionArea: document.getElementById("questionArea"),
+    glossaryModal: document.getElementById("glossaryModal"),
+    closeGlossaryBtn: document.getElementById("closeGlossaryBtn"),
+    glossarySearchInput: document.getElementById("glossarySearchInput"),
+    glossaryList: document.getElementById("glossaryList")
+  };
+
+  const byId = new Map(mcqData.map(q => [q.id, q]));
+
+  function normalizeText(str) {
+    return String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/ς/g, "σ")
+      .replace(/[-/]/g, " ");
+  }
+
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function loadStorage() {
+    try {
+      const raw = window.localStorage.getItem(quizConfig.storageKey);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        if (parsed.answers && typeof parsed.answers === "object") state.answers = parsed.answers;
+        if (parsed.starred && typeof parsed.starred === "object") state.starred = parsed.starred;
+      }
+    } catch (_e) {}
+  }
+
+  function saveStorage() {
+    try {
+      window.localStorage.setItem(
+        quizConfig.storageKey,
+        JSON.stringify({ answers: state.answers, starred: state.starred })
+      );
+    } catch (_e) {}
+    postScoreToParent();
+  }
+
+  function postScoreToParent() {
+    try {
+      if (window.parent && window.parent !== window) {
+        const answeredCount = Object.keys(state.answers).filter(id => byId.has(Number(id))).length;
+        const correctCount = Object.entries(state.answers).filter(([id, v]) => byId.has(Number(id)) && v.isCorrect).length;
+        window.parent.postMessage({
+          type: "QUIZ_PROGRESS",
+          storageKey: quizConfig.storageKey,
+          chapter: quizConfig.chapter,
+          answered: answeredCount,
+          correct: correctCount,
+          total: mcqData.length
+        }, "*");
+      }
+    } catch (_e) {}
+  }
+
+  function populateSelect(selectEl, defaultLabel, items) {
+    selectEl.textContent = "";
+    const defOpt = document.createElement("option");
+    defOpt.value = "all";
+    defOpt.textContent = defaultLabel;
+    selectEl.appendChild(defOpt);
+    items.forEach(([val, label]) => {
+      const opt = document.createElement("option");
+      opt.value = val;
+      opt.textContent = label;
+      selectEl.appendChild(opt);
+    });
+  }
+
+  function initFilters() {
+    const topics = Array.from(new Set(mcqData.map(q => q.topic)));
+    populateSelect(el.filterTopic, "Όλες οι ενότητες", topics.map(t => [t, t]));
+
+    const diffOrder = ["basic", "intermediate", "hard", "very-hard"];
+    const diffs = diffOrder.filter(d => mcqData.some(q => q.difficulty === d));
+    populateSelect(el.filterDifficulty, "Όλες οι δυσκολίες", diffs.map(d => [d, DIFF_LABELS[d] || d]));
+
+    const types = Array.from(new Set(mcqData.map(q => q.type)));
+    populateSelect(el.filterType, "Όλοι οι τύποι", types.map(t => [t, TYPE_LABELS[t] || t]));
+
+    const slides = Array.from(new Set(mcqData.flatMap(q => q.slide))).sort((a, b) => a - b);
+    populateSelect(el.filterSlide, "Όλες οι διαφάνειες", slides.map(s => [String(s), "Διαφάνεια " + s]));
+  }
+
+  function applyFilters(preserveCurrentId) {
+    const prevId = preserveCurrentId && state.filteredIds[state.currentIndex] ? state.filteredIds[state.currentIndex] : null;
+    let list = mcqData.filter(q => {
+      if (state.topic !== "all" && q.topic !== state.topic) return false;
+      if (state.difficulty !== "all" && q.difficulty !== state.difficulty) return false;
+      if (state.type !== "all" && q.type !== state.type) return false;
+      if (state.slide !== "all" && !q.slide.includes(Number(state.slide))) return false;
+      const ans = state.answers[q.id];
+      if (state.mode === "unanswered" && ans) return false;
+      if (state.mode === "wrong" && (!ans || ans.isCorrect)) return false;
+      if (state.mode === "starred" && !state.starred[q.id]) return false;
+      return true;
+    }).map(q => q.id);
+
+    if (state.shuffleQuestions) {
+      list = shuffleArray(list);
+    }
+
+    state.filteredIds = list;
+    if (prevId && list.includes(prevId)) {
+      state.currentIndex = list.indexOf(prevId);
+    } else {
+      state.currentIndex = 0;
+    }
+    renderAll();
+  }
+
+  function getShuffledOptions(q, forceReshuffle) {
+    if (forceReshuffle || !state.optionOrders[q.id]) {
+      state.optionOrders[q.id] = shuffleArray(q.options);
+    }
+    return state.optionOrders[q.id];
+  }
+
+  function findGlossaryMatches(q) {
+    const parts = [
+      q.question,
+      ...q.options.map(o => o.text),
+      q.rationale.correct,
+      q.rationale.takeaway,
+      ...Object.values(q.rationale.wrong)
+    ];
+    const haystack = normalizeText(parts.join(" "));
+    const matches = glossary.filter(entry =>
+      entry.keys.some(rawKey => {
+        const key = normalizeText(rawKey).trim();
+        if (!key) return false;
+        const pattern = new RegExp("(?:^|[^a-zα-ω0-9])" + escapeRegex(key));
+        return pattern.test(haystack);
+      })
+    );
+    return matches.sort((a, b) => a.term.localeCompare(b.term, "el"));
+  }
+
+  function renderStats() {
+    const total = mcqData.length;
+    const validAnswers = Object.entries(state.answers).filter(([id]) => byId.has(Number(id)));
+    const answered = validAnswers.length;
+    const correct = validAnswers.filter(([, v]) => v.isCorrect).length;
+    const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+    const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+    el.statProgress.textContent = answered + " / " + total;
+    el.statScore.textContent = correct + " / " + answered;
+    el.statAccuracy.textContent = accuracy + "%";
+    el.statFiltered.textContent = String(state.filteredIds.length);
+    el.progressFill.style.width = pct + "%";
+  }
+
+  function renderNavGrid() {
+    el.questionNavGrid.textContent = "";
+    state.filteredIds.forEach((qId, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "q-chip";
+      btn.textContent = String(qId);
+      btn.setAttribute("aria-label", "Ερώτηση " + qId);
+      if (idx === state.currentIndex) btn.classList.add("current");
+      const ans = state.answers[qId];
+      if (ans) btn.classList.add(ans.isCorrect ? "is-correct" : "is-wrong");
+      if (state.starred[qId]) btn.classList.add("is-starred");
+      btn.addEventListener("click", () => {
+        state.currentIndex = idx;
+        renderAll();
+      });
+      el.questionNavGrid.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(q, optId) {
+    if (state.answers[q.id]) return;
+    state.answers[q.id] = {
+      selectedId: optId,
+      isCorrect: optId === q.correctId
+    };
+    saveStorage();
+    renderAll();
+  }
+
+  function retryQuestion(q) {
+    delete state.answers[q.id];
+    delete state.showAllWrong[q.id];
+    getShuffledOptions(q, true);
+    saveStorage();
+    renderAll();
+  }
+
+  function renderQuestion() {
+    el.questionArea.textContent = "";
+    if (state.filteredIds.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      const p = document.createElement("p");
+      p.textContent = "Δεν υπάρχουν ερωτήσεις που να αντιστοιχούν στα επιλεγμένα φίλτρα ή στη λειτουργία μελέτης.";
+      empty.appendChild(p);
+      const resetFilterBtn = document.createElement("button");
+      resetFilterBtn.type = "button";
+      resetFilterBtn.className = "btn btn-primary";
+      resetFilterBtn.textContent = "Εμφάνιση όλων των ερωτήσεων";
+      resetFilterBtn.addEventListener("click", () => {
+        state.mode = "all";
+        state.topic = "all";
+        state.difficulty = "all";
+        state.type = "all";
+        state.slide = "all";
+        el.filterTopic.value = "all";
+        el.filterDifficulty.value = "all";
+        el.filterType.value = "all";
+        el.filterSlide.value = "all";
+        updateModeButtons();
+        applyFilters(false);
+      });
+      empty.appendChild(resetFilterBtn);
+      el.questionArea.appendChild(empty);
+      return;
+    }
+
+    const qId = state.filteredIds[state.currentIndex];
+    const q = byId.get(qId);
+    const ans = state.answers[q.id] || null;
+    const options = getShuffledOptions(q, false);
+
+    // Meta bar
+    const metaBar = document.createElement("div");
+    metaBar.className = "q-meta-bar";
+
+    const badges = document.createElement("div");
+    badges.className = "q-badges";
+
+    const bNum = document.createElement("span");
+    bNum.className = "badge";
+    bNum.textContent = "Ερώτηση #" + q.id + " (" + (state.currentIndex + 1) + "/" + state.filteredIds.length + ")";
+    badges.appendChild(bNum);
+
+    const bTopic = document.createElement("span");
+    bTopic.className = "badge";
+    bTopic.textContent = q.topic;
+    badges.appendChild(bTopic);
+
+    const bDiff = document.createElement("span");
+    bDiff.className = "badge badge-diff-" + q.difficulty;
+    bDiff.textContent = DIFF_LABELS[q.difficulty] || q.difficulty;
+    badges.appendChild(bDiff);
+
+    const bType = document.createElement("span");
+    bType.className = "badge";
+    bType.textContent = TYPE_LABELS[q.type] || q.type;
+    badges.appendChild(bType);
+
+    const bSlide = document.createElement("span");
+    bSlide.className = "badge";
+    bSlide.textContent = (q.slide.length > 1 ? "Διαφ. " : "Διαφ. ") + q.slide.join(", ");
+    badges.appendChild(bSlide);
+
+    const starBtn = document.createElement("button");
+    starBtn.type = "button";
+    starBtn.className = "btn btn-star" + (state.starred[q.id] ? " starred" : "");
+    starBtn.textContent = state.starred[q.id] ? "★ Σημειωμένη" : "☆ Σημείωση";
+    starBtn.setAttribute("aria-pressed", state.starred[q.id] ? "true" : "false");
+    starBtn.addEventListener("click", () => {
+      if (state.starred[q.id]) delete state.starred[q.id];
+      else state.starred[q.id] = true;
+      saveStorage();
+      if (state.mode === "starred") applyFilters(true);
+      else renderAll();
+    });
+
+    metaBar.appendChild(badges);
+    metaBar.appendChild(starBtn);
+    el.questionArea.appendChild(metaBar);
+
+    // Question stem
+    const qText = document.createElement("h2");
+    qText.className = "q-text";
+    qText.textContent = q.question;
+    el.questionArea.appendChild(qText);
+
+    // Options
+    const optList = document.createElement("div");
+    optList.className = "options-list";
+
+    options.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.dataset.optId = opt.id;
+
+      const numSpan = document.createElement("span");
+      numSpan.className = "option-num";
+      numSpan.textContent = String(i + 1);
+
+      const textSpan = document.createElement("span");
+      textSpan.textContent = opt.text;
+
+      btn.appendChild(numSpan);
+      btn.appendChild(textSpan);
+
+      if (ans) {
+        btn.disabled = true;
+        if (opt.id === q.correctId) {
+          btn.classList.add("opt-correct");
+        } else if (opt.id === ans.selectedId) {
+          btn.classList.add("opt-wrong");
+        } else {
+          btn.classList.add("opt-dim");
+        }
+      } else {
+        btn.addEventListener("click", () => handleAnswer(q, opt.id));
+      }
+
+      optList.appendChild(btn);
+    });
+
+    el.questionArea.appendChild(optList);
+
+    // Feedback (strictly only after answering)
+    if (ans) {
+      const fbPanel = document.createElement("div");
+      fbPanel.className = "feedback-panel";
+
+      if (!ans.isCorrect && q.rationale.wrong[ans.selectedId]) {
+        const wrongBox = document.createElement("div");
+        wrongBox.className = "fb-box fb-wrong";
+        const wt = document.createElement("p");
+        wt.className = "fb-title";
+        wt.textContent = "Γιατί η επιλογή σου δεν είναι σωστή";
+        const wb = document.createElement("p");
+        wb.className = "fb-body";
+        wb.textContent = q.rationale.wrong[ans.selectedId];
+        wrongBox.appendChild(wt);
+        wrongBox.appendChild(wb);
+        fbPanel.appendChild(wrongBox);
+      }
+
+      const corrBox = document.createElement("div");
+      corrBox.className = "fb-box fb-correct";
+      const ct = document.createElement("p");
+      ct.className = "fb-title";
+      ct.textContent = ans.isCorrect ? "✓ Σωστή απάντηση — Επεξήγηση" : "Ορθή απάντηση — Επεξήγηση";
+      const cb = document.createElement("p");
+      cb.className = "fb-body";
+      cb.textContent = q.rationale.correct;
+      corrBox.appendChild(ct);
+      corrBox.appendChild(cb);
+      fbPanel.appendChild(corrBox);
+
+      const takeBox = document.createElement("div");
+      takeBox.className = "fb-box fb-takeaway";
+      const tt = document.createElement("p");
+      tt.className = "fb-title";
+      tt.textContent = "High-Yield Takeaway";
+      const tb = document.createElement("p");
+      tb.className = "fb-body";
+      tb.textContent = q.rationale.takeaway;
+      takeBox.appendChild(tt);
+      takeBox.appendChild(tb);
+      fbPanel.appendChild(takeBox);
+
+      // Action buttons: show all explanations & retry
+      const fbActions = document.createElement("div");
+      fbActions.className = "fb-actions";
+
+      const showAllBtn = document.createElement("button");
+      showAllBtn.type = "button";
+      showAllBtn.className = "btn";
+      const isExpanded = Boolean(state.showAllWrong[q.id]);
+      showAllBtn.textContent = isExpanded ? "Απόκρυψη λοιπών εξηγήσεων" : "Δες όλες τις εξηγήσεις";
+      showAllBtn.addEventListener("click", () => {
+        state.showAllWrong[q.id] = !state.showAllWrong[q.id];
+        renderQuestion();
+      });
+
+      const retryBtn = document.createElement("button");
+      retryBtn.type = "button";
+      retryBtn.className = "btn";
+      retryBtn.textContent = "↻ Ξανά";
+      retryBtn.addEventListener("click", () => retryQuestion(q));
+
+      fbActions.appendChild(showAllBtn);
+      fbActions.appendChild(retryBtn);
+      fbPanel.appendChild(fbActions);
+
+      if (isExpanded) {
+        const allWrongWrap = document.createElement("div");
+        allWrongWrap.className = "all-wrong-list";
+        options.filter(o => o.id !== q.correctId).forEach(opt => {
+          const item = document.createElement("div");
+          item.className = "wrong-item";
+          const quote = document.createElement("p");
+          quote.className = "wrong-item-quote";
+          quote.textContent = "«" + opt.text + "»";
+          const exp = document.createElement("p");
+          exp.className = "wrong-item-text";
+          exp.textContent = q.rationale.wrong[opt.id] || "";
+          item.appendChild(quote);
+          item.appendChild(exp);
+          allWrongWrap.appendChild(item);
+        });
+        fbPanel.appendChild(allWrongWrap);
+      }
+
+      // Glossary terms present in this question (strictly post-answer!)
+      const matchedTerms = findGlossaryMatches(q);
+      if (matchedTerms.length > 0) {
+        const termsBox = document.createElement("div");
+        termsBox.className = "fb-box fb-terms";
+        const termsTitle = document.createElement("p");
+        termsTitle.className = "fb-title";
+        termsTitle.textContent = "Όροι σε αυτή την ερώτηση (" + matchedTerms.length + ")";
+        const termsNote = document.createElement("p");
+        termsNote.className = "terms-note";
+        termsNote.textContent = "Συμπληρωματικές επεξηγήσεις — δεν είναι κείμενο της πηγής";
+        const termList = document.createElement("div");
+        termList.className = "term-chip-list";
+
+        matchedTerms.forEach(entry => {
+          const row = document.createElement("div");
+          row.className = "term-inline-item";
+          const head = document.createElement("div");
+          head.className = "term-inline-head";
+          const nm = document.createElement("span");
+          nm.className = "term-inline-name";
+          nm.textContent = entry.term;
+          const sl = document.createElement("span");
+          sl.className = "term-inline-slides";
+          sl.textContent = "Διαφ. " + entry.slides;
+          head.appendChild(nm);
+          head.appendChild(sl);
+          const df = document.createElement("p");
+          df.className = "term-inline-def";
+          df.textContent = entry.def;
+          row.appendChild(head);
+          row.appendChild(df);
+          termList.appendChild(row);
+        });
+
+        termsBox.appendChild(termsTitle);
+        termsBox.appendChild(termsNote);
+        termsBox.appendChild(termList);
+        fbPanel.appendChild(termsBox);
+      }
+
+      const srcRow = document.createElement("div");
+      srcRow.className = "fb-source";
+      const srcSpan = document.createElement("span");
+      srcSpan.textContent = "Πηγή: " + q.rationale.source;
+      const covSpan = document.createElement("span");
+      covSpan.textContent = "AKUs: " + q.coverage.join(", ");
+      srcRow.appendChild(srcSpan);
+      srcRow.appendChild(covSpan);
+      fbPanel.appendChild(srcRow);
+
+      el.questionArea.appendChild(fbPanel);
+    }
+
+    // Footer navigation
+    const footer = document.createElement("div");
+    footer.className = "q-footer";
+
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "btn";
+    prevBtn.textContent = "← Προηγούμενη";
+    prevBtn.disabled = state.currentIndex <= 0;
+    prevBtn.addEventListener("click", () => goPrev());
+
+    const hint = document.createElement("span");
+    hint.className = "kbd-hint";
+    hint.textContent = "Πληκτρολόγιο: 1–4 επιλογή · ←/→ ή Enter πλοήγηση";
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "btn btn-primary";
+    nextBtn.textContent = "Επόμενη →";
+    nextBtn.disabled = state.currentIndex >= state.filteredIds.length - 1;
+    nextBtn.addEventListener("click", () => goNext());
+
+    footer.appendChild(prevBtn);
+    footer.appendChild(hint);
+    footer.appendChild(nextBtn);
+    el.questionArea.appendChild(footer);
+  }
+
+  function goPrev() {
+    if (state.currentIndex > 0) {
+      state.currentIndex -= 1;
+      renderAll();
+    }
+  }
+
+  function goNext() {
+    if (state.currentIndex < state.filteredIds.length - 1) {
+      state.currentIndex += 1;
+      renderAll();
+    }
+  }
+
+  function updateModeButtons() {
+    Array.from(el.studyModes.querySelectorAll("button")).forEach(btn => {
+      btn.classList.toggle("btn-active", btn.dataset.mode === state.mode);
+    });
+  }
+
+  function renderGlossary(query) {
+    const normQ = normalizeText(query || "").trim();
+    const sorted = glossary.slice().sort((a, b) => a.term.localeCompare(b.term, "el"));
+    const items = normQ
+      ? sorted.filter(entry =>
+          normalizeText(entry.term).includes(normQ) ||
+          normalizeText(entry.def).includes(normQ) ||
+          entry.keys.some(k => normalizeText(k).includes(normQ))
+        )
+      : sorted;
+
+    el.glossaryList.textContent = "";
+    if (items.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = "Δεν βρέθηκαν όροι για αυτή την αναζήτηση.";
+      el.glossaryList.appendChild(empty);
+      return;
+    }
+
+    items.forEach(entry => {
+      const card = document.createElement("article");
+      card.className = "glossary-card";
+      const head = document.createElement("div");
+      head.className = "glossary-card-head";
+      const term = document.createElement("span");
+      term.className = "glossary-term";
+      term.textContent = entry.term;
+      const slides = document.createElement("span");
+      slides.className = "glossary-slides";
+      slides.textContent = "Διαφ. " + entry.slides;
+      head.appendChild(term);
+      head.appendChild(slides);
+      const def = document.createElement("p");
+      def.className = "glossary-def";
+      def.textContent = entry.def;
+      card.appendChild(head);
+      card.appendChild(def);
+      el.glossaryList.appendChild(card);
+    });
+  }
+
+  function openGlossary() {
+    el.glossaryModal.classList.remove("hidden");
+    renderGlossary(el.glossarySearchInput.value);
+    el.glossarySearchInput.focus();
+  }
+
+  function closeGlossary() {
+    el.glossaryModal.classList.add("hidden");
+  }
+
+  function renderAll() {
+    renderStats();
+    renderNavGrid();
+    renderQuestion();
+  }
+
+  // Event bindings
+  el.studyModes.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-mode]");
+    if (!btn) return;
+    state.mode = btn.dataset.mode;
+    updateModeButtons();
+    applyFilters(false);
+  });
+
+  el.shuffleQuestionsBtn.addEventListener("click", () => {
+    state.shuffleQuestions = !state.shuffleQuestions;
+    el.shuffleQuestionsBtn.classList.toggle("btn-active", state.shuffleQuestions);
+    el.shuffleQuestionsBtn.setAttribute("aria-pressed", state.shuffleQuestions ? "true" : "false");
+    el.shuffleQuestionsBtn.textContent = state.shuffleQuestions ? "🔀 Τυχαία σειρά: Ναι" : "🔀 Τυχαία σειρά: Όχι";
+    applyFilters(false);
+  });
+
+  el.filterTopic.addEventListener("change", () => { state.topic = el.filterTopic.value; applyFilters(false); });
+  el.filterDifficulty.addEventListener("change", () => { state.difficulty = el.filterDifficulty.value; applyFilters(false); });
+  el.filterType.addEventListener("change", () => { state.type = el.filterType.value; applyFilters(false); });
+  el.filterSlide.addEventListener("change", () => { state.slide = el.filterSlide.value; applyFilters(false); });
+
+  el.openGlossaryBtn.addEventListener("click", openGlossary);
+  el.closeGlossaryBtn.addEventListener("click", closeGlossary);
+  el.glossaryModal.addEventListener("click", (e) => {
+    if (e.target === el.glossaryModal) closeGlossary();
+  });
+  el.glossarySearchInput.addEventListener("input", () => renderGlossary(el.glossarySearchInput.value));
+
+  el.resetProgressBtn.addEventListener("click", () => {
+    if (!state.resetArmed) {
+      state.resetArmed = true;
+      el.resetProgressBtn.textContent = "Επιβεβαίωση επαναφοράς;";
+      window.setTimeout(() => {
+        state.resetArmed = false;
+        el.resetProgressBtn.textContent = "Επαναφορά προόδου";
+      }, 4000);
+      return;
+    }
+    state.resetArmed = false;
+    el.resetProgressBtn.textContent = "Επαναφορά προόδου";
+    state.answers = {};
+    state.starred = {};
+    state.optionOrders = {};
+    state.showAllWrong = {};
+    saveStorage();
+    applyFilters(false);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    const active = document.activeElement;
+    const tag = active ? active.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea" || tag === "select") {
+      if (e.key === "Escape" && !el.glossaryModal.classList.contains("hidden")) {
+        closeGlossary();
+      }
+      return;
+    }
+    if (!el.glossaryModal.classList.contains("hidden")) {
+      if (e.key === "Escape") closeGlossary();
+      return;
+    }
+    if (state.filteredIds.length === 0) return;
+
+    const q = byId.get(state.filteredIds[state.currentIndex]);
+    if (e.key >= "1" && e.key <= "4") {
+      if (!state.answers[q.id]) {
+        const opts = getShuffledOptions(q, false);
+        const chosen = opts[Number(e.key) - 1];
+        if (chosen) handleAnswer(q, chosen.id);
+      }
+    } else if (e.key === "ArrowRight" || e.key === "Enter") {
+      e.preventDefault();
+      goNext();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      goPrev();
+    }
+  });
+
+  // Init
+  el.courseName.textContent = quizConfig.course;
+  el.chapterTitle.textContent = quizConfig.chapter;
+  el.openGlossaryBtn.textContent = "📖 Γλωσσάρι όρων (" + glossary.length + ")";
+  loadStorage();
+  initFilters();
+  applyFilters(false);
+})();
+</script>
+</body>
+</html>
