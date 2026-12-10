@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Γενική Παθολογία — Απόρριψη Μοσχευμάτων &amp; Αμυλοείδωση</title>
+  <style>
+    :root {
+      --bg-0: #07090f;
+      --bg-1: #0e1320;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-strong: rgba(255, 255, 255, 0.1);
+      --glass-hover: rgba(255, 255, 255, 0.13);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --text: #f3f6fb;
+      --text-muted: #a6b2c7;
+      --accent: #64b5ff;
+      --accent-soft: rgba(100, 181, 255, 0.16);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.16);
+      --err: #fb7185;
+      --err-soft: rgba(251, 113, 133, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --radius: 20px;
+      --radius-sm: 13px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --blur: blur(22px) saturate(160%);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(900px 600px at 12% -10%, rgba(56, 139, 253, 0.22), transparent 60%),
+        radial-gradient(800px 520px at 90% 8%, rgba(168, 85, 247, 0.18), transparent 62%),
+        radial-gradient(700px 600px at 50% 105%, rgba(16, 185, 129, 0.12), transparent 60%),
+        linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(28px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .header {
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .title-group p {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, select, input {
+      font: inherit;
+      color: var(--text);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--glass-strong);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--glass-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent-soft);
+      border-color: rgba(100, 181, 255, 0.45);
+      color: #dbeeff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: rgba(100, 181, 255, 0.25);
+    }
+
+    .btn-danger {
+      background: var(--err-soft);
+      border-color: rgba(251, 113, 133, 0.4);
+      color: #ffd9df;
+    }
+
+    .btn-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #e6f3ff;
+    }
+
+    .stats-bar {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .pill strong { color: var(--text); }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      transition: width 0.28s ease;
+    }
+
+    .controls {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modes-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .select-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .select-wrap label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding-left: 4px;
+    }
+
+    select {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(15, 20, 34, 0.85);
+      cursor: pointer;
+    }
+
+    .card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
+    }
+
+    .badge-diff-basic { color: #86efac; border-color: rgba(134, 239, 172, 0.35); background: rgba(134, 239, 172, 0.1); }
+    .badge-diff-intermediate { color: #93c5fd; border-color: rgba(147, 197, 253, 0.35); background: rgba(147, 197, 253, 0.1); }
+    .badge-diff-hard { color: #fcd34d; border-color: rgba(252, 211, 77, 0.35); background: rgba(252, 211, 77, 0.1); }
+    .badge-diff-very-hard { color: #fda4af; border-color: rgba(253, 164, 175, 0.35); background: rgba(253, 164, 175, 0.1); }
+
+    .q-text {
+      margin: 0;
+      font-size: clamp(1.04rem, 1.8vw, 1.2rem);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 15px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--border-strong);
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    .opt-key {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.07);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .opt-text {
+      flex: 1;
+      font-size: 0.96rem;
+      line-height: 1.48;
+    }
+
+    .option-btn.is-correct {
+      background: var(--ok-soft);
+      border-color: rgba(52, 211, 153, 0.65);
+    }
+
+    .option-btn.is-correct .opt-key {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #052e1e;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--err-soft);
+      border-color: rgba(251, 113, 133, 0.65);
+    }
+
+    .option-btn.is-wrong .opt-key {
+      background: var(--err);
+      border-color: var(--err);
+      color: #360711;
+    }
+
+    .option-btn.is-dim { opacity: 0.6; }
+
+    .feedback {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .feedback.visible { display: flex; }
+
+    .fb-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.045);
+      font-size: 0.93rem;
+    }
+
+    .fb-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+      letter-spacing: 0.01em;
+    }
+
+    .fb-box p { margin: 0; }
+
+    .fb-correct { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.09); }
+    .fb-correct h3 { color: #6ee7b7; }
+
+    .fb-wrong { border-color: rgba(251, 113, 133, 0.45); background: rgba(251, 113, 133, 0.09); }
+    .fb-wrong h3 { color: #fda4af; }
+
+    .fb-takeaway { border-color: rgba(100, 181, 255, 0.4); background: rgba(100, 181, 255, 0.08); }
+    .fb-takeaway h3 { color: #93c5fd; }
+
+    .fb-source {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+
+    .fb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .all-wrong-list {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .all-wrong-list.visible { display: flex; }
+
+    .wrong-item {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.88rem;
+    }
+
+    .wrong-item-title {
+      font-weight: 600;
+      color: #fda4af;
+      margin-bottom: 4px;
+    }
+
+    .q-terms {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .q-terms h3 {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #fde68a;
+    }
+
+    .q-terms-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: -4px 0 2px;
+    }
+
+    .term-mini {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.86rem;
+    }
+
+    .term-mini strong { color: #fef3c7; }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .q-grid {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .q-dot {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      position: relative;
+    }
+
+    .q-dot.current { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(100, 181, 255, 0.28); }
+    .q-dot.correct { background: var(--ok-soft); border-color: rgba(52, 211, 153, 0.5); color: #a7f3d0; }
+    .q-dot.wrong { background: var(--err-soft); border-color: rgba(251, 113, 133, 0.5); color: #fecdd3; }
+    .q-dot.marked::after {
+      content: "★";
+      position: absolute;
+      top: 2px;
+      right: 4px;
+      font-size: 0.62rem;
+      color: var(--warn);
+    }
+
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Glossary Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: min(760px, 100%);
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: rgba(15, 20, 34, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-head h2 { margin: 0; font-size: 1.08rem; }
+
+    .modal-sub {
+      padding: 10px 18px 0;
+      font-size: 0.82rem;
+      color: #fde68a;
+    }
+
+    .modal-search {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-search input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      outline: none;
+    }
+
+    .modal-search input:focus { border-color: var(--accent); }
+
+    .modal-body {
+      padding: 14px 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gloss-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .gloss-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .gloss-term { font-weight: 700; color: #e2efff; }
+    .gloss-slides { font-size: 0.78rem; color: var(--text-muted); }
+    .gloss-def { font-size: 0.9rem; color: #dbe3f0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="glass header">
+      <div class="title-group">
+        <h1 id="chapterTitle"></h1>
+        <p id="courseTitle"></p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="openGlossaryBtn"></button>
+        <button type="button" class="btn" id="shuffleQBtn">Ανακάτεμα: Ανενεργό</button>
+        <button type="button" class="btn btn-danger" id="resetBtn">Επαναφορά</button>
+      </div>
+    </header>
+
+    <section class="glass stats-bar" aria-label="Πρόοδος">
+      <div class="stats-row">
+        <div class="stat-pills">
+          <span class="pill">Πρόοδος: <strong id="statAnswered">0 / 0</strong></span>
+          <span class="pill">Σκορ: <strong id="statScore">0</strong></span>
+          <span class="pill">Ποσοστό: <strong id="statPct">0%</strong></span>
+          <span class="pill">Ενεργό σύνολο: <strong id="statFiltered">0</strong></span>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </section>
+
+    <section class="glass controls" aria-label="Φίλτρα και λειτουργίες μελέτης">
+      <div class="modes-row">
+        <div class="mode-group" id="modeGroup">
+          <button type="button" class="btn btn-active" data-mode="all">Όλες</button>
+          <button type="button" class="btn" data-mode="unanswered">Αναπάντητες</button>
+          <button type="button" class="btn" data-mode="wrong">Επανάληψη λαθών</button>
+          <button type="button" class="btn" data-mode="marked">★ Σημειωμένες</button>
+        </div>
+      </div>
+      <div class="filters-grid">
+        <div class="select-wrap">
+          <label for="filterTopic">Θεματική ενότητα</label>
+          <select id="filterTopic"></select>
+        </div>
+        <div class="select-wrap">
+          <label for="filterDiff">Δυσκολία</label>
+          <select id="filterDiff"></select>
+        </div>
+        <div class="select-wrap">
+          <label for="filterType">Τύπος ερώτησης</label>
+          <select id="filterType"></select>
+        </div>
+        <div class="select-wrap">
+          <label for="filterSlide">Διαφάνεια</label>
+          <select id="filterSlide"></select>
+        </div>
+      </div>
+    </section>
+
+    <main class="glass card" id="quizCard"></main>
+    <nav class="glass q-grid" id="qGrid" aria-label="Πλοήγηση ερωτήσεων"></nav>
+  </div>
+
+  <div class="modal-backdrop" id="glossaryModal" role="dialog" aria-modal="true" aria-labelledby="glossaryModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="glossaryModalTitle">📖 Γλωσσάρι όρων</h2>
+        <button type="button" class="btn" id="closeGlossaryBtn">Κλείσιμο</button>
+      </div>
+      <div class="modal-sub">Συμπληρωματικές επεξηγήσεις — δεν είναι κείμενο της πηγής</div>
+      <div class="modal-search">
+        <input type="search" id="glossarySearch" placeholder="Αναζήτηση όρου (χωρίς τόνους)..." autocomplete="off">
+      </div>
+      <div class="modal-body" id="glossaryList"></div>
+    </div>
+  </div>
+
+  <script>
+// === DATA START ===
+const quizConfig = {
+  course: "Γενική Παθολογία & Παθολογική Ανατομική",
+  chapter: "Απόρριψη Μοσχευμάτων — Αμυλοείδωση",
+  storageKey: "patho-aporripsi-amylo-v1"
+};
+
+const mcqData = [
+{
+  id: 1,
+  slide: [2],
+  topic: "Απόρριψη Μοσχευμάτων — Γενικές Αρχές",
+  type: "comparison",
+  difficulty: "basic",
+  question: "Ποιος συνδυασμός αποδίδει ορθά τους ανοσολογικούς μηχανισμούς και την πρόληψη της απόρριψης μοσχεύματος;",
+  options: [
+    { id: "a", text: "Απόκριση σε μόρια MHC δότη (τύπου II) και αντισώματα (τύπου IV)· πρόληψη με ανοσοκατασταλτικά φάρμακα." },
+    { id: "b", text: "Απόκριση σε μόρια MHC δότη (τύπου IV) και αντισώματα (τύπου II)· πρόληψη με ανοσοκατασταλτικά φάρμακα." },
+    { id: "c", text: "Απόκριση σε μόρια MHC λήπτη (τύπου IV) και αντισώματα (τύπου II)· πρόληψη χωρίς ανοσοκατασταλτικά φάρμακα." },
+    { id: "d", text: "Απόκριση σε μόρια MHC δότη (τύπου IV) και αντισώματα (τύπου IV)· πρόληψη με ανοσοκατασταλτικά φάρμακα." }
+  ],
+  correctId: "b",
+  rationale: {
+    correct: "Η απόρριψη μοσχεύματος βασίζεται σε δύο μηχανισμούς: κυτταρική ανοσολογική απόκριση σε μόρια MHC του δότη (υπερευαισθησία τύπου IV) και αντισώματα έναντι αντιγόνων του δότη (υπερευαισθησία τύπου II). Για την αποφυγή της απόρριψης χορηγούνται ανοσοκατασταλτικά φάρμακα. Επεξήγηση όρου: Τα μόρια MHC (Μείζον Σύμπλεγμα Ιστοσυμβατότητας) είναι πρωτεΐνες της κυτταρικής επιφάνειας που καθορίζουν την ανοσολογική ταυτότητα κάθε ατόμου.",
+    wrong: {
+      a: "Αντιστρέφει τους τύπους υπερευαισθησίας: η απόκριση σε μόρια MHC του δότη είναι τύπου IV (όχι II), ενώ τα αντισώματα έναντι αντιγόνων δότη αποτελούν μηχανισμό τύπου II (όχι IV).",
+      c: "Η ανοσολογική απόκριση στρέφεται κατά μορίων MHC του δότη (όχι του λήπτη) και η αποφυγή της απόρριψης απαιτεί ανοσοκατασταλτικά φάρμακα.",
+      d: "Η δράση των αντισωμάτων έναντι αντιγόνων του δότη αποτελεί μηχανισμό υπερευαισθησίας τύπου II και όχι τύπου IV."
+    },
+    takeaway: "MHC δότη → υπερευαισθησία τύπου IV · Αντισώματα έναντι αντιγόνων δότη → υπερευαισθησία τύπου II · Πρόληψη → ανοσοκατασταλτικά φάρμακα.",
+    source: "Διαφάνεια 2"
+  },
+  coverage: ["S002-K002", "S002-K003", "S002-K007"]
+},
+{
+  id: 2,
+  slide: [2, 3],
+  topic: "Υπεροξεία Απόρριψη",
+  type: "mechanism",
+  difficulty: "intermediate",
+  question: "Ποια περιγραφή αποδίδει ορθά τον χρόνο εκδήλωσης και τον παθογενετικό μηχανισμό της υπεροξείας απόρριψης;",
+  options: [
+    { id: "a", text: "Εμφανίζεται σε ημέρες έως εβδομάδες· προσχηματισμένα αντισώματα (τύπου II) προκαλούν ενεργοποίηση συμπληρώματος, ενδοθηλιακή βλάβη, φλεγμονή, θρόμβωση." },
+    { id: "b", text: "Εμφανίζεται άμεσα· κυτταρική απόκριση (τύπου IV) σε αλλοαντιγόνα προκαλεί ενεργοποίηση συμπληρώματος, ενδοθηλιακή βλάβη, φλεγμονή, θρόμβωση." },
+    { id: "c", text: "Εμφανίζεται άμεσα· προσχηματισμένα αντισώματα (τύπου II) σε αλλοαντιγόνα προκαλούν ενεργοποίηση συμπληρώματος, ενδοθηλιακή βλάβη, φλεγμονή, θρόμβωση." },
+    { id: "d", text: "Εμφανίζεται σε μήνες έως χρόνια· προσχηματισμένα αντισώματα (τύπου II) προκαλούν ενεργοποίηση συμπληρώματος, ενδοθηλιακή βλάβη, φλεγμονή, θρόμβωση." }
+  ],
+  correctId: "c",
+  rationale: {
+    correct: "Η υπεροξεία απόρριψη είναι άμεση και οφείλεται σε αντίδραση υπερευαισθησίας τύπου II από προσχηματισμένα αντισώματα στην κυκλοφορία έναντι αλλοαντιγόνων (π.χ. αντιγόνων ομάδας αίματος) στο ενδοθήλιο των αγγείων, οδηγώντας σε ενεργοποίηση συμπληρώματος, βλάβη ενδοθηλίου, φλεγμονή και θρόμβωση.",
+    wrong: {
+      a: "Ο χρόνος «ημέρες έως εβδομάδες» χαρακτηρίζει την οξεία απόρριψη, όχι την υπεροξεία που εκδηλώνεται άμεσα.",
+      b: "Ο μηχανισμός της υπεροξείας απόρριψης είναι υπερευαισθησία τύπου II από προσχηματισμένα αντισώματα και όχι κυτταρική απόκριση τύπου IV.",
+      d: "Ο χρόνος «μήνες έως χρόνια» αντιστοιχεί στη χρόνια απόρριψη και όχι στην άμεση υπεροξεία απόρριψη."
+    },
+    takeaway: "Υπεροξεία απόρριψη: άμεση → προσχηματισμένα αντισώματα (τύπου II) → συμπλήρωμα → ενδοθηλιακή βλάβη, φλεγμονή και θρόμβωση.",
+    source: "Διαφάνειες 2, 3 — Σχήμα παθογένειας υπεροξείας απόρριψης"
+  },
+  coverage: ["S002-K004", "S002-K005", "S002-K006", "S003-K001", "S003-K002"]
+},
+{
+  id: 3,
+  slide: [3],
+  topic: "Υπεροξεία Απόρριψη",
+  type: "histology",
+  difficulty: "hard",
+  question: "Κατά την υπεροξεία απόρριψη, κυκλοφορούντα αντισώματα (π.χ. έναντι αντιγόνου ομάδας αίματος) προσδένονται στο ενδοθήλιο. Ποια ευρήματα παρατηρούνται σε νεφρικό και ηπατικό μόσχευμα;",
+  options: [
+    { id: "a", text: "Σπείραμα με θρόμβωση στον νεφρό· παρεγχυματική νέκρωση και εναποθέσεις IgG στον ανοσοφθορισμό στο ήπαρ." },
+    { id: "b", text: "Εναποθέσεις IgG χωρίς θρόμβωση σπειράματος στον νεφρό· ενδοθηλιακή υπερπλασία χωρίς παρεγχυματική νέκρωση στο ήπαρ." },
+    { id: "c", text: "Σπείραμα με θρόμβωση στον νεφρό· παρεγχυματική νέκρωση με αποκλειστική απουσία εναποθέσεων IgG στο ήπαρ." },
+    { id: "d", text: "Απουσία αγγειακής θρόμβωσης στον νεφρό· διατήρηση ηπατικού παρεγχύματος με εναποθέσεις IgG στον ανοσοφθορισμό." }
+  ],
+  correctId: "a",
+  rationale: {
+    correct: "Στην υπεροξεία απόρριψη, η θρόμβωση που ακολουθεί τη βλάβη του ενδοθηλίου εκδηλώνεται στο νεφρικό μόσχευμα ως σπείραμα με θρόμβωση, ενώ στο ηπατικό μόσχευμα παρατηρούνται παρεγχυματική νέκρωση και εναποθέσεις IgG ανιχνεύσιμες με ανοσοφθορισμό.",
+    wrong: {
+      b: "Διαψεύδεται διπλά: στο νεφρικό μόσχευμα το χαρακτηριστικό εύρημα είναι η θρόμβωση του σπειράματος, ενώ στο ηπατικό μόσχευμα επέρχεται παρεγχυματική νέκρωση.",
+      c: "Αποκλείει εσφαλμένα τις εναποθέσεις IgG, οι οποίες αναδεικνύονται χαρακτηριστικά με ανοσοφθορισμό στο ηπατικό μόσχευμα κατά την υπεροξεία απόρριψη.",
+      d: "Τόσο η αγγειακή/σπειραματική θρόμβωση στον νεφρό όσο και η παρεγχυματική νέκρωση στο ήπαρ αποτελούν βασικά ευρήματα της υπεροξείας απόρριψης."
+    },
+    takeaway: "Υπεροξεία απόρριψη: νεφρικό μόσχευμα → θρόμβωση σπειράματος · ηπατικό μόσχευμα → παρεγχυματική νέκρωση + εναποθέσεις IgG (ανοσοφθορισμός).",
+    source: "Διαφάνεια 3 — Λεζάντες εικόνων νεφρικού και ηπατικού μοσχεύματος"
+  },
+  coverage: ["S003-K001", "S003-K003", "S003-K004"]
+},
+{
+  id: 4,
+  slide: [4],
+  topic: "Οξεία Απόρριψη",
+  type: "mechanism",
+  difficulty: "intermediate",
+  question: "Στην οξεία απόρριψη με μηχανισμό υπερευαισθησίας τύπου IV, πώς κατανέμονται οι ρόλοι των Τ-λεμφοκυττάρων που οδηγούν σε βλάβη παρεγχυματικών κυττάρων και φλεγμονή διάμεσου ιστού;",
+  options: [
+    { id: "a", text: "Τα CD4+ προκαλούν άμεση θανάτωση παρεγχυματικών κυττάρων, ενώ τα CD8+ εκκρίνουν κυτταροκίνες επιστρατεύοντας μακροφάγα και ουδετερόφιλα." },
+    { id: "b", text: "Τα CD8+ ενεργοποιούν άμεσα το συμπλήρωμα στο ενδοθήλιο, ενώ τα CD4+ προκαλούν άμεση θανάτωση παρεγχυματικών κυττάρων." },
+    { id: "c", text: "Τα CD8+ παράγουν αντισώματα έναντι αλλοαντιγόνων, ενώ τα CD4+ εκκρίνουν κυτταροκίνες που επιστρατεύουν μακροφάγα και ουδετερόφιλα." },
+    { id: "d", text: "Τα CD8+ προκαλούν άμεση θανάτωση παρεγχυματικών κυττάρων, ενώ τα CD4+ εκκρίνουν κυτταροκίνες επιστρατεύοντας μακροφάγα και ουδετερόφιλα." }
+  ],
+  correctId: "d",
+  rationale: {
+    correct: "Στην κυτταρική οξεία απόρριψη (υπερευαισθησία τύπου IV), τα ειδικά για αλλοαντιγόνα CD8+ Τ-κύτταρα προκαλούν άμεση θανάτωση των παρεγχυματικών κυττάρων, ενώ τα CD4+ Τ-κύτταρα εκκρίνουν κυτταροκίνες που επιστρατεύουν μακροφάγα και ουδετερόφιλα, προκαλώντας βλάβη παρεγχυματικών κυττάρων και φλεγμονή του διάμεσου ιστού.",
+    wrong: {
+      a: "Αντιστρέφει τους ρόλους των δύο υποπληθυσμών Τ-κυττάρων: η άμεση κυτταρική θανάτωση ανήκει στα CD8+ και η έκκριση κυτταροκινών για επιστράτευση φαγοκυττάρων στα CD4+.",
+      b: "Η ενεργοποίηση του συμπληρώματος στο ενδοθήλιο γίνεται από αντισώματα (τύπου II), όχι από CD8+ Τ-κύτταρα, ενώ τα CD4+ δεν προκαλούν άμεση θανάτωση.",
+      c: "Τα CD8+ Τ-κύτταρα δεν παράγουν αντισώματα· δρουν με άμεση θανάτωση των παρεγχυματικών κυττάρων."
+    },
+    takeaway: "Οξεία απόρριψη τύπου IV: CD8+ → άμεση θανάτωση παρεγχυματικών κυττάρων · CD4+ → κυτταροκίνες → μακροφάγα + ουδετερόφιλα → φλεγμονή διάμεσου ιστού.",
+    source: "Διαφάνεια 4 — Σχήμα παθογένειας οξείας απόρριψης τύπου IV"
+  },
+  coverage: ["S004-K001", "S004-K002", "S004-K003", "S004-K004"]
+},
+{
+  id: 5,
+  slide: [5, 6],
+  topic: "Οξεία Απόρριψη",
+  type: "comparison",
+  difficulty: "hard",
+  question: "Ποια πρόταση συνδυάζει ορθά τον μηχανισμό υπερευαισθησίας τύπου II της οξείας απόρριψης με τα ιστολογικά ευρήματα της οξείας απόρριψης ηπατικού μοσχεύματος;",
+  options: [
+    { id: "a", text: "Αντισώματα και συμπλήρωμα προκαλούν ενδοθηλιοειδίτιδα· στο ήπαρ: ενδοφλεβίτιδα κεντρικής φλέβας και φλεγμονή πυλαίου διαστήματος κατά αγγείων και χοληφόρων." },
+    { id: "b", text: "Αντισώματα χωρίς συμπλήρωμα προκαλούν ενδοθηλιοειδίτιδα· στο ήπαρ: ενδοφλεβίτιδα κεντρικής φλέβας και φλεγμονή πυλαίου διαστήματος κατά αγγείων και χοληφόρων." },
+    { id: "c", text: "Κυτταροκίνες CD4+ προκαλούν ενδοθηλιοειδίτιδα· στο ήπαρ: παρεγχυματική νέκρωση με απουσία ενδοφλεβίτιδας κεντρικής φλέβας και φλεγμονής πυλαίου διαστήματος." },
+    { id: "d", text: "Αντισώματα και συμπλήρωμα προκαλούν ενδοθηλιοειδίτιδα· στο ήπαρ: ενδοφλεβίτιδα κεντρικής φλέβας χωρίς φλεγμονώδη προσβολή των πυλαίων χοληφόρων πόρων." }
+  ],
+  correctId: "a",
+  rationale: {
+    correct: "Στην οξεία απόρριψη τύπου II, τα αντισώματα έναντι αλλοαντιγόνων στα ενδοθηλιακά κύτταρα ενεργοποιούν το συμπλήρωμα προκαλώντας ενδοθηλιοειδίτιδα. Στο ηπατικό μόσχευμα η οξεία απόρριψη εκδηλώνεται με ενδοφλεβίτιδα σε κεντρική φλέβα και φλεγμονή του πυλαίου διαστήματος που στρέφεται εναντίον των αγγείων και των χοληφόρων πόρων.",
+    wrong: {
+      b: "Αποκλείει εσφαλμένα την ενεργοποίηση του συμπληρώματος, η οποία αποτελεί βασικό στάδιο της οξείας απόρριψης τύπου II προς την ενδοθηλιοειδίτιδα.",
+      c: "Αποδίδει την ενδοθηλιοειδίτιδα σε κυτταροκίνες CD4+ (τύπου IV) αντί για αντισώματα/συμπλήρωμα (τύπου II) και αρνείται τα τυπικά ηπατικά ευρήματα της οξείας απόρριψης.",
+      d: "Η φλεγμονή του πυλαίου διαστήματος στην οξεία απόρριψη ήπατος στρέφεται ρητά τόσο εναντίον των αγγείων όσο και εναντίον των χοληφόρων πόρων."
+    },
+    takeaway: "Οξεία απόρριψη τύπου II: αντισώματα + συμπλήρωμα → ενδοθηλιοειδίτιδα · Ήπαρ: ενδοφλεβίτιδα κεντρικής φλέβας + πυλαία φλεγμονή (αγγεία & χοληφόροι πόροι).",
+    source: "Διαφάνειες 5, 6"
+  },
+  coverage: ["S005-K001", "S005-K002", "S006-K001"]
+},
+{
+  id: 6,
+  slide: [2, 7, 8],
+  topic: "Χρόνια Απόρριψη",
+  type: "mechanism",
+  difficulty: "hard",
+  question: "Ποια παθογενετική και μορφολογική περιγραφή αντιστοιχεί στη χρόνια απόρριψη (μήνες έως χρόνια);",
+  options: [
+    { id: "a", text: "Προσχηματισμένα αντισώματα και ενεργοποίηση συμπληρώματος· οξεία ενδοθηλιοειδίτιδα, θρόμβωση σπειραμάτων, υπερπλασία λείου μυϊκού έσω χιτώνα και άμεση απόφραξη." },
+    { id: "b", text: "Αντισώματα στο ενδοθήλιο και κυτταροκίνες CD4+ Τ-κυττάρων· χρόνια αγγειακή φλεγμονή, υπερπλασία λείου μυϊκού έσω χιτώνα, απόφραξη και ισχαιμία." },
+    { id: "c", text: "Αντισώματα στο ενδοθήλιο και κυτταροκίνες CD8+ Τ-κυττάρων· ατροφία λείου μυϊκού έσω χιτώνα, αγγειοδιαστολή και φλεγμονή πυλαίου διαστήματος." },
+    { id: "d", text: "Αποκλειστικά άμεση κυτταρόλυση από CD8+ Τ-κύτταρα· χρόνια αγγειακή φλεγμονή, υπερπλασία λείου μυϊκού έσω χιτώνα και απόφραξη χωρίς ισχαιμία." }
+  ],
+  correctId: "b",
+  rationale: {
+    correct: "Η χρόνια απόρριψη (μήνες έως χρόνια) περιλαμβάνει αντισώματα συνδεδεμένα με ενδοθηλιακά αντιγόνα και κυτταροκίνες από CD4+ Τ-κύτταρα ειδικά για αλλοαντιγόνα, οδηγώντας σε χρόνια φλεγμονώδη αντίδραση στο τοίχωμα του αγγείου, υπερπλασία του λείου μυϊκού ιστού του έσω χιτώνα, απόφραξη του αγγείου και επακόλουθη ισχαιμία.",
+    wrong: {
+      a: "Αναμειγνύει στοιχεία υπεροξείας (προσχηματισμένα αντισώματα, σπειραματική θρόμβωση, άμεση εξέλιξη) και οξείας απόρριψης (ενδοθηλιοειδίτιδα) με τη χρόνια απόρριψη.",
+      c: "Αντικαθιστά τα CD4+ με CD8+ Τ-κύτταρα και αντιστρέφει την αγγειακή βλάβη (υπερπλασία έσω χιτώνα και απόφραξη, όχι ατροφία και αγγειοδιαστολή).",
+      d: "Παραβλέπει τα CD4+ Τ-κύτταρα και τα ενδοθηλιακά αντισώματα και αρνείται εσφαλμένα την ισχαιμία που προκαλεί η αγγειακή απόφραξη."
+    },
+    takeaway: "Χρόνια απόρριψη (μήνες–χρόνια): αντισώματα + CD4+ κυτταροκίνες → χρόνια αγγειακή φλεγμονή → υπερπλασία λείου μυϊκού έσω χιτώνα → απόφραξη → ισχαιμία.",
+    source: "Διαφάνειες 2, 7, 8"
+  },
+  coverage: ["S002-K006", "S007-K001", "S007-K002", "S008-K001"]
+},
+{
+  id: 7,
+  slide: [2, 6, 7, 8],
+  topic: "Χρόνια Απόρριψη",
+  type: "negative",
+  difficulty: "very-hard",
+  question: "Ποια από τις παρακάτω προτάσεις σχετικά με την οξεία και τη χρόνια απόρριψη μοσχεύματος είναι ΛΑΝΘΑΣΜΕΝΗ;",
+  options: [
+    { id: "a", text: "Η οξεία απόρριψη εκδηλώνεται σε ημέρες έως εβδομάδες, αλλά μπορεί να εμφανιστεί και αργότερα." },
+    { id: "b", text: "Στη χρόνια απόρριψη η υπερπλασία λείου μυϊκού ιστού του έσω χιτώνα οδηγεί σε αγγειακή απόφραξη." },
+    { id: "c", text: "Στη χρόνια απόρριψη ήπατος η αγγειακή βλάβη τύπου IV προκαλεί ισχαιμία παρεγχύματος και μεσολόβιων χοληφόρων." },
+    { id: "d", text: "Στην οξεία απόρριψη ήπατος η φλεγμονή περιορίζεται στην κεντρική φλέβα χωρίς προσβολή των χοληφόρων πόρων." }
+  ],
+  correctId: "d",
+  rationale: {
+    correct: "Η πρόταση είναι ΛΑΝΘΑΣΜΕΝΗ, διότι στην οξεία απόρριψη ηπατικού μοσχεύματος, εκτός από την ενδοφλεβίτιδα της κεντρικής φλέβας, υπάρχει και φλεγμονή του πυλαίου διαστήματος που στρέφεται εναντίον των αγγείων και των χοληφόρων πόρων.",
+    wrong: {
+      a: "Είναι ΣΩΣΤΗ: η οξεία απόρριψη εμφανίζεται τυπικά σε ημέρες έως εβδομάδες, αλλά μπορεί να εκδηλωθεί και αργότερα.",
+      b: "Είναι ΣΩΣΤΗ: η υπερπλασία του λείου μυϊκού ιστού στον έσω χιτώνα στενεύει τον αυλό και οδηγεί σε απόφραξη του αγγείου.",
+      c: "Είναι ΣΩΣΤΗ: στη χρόνια απόρριψη ηπατικού μοσχεύματος η αγγειακή βλάβη (μηχανισμός τύπου IV) προκαλεί ισχαιμία του παρεγχύματος και των μεσολόβιων χοληφόρων πόρων."
+    },
+    takeaway: "Ήπαρ: Οξεία απόρριψη = ενδοφλεβίτιδα κεντρικής φλέβας + πυλαία φλεγμονή (αγγεία & χοληφόροι) · Χρόνια απόρριψη = αγγειακή βλάβη τύπου IV → ισχαιμία παρεγχύματος & μεσολόβιων χοληφόρων.",
+    source: "Διαφάνειες 2, 6, 7, 8"
+  },
+  coverage: ["S002-K005", "S006-K001", "S007-K002", "S008-K001"]
+},
+{
+  id: 8,
+  slide: [2, 9],
+  topic: "Νόσος Μοσχεύματος Εναντίον Ξενιστή",
+  type: "integrative",
+  difficulty: "intermediate",
+  question: "Ποια περιγραφή αποδίδει ορθά την παθογένεια, το πλαίσιο εμφάνισης και τα ευρήματα της νόσου μοσχεύματος εναντίον ξενιστή;",
+  options: [
+    { id: "a", text: "Τ-κύτταρα λήπτη (τύπου IV) προσβάλλουν μόσχευμα μετά από μεταμόσχευση μυελού· δέρμα, γαστρεντερικό, ήπαρ· αποπτωτικά κερατινοκύτταρα και διήθηση χορίου." },
+    { id: "b", text: "Αντισώματα δότη (τύπου II) προσβάλλουν λήπτη μετά από μεταμόσχευση νεφρού· δέρμα, γαστρεντερικό, ήπαρ· αποπτωτικά κερατινοκύτταρα και διήθηση χορίου." },
+    { id: "c", text: "Τ-κύτταρα δότη (τύπου IV) προσβάλλουν λήπτη μετά από μεταμόσχευση μυελού· δέρμα, γαστρεντερικό, ήπαρ· αποπτωτικά κερατινοκύτταρα και διήθηση χορίου." },
+    { id: "d", text: "Τ-κύτταρα δότη (τύπου IV) προσβάλλουν λήπτη μετά από μεταμόσχευση μυελού· νεφροί, καρδιά, ήπαρ· θρόμβωση σπειραμάτων και παρεγχυματική νέκρωση." }
+  ],
+  correctId: "c",
+  rationale: {
+    correct: "Η νόσος μοσχεύματος εναντίον ξενιστή προκαλείται από μεταμοσχευθέντα ανοσοεπαρκή Τ-λεμφοκύτταρα του δότη που αναγνωρίζουν τα ξένα αντιγόνα του λήπτη (υπερευαισθησία τύπου IV). Παρατηρείται συνήθως μετά από μεταμόσχευση μυελού των οστών, προσβάλλει κυρίως δέρμα, γαστρεντερικό σωλήνα και ήπαρ, και ιστολογικά στο δέρμα δείχνει αποπτωτικά κερατινοκύτταρα στην επιδερμίδα και ήπια φλεγμονώδη διήθηση του χορίου.",
+    wrong: {
+      a: "Αντιστρέφει τη φορά της ανοσολογικής επίθεσης: η προσβολή του μοσχεύματος από το ανοσοποιητικό του λήπτη είναι η απόρριψη μοσχεύματος, όχι η νόσος μοσχεύματος εναντίον ξενιστή.",
+      b: "Ο μηχανισμός είναι κυτταρικός (Τ-κύτταρα δότη, τύπου IV) και όχι χυμικός (τύπου II), ενώ το σύνηθες πλαίσιο είναι η μεταμόσχευση μυελού των οστών, όχι νεφρού.",
+      d: "Τα κύρια όργανα-στόχοι είναι δέρμα, γαστρεντερικός σωλήνας και ήπαρ (όχι νεφροί και καρδιά), ενώ η θρόμβωση σπειραμάτων και η παρεγχυματική νέκρωση αφορούν την υπεροξεία απόρριψη."
+    },
+    takeaway: "Νόσος μοσχεύματος εναντίον ξενιστή: Τ-κύτταρα δότη (τύπου IV) → βλάβη λήπτη · συνήθως μετά από μεταμόσχευση μυελού οστών · δέρμα (αποπτωτικά κερατινοκύτταρα + ήπια διήθηση χορίου), ΓΕΣ, ήπαρ.",
+    source: "Διαφάνειες 2, 9"
+  },
+  coverage: ["S002-K001", "S009-K001", "S009-K002", "S009-K003", "S009-K004"]
+},
+{
+  id: 9,
+  slide: [10],
+  topic: "Κλινικά Προβλήματα Μετά από Μεταμοσχεύσεις",
+  type: "clinical",
+  difficulty: "intermediate",
+  question: "Ποια αντιστοίχιση κλινικών προβλημάτων μετά από μεταμοσχεύσεις με τα χαρακτηριστικά τους παραδείγματα είναι ΟΡΘΗ;",
+  options: [
+    { id: "a", text: "Ευκαιριακές λοιμώξεις από ανοσοκαταστολή (μεγαλοκυτταροϊός)· ιογενή νεοπλάσματα (λεμφώματα HPV, πλακώδη καρκινώματα EBV)· νέα νόσος (ηπατίτιδα σε αλκοολικό ήπαρ)." },
+    { id: "b", text: "Ευκαιριακές λοιμώξεις από ανοσοκαταστολή (μεγαλοκυτταροϊός)· ιογενή νεοπλάσματα (λεμφώματα EBV, πλακώδη καρκινώματα HPV)· νέα νόσος (ηπατίτιδα σε αλκοολικό ήπαρ)." },
+    { id: "c", text: "Ευκαιριακές λοιμώξεις από απόρριψη (μεγαλοκυτταροϊός)· ιογενή νεοπλάσματα (λεμφώματα EBV, πλακώδη καρκινώματα HPV)· υποτροπή (ηπατίτιδα σε αλκοολικό ήπαρ)." },
+    { id: "d", text: "Ευκαιριακές λοιμώξεις από ανοσοκαταστολή (EBV)· ιογενή νεοπλάσματα (λεμφώματα μεγαλοκυτταροϊού, πλακώδη καρκινώματα HPV)· νέα νόσος (αλκοολική νόσος σε αλκοολικό ήπαρ)." }
+  ],
+  correctId: "b",
+  rationale: {
+    correct: "Πέρα από την απόρριψη, τη νόσο μοσχεύματος εναντίον ξενιστή και την υποτροπή της αρχικής νόσου, τα σημαντικότερα κλινικά προβλήματα περιλαμβάνουν ευκαιριακές λοιμώξεις λόγω ιατρογενούς ανοσοκαταστολής (π.χ. μεγαλοκυτταροϊός), αυξημένο κίνδυνο ιογενών νεοπλασμάτων (λεμφώματα από EBV, καρκινώματα πλακώδους επιθηλίου από HPV) και εμφάνιση νέας νόσου στο μόσχευμα (π.χ. ιογενής ηπατίτιδα σε μόσχευμα ήπατος μετά από αλκοολική νόσο).",
+    wrong: {
+      a: "Αντιστρέφει τους ογκογόνους ιούς: τα λεμφώματα σχετίζονται με τον EBV και τα καρκινώματα πλακώδους επιθηλίου με τον HPV.",
+      c: "Οι ευκαιριακές λοιμώξεις οφείλονται στην ιατρογενή ανοσοκαταστολή (όχι στην απόρριψη) και η ιογενής ηπατίτιδα μετά από μεταμόσχευση για αλκοολική νόσο αποτελεί νέα νόσο στο μόσχευμα (όχι υποτροπή).",
+      d: "Ο μεγαλοκυτταροϊός δίνεται ως παράδειγμα ευκαιριακής λοίμωξης (όχι λεμφώματος), ο EBV σχετίζεται με λεμφώματα, ενώ η επανεμφάνιση αλκοολικής νόσου συνιστά υποτροπή και όχι νέα νόσο."
+    },
+    takeaway: "Μετά από μεταμόσχευση: ανοσοκαταστολή → ευκαιριακές λοιμώξεις (μεγαλοκυτταροϊός) & ιογενή νεοπλάσματα (EBV → λεμφώματα, HPV → πλακώδη καρκινώματα) · νέα νόσος ≠ υποτροπή.",
+    source: "Διαφάνεια 10"
+  },
+  coverage: ["S010-K001", "S010-K002", "S010-K003", "S010-K004"]
+},
+{
+  id: 10,
+  slide: [12, 13],
+  topic: "Αμυλοείδωση — Ορισμός & Σύσταση",
+  type: "definition",
+  difficulty: "basic",
+  question: "Ποια περιγραφή αποδίδει ορθά τη φύση και τη σύσταση του αμυλοειδούς («ουσία που μοιάζει με άμυλο»);",
+  options: [
+    { id: "a", text: "Ενδοκυττάριο πρωτεϊνικό υλικό από ≥30 πρωτεΐνες· σχηματίζει ινίδια λόγω σφάλματος αναδίπλωσης και συνδέεται με πρωτεογλυκάνες και γλυκοζαμινογλυκάνες." },
+    { id: "b", text: "Εξωκυττάριο υδατανθρακικό υλικό από ≥30 πολυσακχαρίτες· σχηματίζει ινίδια λόγω σφάλματος αναδίπλωσης και συνδέεται με πρωτεογλυκάνες και γλυκοζαμινογλυκάνες." },
+    { id: "c", text: "Εξωκυττάριο πρωτεϊνικό υλικό από ≥30 πρωτεΐνες· σχηματίζει ινίδια λόγω σφάλματος αναδίπλωσης και συνδέεται με πρωτεογλυκάνες και γλυκοζαμινογλυκάνες." },
+    { id: "d", text: "Εξωκυττάριο πρωτεϊνικό υλικό από μία μόνο πρωτεΐνη· σχηματίζει ινίδια λόγω σφάλματος αναδίπλωσης και συνδέεται με πρωτεογλυκάνες και γλυκοζαμινογλυκάνες." }
+  ],
+  correctId: "c",
+  rationale: {
+    correct: "Η αμυλοείδωση οφείλεται στην εναπόθεση αμυλοειδούς σε ιστούς και όργανα. Το αμυλοειδές είναι εξωκυττάριο υλικό πρωτεϊνικής φύσης (≥30 διαφορετικές πρωτεΐνες, καθώς προκύπτει από διάφορα νοσήματα) που εναποτίθεται ως ινίδια λόγω σφάλματος αναδίπλωσης και τάσης συσσώρευσης, ενώ η σύνδεση με πρωτεογλυκάνες και γλυκοζαμινογλυκάνες τού προσδίδει χρωστικές ιδιότητες όμοιες με του αμύλου.",
+    wrong: {
+      a: "Το αμυλοειδές είναι εξωκυττάριο και όχι ενδοκυττάριο υλικό.",
+      b: "Παρά την ονομασία «ουσία που μοιάζει με άμυλο», το αμυλοειδές είναι πρωτεϊνικής και όχι υδατανθρακικής φύσης· οι αμυλόμορφες χρωστικές ιδιότητες οφείλονται στις συνδεδεμένες πρωτεογλυκάνες και γλυκοζαμινογλυκάνες.",
+      d: "Δεν πρόκειται για μία μόνο πρωτεΐνη· υπάρχουν ≥30 διαφορετικές πρωτεΐνες αμυλοειδούς, επειδή η αμυλοείδωση αποτελεί αποτέλεσμα διαφόρων νοσημάτων."
+    },
+    takeaway: "Αμυλοειδές = εξωκυττάρια ινίδια από ≥30 πρωτεΐνες (σφάλμα αναδίπλωσης) + πρωτεογλυκάνες/γλυκοζαμινογλυκάνες (αμυλόμορφες χρωστικές ιδιότητες).",
+    source: "Διαφάνειες 12, 13"
+  },
+  coverage: ["S012-K001", "S012-K002", "S013-K001", "S013-K002", "S013-K003", "S013-K004"]
+},
+{
+  id: 11,
+  slide: [14, 15],
+  topic: "Αμυλοείδωση — Μηχανισμοί & Ιστολογία",
+  type: "mechanism",
+  difficulty: "intermediate",
+  question: "Ποιος συνδυασμός αποδίδει ορθά τους μηχανισμούς εναπόθεσης, την εικόνα στην H&E και την επίδραση του αμυλοειδούς στα κύτταρα;",
+  options: [
+    { id: "a", text: "Υπερπαραγωγή πρωτεϊνών, ατελής πρωτεόλυση ή μεταλλάξεις· ηωσινόφιλη «υαλοειδής» εξωκυττάρια ουσία που προκαλεί πιεστικά φαινόμενα και ατροφία." },
+    { id: "b", text: "Υπερπαραγωγή πρωτεϊνών, ατελής πρωτεόλυση ή μεταλλάξεις· βασεόφιλη «υαλοειδής» ενδοκυττάρια ουσία που προκαλεί πιεστικά φαινόμενα και υπερτροφία." },
+    { id: "c", text: "Μειωμένη παραγωγή πρωτεϊνών, πλήρης πρωτεόλυση ή μεταλλάξεις· ηωσινόφιλη «υαλοειδής» εξωκυττάρια ουσία που προκαλεί πιεστικά φαινόμενα και ατροφία." },
+    { id: "d", text: "Υπερπαραγωγή πρωτεϊνών, ατελής πρωτεόλυση ή μεταλλάξεις· ηωσινόφιλη «υαλοειδής» εξωκυττάρια ουσία που εκδηλώνεται οξέως με προφανή αιτία." }
+  ],
+  correctId: "a",
+  rationale: {
+    correct: "Η εναπόθεση αμυλοειδούς προκύπτει από υπερβολική παραγωγή επιρρεπών πρωτεϊνών, ελαττωματική ή ατελή πρωτεολυτική αποδόμηση εξωκυττάριων πρωτεϊνών, ή μεταλλάξεις που διαταράσσουν την αναδίπλωση. Στην αιματοξυλίνη-ηωσίνη (H&E) εμφανίζεται ως ηωσινόφιλη, «υαλοειδής» εξωκυττάρια ουσία που συσσωρεύεται σιωπηρά και προκαλεί πιεστικά φαινόμενα και ατροφία των κυττάρων.",
+    wrong: {
+      b: "Το αμυλοειδές στην H&E είναι ηωσινόφιλο και εξωκυττάριο (όχι βασεόφιλο ενδοκυττάριο), ενώ η προοδευτική συσσώρευσή του προκαλεί ατροφία και όχι υπερτροφία των κυττάρων.",
+      c: "Αντιστρέφει τους δύο πρώτους μηχανισμούς: απαιτείται υπερβολική (όχι μειωμένη) παραγωγή και ελαττωματική/ατελής (όχι πλήρης) πρωτεολυτική αποδόμηση.",
+      d: "Οι εναποθέσεις του αμυλοειδούς συνήθως γίνονται σιωπηρά και χωρίς εμφανή αιτία, όχι οξέως με προφανή αιτία."
+    },
+    takeaway: "3 μηχανισμοί (υπερπαραγωγή / ατελής πρωτεόλυση / μεταλλάξεις) → H&E: ηωσινόφιλη «υαλοειδής» εξωκυττάρια ουσία → σιωπηρή συσσώρευση → πίεση & ατροφία κυττάρων.",
+    source: "Διαφάνειες 14, 15"
+  },
+  coverage: ["S014-K001", "S015-K002", "S015-K003", "S015-K004"]
+},
+{
+  id: 12,
+  slide: [12, 15, 16, 17],
+  topic: "Αμυλοείδωση — Διάγνωση & Χρώσεις",
+  type: "histology",
+  difficulty: "intermediate",
+  question: "Ποιο σύνολο διαγνωστικών και χρωστικών χαρακτηριστικών επιβεβαιώνει ιστοπαθολογικά το αμυλοειδές;",
+  options: [
+    { id: "a", text: "Ιστοπαθολογική εξέταση βιοψίας· ιώδιο παρόμοιο με άμυλο· Congo red πράσινη χρώση και ερυθρή διπλοθλαστικότητα· θετικότητα σε PAS και Sirius red." },
+    { id: "b", text: "Αποκλειστικά ορολογική εξέταση αίματος· ιώδιο παρόμοιο με άμυλο· Congo red ερυθρή χρώση και πράσινη διπλοθλαστικότητα· θετικότητα σε PAS και Sirius red." },
+    { id: "c", text: "Ιστοπαθολογική εξέταση βιοψίας· ιώδιο παρόμοιο με άμυλο· Congo red ερυθρή χρώση και πράσινη διπλοθλαστικότητα· αρνητικότητα σε PAS και Sirius red." },
+    { id: "d", text: "Ιστοπαθολογική εξέταση βιοψίας· ιώδιο παρόμοιο με άμυλο· Congo red ερυθρή χρώση και πράσινη διπλοθλαστικότητα· θετικότητα σε PAS και Sirius red." }
+  ],
+  correctId: "d",
+  rationale: {
+    correct: "Η διάγνωση της αμυλοείδωσης βασίζεται στην ιστοπαθολογική εξέταση βιοψίας (με επιπλέον απεικόνιση των ινιδίων στο ηλεκτρονικό μικροσκόπιο). Το αμυλοειδές παρουσιάζει αμυλόμορφη χρωστικότητα με ιώδιο, ερυθρή χρώση με ερυθρό του Κονγκό (Congo red) και πράσινη διπλοθλαστικότητα στο πολωμένο φως, καθώς και θετικότητα στις χρώσεις PAS και Sirius red.",
+    wrong: {
+      a: "Αντιστρέφει τα χρώματα του Congo red: στο κοινό φως δίνει ερυθρή χρώση και στο πολωμένο φως πράσινη διπλοθλαστικότητα.",
+      b: "Η διάγνωση της αμυλοείδωσης βασίζεται στην ιστοπαθολογική εξέταση βιοψίας από προσβεβλημένο όργανο και όχι αποκλειστικά σε ορολογική εξέταση.",
+      c: "Το αμυλοειδές εμφανίζει θετικότητα (και όχι αρνητικότητα) τόσο στη χρώση PAS όσο και στη χρώση Sirius red."
+    },
+    takeaway: "Διάγνωση = βιοψία + Congo red (ερυθρή χρώση / πράσινη διπλοθλαστικότητα στο πολωμένο φως) · θετικό επίσης σε ιώδιο, PAS, Sirius red (ινίδια στο ΗΜ).",
+    source: "Διαφάνειες 12, 15, 16, 17"
+  },
+  coverage: ["S012-K003", "S015-K001", "S016-K001", "S016-K002", "S016-K003", "S017-K001"]
+},
+{
+  id: 13,
+  slide: [18, 19],
+  topic: "Ταξινόμηση & Πρωτοπαθής Αμυλοείδωση",
+  type: "molecular",
+  difficulty: "intermediate",
+  question: "Η αμυλοείδωση ταξινομείται σε συστηματική (πρωτοπαθής, αντιδραστική/δευτεροπαθής, σχετιζόμενη με αιμοκάθαρση, κληρονομική) και εντοπισμένη. Ποια χαρακτηριστικά αντιστοιχούν στην πρωτοπαθή μορφή;",
+  options: [
+    { id: "a", text: "Μονοκλωνική διαταραχή πλασματοκυττάρων και πολλαπλούν μυέλωμα (6–15%)· πρωτεΐνη AL από βαριές αλύσους (συχνότερα κ) όμοια με Bence-Jones." },
+    { id: "b", text: "Μονοκλωνική διαταραχή πλασματοκυττάρων και πολλαπλούν μυέλωμα (6–15%)· πρωτεΐνη AL από ελαφρές αλύσους (συχνότερα λ) όμοια με Bence-Jones." },
+    { id: "c", text: "Μονοκλωνική διαταραχή πλασματοκυττάρων και πολλαπλούν μυέλωμα (60–75%)· πρωτεΐνη AL από ελαφρές αλύσους (συχνότερα λ) όμοια με Bence-Jones." },
+    { id: "d", text: "Μονοκλωνική διαταραχή πλασματοκυττάρων και πολλαπλούν μυέλωμα (6–15%)· πρωτεΐνη AL από ελαφρές αλύσους (συχνότερα κ) ανόμοια με Bence-Jones." }
+  ],
+  correctId: "b",
+  rationale: {
+    correct: "Η πρωτοπαθής συστηματική αμυλοείδωση σχετίζεται με μονοκλωνική διαταραχή πλασματοκυττάρων και εμφανίζεται στο 6–15% των ασθενών με πολλαπλούν μυέλωμα. Η υπεύθυνη πρωτεΐνη AL αποτελείται από ελαφρές αλύσους ανοσοσφαιρινών (συχνότερα λ παρά κ) και παρουσιάζει ομοιότητα με την πρωτεΐνη Bence-Jones.",
+    wrong: {
+      a: "Η πρωτεΐνη AL αποτελείται από ελαφρές (όχι βαριές) αλύσους ανοσοσφαιρινών, και συχνότερα τύπου λ παρά κ.",
+      c: "Αλλοιώνει το ποσοστό συσχέτισης με το πολλαπλούν μυέλωμα: η πηγή δίνει 6–15% και όχι 60–75%.",
+      d: "Οι ελαφρές άλυσοι της AL είναι συχνότερα λ παρά κ και η πρωτεΐνη AL έχει ομοιότητα (όχι ανομοιότητα) με την πρωτεΐνη Bence-Jones."
+    },
+    takeaway: "Πρωτοπαθής αμυλοείδωση: πολλαπλούν μυέλωμα (6–15%) / μονοκλωνικά πλασματοκύτταρα → πρωτεΐνη AL (ελαφρές άλυσοι, λ > κ, όμοια με Bence-Jones).",
+    source: "Διαφάνειες 18, 19"
+  },
+  coverage: ["S018-K001", "S019-K001", "S019-K002"]
+},
+{
+  id: 14,
+  slide: [21],
+  topic: "Ταξινόμηση & Πρωτοπαθής Αμυλοείδωση",
+  type: "sequence",
+  difficulty: "hard",
+  question: "Ποια είναι η ορθή παθογενετική αλληλουχία που οδηγεί στη δημιουργία της πρωτεΐνης AL και την πρωτοπαθή αμυλοείδωση;",
+  options: [
+    { id: "a", text: "Επίκτητες μεταλλάξεις → πλασματοκυτταρική διαφοροποίηση → μονοκλωνική υπερπλασία Β-κυττάρων → περιορισμένη πρωτεόλυση → υπερπαραγωγή ελαφρών αλύσων → πρωτεΐνη AL." },
+    { id: "b", text: "Κληρονομούμενες μεταλλάξεις → μονοκλωνική υπερπλασία Β-κυττάρων → πλασματοκυτταρική διαφοροποίηση → υπερπαραγωγή ελαφρών αλύσων → πλήρης πρωτεόλυση → πρωτεΐνη AL." },
+    { id: "c", text: "Επίκτητες μεταλλάξεις → μονοκλωνική υπερπλασία Β-κυττάρων → πλασματοκυτταρική διαφοροποίηση → υπερπαραγωγή ελαφρών αλύσων → περιορισμένη πρωτεόλυση → πρωτεΐνη AL." },
+    { id: "d", text: "Επίκτητες μεταλλάξεις → μονοκλωνική υπερπλασία Τ-κυττάρων → πλασματοκυτταρική διαφοροποίηση → υπερπαραγωγή ελαφρών αλύσων → περιορισμένη πρωτεόλυση → πρωτεΐνη AL." }
+  ],
+  correctId: "c",
+  rationale: {
+    correct: "Η παθογένεια της πρωτοπαθούς αμυλοείδωσης ακολουθεί τη σειρά: επίκτητες μεταλλάξεις → μονοκλωνική υπερπλασία Β-κυτταρικής αρχής → πλασματοκυτταρική διαφοροποίηση → υπερπαραγωγή ελαφρών αλύσων ανοσοσφαιρινών → περιορισμένη πρωτεόλυση → πρωτεΐνη AL → πρωτοπαθής αμυλοείδωση.",
+    wrong: {
+      a: "Αντιμεταθέτει τόσο την υπερπλασία Β-κυττάρων με την πλασματοκυτταρική διαφοροποίηση όσο και την περιορισμένη πρωτεόλυση πριν από την υπερπαραγωγή ελαφρών αλύσων.",
+      b: "Η αρχική βλάβη αφορά επίκτητες (όχι κληρονομούμενες) μεταλλάξεις και η πρωτεόλυση των ελαφρών αλύσων είναι περιορισμένη (όχι πλήρης).",
+      d: "Η μονοκλωνική υπερπλασία είναι Β-κυτταρικής και όχι Τ-κυτταρικής αρχής."
+    },
+    takeaway: "Επίκτητες μεταλλάξεις → Β-κυτταρική μονοκλωνική υπερπλασία → πλασματοκύτταρα → υπερπαραγωγή ελαφρών αλύσων → περιορισμένη πρωτεόλυση → AL.",
+    source: "Διαφάνεια 21 — Διάγραμμα παθογένειας πρωτοπαθούς αμυλοείδωσης"
+  },
+  coverage: ["S021-K001"]
+},
+{
+  id: 15,
+  slide: [19, 22],
+  topic: "Αντιδραστική Συστηματική Αμυλοείδωση",
+  type: "negative",
+  difficulty: "intermediate",
+  question: "Ποια από τις παρακάτω ομάδες νοσημάτων ΔΕΝ αναφέρεται στα αίτια της αντιδραστικής συστηματικής αμυλοείδωσης;",
+  options: [
+    { id: "a", text: "Πολλαπλούν μυέλωμα και μονοκλωνική διαταραχή πλασματοκυττάρων." },
+    { id: "b", text: "Φυματίωση, βρογχεκτασία και χρόνια οστεομυελίτιδα." },
+    { id: "c", text: "Ρευματοειδής αρθρίτιδα και κακοήθη νεοπλάσματα." },
+    { id: "d", text: "Ελκώδης κολίτιδα και νόσος Crohn." }
+  ],
+  correctId: "a",
+  rationale: {
+    correct: "Η επιλογή είναι η ζητούμενη (ΔΕΝ αποτελεί αίτιο αντιδραστικής αμυλοείδωσης), διότι το πολλαπλούν μυέλωμα και η μονοκλωνική διαταραχή πλασματοκυττάρων προκαλούν πρωτοπαθή αμυλοείδωση (πρωτεΐνη AL) και όχι αντιδραστική συστηματική αμυλοείδωση (πρωτεΐνη AA).",
+    wrong: {
+      b: "Είναι ΣΩΣΤΑ αίτια αντιδραστικής αμυλοείδωσης: η φυματίωση, η βρογχεκτασία και η χρόνια οστεομυελίτιδα περιλαμβάνονται ρητά στα χρόνια λοιμώδη αίτια της πηγής.",
+      c: "Είναι ΣΩΣΤΑ αίτια αντιδραστικής αμυλοείδωσης: τόσο η ρευματοειδής αρθρίτιδα όσο και τα κακοήθη νεοπλάσματα αναφέρονται ρητά στη λίστα αιτίων.",
+      d: "Είναι ΣΩΣΤΑ αίτια αντιδραστικής αμυλοείδωσης: οι χρόνιες φλεγμονώδεις νόσοι του εντέρου (ελκώδης κολίτιδα και νόσος Crohn) περιλαμβάνονται ρητά στα αίτια."
+    },
+    takeaway: "Αντιδραστική αμυλοείδωση (AA): φυματίωση, βρογχεκτασία, χρόνια οστεομυελίτιδα, ρευματοειδής αρθρίτιδα, ελκώδης κολίτιδα, νόσος Crohn, κακοήθη νεοπλάσματα (όχι πολλαπλούν μυέλωμα → AL).",
+    source: "Διαφάνειες 19, 22"
+  },
+  coverage: ["S022-K001"]
+},
+{
+  id: 16,
+  slide: [23, 24],
+  topic: "Αντιδραστική Συστηματική Αμυλοείδωση",
+  type: "mechanism",
+  difficulty: "hard",
+  question: "Ποια περιγραφή αποδίδει ορθά τη δομή και την παθογενετική οδό σχηματισμού της πρωτεΐνης AA στην αντιδραστική συστηματική αμυλοείδωση;",
+  options: [
+    { id: "a", text: "Αποτελείται από 76 αμινοξέα· προέρχεται από SAA ηπατικής σύνθεσης μετά από επίδραση IL-1 και IL-6 σε πλασματοκύτταρα και περιορισμένη πρωτεόλυση." },
+    { id: "b", text: "Αποτελείται από 760 αμινοξέα· προέρχεται από SAA ηπατικής σύνθεσης μετά από επίδραση IL-1 και IL-6 σε ηπατοκύτταρα και περιορισμένη πρωτεόλυση." },
+    { id: "c", text: "Αποτελείται από 76 αμινοξέα· προέρχεται από SAA νεφρικής σύνθεσης μετά από επίδραση IL-1 και IL-6 σε ηπατοκύτταρα και περιορισμένη πρωτεόλυση." },
+    { id: "d", text: "Αποτελείται από 76 αμινοξέα· προέρχεται από SAA ηπατικής σύνθεσης μετά από επίδραση IL-1 και IL-6 σε ηπατοκύτταρα και περιορισμένη πρωτεόλυση." }
+  ],
+  correctId: "d",
+  rationale: {
+    correct: "Η πρωτεΐνη AA αποτελείται από 76 αμινοξέα και προέρχεται από τη μεγαλύτερη πρόδρομη πρωτεΐνη SAA που συντίθεται στο ήπαρ και κυκλοφορεί στο αίμα. Στη χρόνια φλεγμονή ενεργοποιούνται μακροφάγα, οι IL-1 και IL-6 δρουν στα ηπατοκύτταρα προκαλώντας υπερπαραγωγή SAA, και με περιορισμένη πρωτεόλυση σχηματίζεται η AA.",
+    wrong: {
+      a: "Οι κυτταροκίνες IL-1 και IL-6 από τα ενεργοποιημένα μακροφάγα δρουν στα ηπατοκύτταρα (όχι στα πλασματοκύτταρα) για να αυξήσουν τη σύνθεση της SAA.",
+      b: "Η πρωτεΐνη AA αποτελείται από 76 αμινοξέα και όχι από 760 αμινοξέα.",
+      c: "Η πρόδρομη πρωτεΐνη SAA συντίθεται στο ήπαρ (όχι στον νεφρό) και κυκλοφορεί στο αίμα."
+    },
+    takeaway: "Χρόνια φλεγμονή → μακροφάγα → IL-1 & IL-6 σε ηπατοκύτταρα → υπερπαραγωγή SAA (ήπαρ) → περιορισμένη πρωτεόλυση → πρωτεΐνη AA (76 αμινοξέα).",
+    source: "Διαφάνειες 23, 24"
+  },
+  coverage: ["S023-K001", "S023-K002", "S024-K001"]
+},
+{
+  id: 17,
+  slide: [25],
+  topic: "Άλλες Μορφές Αμυλοείδωσης",
+  type: "comparison",
+  difficulty: "very-hard",
+  question: "Ποια αντιστοίχιση κλινικών μορφών αμυλοείδωσης με τον υπεύθυνο τύπο αμυλοειδούς είναι πλήρως ΟΡΘΗ;",
+  options: [
+    { id: "a", text: "Αιμοκάθαρση: Aβ2m · Γεροντική: ATTR (mutant) · Νευροπαθητική: ATTR (wild-type) · Μεσογειακός πυρετός: AA · Alzheimer: Aβ · Θυρεοειδής: A Cal." },
+    { id: "b", text: "Αιμοκάθαρση: Aβ2m · Γεροντική: ATTR (wild-type) · Νευροπαθητική: ATTR (mutant) · Μεσογειακός πυρετός: AA · Alzheimer: Aβ · Θυρεοειδής: A Cal." },
+    { id: "c", text: "Αιμοκάθαρση: Aβ2m · Γεροντική: ATTR (wild-type) · Νευροπαθητική: ATTR (mutant) · Μεσογειακός πυρετός: AL · Alzheimer: Aβ · Θυρεοειδής: A Cal." },
+    { id: "d", text: "Αιμοκάθαρση: Aβ · Γεροντική: ATTR (wild-type) · Νευροπαθητική: ATTR (mutant) · Μεσογειακός πυρετός: AA · Alzheimer: Aβ2m · Θυρεοειδής: A Cal." }
+  ],
+  correctId: "b",
+  rationale: {
+    correct: "Σύμφωνα με τον πίνακα της πηγής: σχετιζόμενη με αιμοκάθαρση → Aβ2m, γεροντική → ATTR (wild-type), κληρονομική νευροπαθητική → ATTR (mutant), κληρονομική σε οικογενή μεσογειακό πυρετό → AA, εντοπισμένη στον εγκέφαλο (ν. Alzheimer) → Aβ και εντοπισμένη στον θυρεοειδή (μυελοειδές καρκίνωμα) → A Cal.",
+    wrong: {
+      a: "Αντιστρέφει τις δύο μορφές της ATTR: η γεροντική οφείλεται σε ATTR (wild-type) και η κληρονομική νευροπαθητική σε ATTR (mutant).",
+      c: "Στον οικογενή μεσογειακό πυρετό το αμυλοειδές είναι τύπου AA (και όχι AL).",
+      d: "Αντιστρέφει την Aβ2m με την Aβ: στην αιμοκάθαρση εναποτίθεται Aβ2m, ενώ στη νόσο Alzheimer (εγκέφαλος) εναποτίθεται Aβ."
+    },
+    takeaway: "Αιμοκάθαρση → Aβ2m · Γεροντική → ATTR (wild-type) · Νευροπαθητική → ATTR (mutant) · ΟΜΠ → AA · Alzheimer → Aβ · Μυελοειδές θυρεοειδούς → A Cal.",
+    source: "Διαφάνεια 25 — Πίνακας άλλων μορφών αμυλοείδωσης"
+  },
+  coverage: ["S025-K001", "S025-K002", "S025-K003", "S025-K004"]
+},
+{
+  id: 18,
+  slide: [26],
+  topic: "Παθογένεση Αμυλοείδωσης",
+  type: "integrative",
+  difficulty: "very-hard",
+  question: "Συγκρίνοντας τις παθογενετικές οδούς των πρωτεϊνών AL, AA και ATTR, ποια πρόταση αποδίδει ορθά τόσο τη διαφορά τους όσο και το κοινό τελικό δομικό τους στάδιο;",
+  options: [
+    { id: "a", text: "Οι AL και AA προέρχονται από φυσιολογική ποσότητα μεταλλαγμένων πρωτεϊνών, ενώ η ATTR από υπερπαραγωγή· κοινό στάδιο η α-ελικοειδής δομή." },
+    { id: "b", text: "Οι AL και AA προέρχονται από μη φυσιολογική ποσότητα πρωτεΐνης, ενώ η ATTR από μεταλλαγμένη τρανσθυρετίνη· κοινό στάδιο η α-ελικοειδής δομή." },
+    { id: "c", text: "Οι AL και AA προέρχονται από μη φυσιολογική ποσότητα πρωτεΐνης, ενώ η ATTR από μεταλλαγμένη τρανσθυρετίνη· κοινό στάδιο η β-πτυχωτή δομή." },
+    { id: "d", text: "Οι AL, AA και ATTR προέρχονται όλες από περιορισμένη πρωτεόλυση υπερπαραγόμενων πρωτεϊνών χωρίς κληρονομούμενες μεταλλάξεις· κοινό στάδιο η β-πτυχωτή δομή." }
+  ],
+  correctId: "c",
+  rationale: {
+    correct: "Οι πρωτεΐνες AL και AA προκύπτουν από παραγωγή μη φυσιολογικής ποσότητας πρωτεΐνης (με περιορισμένη πρωτεόλυση), ενώ η κληρονομική ATTR από παραγωγή φυσιολογικής ποσότητας μεταλλαγμένης πρωτεΐνης (τρανσθυρετίνης) λόγω κληρονομούμενων μεταλλάξεων. Κοινή οδός σχηματισμού ινιδίου είναι η εσφαλμένη αναδίπλωση (ενδιάμεσο αμυλοειδογόνο) και η συναρμολόγηση μονομερών σε β-πτυχωτή δομή.",
+    wrong: {
+      a: "Αντιστρέφει τις δύο κύριες παθογενετικές οδούς (υπερπαραγωγή vs φυσιολογική ποσότητα μεταλλαγμένης πρωτεΐνης) και αντικαθιστά τη β-πτυχωτή με α-ελικοειδή δομή.",
+      b: "Η χαρακτηριστική διάταξη των μονομερών που σχηματίζουν το αμυλοειδές ινίδιο είναι η β-πτυχωτή δομή και όχι η α-ελικοειδής δομή.",
+      d: "Η ATTR της κληρονομικής οδού προέρχεται από κληρονομούμενες μεταλλάξεις με παραγωγή φυσιολογικής ποσότητας μεταλλαγμένης τρανσθυρετίνης και συσσώρευση, όχι από υπερπαραγωγή και περιορισμένη πρωτεόλυση."
+    },
+    takeaway: "AL & AA = υπερπαραγωγή + περιορισμένη πρωτεόλυση · Κληρονομική ATTR = φυσιολογική ποσότητα μεταλλαγμένης τρανσθυρετίνης · Κοινό στάδιο: εσφαλμένη αναδίπλωση → β-πτυχωτή δομή → ινίδιο.",
+    source: "Διαφάνεια 26 — Διάγραμμα παθογένεσης αμυλοείδωσης"
+  },
+  coverage: ["S026-K001", "S026-K002"]
+},
+{
+  id: 19,
+  slide: [27, 28],
+  topic: "Κλινικές Εκδηλώσεις Συστηματικής Αμυλοείδωσης",
+  type: "clinical",
+  difficulty: "intermediate",
+  question: "Στη συστηματική αμυλοείδωση, η συμπτωματολογία εξαρτάται από την έκταση των εναποθέσεων και τα προσβεβλημένα όργανα (διόγκωση και λειτουργικές διαταραχές). Ποια αντιστοίχιση για τα τρία συχνότερα όργανα είναι ΟΡΘΗ;",
+  options: [
+    { id: "a", text: "Νεφροί: νεφρωσικό σύνδρομο, νεφρική ανεπάρκεια · Καρδιά: καρδιακή ανεπάρκεια, διαταραχές αγωγιμότητας · Πεπτικό: αιμορραγία, έλκος, απόφραξη, σύνδρομο δυσαπορρόφησης." },
+    { id: "b", text: "Νεφροί: διαταραχές αγωγιμότητας, νεφρική ανεπάρκεια · Καρδιά: καρδιακή ανεπάρκεια, νεφρωσικό σύνδρομο · Πεπτικό: αιμορραγία, έλκος, απόφραξη, σύνδρομο δυσαπορρόφησης." },
+    { id: "c", text: "Νεφροί: νεφρωσικό σύνδρομο, νεφρική ανεπάρκεια · Καρδιά: καρδιακή ανεπάρκεια, διαταραχές αγωγιμότητας · Πεπτικό: αποκλειστικά ηπατική ανεπάρκεια χωρίς αιμορραγία ή δυσαπορρόφηση." },
+    { id: "d", text: "Νεφροί: νεφρωσικό σύνδρομο χωρίς νεφρική ανεπάρκεια · Καρδιά: καρδιακή ανεπάρκεια χωρίς διαταραχές αγωγιμότητας · Πεπτικό: αιμορραγία, έλκος, απόφραξη, σύνδρομο δυσαπορρόφησης." }
+  ],
+  correctId: "a",
+  rationale: {
+    correct: "Τα συχνότερα κλινικά ευρήματα συστηματικής αμυλοείδωσης προέρχονται από τους νεφρούς (νεφρωσικό σύνδρομο, νεφρική ανεπάρκεια), την καρδιά (καρδιακή ανεπάρκεια, διαταραχές αγωγιμότητας) και το πεπτικό σύστημα (αιμορραγία, έλκος, απόφραξη, σύνδρομο δυσαπορρόφησης), συνοδευόμενα από διόγκωση των οργάνων.",
+    wrong: {
+      b: "Αντιστρέφει το νεφρωσικό σύνδρομο (νεφρική εκδήλωση) με τις διαταραχές αγωγιμότητας (καρδιακή εκδήλωση).",
+      c: "Αποκλείει εσφαλμένα τις κύριες εκδηλώσεις του πεπτικού συστήματος (αιμορραγία, έλκος, απόφραξη, σύνδρομο δυσαπορρόφησης).",
+      d: "Αρνείται εσφαλμένα τη νεφρική ανεπάρκεια και τις διαταραχές αγωγιμότητας, οι οποίες αποτελούν βασικές λειτουργικές διαταραχές της νεφρικής και καρδιακής προσβολής αντίστοιχα."
+    },
+    takeaway: "Συχνότερα όργανα: Νεφροί (νεφρωσικό σ., νεφρική ανεπάρκεια) · Καρδιά (καρδιακή ανεπάρκεια, διαταραχές αγωγιμότητας) · Πεπτικό (αιμορραγία, έλκος, απόφραξη, σ. δυσαπορρόφησης).",
+    source: "Διαφάνειες 27, 28"
+  },
+  coverage: ["S027-K001", "S027-K002", "S028-K001", "S028-K002", "S028-K003", "S028-K004"]
+},
+{
+  id: 20,
+  slide: [29, 30, 31, 34, 35, 36, 38],
+  topic: "Οργανοειδική Παθολογία Αμυλοείδωσης",
+  type: "morphology",
+  difficulty: "hard",
+  question: "Ποιος συνδυασμός αποδίδει ορθά την εντόπιση των εναποθέσεων και τα παθολογοανατομικά ευρήματα της αμυλοείδωσης σε νεφρό, καρδιά και ήπαρ;",
+  options: [
+    { id: "a", text: "Νεφρός: μόνο σωληνάρια · Καρδιά: αγγεία, μυοκάρδιο, υπενδοκάρδιο · Ήπαρ: ατροφία οργάνου, εναποθέσεις σε παρέγχυμα και πυλαία αγγεία, ανοσοϊστοχημεία κ/λ." },
+    { id: "b", text: "Νεφρός: σπειράματα · Καρδιά: αποκλειστικά περικάρδιο · Ήπαρ: έντονη διόγκωση (9 kg), ατροφία ηπατοκυττάρων, παρέγχυμα και πυλαία αγγεία, ανοσοϊστοχημεία κ/λ." },
+    { id: "c", text: "Νεφρός: σπειράματα · Καρδιά: αγγεία, μυοκάρδιο, υπενδοκάρδιο · Ήπαρ: έντονη διόγκωση (9 kg), υπερπλασία ηπατοκυττάρων χωρίς αγγειακές εναποθέσεις, ανοσοϊστοχημεία κ/λ." },
+    { id: "d", text: "Νεφρός: σπειράματα · Καρδιά: αγγεία, μυοκάρδιο, υπενδοκάρδιο · Ήπαρ: έντονη διόγκωση (9 kg), ατροφία ηπατοκυττάρων, παρέγχυμα και πυλαία αγγεία, ανοσοϊστοχημεία κ/λ." }
+  ],
+  correctId: "d",
+  rationale: {
+    correct: "Στον νεφρό οι εναποθέσεις εντοπίζονται στα σπειράματα, στην καρδιά σε αγγεία του μυοκαρδίου καθώς και μυοκαρδιακά και υπενδοκαρδιακά, ενώ στο ήπαρ προκαλούν εντυπωσιακή διόγκωση (παράδειγμα βάρους 9 kg), εκτεταμένες εναποθέσεις στο παρέγχυμα με ατροφία ηπατοκυττάρων και σε αγγεία των πυλαίων διαστημάτων, με την πρωτοπαθή μορφή να τυποποιείται ανοσοϊστοχημικά για κ και λ αλύσους.",
+    wrong: {
+      a: "Στον νεφρό η χαρακτηριστική εντόπιση είναι τα σπειράματα (όχι μόνο σωληνάρια), ενώ μακροσκοπικά το ήπαρ υφίσταται έντονη διόγκωση (π.χ. 9 kg) και όχι ατροφία οργάνου.",
+      b: "Στην καρδιά οι εναποθέσεις αφορούν τα αγγεία του μυοκαρδίου, το μυοκάρδιο και το υπενδοκάρδιο (όχι αποκλειστικά το περικάρδιο).",
+      c: "Οι εκτεταμένες ηπατικές εναποθέσεις προκαλούν ατροφία (όχι υπερπλασία) των ηπατοκυττάρων και προσβάλλουν επίσης τα αγγεία των πυλαίων διαστημάτων."
+    },
+    takeaway: "Νεφρός → σπειράματα · Καρδιά → αγγεία μυοκαρδίου, μυοκαρδιακές & υπενδοκαρδιακές εναποθέσεις · Ήπαρ → διόγκωση (9 kg), ατροφία ηπατοκυττάρων, παρέγχυμα + πυλαία αγγεία (ΙΗΧ κ/λ).",
+    source: "Διαφάνειες 29, 30, 31, 34, 35, 36, 38"
+  },
+  coverage: ["S029-K001", "S030-K001", "S031-K001", "S034-K001", "S035-K001", "S036-K001", "S038-K001"]
+},
+{
+  id: 21,
+  slide: [25, 39],
+  topic: "Διάγνωση & Πρόγνωση Συστηματικής Αμυλοείδωσης",
+  type: "negative",
+  difficulty: "basic",
+  question: "Ποια από τις παρακάτω θέσεις ΔΕΝ περιλαμβάνεται στις προτεινόμενες θέσεις ιστολογικής βιοψίας για τη διάγνωση της συστηματικής αμυλοείδωσης;",
+  options: [
+    { id: "a", text: "Βιοψία νεφρού όταν υπάρχουν κλινικές εκδηλώσεις προσβολής του." },
+    { id: "b", text: "Βιοψία εγκεφαλικού παρεγχύματος για ανίχνευση συστηματικών εναποθέσεων." },
+    { id: "c", text: "Βιοψία ορθού ή ούλων για ιστολογική επιβεβαίωση." },
+    { id: "d", text: "Βιοψία κοιλιακού λίπους για ιστολογική εξέταση αμυλοειδούς." }
+  ],
+  correctId: "b",
+  rationale: {
+    correct: "Η επιλογή είναι η ζητούμενη (ΔΕΝ περιλαμβάνεται), διότι η εγκεφαλική αμυλοείδωση (ν. Alzheimer, Aβ) είναι εντοπισμένη μορφή και ο εγκέφαλος δεν αποτελεί θέση βιοψίας για τη διάγνωση της συστηματικής αμυλοείδωσης.",
+    wrong: {
+      a: "Είναι ΣΩΣΤΗ θέση βιοψίας: η βιοψία νεφρού συνιστάται ρητά όταν υπάρχουν κλινικές εκδηλώσεις προσβολής του.",
+      c: "Είναι ΣΩΣΤΕΣ θέσεις βιοψίας: τόσο το ορθό όσο και τα ούλα περιλαμβάνονται στις κλασικές προσβάσιμες θέσεις βιοψίας για συστηματική αμυλοείδωση.",
+      d: "Είναι ΣΩΣΤΗ θέση βιοψίας: το κοιλιακό λίπος αποτελεί μία από τις τέσσερις αναφερόμενες θέσεις βιοψίας για τη διάγνωση της συστηματικής αμυλοείδωσης."
+    },
+    takeaway: "4 θέσεις βιοψίας συστηματικής αμυλοείδωσης: νεφρός (με κλινική προσβολή), ορθό, ούλα, κοιλιακό λίπος.",
+    source: "Διαφάνειες 25, 39"
+  },
+  coverage: ["S039-K001"]
+},
+{
+  id: 22,
+  slide: [40],
+  topic: "Διάγνωση & Πρόγνωση Συστηματικής Αμυλοείδωσης",
+  type: "numerical",
+  difficulty: "intermediate",
+  question: "Ποια σύνοψη αποδίδει ορθά την πρόγνωση και την εξέλιξη της συστηματικής αμυλοείδωσης;",
+  options: [
+    { id: "a", text: "Ευνοϊκή· πρωτοπαθής επιβίωση 2 έτη· πολλαπλούν μυέλωμα καλύτερη πρόγνωση· αντιδραστική αμετάβλητη αν αντιμετωπισθεί το αίτιο· συχνή απορρόφηση αμυλοειδούς." },
+    { id: "b", text: "Δυσμενής· πρωτοπαθής επιβίωση 10 έτη· πολλαπλούν μυέλωμα χειρότερη πρόγνωση· αντιδραστική κάπως καλύτερη αν αντιμετωπισθεί το αίτιο· σπάνια απορρόφηση." },
+    { id: "c", text: "Δυσμενής· πρωτοπαθής επιβίωση 2 έτη· πολλαπλούν μυέλωμα χειρότερη πρόγνωση· αντιδραστική κάπως καλύτερη αν αντιμετωπισθεί το αίτιο· σπάνια απορρόφηση." },
+    { id: "d", text: "Δυσμενής· πρωτοπαθής επιβίωση 2 έτη· πολλαπλούν μυέλωμα χειρότερη πρόγνωση· αντιδραστική αμετάβλητη ακόμη κι αν αντιμετωπισθεί το αίτιο· συχνή απορρόφηση." }
+  ],
+  correctId: "c",
+  rationale: {
+    correct: "Η πρόγνωση της συστηματικής αμυλοείδωσης είναι δυσμενής: ο μέσος χρόνος επιβίωσης στην πρωτοπαθή μορφή είναι 2 έτη, οι ασθενείς με πολλαπλούν μυέλωμα έχουν χειρότερη πρόγνωση, η αντιδραστική μορφή έχει κάπως καλύτερη πρόγνωση και μπορεί να βελτιωθεί αν αντιμετωπισθεί το αίτιο, ενώ η απορρόφηση του αμυλοειδούς είναι σπάνιο συμβάν.",
+    wrong: {
+      a: "Η συνολική πρόγνωση είναι δυσμενής (όχι ευνοϊκή), το πολλαπλούν μυέλωμα έχει χειρότερη πρόγνωση, η αντιδραστική μπορεί να βελτιωθεί και η απορρόφηση είναι σπάνια.",
+      b: "Αλλοιώνει τον μέσο χρόνο επιβίωσης στην πρωτοπαθή αμυλοείδωση: είναι 2 έτη και όχι 10 έτη.",
+      d: "Η αντιδραστική συστηματική αμυλοείδωση μπορεί να βελτιωθεί εφόσον αντιμετωπισθεί το υποκείμενο αίτιο, ενώ η απορρόφηση του αμυλοειδούς είναι σπάνιο (και όχι συχνό) συμβάν."
+    },
+    takeaway: "Πρόγνωση: δυσμενής · Πρωτοπαθής: μέση επιβίωση 2 έτη (χειρότερη στο πολλαπλούν μυέλωμα) · Αντιδραστική: κάπως καλύτερη, βελτιώνεται με θεραπεία αιτίου · Απορρόφηση: σπάνια.",
+    source: "Διαφάνεια 40"
+  },
+  coverage: ["S040-K001", "S040-K002", "S040-K003", "S040-K004", "S040-K005"]
+},
+{
+  id: 23,
+  slide: [3, 5, 6, 7, 8],
+  topic: "Απόρριψη Μοσχευμάτων — Αγγειακές Βλάβες",
+  type: "comparison",
+  difficulty: "hard",
+  question: "Ποια αντιστοίχιση τύπου απόρριψης μοσχεύματος με τη χαρακτηριστική αγγειακή βλάβη του είναι ΟΡΘΗ;",
+  options: [
+    { id: "a", text: "Υπεροξεία: θρόμβωση ενδοθηλίου/σπειράματος · Οξεία τύπου II: ενδοθηλιοειδίτιδα · Οξεία ήπατος: ενδοφλεβίτιδα κεντρικής φλέβας · Χρόνια: υπερπλασία λείου μυϊκού έσω χιτώνα." },
+    { id: "b", text: "Υπεροξεία: ενδοθηλιοειδίτιδα χωρίς θρόμβωση · Οξεία τύπου II: θρόμβωση σπειράματος · Οξεία ήπατος: ενδοφλεβίτιδα κεντρικής φλέβας · Χρόνια: υπερπλασία λείου μυϊκού έσω χιτώνα." },
+    { id: "c", text: "Υπεροξεία: θρόμβωση ενδοθηλίου/σπειράματος · Οξεία τύπου II: υπερπλασία λείου μυϊκού έσω χιτώνα · Οξεία ήπατος: ενδοφλεβίτιδα κεντρικής φλέβας · Χρόνια: οξεία ενδοθηλιοειδίτιδα." },
+    { id: "d", text: "Υπεροξεία: θρόμβωση ενδοθηλίου/σπειράματος · Οξεία τύπου II: ενδοθηλιοειδίτιδα · Οξεία ήπατος: ισχαιμία μεσολόβιων χοληφόρων · Χρόνια: ενδοφλεβίτιδα κεντρικής φλέβας χωρίς απόφραξη." }
+  ],
+  correctId: "a",
+  rationale: {
+    correct: "Κάθε μορφή απόρριψης παρουσιάζει διακριτή αγγειακή εικόνα: στην υπεροξεία κυριαρχεί η ενδοθηλιακή βλάβη με θρόμβωση (π.χ. σπείραμα με θρόμβωση), στην οξεία τύπου II η ενδοθηλιοειδίτιδα, στην οξεία απόρριψη ήπατος η ενδοφλεβίτιδα κεντρικής φλέβας (μαζί με πυλαία φλεγμονή), και στη χρόνια απόρριψη η υπερπλασία του λείου μυϊκού ιστού του έσω χιτώνα που οδηγεί σε απόφραξη.",
+    wrong: {
+      b: "Αντιστρέφει τη θρόμβωση της υπεροξείας απόρριψης με την ενδοθηλιοειδίτιδα της οξείας απόρριψης τύπου II.",
+      c: "Αντιστρέφει την υπερπλασία λείου μυϊκού ιστού έσω χιτώνα (χρόνια απόρριψη) με την ενδοθηλιοειδίτιδα (οξεία απόρριψη τύπου II).",
+      d: "Η ισχαιμία των μεσολόβιων χοληφόρων ανήκει στη χρόνια απόρριψη ήπατος, ενώ η ενδοφλεβίτιδα κεντρικής φλέβας χαρακτηρίζει την οξεία απόρριψη ήπατος."
+    },
+    takeaway: "Αγγειακές βλάβες απόρριψης: Υπεροξεία → θρόμβωση · Οξεία II → ενδοθηλιοειδίτιδα · Οξεία ήπατος → ενδοφλεβίτιδα κεντρικής φλέβας · Χρόνια → υπερπλασία έσω χιτώνα → απόφραξη.",
+    source: "Διαφάνειες 3, 5, 6, 7, 8"
+  },
+  coverage: ["S003-K002", "S003-K003", "S005-K002", "S006-K001", "S007-K002", "S008-K001"]
+},
+{
+  id: 24,
+  slide: [2, 4, 7, 8, 9],
+  topic: "Υπερευαισθησία Τύπου IV στις Μεταμοσχεύσεις",
+  type: "integrative",
+  difficulty: "very-hard",
+  question: "Σε ποιες τρεις καταστάσεις των μεταμοσχεύσεων συμμετέχει μηχανισμός υπερευαισθησίας τύπου IV και ποια είναι η κυτταρική/ιστική έκφρασή τους;",
+  options: [
+    { id: "a", text: "Υπεροξεία (θρόμβωση σπειράματος), οξεία (άμεση θανάτωση CD8+ και κυτταροκίνες CD4+) και νόσος μοσχεύματος εναντίον ξενιστή (Τ-κύτταρα δότη κατά λήπτη)." },
+    { id: "b", text: "Οξεία (ενεργοποίηση συμπληρώματος), χρόνια (υπερπλασία έσω χιτώνα από CD4+ κυτταροκίνες) και νόσος μοσχεύματος εναντίον ξενιστή (Τ-κύτταρα δότη κατά λήπτη)." },
+    { id: "c", text: "Οξεία (άμεση θανάτωση CD8+ και κυτταροκίνες CD4+), χρόνια (υπερπλασία έσω χιτώνα από CD4+ κυτταροκίνες) και νόσος μοσχεύματος εναντίον ξενιστή (αντισώματα δότη)." },
+    { id: "d", text: "Οξεία (άμεση θανάτωση CD8+ και κυτταροκίνες CD4+), χρόνια (υπερπλασία έσω χιτώνα από CD4+ κυτταροκίνες) και νόσος μοσχεύματος εναντίον ξενιστή (Τ-κύτταρα δότη)." }
+  ],
+  correctId: "d",
+  rationale: {
+    correct: "Η υπερευαισθησία τύπου IV συμμετέχει στην οξεία απόρριψη (άμεση θανάτωση παρεγχυματικών κυττάρων από CD8+ και έκκριση κυτταροκινών από CD4+), στη χρόνια απόρριψη (κυτταροκίνες CD4+ Τ-κυττάρων που οδηγούν σε χρόνια αγγειακή φλεγμονή και υπερπλασία έσω χιτώνα) και στη νόσο μοσχεύματος εναντίον ξενιστή (μεταμοσχευθέντα ανοσοεπαρκή Τ-λεμφοκύτταρα του δότη κατά του λήπτη).",
+    wrong: {
+      a: "Η υπεροξεία απόρριψη οφείλεται σε υπερευαισθησία τύπου II από προσχηματισμένα αντισώματα, όχι τύπου IV.",
+      b: "Η ενεργοποίηση του συμπληρώματος στην οξεία απόρριψη αντιστοιχεί στον μηχανισμό υπερευαισθησίας τύπου II (αντισώματα), όχι στον τύπου IV.",
+      c: "Η νόσος μοσχεύματος εναντίον ξενιστή προκαλείται από ανοσοεπαρκή Τ-λεμφοκύτταρα του δότη (τύπου IV) και όχι από αντισώματα δότη."
+    },
+    takeaway: "Τύπου IV στις μεταμοσχεύσεις: Οξεία (CD8+ θανάτωση + CD4+ κυτταροκίνες) · Χρόνια (CD4+ κυτταροκίνες → υπερπλασία έσω χιτώνα) · GVHD (Τ-κύτταρα δότη κατά λήπτη).",
+    source: "Διαφάνειες 2, 4, 7, 8, 9"
+  },
+  coverage: ["S002-K002", "S004-K001", "S007-K001", "S008-K001", "S009-K001"]
+},
+{
+  id: 25,
+  slide: [19, 34, 35, 38, 40],
+  topic: "Κλινικοπαθολογικά Σενάρια Αμυλοείδωσης",
+  type: "clinical",
+  difficulty: "hard",
+  question: "Ασθενής με πολλαπλούν μυέλωμα εμφανίζει ηπατομεγαλία και ιστολογικά εκτεταμένες εξωκυττάριες ηωσινόφιλες εναποθέσεις με ατροφία ηπατοκυττάρων. Ποιος συνδυασμός αναμένεται;",
+  options: [
+    { id: "a", text: "Πρωτεΐνη AA, θετικότητα ανοσοϊστοχημείας για λ ελαφρές αλύσους και κάπως καλύτερη πρόγνωση με πιθανότητα βελτίωσης αν αντιμετωπισθεί το αίτιο." },
+    { id: "b", text: "Πρωτεΐνη AL, συχνότερη θετικότητα για λ παρά κ αλύσους και χειρότερη πρόγνωση από τον μέσο όρο των 2 ετών της πρωτοπαθούς." },
+    { id: "c", text: "Πρωτεΐνη AL, συχνότερη θετικότητα για κ παρά λ αλύσους και κάπως καλύτερη πρόγνωση από τον μέσο όρο των 2 ετών της πρωτοπαθούς." },
+    { id: "d", text: "Πρωτεΐνη ATTR, συχνότερη θετικότητα για λ παρά κ αλύσους και συχνή απορρόφηση του αμυλοειδούς μετά από αντιμετώπιση του πολλαπλού μυελώματος." }
+  ],
+  correctId: "b",
+  rationale: {
+    correct: "Το πολλαπλούν μυέλωμα προκαλεί πρωτοπαθή αμυλοείδωση με πρωτεΐνη AL, η οποία αποτελείται από ελαφρές αλύσους ανοσοσφαιρινών (συχνότερα λ παρά κ, όπως αναδεικνύεται με ανοσοϊστοχημεία). Ενώ ο μέσος χρόνος επιβίωσης στην πρωτοπαθή αμυλοείδωση είναι 2 έτη, οι ασθενείς με πολλαπλούν μυέλωμα έχουν ακόμη χειρότερη πρόγνωση.",
+    wrong: {
+      a: "Η πρωτεΐνη AA και η κάπως καλύτερη πρόγνωση που βελτιώνεται με την αντιμετώπιση του αιτίου αφορούν την αντιδραστική συστηματική αμυλοείδωση, όχι το πολλαπλούν μυέλωμα.",
+      c: "Στην πρωτεΐνη AL οι ελαφρές άλυσοι είναι συχνότερα λ (όχι κ) και η παρουσία πολλαπλού μυελώματος επιδεινώνει (δεν βελτιώνει) την πρόγνωση.",
+      d: "Η πρωτεΐνη ATTR αφορά τη γεροντική ή κληρονομική νευροπαθητική αμυλοείδωση (όχι το μυέλωμα), ενώ η απορρόφηση του αμυλοειδούς είναι σπάνιο και όχι συχνό συμβάν."
+    },
+    takeaway: "Πολλαπλούν μυέλωμα + αμυλοείδωση ήπατος → πρωτεΐνη AL (ΙΗΧ: λ > κ) · πρόγνωση χειρότερη από τη μέση επιβίωση των 2 ετών της πρωτοπαθούς.",
+    source: "Διαφάνειες 19, 34, 35, 38, 40"
+  },
+  coverage: ["S019-K001", "S019-K002", "S035-K001", "S038-K001", "S040-K002", "S040-K003"]
+},
+{
+  id: 26,
+  slide: [22, 23, 24, 40],
+  topic: "Κλινικοπαθολογικά Σενάρια Αμυλοείδωσης",
+  type: "clinical",
+  difficulty: "intermediate",
+  question: "Ασθενής με χρόνια βρογχεκτασία και ρευματοειδή αρθρίτιδα αναπτύσσει συστηματική αμυλοείδωση. Ποιο παθογενετικό και προγνωστικό προφίλ αντιστοιχεί στην κατάστασή του;",
+  options: [
+    { id: "a", text: "Ενεργοποίηση πλασματοκυττάρων → IL-1 και IL-6 → SAA → περιορισμένη πρωτεόλυση → AA (76 αμινοξέα)· πρόγνωση χειρότερη από του μυελώματος." },
+    { id: "b", text: "Ενεργοποίηση μακροφάγων → IL-1 και IL-6 → SAA → πλήρης πρωτεόλυση → AL (76 αμινοξέα)· πρόγνωση που βελτιώνεται με αντιμετώπιση αιτίου." },
+    { id: "c", text: "Ενεργοποίηση μακροφάγων → IL-1 και IL-6 → SAA → περιορισμένη πρωτεόλυση → AA (76 αμινοξέα)· πρόγνωση που βελτιώνεται με αντιμετώπιση αιτίου." },
+    { id: "d", text: "Ενεργοποίηση μακροφάγων → IL-1 και IL-6 → SAA → περιορισμένη πρωτεόλυση → AA (76 αμινοξέα)· πρόγνωση αμετάβλητη ακόμη με αντιμετώπιση αιτίου." }
+  ],
+  correctId: "c",
+  rationale: {
+    correct: "Η βρογχεκτασία και η ρευματοειδής αρθρίτιδα αποτελούν χρόνια φλεγμονώδη αίτια αντιδραστικής συστηματικής αμυλοείδωσης: ενεργοποίηση μακροφάγων → δράση IL-1 και IL-6 στα ηπατοκύτταρα → υπερπαραγωγή SAA → περιορισμένη πρωτεόλυση → πρωτεΐνη AA (76 αμινοξέα). Η πρόγνωση είναι κάπως καλύτερη από της πρωτοπαθούς και μπορεί να βελτιωθεί αν αντιμετωπισθεί το αίτιο.",
+    wrong: {
+      a: "Οι IL-1 και IL-6 παράγονται μετά από ενεργοποίηση μακροφάγων (όχι πλασματοκυττάρων) και η αντιδραστική μορφή έχει καλύτερη (όχι χειρότερη) πρόγνωση από το πολλαπλούν μυέλωμα.",
+      b: "Η πρωτεόλυση της SAA είναι περιορισμένη (όχι πλήρης) και το τελικό προϊόν είναι η πρωτεΐνη AA (όχι AL).",
+      d: "Η αντιδραστική συστηματική αμυλοείδωση δεν είναι αμετάβλητη· η πρόγνωσή της μπορεί να βελτιωθεί εφόσον αντιμετωπισθεί το υποκείμενο αίτιο."
+    },
+    takeaway: "Χρόνια φλεγμονή (βρογχεκτασία, ΡΑ) → μακροφάγα → IL-1/IL-6 → SAA → περιορισμένη πρωτεόλυση → AA (76 αμινοξέα) · βελτίωση πρόγνωσης με θεραπεία αιτίου.",
+    source: "Διαφάνειες 22, 23, 24, 40"
+  },
+  coverage: ["S022-K001", "S023-K001", "S024-K001", "S040-K004"]
+},
+{
+  id: 27,
+  slide: [18, 25],
+  topic: "Άλλες Μορφές Αμυλοείδωσης",
+  type: "exception",
+  difficulty: "very-hard",
+  question: "Ποια διάκριση μεταξύ των κληρονομικών, γεροντικών και εντοπισμένων μορφών αμυλοείδωσης είναι ΟΡΘΗ;",
+  options: [
+    { id: "a", text: "Η κληρονομική στον οικογενή μεσογειακό πυρετό έχει πρωτεΐνη AA, ενώ η κληρονομική νευροπαθητική έχει ATTR (mutant) και η γεροντική ATTR (wild-type)." },
+    { id: "b", text: "Η κληρονομική στον οικογενή μεσογειακό πυρετό έχει ATTR (mutant), ενώ η κληρονομική νευροπαθητική έχει AA και η γεροντική ATTR (wild-type)." },
+    { id: "c", text: "Η κληρονομική στον οικογενή μεσογειακό πυρετό έχει πρωτεΐνη AA, ενώ η κληρονομική νευροπαθητική έχει ATTR (wild-type) και η γεροντική ATTR (mutant)." },
+    { id: "d", text: "Η εντοπισμένη στη νόσο Alzheimer έχει πρωτεΐνη A Cal, ενώ στο μυελοειδές καρκίνωμα θυρεοειδούς έχει πρωτεΐνη Aβ και στην αιμοκάθαρση ATTR." }
+  ],
+  correctId: "a",
+  rationale: {
+    correct: "Παρότι ο οικογενής μεσογειακός πυρετός ανήκει στις κληρονομικές μορφές αμυλοείδωσης, ο τύπος αμυλοειδούς του είναι AA (όχι ATTR). Αντίθετα, η κληρονομική νευροπαθητική αμυλοείδωση οφείλεται σε μεταλλαγμένη τρανσθυρετίνη ATTR (mutant), ενώ η γεροντική αμυλοείδωση οφείλεται στη φυσιολογική ATTR (wild-type).",
+    wrong: {
+      b: "Αντιστρέφει τους τύπους αμυλοειδούς των δύο κληρονομικών μορφών: στον οικογενή μεσογειακό πυρετό είναι AA και στη νευροπαθητική είναι ATTR (mutant).",
+      c: "Αντιστρέφει τη wild-type με τη mutant ATTR: στη γεροντική μορφή είναι wild-type και στην κληρονομική νευροπαθητική είναι mutant.",
+      d: "Αντιστρέφει την Aβ (ν. Alzheimer) με την A Cal (μυελοειδές καρκίνωμα θυρεοειδούς), ενώ η σχετιζόμενη με αιμοκάθαρση οφείλεται σε Aβ2m και όχι σε ATTR."
+    },
+    takeaway: "Κλασική παγίδα εξετάσεων: Οικογενής μεσογειακός πυρετός = κληρονομική με AA · Νευροπαθητική = ATTR (mutant) · Γεροντική = ATTR (wild-type).",
+    source: "Διαφάνειες 18, 25"
+  },
+  coverage: ["S018-K001", "S025-K001", "S025-K002", "S025-K003", "S025-K004"]
+},
+{
+  id: 28,
+  slide: [28, 29, 30, 31, 36, 39],
+  topic: "Οργανοειδική Παθολογία & Διάγνωση Αμυλοείδωσης",
+  type: "clinical",
+  difficulty: "intermediate",
+  question: "Ποια συσχέτιση ιστολογικής εντόπισης αμυλοειδούς ή θέσης βιοψίας με τις αντίστοιχες κλινικές εκδηλώσεις είναι ΟΡΘΗ;",
+  options: [
+    { id: "a", text: "Εναποθέσεις σε καρδιακά αγγεία και υπενδοκάρδιο → νεφρωσικό σύνδρομο· εναποθέσεις σε σπειράματα → διαταραχές αγωγιμότητας· βιοψία σε ορθό, ούλα, κοιλιακό λίπος." },
+    { id: "b", text: "Εναποθέσεις σε σπειράματα → νεφρωσικό σύνδρομο· μυοκαρδιακές και υπενδοκαρδιακές εναποθέσεις → καρδιακή ανεπάρκεια και διαταραχές αγωγιμότητας· βιοψία νεφρού χωρίς κλινικές εκδηλώσεις." },
+    { id: "c", text: "Εναποθέσεις σε σπειράματα → νεφρωσικό σύνδρομο· ηπατικές εναποθέσεις → ατροφία ηπατοκυττάρων· προσβολή πεπτικού → μόνο δυσαπορρόφηση χωρίς έλκος, αιμορραγία ή απόφραξη." },
+    { id: "d", text: "Εναποθέσεις σε σπειράματα → νεφρωσικό σύνδρομο· μυοκαρδιακές και υπενδοκαρδιακές εναποθέσεις → καρδιακή ανεπάρκεια και διαταραχές αγωγιμότητας· βιοψία σε ορθό, ούλα, κοιλιακό λίπος." }
+  ],
+  correctId: "d",
+  rationale: {
+    correct: "Η εναπόθεση αμυλοειδούς στα σπειράματα οδηγεί σε νεφρωσικό σύνδρομο και νεφρική ανεπάρκεια, οι μυοκαρδιακές, υπενδοκαρδιακές και αγγειακές εναποθέσεις στην καρδιά προκαλούν καρδιακή ανεπάρκεια και διαταραχές αγωγιμότητας, ενώ η διάγνωση της συστηματικής νόσου γίνεται με ιστολογική εξέταση βιοψίας από ορθό, ούλα, κοιλιακό λίπος (ή νεφρό όταν υπάρχουν κλινικές εκδηλώσεις προσβολής του).",
+    wrong: {
+      a: "Αντιστρέφει τις κλινικές εκδηλώσεις καρδιάς και νεφρών: τα σπειράματα συνδέονται με νεφρωσικό σύνδρομο και οι καρδιακές εναποθέσεις με διαταραχές αγωγιμότητας.",
+      b: "Η πηγή διευκρινίζει ρητά ότι βιοψία νεφρού διενεργείται όταν υπάρχουν κλινικές εκδηλώσεις προσβολής του, όχι χωρίς κλινικές εκδηλώσεις.",
+      c: "Η προσβολή του πεπτικού συστήματος περιλαμβάνει αιμορραγία, έλκος, απόφραξη και σύνδρομο δυσαπορρόφησης, όχι μόνο δυσαπορρόφηση."
+    },
+    takeaway: "Σπειράματα → νεφρωσικό σ./νεφρική ανεπάρκεια · Μυοκάρδιο/υπενδοκάρδιο → καρδιακή ανεπάρκεια & διαταραχές αγωγιμότητας · Βιοψία: ορθό, ούλα, κοιλιακό λίπος (ή νεφρός αν προσβληθεί).",
+    source: "Διαφάνειες 28, 29, 30, 31, 36, 39"
+  },
+  coverage: ["S028-K002", "S028-K003", "S028-K004", "S029-K001", "S030-K001", "S031-K001", "S039-K001"]
+}
+// ↑ Επικόλλησε τα νέα batches ΠΑΝΩ από αυτή τη γραμμή, με κόμμα μετά το προηγούμενο «}».
+];
+
+// === GLOSSARY START ===
+const glossary = [
+{
+  term: "MHC (Μείζον Σύμπλεγμα Ιστοσυμβατότητας)",
+  keys: ["mhc"],
+  slides: "2",
+  def: "Πολυμορφικές πρωτεΐνες κυτταρικής επιφάνειας (στον άνθρωπο HLA) που παρουσιάζουν πεπτίδια στα Τ-λεμφοκύτταρα και καθορίζουν την ανοσολογική ταυτότητα των ιστών. Η ασυμβατότητα MHC μεταξύ δότη και λήπτη είναι ο κύριος λόγος απόρριψης μοσχευμάτων."
+},
+{
+  term: "Υπερευαισθησία τύπου II",
+  keys: ["υπερευαισθησιασ τυπου ii", "τυπου ii"],
+  slides: "2, 3, 5",
+  def: "Ανοσολογική αντίδραση που διαμεσολαβείται από αντισώματα (IgG/IgM) συνδεόμενα με αντιγόνα κυτταρικών επιφανειών ή ιστών, οδηγώντας σε ενεργοποίηση συμπληρώματος, φλεγμονή και κυτταρική/αγγειακή βλάβη."
+},
+{
+  term: "Υπερευαισθησία τύπου IV",
+  keys: ["υπερευαισθησιασ τυπου iv", "τυπου iv"],
+  slides: "2, 4, 8, 9",
+  def: "Κυτταρομεσολαβούμενη (επιβραδυνόμενη) ανοσολογική αντίδραση που διαμεσολαβείται από Τ-λεμφοκύτταρα (CD4+ μέσω κυτταροκινών και CD8+ μέσω άμεσης κυτταροτοξικότητας), χωρίς συμμετοχή αντισωμάτων."
+},
+{
+  term: "Αλλοαντιγόνο",
+  keys: ["αλλοαντιγον"],
+  slides: "3, 4, 5, 7",
+  def: "Αντιγόνο που υπάρχει σε ορισμένα μόνο άτομα του ίδιου είδους (π.χ. μόρια MHC ή αντιγόνα ομάδων αίματος) και αναγνωρίζεται ως ξένο όταν μεταμοσχεύεται σε γενετικά διαφορετικό λήπτη."
+},
+{
+  term: "Σύστημα συμπληρώματος",
+  keys: ["συμπληρωματ"],
+  slides: "3, 5",
+  def: "Καταρράκτης πρωτεϊνών του πλάσματος που ενεργοποιείται μεταξύ άλλων από συμπλέγματα αντιγόνου–αντισώματος, προκαλώντας λύση κυττάρων, προσέλκυση φλεγμονωδών κυττάρων και ενδοθηλιακή βλάβη."
+},
+{
+  term: "Ανοσοφθορισμός",
+  keys: ["ανοσοφθορισμ"],
+  slides: "3",
+  def: "Εργαστηριακή τεχνική ανίχνευσης αντιγόνων ή εναποθέσεων ανοσοσφαιρινών (π.χ. IgG) σε ιστούς με χρήση αντισωμάτων σημασμένων με φθορίζουσες χρωστικές, τα οποία εξετάζονται σε μικροσκόπιο φθορισμού."
+},
+{
+  term: "IgG",
+  keys: ["igg"],
+  slides: "3",
+  def: "Η κυριότερη τάξη ανοσοσφαιρινών (αντισωμάτων) στον ορό του αίματος, ικανή να ενεργοποιεί το συμπλήρωμα και να προκαλεί αντισωματοεξαρτώμενη ιστική βλάβη."
+},
+{
+  term: "CD8+ Τ-κύτταρα",
+  keys: ["cd8"],
+  slides: "4",
+  def: "Κυτταροτοξικά Τ-λεμφοκύτταρα που αναγνωρίζουν αντιγόνα συνδεδεμένα με μόρια MHC τάξης I και προκαλούν άμεση θανάτωση των κυττάρων-στόχων."
+},
+{
+  term: "CD4+ Τ-κύτταρα",
+  keys: ["cd4"],
+  slides: "4, 7",
+  def: "Βοηθητικά Τ-λεμφοκύτταρα που αναγνωρίζουν αντιγόνα σε μόρια MHC τάξης II και εκκρίνουν κυτταροκίνες, συντονίζοντας μακροφάγα, ουδετερόφιλα και άλλες ανοσολογικές αποκρίσεις."
+},
+{
+  term: "Κυτταροκίνες",
+  keys: ["κυτταροκιν"],
+  slides: "4, 7",
+  def: "Διαλυτές πρωτεΐνες σηματοδότησης που εκκρίνονται από κύτταρα του ανοσοποιητικού (π.χ. Τ-κύτταρα, μακροφάγα) για να ρυθμίσουν τη φλεγμονή, την επιστράτευση λευκοκυττάρων και τον κυτταρικό πολλαπλασιασμό."
+},
+{
+  term: "Διάμεσος ιστός",
+  keys: ["διαμεσου ιστου", "διαμεσο ιστ"],
+  slides: "4",
+  def: "Ο υποστηρικτικός συνδετικός ιστός που βρίσκεται ανάμεσα στα εξειδικευμένα παρεγχυματικά κύτταρα ενός οργάνου και περιέχει αγγεία, νεύρα και εξωκυττάρια θεμέλια ουσία."
+},
+{
+  term: "Ενδοθηλιοειδίτιδα",
+  keys: ["ενδοθηλιοειδιτιδ"],
+  slides: "5",
+  def: "Φλεγμονή και βλάβη του ενδοθηλίου των αιμοφόρων αγγείων, χαρακτηριστική της αντισωματοεξαρτώμενης (τύπου II) οξείας απόρριψης μοσχεύματος."
+},
+{
+  term: "Ενδοφλεβίτιδα",
+  keys: ["ενδοφλεβιτιδ"],
+  slides: "6",
+  def: "Φλεγμονή του έσω χιτώνα (ενδοθηλίου) μιας φλέβας με προσκόλληση και διήθηση λεμφοκυττάρων, τυπικό εύρημα των κεντρικών φλεβών στην οξεία απόρριψη ήπατος."
+},
+{
+  term: "Πυλαίο διάστημα",
+  keys: ["πυλαιου διαστημ", "πυλαιων διαστημ"],
+  slides: "6, 36",
+  def: "Περιοχή συνδετικού ιστού στο ήπαρ (πυλαία τριάδα) που περιέχει κλάδο της πυλαίας φλέβας, κλάδο της ηπατικής αρτηρίας και χοληφόρο πόρο."
+},
+{
+  term: "Έσω χιτώνας",
+  keys: ["εσω χιτων"],
+  slides: "7",
+  def: "Η εσωτερική στιβάδα του τοιχώματος των αιμοφόρων αγγείων (ενδοθήλιο και υπενδοθηλιακός συνδετικός ιστός). Η υπερπλασία λείων μυϊκών κυττάρων στον έσω χιτώνα στενεύει τον αυλό στη χρόνια απόρριψη."
+},
+{
+  term: "Μεσολόβιοι χοληφόροι πόροι",
+  keys: ["μεσολοβι"],
+  slides: "8",
+  def: "Μικροί χοληφόροι πόροι εντός των πυλαίων διαστημάτων του ήπατος που αρδεύονται από αρτηριακούς κλάδους· στη χρόνια απόρριψη υφίστανται ισχαιμική βλάβη και εξαφάνιση."
+},
+{
+  term: "Απόπτωση (Αποπτωτικά κερατινοκύτταρα)",
+  keys: ["αποπτωτ", "αποπτωσ"],
+  slides: "9",
+  def: "Προγραμματισμένος κυτταρικός θάνατος χωρίς έντονη φλεγμονώδη αντίδραση. Στη νόσο μοσχεύματος εναντίον ξενιστή τα Τ-κύτταρα του δότη επάγουν απόπτωση των κερατινοκυττάρων της επιδερμίδας."
+},
+{
+  term: "Χόριο",
+  keys: ["χοριου", "χοριο"],
+  slides: "9",
+  def: "Η στιβάδα συνδετικού ιστού του δέρματος αμέσως κάτω από την επιδερμίδα, όπου βρίσκονται αγγεία, νεύρα και φλεγμονώδεις διηθήσεις σε δερματικές βλάβες."
+},
+{
+  term: "Ευκαιριακές λοιμώξεις",
+  keys: ["ευκαιριακ"],
+  slides: "10",
+  def: "Λοιμώξεις από μικροοργανισμούς που σπάνια προκαλούν νόσο σε ανοσοεπαρκή άτομα, αλλά εκδηλώνονται σοβαρά σε ασθενείς με εξασθενημένο ανοσοποιητικό (π.χ. λόγω ανοσοκαταστολής)."
+},
+{
+  term: "Μεγαλοκυτταροϊός (CMV)",
+  keys: ["μεγαλοκυτταρο"],
+  slides: "10",
+  def: "Ερπητοϊός που παραμένει σε λανθάνουσα κατάσταση στον οργανισμό και επανενεργοποιείται συχνά ως ευκαιριακή λοίμωξη σε ανοσοκατεσταλμένους μεταμοσχευμένους ασθενείς."
+},
+{
+  term: "EBV (Ιός Epstein-Barr)",
+  keys: ["ebv"],
+  slides: "10",
+  def: "Ογκογόνος ερπητοϊός που προσβάλλει κυρίως Β-λεμφοκύτταρα· υπό ανοσοκαταστολή αυξάνει τον κίνδυνο ανάπτυξης λεμφωμάτων."
+},
+{
+  term: "HPV (Ιός ανθρώπινων θηλωμάτων)",
+  keys: ["hpv"],
+  slides: "10",
+  def: "Ομάδα DNA ιών που προσβάλλουν πλακώδη επιθήλια δέρματος και βλεννογόνων· ορισμένοι τύποι είναι ογκογόνοι και σχετίζονται με καρκινώματα πλακώδους επιθηλίου."
+},
+{
+  term: "Πρωτεογλυκάνες",
+  keys: ["πρωτεογλυκαν"],
+  slides: "13",
+  def: "Μακρομόρια της εξωκυττάριας θεμέλιας ουσίας αποτελούμενα από πρωτεϊνικό πυρήνα συνδεδεμένο με αλυσίδες γλυκοζαμινογλυκανών· συνδέονται με τα ινίδια αμυλοειδούς."
+},
+{
+  term: "Γλυκοζαμινογλυκάνες",
+  keys: ["γλυκοζαμινογλυκαν"],
+  slides: "13",
+  def: "Μακρές, αρνητικά φορτισμένες αλυσίδες πολυσακχαριτών της εξωκυττάριας ουσίας που προσδίδουν στο αμυλοειδές τις αμυλόμορφες χρωστικές του ιδιότητες."
+},
+{
+  term: "Πρωτεόλυση / Πρωτεολυτική αποδόμηση",
+  keys: ["πρωτεολυ"],
+  slides: "14, 21, 24, 26",
+  def: "Ενζυμική διάσπαση πρωτεϊνών σε μικρότερα πεπτίδια ή αμινοξέα. Η ατελής ή περιορισμένη πρωτεόλυση πρόδρομων πρωτεϊνών (π.χ. SAA, ελαφρών αλύσων) δημιουργεί αμυλοειδογόνα θραύσματα."
+},
+{
+  term: "Αιματοξυλίνη-ηωσίνη (H&E)",
+  keys: ["αιματοξυλιν"],
+  slides: "15",
+  def: "Η βασική χρώση ρουτίνας στην ιστοπαθολογία: η αιματοξυλίνη χρωματίζει τους πυρήνες κυανούς/ιώδεις, ενώ η ηωσίνη χρωματίζει το κυτταρόπλασμα και τις εξωκυττάριες πρωτεΐνες (όπως το αμυλοειδές) ρόδινες."
+},
+{
+  term: "Ηωσινόφιλο (χρωστική ιδιότητα)",
+  keys: ["ηωσινοφιλ"],
+  slides: "15",
+  def: "Περιγραφικός ιστολογικός όρος για δομές που προσλαμβάνουν την όξινη χρωστική ηωσίνη και εμφανίζονται ρόδινες/ερυθρές στις τομές H&E. Δεν πρέπει να συγχέεται με τα ηωσινόφιλα λευκοκύτταρα."
+},
+{
+  term: "Υαλοειδής (ουσία)",
+  keys: ["υαλοειδ"],
+  slides: "15",
+  def: "Ομοιογενής, άμορφη, ημιδιαφανής και ηωσινόφιλη όψη πρωτεϊνικών εναποθέσεων στο οπτικό μικροσκόπιο, χωρίς κυτταρική δομή."
+},
+{
+  term: "Ερυθρό του Κονγκό (Congo red)",
+  keys: ["κονγκο", "congo red"],
+  slides: "16, 32, 33, 37",
+  def: "Ειδική ιστοχημική χρώση εκλογής για την αναγνώριση του αμυλοειδούς: το χρωματίζει ερυθρό στο κοινό μικροσκόπιο και αναδεικνύει χαρακτηριστική πράσινη διπλοθλαστικότητα στο πολωμένο φως."
+},
+{
+  term: "Διπλοθλαστικότητα",
+  keys: ["διπλοθλαστικ"],
+  slides: "16",
+  def: "Οπτική ιδιότητα διατεταγμένων ινιδιακών δομών (όπως η β-πτυχωτή διάταξη του αμυλοειδούς) να διαθλούν το πολωμένο φως σε δύο διευθύνσεις, δίνοντας διαγνωστική πράσινη λάμψη με τη χρώση Congo red."
+},
+{
+  term: "Χρώση PAS",
+  keys: ["pas"],
+  slides: "16",
+  def: "Ιστοχημική χρώση (Periodic Acid-Schiff) που αναδεικνύει υδατάνθρακες, γλυκοπρωτεΐνες και βασικές μεμβράνες σε ερυθροϊώδες χρώμα· το αμυλοειδές είναι θετικό λόγω των συνδεδεμένων πολυσακχαριτών."
+},
+{
+  term: "Χρώση Sirius red",
+  keys: ["sirius red"],
+  slides: "16",
+  def: "Ειδική χρώση που χρησιμοποιείται κυρίως για κολλαγόνο αλλά χρωματίζει θετικά και το αμυλοειδές."
+},
+{
+  term: "Πολλαπλούν μυέλωμα",
+  keys: ["πολλαπλουν μυελωμ", "μυελωμ"],
+  slides: "19, 20, 40",
+  def: "Κακόηθες νεόπλασμα πλασματοκυττάρων στον μυελό των οστών που παράγει μονοκλωνικές ανοσοσφαιρίνες ή ελαφρές αλύσους και αποτελεί κλασική αιτία πρωτοπαθούς αμυλοείδωσης (AL)."
+},
+{
+  term: "Μονοκλωνικός",
+  keys: ["μονοκλωνικ"],
+  slides: "19, 21, 26",
+  def: "Πληθυσμός κυττάρων (ή πρωτεϊνών) που προέρχεται από έναν μόνο κλώνο κυττάρου, παράγοντας πανομοιότυπες ανοσοσφαιρίνες ή ελαφρές αλύσους."
+},
+{
+  term: "Ελαφρές άλυσοι (κ, λ)",
+  keys: ["ελαφρεσ αλυσ", "ελαφρων αλυσ", "ελαφρεσ αλυσιδ"],
+  slides: "19, 21, 26, 38",
+  def: "Οι μικρότερες πολυπεπτιδικές αλυσίδες των ανοσοσφαιρινών, δύο τύπων (κάπα και λάμδα). Η υπερπαραγωγή τους από μονοκλωνικά πλασματοκύτταρα (συχνότερα τύπου λ) σχηματίζει την πρωτεΐνη AL."
+},
+{
+  term: "Πρωτεΐνη Bence-Jones",
+  keys: ["bence jones"],
+  slides: "19",
+  def: "Ελεύθερες μονοκλωνικές ελαφρές άλυσοι ανοσοσφαιρινών που απεκκρίνονται στα ούρα ασθενών με πλασματοκυτταρικές δυσκρασίες (π.χ. πολλαπλούν μυέλωμα) και παρουσιάζουν δομική ομοιότητα με την πρωτεΐνη AL."
+},
+{
+  term: "Βρογχεκτασία",
+  keys: ["βρογχεκτασ"],
+  slides: "22",
+  def: "Χρόνια, μόνιμη διάταση των βρόγχων με υποτροπιάζουσες πυώδεις λοιμώξεις και χρόνια φλεγμονή, η οποία μπορεί να προκαλέσει αντιδραστική συστηματική αμυλοείδωση (AA)."
+},
+{
+  term: "Οστεομυελίτιδα",
+  keys: ["οστεομυελιτιδ"],
+  slides: "22",
+  def: "Λοιμώδης φλεγμονή του οστού και του μυελού των οστών· η χρόνια μορφή της αποτελεί κλασικό αίτιο αντιδραστικής συστηματικής αμυλοείδωσης (AA)."
+},
+{
+  term: "Ελκώδης κολίτιδα",
+  keys: ["ελκωδησ κολιτιδ", "ελκωδουσ κολιτιδ"],
+  slides: "22",
+  def: "Χρόνια ιδιοπαθής φλεγμονώδης νόσος του παχέος εντέρου που προσβάλλει τον βλεννογόνο και μπορεί να επιπλακεί με αντιδραστική συστηματική αμυλοείδωση (AA)."
+},
+{
+  term: "Νόσος Crohn",
+  keys: ["crohn"],
+  slides: "22",
+  def: "Χρόνια κοκκιωματώδης φλεγμονώδης νόσος που μπορεί να προσβάλει οποιοδήποτε τμήμα του γαστρεντερικού σωλήνα διατοιχωματικά και αποτελεί αίτιο αντιδραστικής συστηματικής αμυλοείδωσης (AA)."
+},
+{
+  term: "Πρωτεΐνη SAA (Serum Amyloid A)",
+  keys: ["saa"],
+  slides: "23, 24, 26",
+  def: "Πρωτεΐνη οξείας φάσης που συντίθεται στο ήπαρ υπό την επίδραση των IL-1 και IL-6 σε χρόνιες φλεγμονές και αποτελεί την πρόδρομη ουσία της αμυλοειδικής πρωτεΐνης AA."
+},
+{
+  term: "IL-1 και IL-6 (Ιντερλευκίνες 1 και 6)",
+  keys: ["il 1", "il 6", "ιντερλευκιν"],
+  slides: "24, 26",
+  def: "Προφλεγμονώδεις κυτταροκίνες που εκκρίνονται από ενεργοποιημένα μακροφάγα και διεγείρουν τα ηπατοκύτταρα να υπερπαράγουν πρωτεΐνη SAA κατά τη χρόνια φλεγμονή."
+},
+{
+  term: "Aβ2m (β2-μικροσφαιρίνη)",
+  keys: ["aβ2m", "aβ2"],
+  slides: "25",
+  def: "Αμυλοειδής πρωτεΐνη που προέρχεται από τη β2-μικροσφαιρίνη (συστατικό των μορίων MHC τάξης I), η οποία δεν απομακρύνεται επαρκώς από τα φίλτρα αιμοκάθαρσης και συσσωρεύεται σε χρονίως αιμοκαθαιρόμενους ασθενείς."
+},
+{
+  term: "ATTR / Τρανσθυρετίνη",
+  keys: ["attr", "τρανσθυρετιν"],
+  slides: "25, 26",
+  def: "Πρωτεΐνη του πλάσματος που μεταφέρει θυροξίνη και ρετινόλη. Η φυσιολογική μορφή (wild-type) προκαλεί γεροντική αμυλοείδωση, ενώ η μεταλλαγμένη (mutant) προκαλεί κληρονομική νευροπαθητική αμυλοείδωση."
+},
+{
+  term: "Wild-type / Mutant",
+  keys: ["wild type", "mutant"],
+  slides: "25",
+  def: "«Wild-type» (άγριου τύπου) είναι η φυσιολογική, μη μεταλλαγμένη μορφή ενός γονιδίου ή πρωτεΐνης, ενώ «mutant» είναι η μεταλλαγμένη μορφή με αλλοιωμένη αλληλουχία αμινοξέων."
+},
+{
+  term: "Οικογενής μεσογειακός πυρετός",
+  keys: ["οικογενη μεσογειακ", "οικογενησ μεσογειακ"],
+  slides: "25",
+  def: "Κληρονομικό αυτοφλεγμονώδες νόσημα με υποτροπιάζοντα επεισόδια πυρετού και ορογονίτιδας, που επιπλέκεται με συστηματική αμυλοείδωση τύπου AA."
+},
+{
+  term: "Aβ (Βήτα-αμυλοειδές)",
+  keys: ["aβ"],
+  slides: "25",
+  def: "Πεπτίδιο που εναποτίθεται εντοπισμένα στον εγκέφαλο (αμυλοειδείς πλάκες και αγγεία) στη νόσο Alzheimer."
+},
+{
+  term: "A Cal",
+  keys: ["a cal"],
+  slides: "25",
+  def: "Εντοπισμένο αμυλοειδές που προέρχεται από την ορμόνη καλσιτονίνη και ανευρίσκεται στο μυελοειδές καρκίνωμα του θυρεοειδούς αδένα."
+},
+{
+  term: "Μυελοειδές καρκίνωμα θυρεοειδούς",
+  keys: ["μυελοειδεσ καρκινωμ"],
+  slides: "25",
+  def: "Νευροενδοκρινές κακόηθες νεόπλασμα των παραθυλακιωδών κυττάρων C του θυρεοειδούς που εκκρίνουν καλσιτονίνη· χαρακτηρίζεται από εντοπισμένες εναποθέσεις αμυλοειδούς τύπου A Cal."
+},
+{
+  term: "β-πτυχωτή δομή",
+  keys: ["β πτυχωτ"],
+  slides: "26",
+  def: "Χαρακτηριστική δευτεροταγής διαμόρφωση των μονομερών πρωτεΐνης σε μη διακλαδιζόμενα αμυλοειδή ινίδια, υπεύθυνη για την αδιαλυτότητα και τη δέσμευση του ερυθρού του Κονγκό."
+},
+{
+  term: "Νεφρωσικό σύνδρομο",
+  keys: ["νεφρωσικ"],
+  slides: "28",
+  def: "Κλινικό σύνδρομο σπειραματικής βλάβης με βαριά πρωτεϊνουρία, υπολευκωματιναιμία, γενικευμένο οίδημα και υπερλιπιδαιμία· συχνή εκδήλωση της νεφρικής αμυλοείδωσης."
+},
+{
+  term: "Σύνδρομο δυσαπορρόφησης",
+  keys: ["δυσαπορροφησ"],
+  slides: "28",
+  def: "Αδυναμία επαρκούς απορρόφησης θρεπτικών συστατικών από το έντερο (με διάρροια και απώλεια βάρους), η οποία εμφανίζεται όταν το αμυλοειδές διηθεί το τοίχωμα του πεπτικού σωλήνα."
+},
+{
+  term: "Υπενδοκαρδιακές εναποθέσεις",
+  keys: ["υπενδοκαρδιακ"],
+  slides: "31",
+  def: "Εναποθέσεις αμυλοειδούς ακριβώς κάτω από το ενδοκάρδιο (την εσωτερική επένδυση των καρδιακών κοιλοτήτων), όπου πορεύονται και στοιχεία του ερεθισματαγωγού συστήματος."
+},
+{
+  term: "Ανοσοϊστοχημεία",
+  keys: ["ανοσοιστοχημει"],
+  slides: "38",
+  def: "Διαγνωστική μέθοδος σε ιστολογικές τομές που χρησιμοποιεί ειδικά αντισώματα (π.χ. έναντι κ ή λ ελαφρών αλύσων) για την ακριβή τυποποίηση της πρωτεΐνης του αμυλοειδούς."
+}
+];
+// === GLOSSARY END ===
+// === DATA END ===
+
+(function () {
+  const TYPE_LABELS = {
+    definition: "Ορισμός",
+    morphology: "Μορφολογία",
+    histology: "Ιστολογία",
+    mechanism: "Μηχανισμός",
+    comparison: "Σύγκριση",
+    negative: "Αρνητική",
+    exception: "Εξαίρεση",
+    molecular: "Μοριακή",
+    sequence: "Αλληλουχία",
+    clinical: "Κλινική",
+    numerical: "Αριθμητική",
+    integrative: "Συνδυαστική"
+  };
+
+  const DIFF_LABELS = {
+    basic: "Βασική",
+    intermediate: "Μέτρια",
+    hard: "Δύσκολη",
+    "very-hard": "Πολύ δύσκολη"
+  };
+
+  function normalizeText(str) {
+    return String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/ς/g, "σ")
+      .replace(/[^a-z0-9α-ω]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function loadState() {
+    const fallback = { answers: {}, marked: {} };
+    try {
+      const raw = localStorage.getItem(quizConfig.storageKey);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return {
+        answers: parsed && typeof parsed.answers === "object" ? parsed.answers : {},
+        marked: parsed && typeof parsed.marked === "object" ? parsed.marked : {}
+      };
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(quizConfig.storageKey, JSON.stringify(state));
+    } catch (e) {
+      // Storage unavailable; continue in-memory
+    }
+  }
+
+  const state = loadState();
+  let studyMode = "all";
+  let shuffleQuestions = false;
+  let filters = { topic: "all", diff: "all", type: "all", slide: "all" };
+  let activeList = [];
+  let currentIndex = 0;
+  let showAllWrong = false;
+  const optionOrderCache = {};
+
+  const el = {
+    chapterTitle: document.getElementById("chapterTitle"),
+    courseTitle: document.getElementById("courseTitle"),
+    openGlossaryBtn: document.getElementById("openGlossaryBtn"),
+    shuffleQBtn: document.getElementById("shuffleQBtn"),
+    resetBtn: document.getElementById("resetBtn"),
+    statAnswered: document.getElementById("statAnswered"),
+    statScore: document.getElementById("statScore"),
+    statPct: document.getElementById("statPct"),
+    statFiltered: document.getElementById("statFiltered"),
+    progressFill: document.getElementById("progressFill"),
+    modeGroup: document.getElementById("modeGroup"),
+    filterTopic: document.getElementById("filterTopic"),
+    filterDiff: document.getElementById("filterDiff"),
+    filterType: document.getElementById("filterType"),
+    filterSlide: document.getElementById("filterSlide"),
+    quizCard: document.getElementById("quizCard"),
+    qGrid: document.getElementById("qGrid"),
+    glossaryModal: document.getElementById("glossaryModal"),
+    closeGlossaryBtn: document.getElementById("closeGlossaryBtn"),
+    glossarySearch: document.getElementById("glossarySearch"),
+    glossaryList: document.getElementById("glossaryList")
+  };
+
+  function populateSelect(selectEl, items, allLabel) {
+    selectEl.textContent = "";
+    const optAll = document.createElement("option");
+    optAll.value = "all";
+    optAll.textContent = allLabel;
+    selectEl.appendChild(optAll);
+    items.forEach(function (item) {
+      const o = document.createElement("option");
+      o.value = item.value;
+      o.textContent = item.label;
+      selectEl.appendChild(o);
+    });
+  }
+
+  function initFilters() {
+    const topics = Array.from(new Set(mcqData.map(function (q) { return q.topic; })));
+    const diffs = ["basic", "intermediate", "hard", "very-hard"].filter(function (d) {
+      return mcqData.some(function (q) { return q.difficulty === d; });
+    });
+    const types = Array.from(new Set(mcqData.map(function (q) { return q.type; })));
+    const slides = Array.from(new Set(mcqData.reduce(function (acc, q) {
+      return acc.concat(q.slide || []);
+    }, []))).sort(function (a, b) { return a - b; });
+
+    populateSelect(el.filterTopic, topics.map(function (t) { return { value: t, label: t }; }), "Όλες οι ενότητες");
+    populateSelect(el.filterDiff, diffs.map(function (d) { return { value: d, label: DIFF_LABELS[d] || d }; }), "Όλες οι δυσκολίες");
+    populateSelect(el.filterType, types.map(function (t) { return { value: t, label: TYPE_LABELS[t] || t }; }), "Όλοι οι τύποι");
+    populateSelect(el.filterSlide, slides.map(function (s) { return { value: String(s), label: "Διαφάνεια " + s }; }), "Όλες οι διαφάνειες");
+  }
+
+  function rebuildActiveList(keepId) {
+    let list = mcqData.filter(function (q) {
+      const ans = state.answers[q.id];
+      if (studyMode === "unanswered" && ans) return false;
+      if (studyMode === "wrong" && (!ans || ans === q.correctId)) return false;
+      if (studyMode === "marked" && !state.marked[q.id]) return false;
+      if (filters.topic !== "all" && q.topic !== filters.topic) return false;
+      if (filters.diff !== "all" && q.difficulty !== filters.diff) return false;
+      if (filters.type !== "all" && q.type !== filters.type) return false;
+      if (filters.slide !== "all" && !(q.slide || []).includes(Number(filters.slide))) return false;
+      return true;
+    });
+
+    if (shuffleQuestions) {
+      list = shuffleArray(list);
+    }
+    activeList = list;
+    if (keepId !== undefined) {
+      const idx = activeList.findIndex(function (q) { return q.id === keepId; });
+      currentIndex = idx >= 0 ? idx : 0;
+    } else if (currentIndex >= activeList.length) {
+      currentIndex = 0;
+    }
+    showAllWrong = false;
+    render();
+  }
+
+  function getShuffledOptions(q, forceNew) {
+    if (forceNew || !optionOrderCache[q.id]) {
+      optionOrderCache[q.id] = shuffleArray(q.options);
+    }
+    return optionOrderCache[q.id];
+  }
+
+  function findGlossaryTermsForQuestion(q) {
+    const parts = [q.question, q.rationale.correct, q.rationale.takeaway];
+    q.options.forEach(function (o) { parts.push(o.text); });
+    Object.keys(q.rationale.wrong || {}).forEach(function (k) { parts.push(q.rationale.wrong[k]); });
+    const hay = normalizeText(parts.join(" "));
+    return glossary.filter(function (entry) {
+      return (entry.keys || []).some(function (k) {
+        const nk = normalizeText(k);
+        if (!nk) return false;
+        const rx = new RegExp("(^|\\s)" + escapeRegex(nk));
+        return rx.test(hay);
+      });
+    }).sort(function (a, b) { return a.term.localeCompare(b.term, "el"); });
+  }
+
+  function renderStats() {
+    const total = mcqData.length;
+    let answered = 0;
+    let correct = 0;
+    mcqData.forEach(function (q) {
+      const a = state.answers[q.id];
+      if (a) {
+        answered++;
+        if (a === q.correctId) correct++;
+      }
+    });
+    const pct = answered ? Math.round((correct / answered) * 100) : 0;
+    el.statAnswered.textContent = answered + " / " + total;
+    el.statScore.textContent = correct + " / " + answered;
+    el.statPct.textContent = pct + "%";
+    el.statFiltered.textContent = String(activeList.length);
+    el.progressFill.style.width = (total ? Math.round((answered / total) * 100) : 0) + "%";
+  }
+
+  function renderGrid() {
+    el.qGrid.textContent = "";
+    activeList.forEach(function (q, idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "q-dot";
+      btn.textContent = String(q.id);
+      if (idx === currentIndex) btn.classList.add("current");
+      const ans = state.answers[q.id];
+      if (ans) btn.classList.add(ans === q.correctId ? "correct" : "wrong");
+      if (state.marked[q.id]) btn.classList.add("marked");
+      btn.addEventListener("click", function () {
+        currentIndex = idx;
+        showAllWrong = false;
+        render();
+      });
+      el.qGrid.appendChild(btn);
+    });
+  }
+
+  function renderCard() {
+    el.quizCard.textContent = "";
+    if (!activeList.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "Δεν βρέθηκαν ερωτήσεις με τα τρέχοντα φίλτρα ή τη λειτουργία μελέτης.";
+      el.quizCard.appendChild(empty);
+      return;
+    }
+
+    const q = activeList[currentIndex];
+    const chosenId = state.answers[q.id];
+    const isAnswered = Boolean(chosenId);
+    const opts = getShuffledOptions(q, false);
+
+    const meta = document.createElement("div");
+    meta.className = "q-meta";
+
+    const badges = document.createElement("div");
+    badges.className = "badges";
+
+    const bNum = document.createElement("span");
+    bNum.className = "badge";
+    bNum.textContent = "Ερώτηση " + (currentIndex + 1) + " από " + activeList.length + " (#" + q.id + ")";
+    badges.appendChild(bNum);
+
+    const bTopic = document.createElement("span");
+    bTopic.className = "badge";
+    bTopic.textContent = q.topic;
+    badges.appendChild(bTopic);
+
+    const bDiff = document.createElement("span");
+    bDiff.className = "badge badge-diff-" + q.difficulty;
+    bDiff.textContent = DIFF_LABELS[q.difficulty] || q.difficulty;
+    badges.appendChild(bDiff);
+
+    const bType = document.createElement("span");
+    bType.className = "badge";
+    bType.textContent = TYPE_LABELS[q.type] || q.type;
+    badges.appendChild(bType);
+
+    const bSlide = document.createElement("span");
+    bSlide.className = "badge";
+    bSlide.textContent = "Διαφ. " + (q.slide || []).join(", ");
+    badges.appendChild(bSlide);
+
+    const markBtn = document.createElement("button");
+    markBtn.type = "button";
+    markBtn.className = "btn" + (state.marked[q.id] ? " btn-active" : "");
+    markBtn.textContent = state.marked[q.id] ? "★ Σημειωμένη" : "☆ Σημείωση";
+    markBtn.addEventListener("click", function () {
+      if (state.marked[q.id]) delete state.marked[q.id];
+      else state.marked[q.id] = true;
+      saveState();
+      if (studyMode === "marked" && !state.marked[q.id]) rebuildActiveList();
+      else render();
+    });
+
+    meta.appendChild(badges);
+    meta.appendChild(markBtn);
+    el.quizCard.appendChild(meta);
+
+    const qText = document.createElement("h2");
+    qText.className = "q-text";
+    qText.textContent = q.question;
+    el.quizCard.appendChild(qText);
+
+    const optWrap = document.createElement("div");
+    optWrap.className = "options";
+    opts.forEach(function (opt, idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.disabled = isAnswered;
+
+      if (isAnswered) {
+        if (opt.id === q.correctId) btn.classList.add("is-correct");
+        else if (opt.id === chosenId) btn.classList.add("is-wrong");
+        else btn.classList.add("is-dim");
+      }
+
+      const keySpan = document.createElement("span");
+      keySpan.className = "opt-key";
+      keySpan.textContent = String(idx + 1);
+
+      const textSpan = document.createElement("span");
+      textSpan.className = "opt-text";
+      textSpan.textContent = opt.text;
+
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener("click", function () {
+        if (state.answers[q.id]) return;
+        state.answers[q.id] = opt.id;
+        saveState();
+        render();
+      });
+      optWrap.appendChild(btn);
+    });
+    el.quizCard.appendChild(optWrap);
+
+    if (isAnswered) {
+      const fb = document.createElement("div");
+      fb.className = "feedback visible";
+
+      if (chosenId !== q.correctId && q.rationale.wrong && q.rationale.wrong[chosenId]) {
+        const wrongBox = document.createElement("div");
+        wrongBox.className = "fb-box fb-wrong";
+        const wh = document.createElement("h3");
+        wh.textContent = "Γιατί η επιλογή σου είναι λανθασμένη";
+        const wp = document.createElement("p");
+        wp.textContent = q.rationale.wrong[chosenId];
+        wrongBox.appendChild(wh);
+        wrongBox.appendChild(wp);
+        fb.appendChild(wrongBox);
+      }
+
+      const okBox = document.createElement("div");
+      okBox.className = "fb-box fb-correct";
+      const okh = document.createElement("h3");
+      okh.textContent = chosenId === q.correctId ? "Σωστή απάντηση — Εξήγηση" : "Σωστή απάντηση";
+      const okp = document.createElement("p");
+      okp.textContent = q.rationale.correct;
+      okBox.appendChild(okh);
+      okBox.appendChild(okp);
+      fb.appendChild(okBox);
+
+      const tkBox = document.createElement("div");
+      tkBox.className = "fb-box fb-takeaway";
+      const tkh = document.createElement("h3");
+      tkh.textContent = "High-Yield Takeaway";
+      const tkp = document.createElement("p");
+      tkp.textContent = q.rationale.takeaway;
+      tkBox.appendChild(tkh);
+      tkBox.appendChild(tkp);
+      fb.appendChild(tkBox);
+
+      const src = document.createElement("div");
+      src.className = "fb-source";
+      src.textContent = "Πηγή: " + q.rationale.source;
+      fb.appendChild(src);
+
+      const fbAct = document.createElement("div");
+      fbAct.className = "fb-actions";
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "btn";
+      allBtn.textContent = showAllWrong ? "Απόκρυψη λοιπών εξηγήσεων" : "Δες όλες τις εξηγήσεις";
+      allBtn.addEventListener("click", function () {
+        showAllWrong = !showAllWrong;
+        renderCard();
+      });
+      fbAct.appendChild(allBtn);
+
+      const retryBtn = document.createElement("button");
+      retryBtn.type = "button";
+      retryBtn.className = "btn";
+      retryBtn.textContent = "Ξανά";
+      retryBtn.addEventListener("click", function () {
+        delete state.answers[q.id];
+        delete optionOrderCache[q.id];
+        showAllWrong = false;
+        saveState();
+        render();
+      });
+      fbAct.appendChild(retryBtn);
+      fb.appendChild(fbAct);
+
+      const allList = document.createElement("div");
+      allList.className = "all-wrong-list" + (showAllWrong ? " visible" : "");
+      opts.forEach(function (opt) {
+        if (opt.id === q.correctId) return;
+        const item = document.createElement("div");
+        item.className = "wrong-item";
+        const t = document.createElement("div");
+        t.className = "wrong-item-title";
+        t.textContent = "«" + opt.text + "»";
+        const d = document.createElement("div");
+        d.textContent = (q.rationale.wrong && q.rationale.wrong[opt.id]) || "";
+        item.appendChild(t);
+        item.appendChild(d);
+        allList.appendChild(item);
+      });
+      fb.appendChild(allList);
+
+      const matchedTerms = findGlossaryTermsForQuestion(q);
+      if (matchedTerms.length) {
+        const termsBox = document.createElement("div");
+        termsBox.className = "q-terms";
+        const th = document.createElement("h3");
+        th.textContent = "Όροι σε αυτή την ερώτηση";
+        const tn = document.createElement("div");
+        tn.className = "q-terms-note";
+        tn.textContent = "Συμπληρωματικές επεξηγήσεις — δεν είναι κείμενο της πηγής";
+        termsBox.appendChild(th);
+        termsBox.appendChild(tn);
+
+        matchedTerms.forEach(function (entry) {
+          const m = document.createElement("div");
+          m.className = "term-mini";
+          const s = document.createElement("strong");
+          s.textContent = entry.term + ": ";
+          const span = document.createElement("span");
+          span.textContent = entry.def;
+          m.appendChild(s);
+          m.appendChild(span);
+          termsBox.appendChild(m);
+        });
+        fb.appendChild(termsBox);
+      }
+
+      el.quizCard.appendChild(fb);
+    }
+
+    const nav = document.createElement("div");
+    nav.className = "nav-bar";
+
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "btn";
+    prevBtn.textContent = "← Προηγούμενη";
+    prevBtn.disabled = currentIndex === 0;
+    prevBtn.addEventListener("click", function () {
+      if (currentIndex > 0) {
+        currentIndex--;
+        showAllWrong = false;
+        render();
+      }
+    });
+
+    const hint = document.createElement("span");
+    hint.className = "nav-hint";
+    hint.textContent = "Πλήκτρα: 1–4 επιλογή · ← / → ή Enter πλοήγηση";
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "btn btn-primary";
+    nextBtn.textContent = "Επόμενη →";
+    nextBtn.disabled = currentIndex >= activeList.length - 1;
+    nextBtn.addEventListener("click", function () {
+      if (currentIndex < activeList.length - 1) {
+        currentIndex++;
+        showAllWrong = false;
+        render();
+      }
+    });
+
+    nav.appendChild(prevBtn);
+    nav.appendChild(hint);
+    nav.appendChild(nextBtn);
+    el.quizCard.appendChild(nav);
+  }
+
+  function renderGlossary(query) {
+    const nq = normalizeText(query);
+    const sorted = glossary.slice().sort(function (a, b) {
+      return a.term.localeCompare(b.term, "el");
+    });
+    const filtered = nq
+      ? sorted.filter(function (g) {
+          return normalizeText(g.term + " " + g.def + " " + (g.keys || []).join(" ")).includes(nq);
+        })
+      : sorted;
+
+    el.glossaryList.textContent = "";
+    if (!filtered.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "Δεν βρέθηκαν όροι για αυτή την αναζήτηση.";
+      el.glossaryList.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(function (g) {
+      const item = document.createElement("div");
+      item.className = "gloss-item";
+      const top = document.createElement("div");
+      top.className = "gloss-top";
+      const term = document.createElement("span");
+      term.className = "gloss-term";
+      term.textContent = g.term;
+      const slides = document.createElement("span");
+      slides.className = "gloss-slides";
+      slides.textContent = "Διαφ. " + g.slides;
+      top.appendChild(term);
+      top.appendChild(slides);
+
+      const def = document.createElement("div");
+      def.className = "gloss-def";
+      def.textContent = g.def;
+
+      item.appendChild(top);
+      item.appendChild(def);
+      el.glossaryList.appendChild(item);
+    });
+  }
+
+  function render() {
+    renderStats();
+    renderCard();
+    renderGrid();
+  }
+
+  el.modeGroup.addEventListener("click", function (e) {
+    const btn = e.target.closest("button[data-mode]");
+    if (!btn) return;
+    studyMode = btn.getAttribute("data-mode");
+    Array.from(el.modeGroup.querySelectorAll("button")).forEach(function (b) {
+      b.classList.toggle("btn-active", b === btn);
+    });
+    rebuildActiveList();
+  });
+
+  el.filterTopic.addEventListener("change", function () { filters.topic = el.filterTopic.value; rebuildActiveList(); });
+  el.filterDiff.addEventListener("change", function () { filters.diff = el.filterDiff.value; rebuildActiveList(); });
+  el.filterType.addEventListener("change", function () { filters.type = el.filterType.value; rebuildActiveList(); });
+  el.filterSlide.addEventListener("change", function () { filters.slide = el.filterSlide.value; rebuildActiveList(); });
+
+  el.shuffleQBtn.addEventListener("click", function () {
+    shuffleQuestions = !shuffleQuestions;
+    el.shuffleQBtn.textContent = shuffleQuestions ? "Ανακάτεμα: Ενεργό" : "Ανακάτεμα: Ανενεργό";
+    el.shuffleQBtn.classList.toggle("btn-active", shuffleQuestions);
+    rebuildActiveList();
+  });
+
+  el.resetBtn.addEventListener("click", function () {
+    if (!confirm("Θέλεις σίγουρα να διαγράψεις όλη την πρόοδο και τις σημειώσεις;")) return;
+    state.answers = {};
+    state.marked = {};
+    Object.keys(optionOrderCache).forEach(function (k) { delete optionOrderCache[k]; });
+    saveState();
+    rebuildActiveList();
+  });
+
+  el.openGlossaryBtn.addEventListener("click", function () {
+    el.glossaryModal.classList.add("open");
+    renderGlossary(el.glossarySearch.value);
+    el.glossarySearch.focus();
+  });
+
+  el.closeGlossaryBtn.addEventListener("click", function () {
+    el.glossaryModal.classList.remove("open");
+  });
+
+  el.glossaryModal.addEventListener("click", function (e) {
+    if (e.target === el.glossaryModal) el.glossaryModal.classList.remove("open");
+  });
+
+  el.glossarySearch.addEventListener("input", function () {
+    renderGlossary(el.glossarySearch.value);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    const tag = (document.activeElement && document.activeElement.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+      if (e.key === "Escape" && el.glossaryModal.classList.contains("open")) {
+        el.glossaryModal.classList.remove("open");
+      }
+      return;
+    }
+    if (el.glossaryModal.classList.contains("open")) {
+      if (e.key === "Escape") el.glossaryModal.classList.remove("open");
+      return;
+    }
+    if (!activeList.length) return;
+    const q = activeList[currentIndex];
+    if (["1", "2", "3", "4"].includes(e.key) && !state.answers[q.id]) {
+      const idx = Number(e.key) - 1;
+      const opts = getShuffledOptions(q, false);
+      if (opts[idx]) {
+        state.answers[q.id] = opts[idx].id;
+        saveState();
+        render();
+      }
+    } else if (e.key === "ArrowRight" || e.key === "Enter") {
+      if (currentIndex < activeList.length - 1) {
+        currentIndex++;
+        showAllWrong = false;
+        render();
+      }
+    } else if (e.key === "ArrowLeft") {
+      if (currentIndex > 0) {
+        currentIndex--;
+        showAllWrong = false;
+        render();
+      }
+    }
+  });
+
+  el.chapterTitle.textContent = quizConfig.chapter;
+  el.courseTitle.textContent = quizConfig.course;
+  el.openGlossaryBtn.textContent = "📖 Γλωσσάρι όρων (" + glossary.length + ")";
+  initFilters();
+  rebuildActiveList();
+})();
+  </script>
+</body>
+</html>
